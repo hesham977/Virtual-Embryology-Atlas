@@ -1,0 +1,58 @@
+/* Virtual Histology Atlas: page-level additions to the shared atlas style */
+body.histoSite{overflow:hidden}
+.seg a.tab{font:inherit;font-weight:600;font-size:14px;border-radius:999px;padding:7px 16px;color:var(--mut);text-decoration:none;white-space:nowrap;border:1px solid transparent;display:inline-flex;align-items:center}
+.seg a.tab:hover{color:var(--txt)}
+.seg a.tab.on{color:var(--goldTxt);background:linear-gradient(180deg,#f3d79f,var(--gold) 45%,var(--gold2));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 #7a5420,0 6px 14px rgba(201,154,78,.3)}
+@media (max-width:760px){ .seg a.tab{padding:6px 10px;font-size:13px} }
+
+/* ------------------------------------------------------------ Virtual Embryology Atlas */
+#e3d,#anim{position:relative;height:100%;display:flex;flex-direction:column}
+#e3d[hidden],#anim[hidden]{display:none}
+#e3dTop,#aTop{display:flex;align-items:center;gap:12px;padding:8px 14px}
+.tt{flex:1;min-width:0;display:flex;flex-direction:column;direction:ltr;text-align:left}
+.tt small{color:var(--gold);font-weight:800;letter-spacing:1px;text-transform:uppercase;font-size:10.5px}
+.tt b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#e3dStages{display:flex;gap:4px;flex-wrap:wrap}
+#e3dStages button{padding:6px 11px;font-size:13px;font-weight:700}
+#e3dStages button.on{color:var(--goldTxt);background:linear-gradient(180deg,#f3d79f,var(--gold) 45%,var(--gold2))}
+#e3dWrap,#aStage{position:relative;flex:1;min-height:0;margin:0 14px;border-radius:18px;overflow:hidden;
+  background:radial-gradient(90% 80% at 50% 40%,rgba(255,255,255,.07),rgba(0,0,0,.18)),var(--panel);border:1px solid var(--line)}
+#e3dCv,#aCv{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#e3dTools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+
+#e3dBusy{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px;border-radius:999px;background:var(--panel);border:1px solid var(--line2)}
+#e3dBusy[hidden]{display:none}
+#e3dInfo{margin:10px 14px 12px;padding:10px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);max-height:24vh;overflow:auto;direction:ltr;text-align:left}
+#e3dInfo small{color:var(--gold);font-weight:700;font-size:12px} #e3dInfo h3{margin:2px 0 4px;font-size:16px} #e3dInfo p{margin:0 0 6px;font-size:13.5px;line-height:1.55}
+#e3dInfo p.cr{font-size:11.5px;color:var(--mut)} #e3dInfo a{color:var(--gold)}
+.aHint{position:absolute;left:14px;bottom:8px;margin:0;font-size:11.5px;color:var(--mut);pointer-events:none}
+/* animation player */
+#aLab{position:absolute;inset:0;pointer-events:none;overflow:hidden;direction:ltr}
+#aLab .aLines{position:absolute;inset:0;width:100%;height:100%}
+#aLab line{stroke:rgba(255,255,255,.75);stroke-width:1.2}
+[data-theme=light] #aLab line{stroke:rgba(30,30,40,.6)}
+.aLab{position:absolute;left:0;top:0;padding:3px 9px;border-radius:9px;font-size:12.5px;font-weight:650;white-space:nowrap;
+  background:rgba(14,15,18,.82);color:#f3f4f6;border:1px solid rgba(255,255,255,.16);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.aDot{position:absolute;left:0;top:0;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.45)}
+#aCap{margin:10px 14px 6px;padding:10px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);min-height:92px;max-height:24vh;overflow:auto;direction:ltr;text-align:left}
+#aCap small{color:var(--gold);font-weight:800;font-size:11px;letter-spacing:.8px;text-transform:uppercase}
+#aCap h3{margin:2px 0 4px;font-size:16.5px} #aCap p{margin:0;font-size:13.8px;line-height:1.6}
+#aBar{display:flex;align-items:center;gap:8px;padding:4px 14px 14px;flex-wrap:wrap;direction:ltr}
+#aBar svg{width:18px;height:18px}
+#aPlay{width:42px;height:42px;border-radius:50%;color:var(--goldTxt);background:linear-gradient(180deg,#f3d79f,var(--gold) 45%,var(--gold2));border:0}
+#aPlay svg{fill:currentColor;stroke:none;width:20px;height:20px}
+#aSteps{display:flex;gap:4px}
+#aSteps button{width:28px;height:28px;padding:0;border-radius:50%;font-size:12px;font-weight:700}
+#aSteps button.on{color:var(--goldTxt);background:linear-gradient(180deg,#f3d79f,var(--gold) 45%,var(--gold2));border-color:transparent}
+#aSeek{flex:1;min-width:140px;accent-color:var(--gold)}
+#aTime{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums;min-width:74px}
+#aBar .aBtn{padding:6px 12px;font-size:12.5px;font-weight:700;border-radius:999px}
+.aTile{position:relative}
+.aTile .play{position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(180deg,#f3d79f,var(--gold) 45%,var(--gold2));color:var(--goldTxt);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.aTile .play svg{width:16px;height:16px;fill:currentColor;stroke:none}
+@media (max-width:760px){
+  #aBar{gap:6px;padding:4px 8px 10px} #aSteps{display:none} #aTime{display:none} #aCam{display:none}
+  #e3dWrap,#aStage{margin:0 6px} #aCap{margin:8px 6px 4px;min-height:0} .tt b{font-size:15px}
+}
+.aGrid .hTile i{width:100%;height:150px;background-size:cover} .e3dTile i{width:100%!important;height:150px!important;background-size:cover!important}

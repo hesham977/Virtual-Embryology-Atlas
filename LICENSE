@@ -1,0 +1,24 @@
+MIT License (code)
+
+Copyright (c) 2026 Hesham N. Mustafa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of the source code of this
+atlas (*.js, *.html, *.css, the animations in anim.js and the build notes) to deal in it without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies, and to permit persons to whom it is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN IT.
+
+---------------------------------------------------------------------------------------------------------------
+Data in data-embryo/ is NOT covered by the MIT licence. It keeps the licences of its sources:
+- Images (data-embryo/img, data-embryo/thumb): Wikimedia Commons, each under its own licence (public domain,
+  CC0, CC BY or CC BY-SA), listed image by image in ATTRIBUTION.md.
+- 3D embryos (data-embryo/3d/cs*.bin.gz): kbrowne, NIH 3D (3DPX-016950 to 016955), Virtual Human Embryo
+  project, Carnegie Collection - CC BY 4.0, adapted.
+- three.js (vendor/): MIT, see vendor/LICENSE-three.txt.
+This website is a free, non-commercial educational resource and is not part of any paid or offline app.
