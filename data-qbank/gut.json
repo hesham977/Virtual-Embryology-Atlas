@@ -1,0 +1,306 @@
+{
+ "id": "gut",
+ "title": "Digestive system development",
+ "questions": [
+  {
+   "id": "E-gut-01",
+   "type": "sba",
+   "stem": "The foregut is supplied by the:",
+   "options": [
+    "Superior mesenteric artery",
+    "Coeliac trunk",
+    "Inferior mesenteric artery",
+    "Renal artery",
+    "Umbilical artery"
+   ],
+   "answer": 1,
+   "explanation": "Foregut to the second part of the duodenum: coeliac; midgut: SMA; hindgut: IMA.",
+   "links": []
+  },
+  {
+   "id": "E-gut-02",
+   "type": "sba",
+   "stem": "The stomach rotates 90 degrees clockwise around its longitudinal axis so that the left vagus becomes:",
+   "options": [
+    "Posterior",
+    "Anterior",
+    "Lateral",
+    "Superior",
+    "Inferior"
+   ],
+   "answer": 1,
+   "explanation": "The left side faces anteriorly, so the left vagus forms the anterior vagal trunk.",
+   "links": []
+  },
+  {
+   "id": "E-gut-03",
+   "type": "sba",
+   "stem": "Physiological umbilical herniation of the midgut occurs from:",
+   "options": [
+    "Week 2 to 4",
+    "Week 6 to 10",
+    "Week 16 to 20",
+    "Week 30",
+    "Birth"
+   ],
+   "answer": 1,
+   "explanation": "The gut returns to the abdomen at week 10 after a total 270 degree counterclockwise rotation.",
+   "links": []
+  },
+  {
+   "id": "E-gut-04",
+   "type": "sba",
+   "stem": "The midgut rotates around the axis of the:",
+   "options": [
+    "Coeliac trunk",
+    "Superior mesenteric artery",
+    "Inferior mesenteric artery",
+    "Vitelline vein",
+    "Ductus venosus"
+   ],
+   "answer": 1,
+   "explanation": "Total rotation is 270 degrees counterclockwise viewed from the front.",
+   "links": []
+  },
+  {
+   "id": "E-gut-05",
+   "type": "sba",
+   "stem": "Malrotation with volvulus presents in a newborn with:",
+   "options": [
+    "Non-bilious vomiting",
+    "Bilious vomiting",
+    "Constipation only",
+    "Jaundice",
+    "Diarrhoea"
+   ],
+   "answer": 1,
+   "explanation": "Twisting of the short mesentery around the SMA can cause midgut ischaemia; it is a surgical emergency.",
+   "links": []
+  },
+  {
+   "id": "E-gut-06",
+   "type": "sba",
+   "stem": "Meckel diverticulum is a remnant of the:",
+   "options": [
+    "Urachus",
+    "Vitelline (omphalomesenteric) duct",
+    "Allantois",
+    "Ductus venosus",
+    "Thyroglossal duct"
+   ],
+   "answer": 1,
+   "explanation": "Rule of twos: 2 percent of people, 2 feet from the ileocaecal valve, 2 inches long, may contain two tissue types.",
+   "links": []
+  },
+  {
+   "id": "E-gut-07",
+   "type": "sba",
+   "stem": "Meckel diverticulum often causes painless rectal bleeding because it contains:",
+   "options": [
+    "Pancreatic tissue only",
+    "Ectopic gastric mucosa secreting acid",
+    "Lymph nodes",
+    "Colon",
+    "Cartilage"
+   ],
+   "answer": 1,
+   "explanation": "Acid ulcerates the adjacent ileal mucosa.",
+   "links": []
+  },
+  {
+   "id": "E-gut-08",
+   "type": "sba",
+   "stem": "Duodenal atresia results from failure of:",
+   "options": [
+    "Rotation",
+    "Recanalisation of the duodenum",
+    "Neural crest migration",
+    "Fusion",
+    "Herniation"
+   ],
+   "answer": 1,
+   "explanation": "It causes bilious vomiting and the double bubble sign; it is linked to Down syndrome.",
+   "links": []
+  },
+  {
+   "id": "E-gut-09",
+   "type": "sba",
+   "stem": "Jejunal and ileal atresias are usually caused by:",
+   "options": [
+    "Failure of recanalisation",
+    "Vascular accidents in fetal life",
+    "Neural crest defects",
+    "Infection",
+    "Genetic syndromes always"
+   ],
+   "answer": 1,
+   "explanation": "Interrupted blood supply leads to segment loss (apple peel atresia).",
+   "links": []
+  },
+  {
+   "id": "E-gut-10",
+   "type": "sba",
+   "stem": "Hypertrophic pyloric stenosis presents at 2 to 8 weeks with:",
+   "options": [
+    "Bilious vomiting",
+    "Projectile non-bilious vomiting and an olive-shaped mass",
+    "Bloody stools",
+    "Jaundice only",
+    "Constipation from birth"
+   ],
+   "answer": 1,
+   "explanation": "Hypertrophy of the circular muscle; hypochloraemic metabolic alkalosis develops.",
+   "links": []
+  },
+  {
+   "id": "E-gut-11",
+   "type": "sba",
+   "stem": "The liver bud (hepatic diverticulum) grows into the:",
+   "options": [
+    "Dorsal mesentery",
+    "Septum transversum",
+    "Pleural cavity",
+    "Umbilical cord",
+    "Yolk sac"
+   ],
+   "answer": 1,
+   "explanation": "Hepatocytes are endodermal; Kupffer cells and connective tissue are mesodermal.",
+   "links": []
+  },
+  {
+   "id": "E-gut-12",
+   "type": "sba",
+   "stem": "Annular pancreas results from abnormal migration of the:",
+   "options": [
+    "Dorsal pancreatic bud",
+    "Ventral pancreatic bud, which encircles the duodenum",
+    "Liver",
+    "Spleen",
+    "Gallbladder"
+   ],
+   "answer": 1,
+   "explanation": "It may obstruct the duodenum.",
+   "links": []
+  },
+  {
+   "id": "E-gut-13",
+   "type": "sba",
+   "stem": "The main pancreatic duct forms from the:",
+   "options": [
+    "Dorsal duct only",
+    "Ventral duct and the distal part of the dorsal duct",
+    "Accessory duct only",
+    "Bile duct",
+    "Liver"
+   ],
+   "answer": 1,
+   "explanation": "Pancreas divisum is failure of the two ducts to fuse.",
+   "links": []
+  },
+  {
+   "id": "E-gut-14",
+   "type": "sba",
+   "stem": "Biliary atresia presents with:",
+   "options": [
+    "Vomiting",
+    "Persistent jaundice after 2 weeks, pale stools and dark urine",
+    "Diarrhoea",
+    "Abdominal wall defect",
+    "Cyanosis"
+   ],
+   "answer": 1,
+   "explanation": "Early surgery (Kasai) improves outcome.",
+   "links": []
+  },
+  {
+   "id": "E-gut-15",
+   "type": "sba",
+   "stem": "The anal canal above the pectinate line derives from the:",
+   "options": [
+    "Proctodeum (ectoderm)",
+    "Hindgut endoderm",
+    "Neural crest",
+    "Allantois",
+    "Mesonephros"
+   ],
+   "answer": 1,
+   "explanation": "Below the line it derives from ectoderm, with somatic nerve supply and different venous and lymph drainage.",
+   "links": []
+  },
+  {
+   "id": "E-gut-16",
+   "type": "sba",
+   "stem": "The urorectal septum divides the cloaca into the:",
+   "options": [
+    "Bladder and kidneys",
+    "Urogenital sinus anteriorly and anorectal canal posteriorly",
+    "Colon and ileum",
+    "Uterus and vagina",
+    "Rectum and sigmoid"
+   ],
+   "answer": 1,
+   "explanation": "Defects cause anorectal malformations and fistulae.",
+   "links": []
+  },
+  {
+   "id": "E-gut-17",
+   "type": "sba",
+   "stem": "Hirschsprung disease typically presents with:",
+   "options": [
+    "Early diarrhoea",
+    "Delayed passage of meconium beyond 48 hours and abdominal distension",
+    "Bloody stools",
+    "Jaundice",
+    "Projectile vomiting at 6 weeks"
+   ],
+   "answer": 1,
+   "explanation": "Rectal biopsy shows absent ganglion cells.",
+   "links": []
+  },
+  {
+   "id": "E-gut-18",
+   "type": "sba",
+   "stem": "Omphalocele results from:",
+   "options": [
+    "Body wall defect lateral to the cord",
+    "Failure of the midgut to return from the umbilical cord",
+    "Vitelline duct persistence",
+    "Urachus",
+    "Diaphragm defect"
+   ],
+   "answer": 1,
+   "explanation": "Contents are covered by amnion and peritoneum.",
+   "links": []
+  },
+  {
+   "id": "E-gut-19",
+   "type": "sba",
+   "stem": "The spleen and the stomach's greater curvature attachments derive from the:",
+   "options": [
+    "Ventral mesogastrium",
+    "Dorsal mesogastrium",
+    "Falciform ligament",
+    "Lesser omentum",
+    "Coronary ligament"
+   ],
+   "answer": 1,
+   "explanation": "The greater omentum also comes from the dorsal mesogastrium.",
+   "links": []
+  },
+  {
+   "id": "E-gut-20",
+   "type": "sba",
+   "stem": "The lesser omentum derives from the:",
+   "options": [
+    "Dorsal mesentery",
+    "Ventral mesogastrium",
+    "Septum transversum only",
+    "Allantois",
+    "Pleura"
+   ],
+   "answer": 1,
+   "explanation": "It runs from the lesser curvature and duodenum to the liver.",
+   "links": []
+  }
+ ]
+}

@@ -1,0 +1,306 @@
+{
+ "id": "cns",
+ "title": "Nervous system development",
+ "questions": [
+  {
+   "id": "E-cns-01",
+   "type": "sba",
+   "stem": "The neural tube closes completely by about:",
+   "options": [
+    "Day 14",
+    "Day 28 (cranial neuropore day 25, caudal neuropore day 28)",
+    "Week 8",
+    "Week 12",
+    "Birth"
+   ],
+   "answer": 1,
+   "explanation": "Neural tube defects therefore arise before many women know they are pregnant.",
+   "links": []
+  },
+  {
+   "id": "E-cns-02",
+   "type": "sba",
+   "stem": "Folic acid supplements before conception reduce the risk of:",
+   "options": [
+    "Cleft lip only",
+    "Neural tube defects",
+    "Down syndrome",
+    "Heart defects only",
+    "Hypospadias"
+   ],
+   "answer": 1,
+   "explanation": "Folate cuts the risk by up to 70 percent.",
+   "links": []
+  },
+  {
+   "id": "E-cns-03",
+   "type": "sba",
+   "stem": "Failure of the caudal neuropore to close gives:",
+   "options": [
+    "Anencephaly",
+    "Spina bifida",
+    "Hydrocephalus",
+    "Holoprosencephaly",
+    "Microcephaly"
+   ],
+   "answer": 1,
+   "explanation": "Anencephaly results from failure of the cranial neuropore.",
+   "links": []
+  },
+  {
+   "id": "E-cns-04",
+   "type": "sba",
+   "stem": "A raised maternal serum alpha-fetoprotein suggests:",
+   "options": [
+    "Down syndrome",
+    "An open neural tube defect",
+    "Twins only",
+    "Renal agenesis",
+    "Trisomy 18"
+   ],
+   "answer": 1,
+   "explanation": "AFP leaks from exposed neural tissue; low AFP is linked to Down syndrome.",
+   "links": []
+  },
+  {
+   "id": "E-cns-05",
+   "type": "sba",
+   "stem": "Spina bifida occulta is:",
+   "options": [
+    "Exposed spinal cord",
+    "Failure of vertebral arches to fuse, covered by skin, often with a tuft of hair",
+    "Absent brain",
+    "Meninges in a sac",
+    "Cord herniation"
+   ],
+   "answer": 1,
+   "explanation": "It is usually asymptomatic and affects L5 or S1.",
+   "links": []
+  },
+  {
+   "id": "E-cns-06",
+   "type": "sba",
+   "stem": "The alar plate of the spinal cord forms:",
+   "options": [
+    "Motor neurons",
+    "Sensory (dorsal) horn",
+    "Ventral roots",
+    "Sympathetic chain",
+    "Dorsal root ganglia"
+   ],
+   "answer": 1,
+   "explanation": "The basal plate forms motor neurons; the sulcus limitans separates them.",
+   "links": []
+  },
+  {
+   "id": "E-cns-07",
+   "type": "sba",
+   "stem": "Neural crest cells give rise to all of the following except:",
+   "options": [
+    "Dorsal root ganglia",
+    "Schwann cells",
+    "Melanocytes",
+    "Adrenal medulla",
+    "Oligodendrocytes"
+   ],
+   "answer": 4,
+   "explanation": "Oligodendrocytes come from the neural tube.",
+   "links": []
+  },
+  {
+   "id": "E-cns-08",
+   "type": "sba",
+   "stem": "The prosencephalon divides into:",
+   "options": [
+    "Midbrain and pons",
+    "Telencephalon and diencephalon",
+    "Metencephalon and myelencephalon",
+    "Cerebellum and medulla",
+    "Spinal cord segments"
+   ],
+   "answer": 1,
+   "explanation": "Rhombencephalon divides into metencephalon (pons, cerebellum) and myelencephalon (medulla).",
+   "links": []
+  },
+  {
+   "id": "E-cns-09",
+   "type": "sba",
+   "stem": "The lateral ventricles derive from the cavity of the:",
+   "options": [
+    "Diencephalon",
+    "Telencephalon",
+    "Mesencephalon",
+    "Rhombencephalon",
+    "Spinal cord"
+   ],
+   "answer": 1,
+   "explanation": "The third ventricle comes from the diencephalon and the fourth from the rhombencephalon.",
+   "links": []
+  },
+  {
+   "id": "E-cns-10",
+   "type": "sba",
+   "stem": "At birth the conus medullaris lies at about:",
+   "options": [
+    "L1-L2",
+    "L3",
+    "S2",
+    "T12",
+    "C7"
+   ],
+   "answer": 1,
+   "explanation": "The vertebral column grows faster than the cord; adults' cord ends at L1-L2.",
+   "links": []
+  },
+  {
+   "id": "E-cns-11",
+   "type": "sba",
+   "stem": "Hirschsprung disease results from failure of migration of:",
+   "options": [
+    "Myoblasts",
+    "Neural crest cells into the distal colon",
+    "Endoderm",
+    "Notochord",
+    "Schwann cells only"
+   ],
+   "answer": 1,
+   "explanation": "Aganglionic segment cannot relax, causing functional obstruction.",
+   "links": []
+  },
+  {
+   "id": "E-cns-12",
+   "type": "sba",
+   "stem": "Arnold-Chiari II malformation includes:",
+   "options": [
+    "Cerebellar agenesis",
+    "Herniation of cerebellar vermis and medulla through the foramen magnum with lumbar myelomeningocele",
+    "Anencephaly",
+    "Cyst of the fourth ventricle only",
+    "Absent corpus callosum"
+   ],
+   "answer": 1,
+   "explanation": "Often with hydrocephalus.",
+   "links": []
+  },
+  {
+   "id": "E-cns-13",
+   "type": "sba",
+   "stem": "Dandy-Walker malformation is:",
+   "options": [
+    "Herniation of the cerebellum",
+    "Agenesis of the cerebellar vermis with cystic enlargement of the fourth ventricle",
+    "Absent forebrain",
+    "Spinal cord tethering",
+    "Microcephaly"
+   ],
+   "answer": 1,
+   "explanation": "Hydrocephalus is common.",
+   "links": []
+  },
+  {
+   "id": "E-cns-14",
+   "type": "sba",
+   "stem": "Myelination of the CNS begins:",
+   "options": [
+    "In week 4",
+    "Late in fetal life and continues for years after birth",
+    "At puberty only",
+    "Before neural tube closure",
+    "Never in the brain"
+   ],
+   "answer": 1,
+   "explanation": "Corticospinal tracts myelinate within the first two years.",
+   "links": []
+  },
+  {
+   "id": "E-cns-15",
+   "type": "sba",
+   "stem": "The pituitary anterior lobe derives from:",
+   "options": [
+    "Infundibulum",
+    "Rathke pouch from the roof of the stomodeum",
+    "Third ventricle",
+    "Neural crest",
+    "Endoderm"
+   ],
+   "answer": 1,
+   "explanation": "The posterior lobe grows down from the diencephalon.",
+   "links": []
+  },
+  {
+   "id": "E-cns-16",
+   "type": "sba",
+   "stem": "The optic cup and retina develop from the:",
+   "options": [
+    "Surface ectoderm",
+    "Diencephalon (optic vesicle)",
+    "Mesoderm",
+    "Neural crest only",
+    "Endoderm"
+   ],
+   "answer": 1,
+   "explanation": "The lens comes from surface ectoderm induced by the optic vesicle.",
+   "links": []
+  },
+  {
+   "id": "E-cns-17",
+   "type": "sba",
+   "stem": "Coloboma of the iris results from failure of closure of the:",
+   "options": [
+    "Neural tube",
+    "Choroid (optic) fissure",
+    "Lens pit",
+    "Otic vesicle",
+    "Nasolacrimal duct"
+   ],
+   "answer": 1,
+   "explanation": "A keyhole-shaped defect usually inferiorly.",
+   "links": []
+  },
+  {
+   "id": "E-cns-18",
+   "type": "sba",
+   "stem": "Congenital hydrocephalus is most often due to:",
+   "options": [
+    "Excess CSF secretion",
+    "Stenosis of the cerebral aqueduct",
+    "Absent choroid plexus",
+    "Large brain",
+    "Skull fusion"
+   ],
+   "answer": 1,
+   "explanation": "Aqueductal stenosis blocks CSF flow from the third to the fourth ventricle.",
+   "links": []
+  },
+  {
+   "id": "E-cns-19",
+   "type": "sba",
+   "stem": "Ventricular zone cells of the neural tube give rise to:",
+   "options": [
+    "Microglia",
+    "Neurons and macroglia",
+    "Schwann cells",
+    "Fibroblasts",
+    "Melanocytes"
+   ],
+   "answer": 1,
+   "explanation": "Neuroepithelial cells form neurons, astrocytes, oligodendrocytes and ependyma.",
+   "links": []
+  },
+  {
+   "id": "E-cns-20",
+   "type": "sba",
+   "stem": "Tethered cord syndrome causes symptoms because:",
+   "options": [
+    "The cord is too short",
+    "The cord is fixed caudally and stretched as the spine grows",
+    "Of CSF leak",
+    "Of infection",
+    "The brain herniates"
+   ],
+   "answer": 1,
+   "explanation": "It may present with leg weakness, bladder problems and back pain.",
+   "links": []
+  }
+ ]
+}

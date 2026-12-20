@@ -1,0 +1,306 @@
+{
+ "id": "vessels",
+ "title": "Vessels and fetal circulation",
+ "questions": [
+  {
+   "id": "E-vessels-01",
+   "type": "sba",
+   "stem": "In fetal circulation, the most oxygenated blood is in the:",
+   "options": [
+    "Pulmonary artery",
+    "Umbilical vein",
+    "Umbilical arteries",
+    "Aorta below the ductus",
+    "Superior vena cava"
+   ],
+   "answer": 1,
+   "explanation": "Oxygen saturation is about 80 percent in the umbilical vein.",
+   "links": []
+  },
+  {
+   "id": "E-vessels-02",
+   "type": "sba",
+   "stem": "The ductus venosus shunts blood from the:",
+   "options": [
+    "Pulmonary artery to aorta",
+    "Umbilical vein to the inferior vena cava, bypassing the liver",
+    "Right atrium to left atrium",
+    "Aorta to pulmonary artery",
+    "Portal vein to spleen"
+   ],
+   "answer": 1,
+   "explanation": "After birth it becomes the ligamentum venosum.",
+   "links": []
+  },
+  {
+   "id": "E-vessels-03",
+   "type": "sba",
+   "stem": "The foramen ovale directs blood from the:",
+   "options": [
+    "Left atrium to right atrium",
+    "Right atrium to left atrium",
+    "Right ventricle to aorta",
+    "Aorta to pulmonary artery",
+    "Left ventricle to right"
+   ],
+   "answer": 1,
+   "explanation": "IVC blood is streamed by the valve of the IVC through the foramen ovale.",
+   "links": []
+  },
+  {
+   "id": "E-vessels-04",
+   "type": "sba",
+   "stem": "The ductus arteriosus connects the:",
+   "options": [
+    "Aorta to the IVC",
+    "Pulmonary trunk to the aortic arch",
+    "Right atrium to left atrium",
+    "Umbilical vein to IVC",
+    "Carotid to subclavian"
+   ],
+   "answer": 1,
+   "explanation": "It becomes the ligamentum arteriosum.",
+   "links": []
+  },
+  {
+   "id": "E-vessels-05",
+   "type": "sba",
+   "stem": "The ductus arteriosus normally closes after birth mainly because of:",
+   "options": [
+    "Higher prostaglandin levels",
+    "Rising oxygen tension and falling prostaglandin E2",
+    "Lower oxygen",
+    "Increased bradykinin only",
+    "Surgery"
+   ],
+   "answer": 1,
+   "explanation": "Indomethacin closes a PDA; prostaglandin E1 keeps it open in duct-dependent lesions.",
+   "links": []
+  },
+  {
+   "id": "E-vessels-06",
+   "type": "sba",
+   "stem": "A patent ductus arteriosus produces a:",
+   "options": [
+    "Mid-systolic click",
+    "Continuous machinery murmur",
+    "Diastolic rumble",
+    "Pansystolic murmur at the apex",
+    "No murmur"
+   ],
+   "answer": 1,
+   "explanation": "Associated with prematurity and congenital rubella.",
+   "links": []
+  },
+  {
+   "id": "E-vessels-07",
+   "type": "sba",
+   "stem": "The umbilical arteries after birth become the:",
+   "options": [
+    "Ligamentum teres",
+    "Medial umbilical ligaments (distal parts)",
+    "Ligamentum venosum",
+    "Median umbilical ligament",
+    "Falciform ligament"
+   ],
+   "answer": 1,
+   "explanation": "Their proximal parts remain as superior vesical arteries.",
+   "links": []
+  },
+  {
+   "id": "E-vessels-08",
+   "type": "sba",
+   "stem": "The umbilical vein after birth becomes the:",
+   "options": [
+    "Ligamentum venosum",
+    "Ligamentum teres of the liver",
+    "Medial umbilical ligament",
+    "Median umbilical ligament",
+    "Ligamentum arteriosum"
+   ],
+   "answer": 1,
+   "explanation": "It lies in the free edge of the falciform ligament.",
+   "links": []
+  },
+  {
+   "id": "E-vessels-09",
+   "type": "sba",
+   "stem": "The third aortic arch forms the:",
+   "options": [
+    "Arch of aorta",
+    "Common carotid and the first part of the internal carotid arteries",
+    "Pulmonary arteries",
+    "Subclavian artery",
+    "Maxillary artery"
+   ],
+   "answer": 1,
+   "explanation": "Fourth arch: left aortic arch and right proximal subclavian; sixth: pulmonary arteries and ductus.",
+   "links": []
+  },
+  {
+   "id": "E-vessels-10",
+   "type": "sba",
+   "stem": "The left recurrent laryngeal nerve hooks around the ligamentum arteriosum because:",
+   "options": [
+    "It is a sensory nerve",
+    "The sixth arch artery persists on the left as the ductus, holding the nerve",
+    "Of lung growth",
+    "Of heart descent only",
+    "The vagus is shorter on the left"
+   ],
+   "answer": 1,
+   "explanation": "On the right the sixth arch distal part disappears, so the nerve hooks around the subclavian (fourth arch).",
+   "links": []
+  },
+  {
+   "id": "E-vessels-11",
+   "type": "sba",
+   "stem": "A retroesophageal right subclavian artery can cause:",
+   "options": [
+    "Hoarseness",
+    "Difficulty swallowing (dysphagia lusoria)",
+    "Cyanosis",
+    "Hypertension",
+    "Stridor only"
+   ],
+   "answer": 1,
+   "explanation": "It arises from the distal aortic arch when the right fourth arch regresses abnormally.",
+   "links": []
+  },
+  {
+   "id": "E-vessels-12",
+   "type": "sba",
+   "stem": "The first breath after birth lowers pulmonary resistance, so left atrial pressure:",
+   "options": [
+    "Falls",
+    "Rises above right atrial pressure, closing the foramen ovale functionally",
+    "Stays the same",
+    "Equals aortic pressure",
+    "Reverses flow to the IVC"
+   ],
+   "answer": 1,
+   "explanation": "Anatomical fusion occurs over months; a probe-patent foramen persists in about 25 percent.",
+   "links": []
+  },
+  {
+   "id": "E-vessels-13",
+   "type": "sba",
+   "stem": "Vitelline veins contribute to the:",
+   "options": [
+    "Pulmonary veins",
+    "Portal vein and hepatic sinusoids",
+    "Azygos vein",
+    "Renal veins",
+    "SVC"
+   ],
+   "answer": 1,
+   "explanation": "The umbilical veins (right regresses) and cardinal veins form other systems.",
+   "links": []
+  },
+  {
+   "id": "E-vessels-14",
+   "type": "sba",
+   "stem": "The superior vena cava develops from the right anterior cardinal vein and the right:",
+   "options": [
+    "Vitelline vein",
+    "Common cardinal vein",
+    "Umbilical vein",
+    "Supracardinal vein",
+    "Subcardinal vein"
+   ],
+   "answer": 1,
+   "explanation": "A persistent left SVC drains into the coronary sinus.",
+   "links": []
+  },
+  {
+   "id": "E-vessels-15",
+   "type": "sba",
+   "stem": "Fetal haemoglobin binds oxygen:",
+   "options": [
+    "Less tightly than adult haemoglobin",
+    "More tightly than adult haemoglobin",
+    "Not at all",
+    "Only in the lungs",
+    "Equally"
+   ],
+   "answer": 1,
+   "explanation": "HbF has low affinity for 2,3-BPG, aiding oxygen transfer from mother to fetus.",
+   "links": []
+  },
+  {
+   "id": "E-vessels-16",
+   "type": "sba",
+   "stem": "The first site of fetal blood formation is the:",
+   "options": [
+    "Liver",
+    "Yolk sac",
+    "Bone marrow",
+    "Spleen",
+    "Thymus"
+   ],
+   "answer": 1,
+   "explanation": "The liver takes over by week 6, the marrow in the last trimester.",
+   "links": []
+  },
+  {
+   "id": "E-vessels-17",
+   "type": "sba",
+   "stem": "The lymphatic system begins as:",
+   "options": [
+    "Arteries",
+    "Lymph sacs budding from veins",
+    "Neural crest",
+    "Endoderm",
+    "Somites"
+   ],
+   "answer": 1,
+   "explanation": "Jugular lymph sacs failing to connect cause cystic hygroma (Turner syndrome).",
+   "links": []
+  },
+  {
+   "id": "E-vessels-18",
+   "type": "sba",
+   "stem": "After birth, flow through the ductus arteriosus briefly becomes:",
+   "options": [
+    "Right to left",
+    "Left to right",
+    "Stopped from the first second",
+    "Through the foramen ovale",
+    "Into the umbilical vein"
+   ],
+   "answer": 1,
+   "explanation": "As pulmonary pressure falls, aortic blood flows back into the pulmonary artery until closure.",
+   "links": []
+  },
+  {
+   "id": "E-vessels-19",
+   "type": "sba",
+   "stem": "The dorsal aortae fuse to form the:",
+   "options": [
+    "Pulmonary trunk",
+    "Descending aorta",
+    "Carotid arteries",
+    "Vena cava",
+    "Umbilical arteries"
+   ],
+   "answer": 1,
+   "explanation": "Paired dorsal aortae fuse caudal to the fourth thoracic segment.",
+   "links": []
+  },
+  {
+   "id": "E-vessels-20",
+   "type": "sba",
+   "stem": "Hepatic segment of the IVC develops from the:",
+   "options": [
+    "Supracardinal vein",
+    "Vitelline vein",
+    "Subcardinal vein",
+    "Umbilical vein",
+    "Posterior cardinal"
+   ],
+   "answer": 1,
+   "explanation": "The IVC is a composite of several venous systems.",
+   "links": []
+  }
+ ]
+}

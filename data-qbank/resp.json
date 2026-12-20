@@ -1,0 +1,306 @@
+{
+ "id": "resp",
+ "title": "Respiratory system development",
+ "questions": [
+  {
+   "id": "E-resp-01",
+   "type": "sba",
+   "stem": "The lung bud arises from the:",
+   "options": [
+    "Midgut",
+    "Ventral wall of the foregut (respiratory diverticulum)",
+    "Neural crest",
+    "Pharyngeal pouches",
+    "Septum transversum"
+   ],
+   "answer": 1,
+   "explanation": "Endoderm forms the epithelium; splanchnic mesoderm forms cartilage, muscle and connective tissue.",
+   "links": []
+  },
+  {
+   "id": "E-resp-02",
+   "type": "sba",
+   "stem": "The tracheoesophageal septum separates the:",
+   "options": [
+    "Oesophagus from the stomach",
+    "Trachea from the oesophagus",
+    "Lungs from the heart",
+    "Two bronchi",
+    "Larynx from the pharynx"
+   ],
+   "answer": 1,
+   "explanation": "Incomplete separation causes tracheoesophageal fistula.",
+   "links": []
+  },
+  {
+   "id": "E-resp-03",
+   "type": "sba",
+   "stem": "The commonest type of tracheoesophageal fistula is:",
+   "options": [
+    "H-type fistula without atresia",
+    "Proximal oesophageal atresia with a distal fistula to the trachea",
+    "Isolated atresia",
+    "Proximal fistula only",
+    "Double fistula"
+   ],
+   "answer": 1,
+   "explanation": "About 85 to 90 percent: the baby drools, chokes on feeds and the stomach fills with air.",
+   "links": []
+  },
+  {
+   "id": "E-resp-04",
+   "type": "sba",
+   "stem": "Oesophageal atresia is associated in pregnancy with:",
+   "options": [
+    "Oligohydramnios",
+    "Polyhydramnios",
+    "Normal fluid always",
+    "Renal agenesis",
+    "Placenta praevia"
+   ],
+   "answer": 1,
+   "explanation": "The fetus cannot swallow amniotic fluid.",
+   "links": []
+  },
+  {
+   "id": "E-resp-05",
+   "type": "sba",
+   "stem": "Which period of lung development produces terminal sacs and type I and II cells?",
+   "options": [
+    "Pseudoglandular",
+    "Canalicular",
+    "Saccular (terminal sac)",
+    "Embryonic",
+    "Alveolar after age 8 only"
+   ],
+   "answer": 2,
+   "explanation": "The saccular period runs from about week 26 to birth; alveoli continue maturing until about age 8.",
+   "links": []
+  },
+  {
+   "id": "E-resp-06",
+   "type": "sba",
+   "stem": "Survival of a premature infant becomes possible during the late:",
+   "options": [
+    "Pseudoglandular period",
+    "Canalicular period (about 24 to 26 weeks)",
+    "Embryonic period",
+    "Alveolar period only",
+    "Week 16"
+   ],
+   "answer": 1,
+   "explanation": "Respiratory bronchioles and thin capillary contact allow some gas exchange.",
+   "links": []
+  },
+  {
+   "id": "E-resp-07",
+   "type": "sba",
+   "stem": "Surfactant production begins at about:",
+   "options": [
+    "Week 8",
+    "Weeks 20 to 24, increasing in the last two weeks",
+    "Week 12",
+    "Birth only",
+    "Week 40 only"
+   ],
+   "answer": 1,
+   "explanation": "The lecithin-sphingomyelin ratio in amniotic fluid estimates lung maturity.",
+   "links": []
+  },
+  {
+   "id": "E-resp-08",
+   "type": "sba",
+   "stem": "Fetal breathing movements are important for:",
+   "options": [
+    "Gas exchange",
+    "Stimulating lung growth and conditioning respiratory muscles",
+    "Swallowing",
+    "Heart development",
+    "Producing urine"
+   ],
+   "answer": 1,
+   "explanation": "Fluid in the lungs at birth is cleared through the airways, blood and lymph.",
+   "links": []
+  },
+  {
+   "id": "E-resp-09",
+   "type": "sba",
+   "stem": "Lung buds grow into the:",
+   "options": [
+    "Peritoneal cavity",
+    "Pericardioperitoneal canals",
+    "Amniotic cavity",
+    "Yolk sac",
+    "Mediastinum only"
+   ],
+   "answer": 1,
+   "explanation": "These become the pleural cavities.",
+   "links": []
+  },
+  {
+   "id": "E-resp-10",
+   "type": "sba",
+   "stem": "Visceral pleura derives from:",
+   "options": [
+    "Somatic mesoderm",
+    "Splanchnic mesoderm",
+    "Endoderm",
+    "Ectoderm",
+    "Neural crest"
+   ],
+   "answer": 1,
+   "explanation": "Parietal pleura comes from somatic mesoderm.",
+   "links": []
+  },
+  {
+   "id": "E-resp-11",
+   "type": "sba",
+   "stem": "The right main bronchus is wider and more vertical because:",
+   "options": [
+    "Of heart position",
+    "The right bronchial bud is larger from the start",
+    "Of lung lobes",
+    "Of the azygos vein",
+    "It develops later"
+   ],
+   "answer": 1,
+   "explanation": "Inhaled foreign bodies tend to enter it.",
+   "links": []
+  },
+  {
+   "id": "E-resp-12",
+   "type": "sba",
+   "stem": "Pulmonary hypoplasia commonly results from:",
+   "options": [
+    "Polyhydramnios",
+    "Diaphragmatic hernia or oligohydramnios",
+    "Surfactant excess",
+    "Twins",
+    "Maternal smoking only"
+   ],
+   "answer": 1,
+   "explanation": "Both limit space or fluid needed for lung growth.",
+   "links": []
+  },
+  {
+   "id": "E-resp-13",
+   "type": "sba",
+   "stem": "The larynx epithelium derives from:",
+   "options": [
+    "Mesoderm",
+    "Endoderm",
+    "Ectoderm",
+    "Neural crest",
+    "Somites"
+   ],
+   "answer": 1,
+   "explanation": "Laryngeal cartilages come from the fourth and sixth arches (neural crest and mesoderm).",
+   "links": []
+  },
+  {
+   "id": "E-resp-14",
+   "type": "sba",
+   "stem": "Congenital lobar emphysema is due to:",
+   "options": [
+    "Infection",
+    "Deficient bronchial cartilage causing air trapping in a lobe",
+    "Pleural effusion",
+    "Surfactant excess",
+    "Hypoplasia"
+   ],
+   "answer": 1,
+   "explanation": "Overinflation compresses other lobes.",
+   "links": []
+  },
+  {
+   "id": "E-resp-15",
+   "type": "sba",
+   "stem": "The pseudoglandular period (weeks 5 to 16) is characterised by:",
+   "options": [
+    "Gas exchange",
+    "Branching of conducting airways down to terminal bronchioles",
+    "Surfactant secretion",
+    "Alveolar formation",
+    "Capillary invasion"
+   ],
+   "answer": 1,
+   "explanation": "All conducting airways form in this period; no respiration is possible.",
+   "links": []
+  },
+  {
+   "id": "E-resp-16",
+   "type": "sba",
+   "stem": "Most alveoli form:",
+   "options": [
+    "Before week 20",
+    "After birth, up to about 8 years",
+    "In the embryonic period",
+    "Never",
+    "At puberty"
+   ],
+   "answer": 1,
+   "explanation": "Only about 20 to 70 million alveoli exist at birth versus about 300 to 500 million in adults.",
+   "links": []
+  },
+  {
+   "id": "E-resp-17",
+   "type": "sba",
+   "stem": "Infants of diabetic mothers have a higher risk of respiratory distress because:",
+   "options": [
+    "Of large lungs",
+    "High fetal insulin delays surfactant production",
+    "Of infection",
+    "Of too much cortisol",
+    "Of polycythaemia only"
+   ],
+   "answer": 1,
+   "explanation": "Insulin antagonises cortisol's effect on type II cells.",
+   "links": []
+  },
+  {
+   "id": "E-resp-18",
+   "type": "sba",
+   "stem": "Bronchogenic cysts arise from:",
+   "options": [
+    "Lymph nodes",
+    "Abnormal budding of the foregut or tracheobronchial tree",
+    "Pleura",
+    "Heart",
+    "Thymus"
+   ],
+   "answer": 1,
+   "explanation": "They are usually mediastinal.",
+   "links": []
+  },
+  {
+   "id": "E-resp-19",
+   "type": "sba",
+   "stem": "The H-type tracheoesophageal fistula often presents with:",
+   "options": [
+    "Immediate drooling",
+    "Recurrent pneumonia and coughing with feeds",
+    "Polyhydramnios always",
+    "Gasless abdomen",
+    "No symptoms ever"
+   ],
+   "answer": 1,
+   "explanation": "Without atresia, diagnosis may be delayed.",
+   "links": []
+  },
+  {
+   "id": "E-resp-20",
+   "type": "sba",
+   "stem": "VACTERL association includes tracheoesophageal fistula together with:",
+   "options": [
+    "Cleft palate",
+    "Vertebral, anal, cardiac, renal and limb defects",
+    "Neural tube defects",
+    "Eye defects",
+    "Deafness"
+   ],
+   "answer": 1,
+   "explanation": "Any newborn with one of these needs screening for the others.",
+   "links": []
+  }
+ ]
+}

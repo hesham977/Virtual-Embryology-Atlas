@@ -1,0 +1,306 @@
+{
+ "id": "genital",
+ "title": "Genital system development",
+ "questions": [
+  {
+   "id": "E-genital-01",
+   "type": "sba",
+   "stem": "The gene that directs the indifferent gonad to become a testis is:",
+   "options": [
+    "SOX9 only",
+    "SRY on the Y chromosome",
+    "WNT4",
+    "DAX1",
+    "AMH"
+   ],
+   "answer": 1,
+   "explanation": "SRY switches on SOX9, driving Sertoli cell differentiation.",
+   "links": []
+  },
+  {
+   "id": "E-genital-02",
+   "type": "sba",
+   "stem": "Anti-Müllerian hormone is secreted by:",
+   "options": [
+    "Leydig cells",
+    "Sertoli cells",
+    "Theca cells",
+    "Granulosa cells",
+    "Adrenal cortex"
+   ],
+   "answer": 1,
+   "explanation": "AMH causes regression of the paramesonephric (Müllerian) ducts in males.",
+   "links": []
+  },
+  {
+   "id": "E-genital-03",
+   "type": "sba",
+   "stem": "Testosterone from Leydig cells stimulates the development of:",
+   "options": [
+    "Uterus",
+    "Mesonephric (Wolffian) ducts into epididymis, vas deferens and seminal vesicle",
+    "External genitalia directly",
+    "Paramesonephric ducts",
+    "Ovaries"
+   ],
+   "answer": 1,
+   "explanation": "External genitalia need dihydrotestosterone made by 5-alpha-reductase.",
+   "links": []
+  },
+  {
+   "id": "E-genital-04",
+   "type": "sba",
+   "stem": "The uterus, uterine tubes and upper vagina develop from the:",
+   "options": [
+    "Mesonephric ducts",
+    "Paramesonephric (Müllerian) ducts",
+    "Urogenital sinus",
+    "Genital tubercle",
+    "Labioscrotal folds"
+   ],
+   "answer": 1,
+   "explanation": "Fusion of the caudal paramesonephric ducts forms the uterus.",
+   "links": []
+  },
+  {
+   "id": "E-genital-05",
+   "type": "sba",
+   "stem": "A bicornuate uterus results from:",
+   "options": [
+    "Absent paramesonephric ducts",
+    "Incomplete fusion of the paramesonephric ducts",
+    "Excess AMH",
+    "Testosterone exposure",
+    "Vaginal atresia"
+   ],
+   "answer": 1,
+   "explanation": "Failure of septum resorption gives a septate uterus.",
+   "links": []
+  },
+  {
+   "id": "E-genital-06",
+   "type": "sba",
+   "stem": "In 5-alpha-reductase deficiency, an XY infant has:",
+   "options": [
+    "Normal male genitalia",
+    "Ambiguous or female-appearing external genitalia with normal internal male ducts",
+    "Uterus present",
+    "Ovaries",
+    "Turner features"
+   ],
+   "answer": 1,
+   "explanation": "Virilisation may occur at puberty as testosterone rises.",
+   "links": []
+  },
+  {
+   "id": "E-genital-07",
+   "type": "sba",
+   "stem": "Complete androgen insensitivity syndrome (46,XY) shows:",
+   "options": [
+    "Uterus and tubes",
+    "Female external genitalia, testes, absent uterus and scant pubic hair",
+    "Male genitalia",
+    "Streak ovaries",
+    "Virilisation at puberty"
+   ],
+   "answer": 1,
+   "explanation": "AMH still works, so Müllerian ducts regress; androgens have no effect because receptors are defective.",
+   "links": []
+  },
+  {
+   "id": "E-genital-08",
+   "type": "sba",
+   "stem": "Congenital adrenal hyperplasia (21-hydroxylase deficiency) in a 46,XX infant causes:",
+   "options": [
+    "Male internal ducts",
+    "Virilised external genitalia with normal ovaries and uterus",
+    "Absent uterus",
+    "Testes",
+    "Streak gonads"
+   ],
+   "answer": 1,
+   "explanation": "Excess adrenal androgens masculinise the external genitalia; salt wasting may be life-threatening.",
+   "links": []
+  },
+  {
+   "id": "E-genital-09",
+   "type": "sba",
+   "stem": "The genital tubercle forms the:",
+   "options": [
+    "Scrotum or labia majora",
+    "Glans penis or clitoris",
+    "Urethra",
+    "Prostate",
+    "Vagina"
+   ],
+   "answer": 1,
+   "explanation": "Urethral folds form the penile urethra or labia minora; labioscrotal swellings form the scrotum or labia majora.",
+   "links": []
+  },
+  {
+   "id": "E-genital-10",
+   "type": "sba",
+   "stem": "Hypospadias results from failure of fusion of the:",
+   "options": [
+    "Labioscrotal swellings",
+    "Urethral folds",
+    "Genital tubercle",
+    "Paramesonephric ducts",
+    "Mesonephric ducts"
+   ],
+   "answer": 1,
+   "explanation": "The urethra opens on the ventral surface of the penis.",
+   "links": []
+  },
+  {
+   "id": "E-genital-11",
+   "type": "sba",
+   "stem": "Epispadias (urethral opening on the dorsum) is associated with:",
+   "options": [
+    "Hypospadias",
+    "Bladder exstrophy",
+    "Cryptorchidism",
+    "Hydrocele",
+    "Turner syndrome"
+   ],
+   "answer": 1,
+   "explanation": "It results from abnormal positioning of the genital tubercle.",
+   "links": []
+  },
+  {
+   "id": "E-genital-12",
+   "type": "sba",
+   "stem": "The gubernaculum guides the descent of the:",
+   "options": [
+    "Kidneys",
+    "Testes into the scrotum",
+    "Ovaries into the pelvis only",
+    "Bladder",
+    "Prostate"
+   ],
+   "answer": 1,
+   "explanation": "In females it forms the ovarian and round ligaments.",
+   "links": []
+  },
+  {
+   "id": "E-genital-13",
+   "type": "sba",
+   "stem": "Cryptorchidism increases the risk of:",
+   "options": [
+    "Hypospadias",
+    "Infertility and testicular germ cell tumour",
+    "Inguinal lymphoma",
+    "Kidney failure",
+    "Prostate cancer"
+   ],
+   "answer": 1,
+   "explanation": "Orchidopexy is usually performed before 18 months.",
+   "links": []
+  },
+  {
+   "id": "E-genital-14",
+   "type": "sba",
+   "stem": "A congenital indirect inguinal hernia results from a patent:",
+   "options": [
+    "Urachus",
+    "Processus vaginalis",
+    "Gubernaculum",
+    "Vitelline duct",
+    "Ductus arteriosus"
+   ],
+   "answer": 1,
+   "explanation": "Partial patency causes a hydrocele.",
+   "links": []
+  },
+  {
+   "id": "E-genital-15",
+   "type": "sba",
+   "stem": "The prostate develops from the:",
+   "options": [
+    "Mesonephric duct",
+    "Urogenital sinus endoderm",
+    "Paramesonephric duct",
+    "Genital tubercle",
+    "Allantois"
+   ],
+   "answer": 1,
+   "explanation": "The prostatic utricle is a Müllerian remnant.",
+   "links": []
+  },
+  {
+   "id": "E-genital-16",
+   "type": "sba",
+   "stem": "The lower vagina derives from the:",
+   "options": [
+    "Paramesonephric ducts",
+    "Sinovaginal bulbs of the urogenital sinus",
+    "Mesonephric ducts",
+    "Genital tubercle",
+    "Allantois"
+   ],
+   "answer": 1,
+   "explanation": "The hymen separates the vaginal lumen from the urogenital sinus.",
+   "links": []
+  },
+  {
+   "id": "E-genital-17",
+   "type": "sba",
+   "stem": "Gartner duct cysts in the vaginal wall are remnants of the:",
+   "options": [
+    "Paramesonephric duct",
+    "Mesonephric duct",
+    "Urachus",
+    "Processus vaginalis",
+    "Allantois"
+   ],
+   "answer": 1,
+   "explanation": "Mesonephric remnants in females also form the epoophoron and paroophoron.",
+   "links": []
+  },
+  {
+   "id": "E-genital-18",
+   "type": "sba",
+   "stem": "Mayer-Rokitansky-Küster-Hauser syndrome presents with:",
+   "options": [
+    "Absent ovaries",
+    "Primary amenorrhoea with absent uterus and upper vagina but normal ovaries",
+    "Ambiguous genitalia",
+    "Short stature",
+    "Virilisation"
+   ],
+   "answer": 1,
+   "explanation": "Müllerian agenesis in a 46,XX female.",
+   "links": []
+  },
+  {
+   "id": "E-genital-19",
+   "type": "sba",
+   "stem": "Turner syndrome (45,X) causes:",
+   "options": [
+    "Tall stature",
+    "Streak ovaries, short stature and primary amenorrhoea",
+    "Testes",
+    "Virilisation",
+    "Gynaecomastia"
+   ],
+   "answer": 1,
+   "explanation": "Ovaries degenerate; coarctation and horseshoe kidney are common.",
+   "links": []
+  },
+  {
+   "id": "E-genital-20",
+   "type": "sba",
+   "stem": "The appendix of the testis is a remnant of the:",
+   "options": [
+    "Mesonephric duct",
+    "Paramesonephric duct",
+    "Gubernaculum",
+    "Urogenital sinus",
+    "Processus vaginalis"
+   ],
+   "answer": 1,
+   "explanation": "The appendix of the epididymis is a mesonephric remnant.",
+   "links": []
+  }
+ ]
+}

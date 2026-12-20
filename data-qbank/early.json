@@ -1,0 +1,306 @@
+{
+ "id": "early",
+ "title": "Weeks 1 and 2: cleavage to implantation",
+ "questions": [
+  {
+   "id": "E-early-01",
+   "type": "sba",
+   "stem": "A morula is formed by about:",
+   "options": [
+    "Day 1",
+    "Day 3 (16 cells)",
+    "Day 7",
+    "Day 14",
+    "Week 4"
+   ],
+   "answer": 1,
+   "explanation": "Cleavage divisions inside the zona produce smaller blastomeres; compaction forms the morula.",
+   "links": []
+  },
+  {
+   "id": "E-early-02",
+   "type": "sba",
+   "stem": "The inner cell mass of the blastocyst gives rise to:",
+   "options": [
+    "The placenta only",
+    "The embryo proper",
+    "The chorion",
+    "The trophoblast",
+    "The decidua"
+   ],
+   "answer": 1,
+   "explanation": "The outer cell mass (trophoblast) forms the fetal part of the placenta.",
+   "links": []
+  },
+  {
+   "id": "E-early-03",
+   "type": "sba",
+   "stem": "Implantation normally begins at about:",
+   "options": [
+    "Day 1",
+    "Day 6 to 7",
+    "Day 14",
+    "Day 21",
+    "Day 28"
+   ],
+   "answer": 1,
+   "explanation": "The blastocyst hatches from the zona and attaches at its embryonic pole.",
+   "links": []
+  },
+  {
+   "id": "E-early-04",
+   "type": "sba",
+   "stem": "The commonest site of ectopic pregnancy is the:",
+   "options": [
+    "Ovary",
+    "Ampulla of the uterine tube",
+    "Cervix",
+    "Peritoneum",
+    "Uterine fundus"
+   ],
+   "answer": 1,
+   "explanation": "Salpingitis and previous tubal surgery are risk factors; rupture causes serious bleeding.",
+   "links": []
+  },
+  {
+   "id": "E-early-05",
+   "type": "sba",
+   "stem": "The syncytiotrophoblast:",
+   "options": [
+    "Forms the embryo",
+    "Invades the endometrium and secretes hCG",
+    "Forms the amnion",
+    "Becomes the yolk sac",
+    "Gives rise to blood"
+   ],
+   "answer": 1,
+   "explanation": "hCG maintains the corpus luteum and is the basis of pregnancy tests.",
+   "links": []
+  },
+  {
+   "id": "E-early-06",
+   "type": "sba",
+   "stem": "By the end of week 2, the embryo is a:",
+   "options": [
+    "Trilaminar disc",
+    "Bilaminar disc of epiblast and hypoblast",
+    "Morula",
+    "Neural tube",
+    "Single cell"
+   ],
+   "answer": 1,
+   "explanation": "Week 2 is the week of twos: two layers, two cavities, two trophoblast layers.",
+   "links": []
+  },
+  {
+   "id": "E-early-07",
+   "type": "sba",
+   "stem": "The amniotic cavity forms within the:",
+   "options": [
+    "Hypoblast",
+    "Epiblast",
+    "Trophoblast",
+    "Yolk sac",
+    "Chorion"
+   ],
+   "answer": 1,
+   "explanation": "Amnioblasts derive from the epiblast.",
+   "links": []
+  },
+  {
+   "id": "E-early-08",
+   "type": "sba",
+   "stem": "The primary yolk sac is lined by:",
+   "options": [
+    "Epiblast",
+    "Hypoblast and exocoelomic membrane",
+    "Syncytiotrophoblast",
+    "Amnion",
+    "Mesoderm only"
+   ],
+   "answer": 1,
+   "explanation": "Hypoblast cells spread to line the exocoelomic cavity.",
+   "links": []
+  },
+  {
+   "id": "E-early-09",
+   "type": "sba",
+   "stem": "Extraembryonic mesoderm splits to form the:",
+   "options": [
+    "Neural tube",
+    "Chorionic cavity (extraembryonic coelom)",
+    "Amniotic cavity",
+    "Notochord",
+    "Yolk stalk"
+   ],
+   "answer": 1,
+   "explanation": "The embryo is suspended in the chorionic cavity by the connecting stalk.",
+   "links": []
+  },
+  {
+   "id": "E-early-10",
+   "type": "sba",
+   "stem": "A pregnancy test detects hCG in maternal urine from around:",
+   "options": [
+    "Day 1 after fertilisation",
+    "About the end of week 2",
+    "Week 8",
+    "Week 12",
+    "The first missed period plus 4 weeks"
+   ],
+   "answer": 1,
+   "explanation": "hCG rises after implantation and doubles every two days early in pregnancy.",
+   "links": []
+  },
+  {
+   "id": "E-early-11",
+   "type": "sba",
+   "stem": "Placenta praevia results from implantation:",
+   "options": [
+    "In the fundus",
+    "Near or over the internal os of the cervix",
+    "In the uterine tube",
+    "On the ovary",
+    "In the posterior wall high up"
+   ],
+   "answer": 1,
+   "explanation": "It causes painless bleeding in late pregnancy.",
+   "links": []
+  },
+  {
+   "id": "E-early-12",
+   "type": "sba",
+   "stem": "The decidual reaction of the endometrium involves:",
+   "options": [
+    "Shedding",
+    "Stromal cells enlarging with glycogen and lipid",
+    "Keratinisation",
+    "Fibrosis",
+    "Calcification"
+   ],
+   "answer": 1,
+   "explanation": "Decidual cells nourish the embryo and limit invasion.",
+   "links": []
+  },
+  {
+   "id": "E-early-13",
+   "type": "sba",
+   "stem": "Lacunae in the syncytiotrophoblast fill with:",
+   "options": [
+    "Amniotic fluid",
+    "Maternal blood from eroded sinusoids",
+    "Fetal blood",
+    "Mucus",
+    "Air"
+   ],
+   "answer": 1,
+   "explanation": "This establishes uteroplacental circulation by the end of week 2.",
+   "links": []
+  },
+  {
+   "id": "E-early-14",
+   "type": "sba",
+   "stem": "Primary chorionic villi consist of:",
+   "options": [
+    "Mesoderm with vessels",
+    "A cytotrophoblast core covered by syncytiotrophoblast",
+    "Amnion",
+    "Hypoblast",
+    "Only syncytium"
+   ],
+   "answer": 1,
+   "explanation": "Secondary villi gain mesoderm; tertiary villi gain blood vessels.",
+   "links": []
+  },
+  {
+   "id": "E-early-15",
+   "type": "sba",
+   "stem": "Most early spontaneous abortions are due to:",
+   "options": [
+    "Maternal infection",
+    "Chromosomal abnormalities",
+    "Trauma",
+    "Uterine anomalies",
+    "Drugs"
+   ],
+   "answer": 1,
+   "explanation": "About half of first-trimester losses are chromosomally abnormal.",
+   "links": []
+  },
+  {
+   "id": "E-early-16",
+   "type": "sba",
+   "stem": "The prechordal plate marks the future:",
+   "options": [
+    "Anus",
+    "Mouth (oropharyngeal membrane) and cranial end",
+    "Heart",
+    "Tail",
+    "Umbilicus"
+   ],
+   "answer": 1,
+   "explanation": "This thickening of hypoblast defines the cranial region.",
+   "links": []
+  },
+  {
+   "id": "E-early-17",
+   "type": "sba",
+   "stem": "Dizygotic twins always have:",
+   "options": [
+    "One placenta and one amnion",
+    "Two amnions and two chorions (placentas may fuse)",
+    "One chorion",
+    "Identical genes",
+    "Conjoined bodies"
+   ],
+   "answer": 1,
+   "explanation": "Two separately fertilised oocytes implant separately.",
+   "links": []
+  },
+  {
+   "id": "E-early-18",
+   "type": "sba",
+   "stem": "The connecting stalk later becomes the:",
+   "options": [
+    "Notochord",
+    "Umbilical cord",
+    "Yolk sac",
+    "Amnion",
+    "Allantois only"
+   ],
+   "answer": 1,
+   "explanation": "It carries the umbilical vessels.",
+   "links": []
+  },
+  {
+   "id": "E-early-19",
+   "type": "sba",
+   "stem": "The blastocyst hatches from the zona pellucida to allow:",
+   "options": [
+    "Fertilisation",
+    "Implantation",
+    "Cleavage",
+    "Gastrulation",
+    "Twinning"
+   ],
+   "answer": 1,
+   "explanation": "The zona prevents premature implantation in the tube.",
+   "links": []
+  },
+  {
+   "id": "E-early-20",
+   "type": "sba",
+   "stem": "The epiblast is the source of:",
+   "options": [
+    "Only the amnion",
+    "All three germ layers of the embryo",
+    "The yolk sac only",
+    "The placenta",
+    "Hypoblast"
+   ],
+   "answer": 1,
+   "explanation": "During gastrulation, epiblast cells form endoderm, mesoderm and ectoderm.",
+   "links": []
+  }
+ ]
+}

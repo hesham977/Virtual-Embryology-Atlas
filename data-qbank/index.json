@@ -1,0 +1,79 @@
+{
+ "sets": [
+  {
+   "id": "gameto",
+   "file": "gameto.json",
+   "n": 20
+  },
+  {
+   "id": "early",
+   "file": "early.json",
+   "n": 20
+  },
+  {
+   "id": "gastru",
+   "file": "gastru.json",
+   "n": 20
+  },
+  {
+   "id": "fold",
+   "file": "fold.json",
+   "n": 20
+  },
+  {
+   "id": "placenta",
+   "file": "placenta.json",
+   "n": 20
+  },
+  {
+   "id": "cns",
+   "file": "cns.json",
+   "n": 20
+  },
+  {
+   "id": "face",
+   "file": "face.json",
+   "n": 20
+  },
+  {
+   "id": "heart",
+   "file": "heart.json",
+   "n": 20
+  },
+  {
+   "id": "vessels",
+   "file": "vessels.json",
+   "n": 20
+  },
+  {
+   "id": "resp",
+   "file": "resp.json",
+   "n": 20
+  },
+  {
+   "id": "gut",
+   "file": "gut.json",
+   "n": 20
+  },
+  {
+   "id": "uro",
+   "file": "uro.json",
+   "n": 20
+  },
+  {
+   "id": "genital",
+   "file": "genital.json",
+   "n": 20
+  },
+  {
+   "id": "limbs",
+   "file": "limbs.json",
+   "n": 20
+  },
+  {
+   "id": "terat",
+   "file": "terat.json",
+   "n": 20
+  }
+ ]
+}

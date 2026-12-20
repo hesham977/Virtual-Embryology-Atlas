@@ -1,0 +1,306 @@
+{
+ "id": "gameto",
+ "title": "Gametogenesis and fertilisation",
+ "questions": [
+  {
+   "id": "E-gameto-01",
+   "type": "sba",
+   "stem": "Primary oocytes in a newborn girl are arrested in:",
+   "options": [
+    "Metaphase II",
+    "Prophase of meiosis I (diplotene)",
+    "Interphase before DNA replication",
+    "Anaphase I",
+    "Mitosis"
+   ],
+   "answer": 1,
+   "explanation": "Oocytes enter meiosis before birth and stay in diplotene until just before ovulation, years later.",
+   "links": []
+  },
+  {
+   "id": "E-gameto-02",
+   "type": "sba",
+   "stem": "The secondary oocyte completes meiosis II:",
+   "options": [
+    "At ovulation",
+    "Only if fertilisation occurs",
+    "At puberty",
+    "Before birth",
+    "In the corpus luteum"
+   ],
+   "answer": 1,
+   "explanation": "The ovulated oocyte is arrested in metaphase II; sperm entry triggers completion and release of the second polar body.",
+   "links": []
+  },
+  {
+   "id": "E-gameto-03",
+   "type": "sba",
+   "stem": "Primordial germ cells first appear in the:",
+   "options": [
+    "Gonadal ridge",
+    "Wall of the yolk sac near the allantois",
+    "Neural crest",
+    "Mesonephros",
+    "Amnion"
+   ],
+   "answer": 1,
+   "explanation": "They migrate along the dorsal mesentery to the genital ridges in week 5 to 6; stray cells may form teratomas.",
+   "links": []
+  },
+  {
+   "id": "E-gameto-04",
+   "type": "sba",
+   "stem": "Spermatogenesis from spermatogonium to spermatozoon takes about:",
+   "options": [
+    "7 days",
+    "64 to 74 days",
+    "1 year",
+    "28 days",
+    "12 hours"
+   ],
+   "answer": 1,
+   "explanation": "Around 2 to 2.5 months, which is why sperm counts lag behind treatment or illness.",
+   "links": []
+  },
+  {
+   "id": "E-gameto-05",
+   "type": "sba",
+   "stem": "Fertilisation usually takes place in the:",
+   "options": [
+    "Uterine cavity",
+    "Ampulla of the uterine tube",
+    "Ovary",
+    "Isthmus of the tube",
+    "Cervix"
+   ],
+   "answer": 1,
+   "explanation": "The ampulla is the widest part of the tube.",
+   "links": []
+  },
+  {
+   "id": "E-gameto-06",
+   "type": "sba",
+   "stem": "The acrosome reaction is triggered when the sperm binds:",
+   "options": [
+    "The corona radiata",
+    "ZP3 of the zona pellucida",
+    "The oocyte membrane",
+    "The cervical mucus",
+    "The cumulus only"
+   ],
+   "answer": 1,
+   "explanation": "Acrosomal enzymes digest a path through the zona.",
+   "links": []
+  },
+  {
+   "id": "E-gameto-07",
+   "type": "sba",
+   "stem": "The cortical reaction after sperm entry:",
+   "options": [
+    "Allows more sperm to enter",
+    "Releases enzymes that alter the zona pellucida and block polyspermy",
+    "Starts the acrosome reaction",
+    "Forms the morula",
+    "Releases hCG"
+   ],
+   "answer": 1,
+   "explanation": "Cortical granules harden the zona (zona reaction) so no further sperm can bind.",
+   "links": []
+  },
+  {
+   "id": "E-gameto-08",
+   "type": "sba",
+   "stem": "Capacitation of sperm occurs:",
+   "options": [
+    "In the epididymis",
+    "In the female reproductive tract",
+    "In the testis",
+    "In the seminal vesicle",
+    "After fertilisation"
+   ],
+   "answer": 1,
+   "explanation": "Removal of glycoproteins and cholesterol from the sperm membrane over about 7 hours enables the acrosome reaction.",
+   "links": []
+  },
+  {
+   "id": "E-gameto-09",
+   "type": "sba",
+   "stem": "Non-disjunction in maternal meiosis I is the commonest cause of:",
+   "options": [
+    "Turner syndrome",
+    "Trisomy 21",
+    "Fragile X",
+    "Cystic fibrosis",
+    "Haemophilia"
+   ],
+   "answer": 1,
+   "explanation": "Risk rises with maternal age because oocytes stay arrested for decades.",
+   "links": []
+  },
+  {
+   "id": "E-gameto-10",
+   "type": "sba",
+   "stem": "The first polar body is released at:",
+   "options": [
+    "Fertilisation",
+    "Completion of meiosis I, just before ovulation",
+    "Implantation",
+    "Birth",
+    "Puberty only"
+   ],
+   "answer": 1,
+   "explanation": "The LH surge triggers completion of meiosis I.",
+   "links": []
+  },
+  {
+   "id": "E-gameto-11",
+   "type": "sba",
+   "stem": "A zygote is formed when:",
+   "options": [
+    "The sperm passes the corona",
+    "Male and female pronuclei meet and chromosomes mingle on the first cleavage spindle",
+    "The blastocyst implants",
+    "The morula forms",
+    "The second polar body is lost"
+   ],
+   "answer": 1,
+   "explanation": "This restores the diploid number and determines chromosomal sex.",
+   "links": []
+  },
+  {
+   "id": "E-gameto-12",
+   "type": "sba",
+   "stem": "Spermatogonia (type A) lie:",
+   "options": [
+    "In the lumen",
+    "On the basement membrane in the basal compartment of the seminiferous tubule",
+    "In the epididymis",
+    "In the interstitium",
+    "In the rete testis"
+   ],
+   "answer": 1,
+   "explanation": "They divide by mitosis and are outside the blood-testis barrier.",
+   "links": []
+  },
+  {
+   "id": "E-gameto-13",
+   "type": "sba",
+   "stem": "How many functional gametes result from one primary oocyte?",
+   "options": [
+    "Four",
+    "One, with polar bodies",
+    "Two",
+    "Eight",
+    "None"
+   ],
+   "answer": 1,
+   "explanation": "Unequal division keeps most cytoplasm in one oocyte.",
+   "links": []
+  },
+  {
+   "id": "E-gameto-14",
+   "type": "sba",
+   "stem": "The LH surge leads to ovulation about:",
+   "options": [
+    "1 hour later",
+    "24 to 36 hours later",
+    "7 days later",
+    "14 days later",
+    "At once"
+   ],
+   "answer": 1,
+   "explanation": "Ovulation follows the LH peak by roughly a day to a day and a half.",
+   "links": []
+  },
+  {
+   "id": "E-gameto-15",
+   "type": "sba",
+   "stem": "Monozygotic twins sharing one chorion and two amnions result from splitting at the:",
+   "options": [
+    "Two-cell stage",
+    "Inner cell mass stage (days 4 to 8)",
+    "Bilaminar disc after day 13",
+    "Fertilisation",
+    "Morula stage before day 3"
+   ],
+   "answer": 1,
+   "explanation": "Early splitting (days 1 to 3) gives two chorions; late splitting after day 13 risks conjoined twins.",
+   "links": []
+  },
+  {
+   "id": "E-gameto-16",
+   "type": "sba",
+   "stem": "Spermatids are:",
+   "options": [
+    "Diploid",
+    "Haploid",
+    "Tetraploid",
+    "Primary spermatocytes",
+    "Sertoli cells"
+   ],
+   "answer": 1,
+   "explanation": "Meiosis halves the chromosome number; spermatids mature without division.",
+   "links": []
+  },
+  {
+   "id": "E-gameto-17",
+   "type": "sba",
+   "stem": "The sex of the embryo is determined by:",
+   "options": [
+    "The oocyte",
+    "The sperm, carrying X or Y",
+    "Maternal hormones",
+    "Temperature",
+    "The placenta"
+   ],
+   "answer": 1,
+   "explanation": "SRY on the Y chromosome directs testis development.",
+   "links": []
+  },
+  {
+   "id": "E-gameto-18",
+   "type": "sba",
+   "stem": "Oocyte number is highest:",
+   "options": [
+    "At birth",
+    "At puberty",
+    "At about 5 months of fetal life (about 7 million)",
+    "At age 20",
+    "At menopause"
+   ],
+   "answer": 2,
+   "explanation": "Atresia reduces them to about 1 to 2 million at birth and 400,000 at puberty.",
+   "links": []
+  },
+  {
+   "id": "E-gameto-19",
+   "type": "sba",
+   "stem": "A hydatidiform mole (complete) results from:",
+   "options": [
+    "Trisomy",
+    "Fertilisation of an empty ovum, giving a diploid paternal genome",
+    "Two sperm and one normal ovum",
+    "Maternal infection",
+    "Ectopic implantation"
+   ],
+   "answer": 1,
+   "explanation": "Complete moles have no fetal tissue and very high hCG; partial moles are triploid.",
+   "links": []
+  },
+  {
+   "id": "E-gameto-20",
+   "type": "sba",
+   "stem": "Sperm reach the ampulla within:",
+   "options": [
+    "Seconds",
+    "About 30 minutes to a few hours, though only a few hundred arrive",
+    "A week",
+    "One day exactly",
+    "Never without help"
+   ],
+   "answer": 1,
+   "explanation": "Of millions deposited, only a small number reach the oocyte.",
+   "links": []
+  }
+ ]
+}

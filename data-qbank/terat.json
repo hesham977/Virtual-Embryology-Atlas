@@ -1,0 +1,306 @@
+{
+ "id": "terat",
+ "title": "Birth defects and teratology",
+ "questions": [
+  {
+   "id": "E-terat-01",
+   "type": "sba",
+   "stem": "Down syndrome (trisomy 21) is commonly associated with:",
+   "options": [
+    "Coarctation",
+    "Atrioventricular septal defects and duodenal atresia",
+    "Renal agenesis",
+    "Cleft lip only",
+    "Polydactyly only"
+   ],
+   "answer": 1,
+   "explanation": "Also flat facial profile, single palmar crease and increased risk of leukaemia and early Alzheimer disease.",
+   "links": []
+  },
+  {
+   "id": "E-terat-02",
+   "type": "sba",
+   "stem": "Trisomy 18 (Edwards syndrome) features:",
+   "options": [
+    "Long survival",
+    "Clenched hands with overlapping fingers, rocker-bottom feet and small jaw",
+    "Cleft lip and holoprosencephaly mainly",
+    "Tall stature",
+    "Webbed neck"
+   ],
+   "answer": 1,
+   "explanation": "Most die within the first year.",
+   "links": []
+  },
+  {
+   "id": "E-terat-03",
+   "type": "sba",
+   "stem": "Trisomy 13 (Patau syndrome) features:",
+   "options": [
+    "Webbed neck",
+    "Cleft lip and palate, holoprosencephaly, polydactyly and microphthalmia",
+    "Gynaecomastia",
+    "Short stature only",
+    "Rocker-bottom feet only"
+   ],
+   "answer": 1,
+   "explanation": "Survival beyond a year is rare.",
+   "links": []
+  },
+  {
+   "id": "E-terat-04",
+   "type": "sba",
+   "stem": "Congenital rubella infection causes the triad of:",
+   "options": [
+    "Hydrocephalus, chorioretinitis, calcifications",
+    "Cataracts, deafness and patent ductus arteriosus",
+    "Limb defects",
+    "Cleft lip, heart defect, renal agenesis",
+    "Neural tube defects"
+   ],
+   "answer": 1,
+   "explanation": "Risk is greatest in the first trimester; vaccination prevents it.",
+   "links": []
+  },
+  {
+   "id": "E-terat-05",
+   "type": "sba",
+   "stem": "Congenital toxoplasmosis classically causes:",
+   "options": [
+    "Cataracts",
+    "Chorioretinitis, hydrocephalus and intracranial calcifications",
+    "Limb defects",
+    "Heart defects",
+    "Cleft palate"
+   ],
+   "answer": 1,
+   "explanation": "Acquired from cat faeces or undercooked meat.",
+   "links": []
+  },
+  {
+   "id": "E-terat-06",
+   "type": "sba",
+   "stem": "Congenital cytomegalovirus is the commonest infectious cause of:",
+   "options": [
+    "Heart defects",
+    "Sensorineural hearing loss",
+    "Cleft palate",
+    "Limb defects",
+    "Renal agenesis"
+   ],
+   "answer": 1,
+   "explanation": "Periventricular calcifications and microcephaly may occur.",
+   "links": []
+  },
+  {
+   "id": "E-terat-07",
+   "type": "sba",
+   "stem": "Valproate taken in early pregnancy increases the risk of:",
+   "options": [
+    "Limb defects",
+    "Neural tube defects",
+    "Hearing loss",
+    "Cataracts",
+    "Renal agenesis"
+   ],
+   "answer": 1,
+   "explanation": "Carbamazepine also carries a risk.",
+   "links": []
+  },
+  {
+   "id": "E-terat-08",
+   "type": "sba",
+   "stem": "ACE inhibitors in the second and third trimesters damage the:",
+   "options": [
+    "Limbs",
+    "Fetal kidneys",
+    "Heart",
+    "Lip",
+    "Eyes"
+   ],
+   "answer": 1,
+   "explanation": "They cause renal failure, oligohydramnios and skull defects.",
+   "links": []
+  },
+  {
+   "id": "E-terat-09",
+   "type": "sba",
+   "stem": "Isotretinoin (vitamin A analogue) is a potent teratogen causing:",
+   "options": [
+    "Cleft lip only",
+    "Craniofacial, cardiac and CNS defects",
+    "Hearing loss only",
+    "Limb defects only",
+    "Renal agenesis"
+   ],
+   "answer": 1,
+   "explanation": "Women must use reliable contraception.",
+   "links": []
+  },
+  {
+   "id": "E-terat-10",
+   "type": "sba",
+   "stem": "Warfarin in early pregnancy can cause:",
+   "options": [
+    "Neural tube defects",
+    "Nasal hypoplasia and stippled epiphyses",
+    "Phocomelia",
+    "Cataracts",
+    "Hypospadias"
+   ],
+   "answer": 1,
+   "explanation": "Heparin does not cross the placenta and is preferred.",
+   "links": []
+  },
+  {
+   "id": "E-terat-11",
+   "type": "sba",
+   "stem": "Tetracycline in pregnancy causes:",
+   "options": [
+    "Cleft palate",
+    "Discoloured teeth and impaired bone growth",
+    "Heart defects",
+    "Deafness",
+    "Limb defects"
+   ],
+   "answer": 1,
+   "explanation": "It binds calcium in developing teeth and bone.",
+   "links": []
+  },
+  {
+   "id": "E-terat-12",
+   "type": "sba",
+   "stem": "Maternal diabetes poorly controlled at conception increases the risk of:",
+   "options": [
+    "Turner syndrome",
+    "Caudal regression, heart defects and neural tube defects",
+    "Down syndrome",
+    "Achondroplasia",
+    "Osteogenesis imperfecta"
+   ],
+   "answer": 1,
+   "explanation": "Macrosomia and neonatal hypoglycaemia also occur later.",
+   "links": []
+  },
+  {
+   "id": "E-terat-13",
+   "type": "sba",
+   "stem": "Lithium exposure in pregnancy is linked with:",
+   "options": [
+    "Neural tube defects",
+    "Ebstein anomaly of the tricuspid valve",
+    "Cleft palate",
+    "Phocomelia",
+    "Hearing loss"
+   ],
+   "answer": 1,
+   "explanation": "The absolute risk is low but monitoring is advised.",
+   "links": []
+  },
+  {
+   "id": "E-terat-14",
+   "type": "sba",
+   "stem": "Most birth defects have:",
+   "options": [
+    "Purely genetic causes",
+    "Unknown or multifactorial causes",
+    "Infectious causes",
+    "Drug causes",
+    "Radiation causes"
+   ],
+   "answer": 1,
+   "explanation": "Known teratogens and single-gene disorders explain a minority.",
+   "links": []
+  },
+  {
+   "id": "E-terat-15",
+   "type": "sba",
+   "stem": "Fetal alcohol syndrome is the leading preventable cause of:",
+   "options": [
+    "Heart failure",
+    "Intellectual disability",
+    "Renal disease",
+    "Blindness",
+    "Deafness"
+   ],
+   "answer": 1,
+   "explanation": "No safe level of alcohol in pregnancy has been established.",
+   "links": []
+  },
+  {
+   "id": "E-terat-16",
+   "type": "sba",
+   "stem": "A deformation (as opposed to a malformation) is:",
+   "options": [
+    "An error of organ formation",
+    "An abnormal shape caused by mechanical forces on a normally formed part",
+    "A chromosomal defect",
+    "A tumour",
+    "Absence of tissue"
+   ],
+   "answer": 1,
+   "explanation": "For example, clubfoot from oligohydramnios.",
+   "links": []
+  },
+  {
+   "id": "E-terat-17",
+   "type": "sba",
+   "stem": "Fragile X syndrome is caused by:",
+   "options": [
+    "Trisomy",
+    "CGG trinucleotide repeat expansion in FMR1",
+    "Deletion of chromosome 22",
+    "Mitochondrial mutation",
+    "Translocation"
+   ],
+   "answer": 1,
+   "explanation": "It is the commonest inherited cause of intellectual disability; large testes and long face.",
+   "links": []
+  },
+  {
+   "id": "E-terat-18",
+   "type": "sba",
+   "stem": "Ultrasound nuchal translucency screening in the first trimester helps detect:",
+   "options": [
+    "Neural tube defects",
+    "Chromosomal abnormalities such as trisomy 21",
+    "Cleft palate",
+    "Renal agenesis",
+    "Hypospadias"
+   ],
+   "answer": 1,
+   "explanation": "It is combined with maternal hCG and PAPP-A.",
+   "links": []
+  },
+  {
+   "id": "E-terat-19",
+   "type": "sba",
+   "stem": "Radiation exposure is most likely to cause microcephaly when given:",
+   "options": [
+    "After birth",
+    "During weeks 8 to 15 of gestation",
+    "Before conception",
+    "In the last month",
+    "At delivery"
+   ],
+   "answer": 1,
+   "explanation": "This is the period of rapid neuron proliferation and migration.",
+   "links": []
+  },
+  {
+   "id": "E-terat-20",
+   "type": "sba",
+   "stem": "Congenital syphilis may produce:",
+   "options": [
+    "Cataracts",
+    "Hutchinson teeth, saddle nose and saber shins",
+    "Limb absence",
+    "Cleft lip",
+    "Polydactyly"
+   ],
+   "answer": 1,
+   "explanation": "Treponema crosses the placenta, mainly after the fourth month.",
+   "links": []
+  }
+ ]
+}

@@ -1,0 +1,306 @@
+{
+ "id": "fold",
+ "title": "Folding, body cavities and diaphragm",
+ "questions": [
+  {
+   "id": "E-fold-01",
+   "type": "sba",
+   "stem": "Folding of the embryo in week 4 occurs in which planes?",
+   "options": [
+    "Only cranio-caudal",
+    "Cranio-caudal (head and tail folds) and lateral folds",
+    "Only lateral",
+    "Dorsal only",
+    "No folding occurs"
+   ],
+   "answer": 1,
+   "explanation": "Folding turns the flat disc into a cylinder and incorporates the yolk sac to form the gut.",
+   "links": []
+  },
+  {
+   "id": "E-fold-02",
+   "type": "sba",
+   "stem": "Head folding brings the heart and septum transversum to lie:",
+   "options": [
+    "Dorsal to the brain",
+    "Ventral to the foregut and caudal to the oropharyngeal membrane",
+    "In the tail",
+    "In the yolk sac",
+    "Lateral to the limbs"
+   ],
+   "answer": 1,
+   "explanation": "The cardiogenic area starts cranial to the oropharyngeal membrane.",
+   "links": []
+  },
+  {
+   "id": "E-fold-03",
+   "type": "sba",
+   "stem": "Failure of the lateral body folds to close in the midline can cause:",
+   "options": [
+    "Spina bifida",
+    "Gastroschisis or ectopia cordis",
+    "Cleft lip",
+    "Hypospadias",
+    "Anencephaly"
+   ],
+   "answer": 1,
+   "explanation": "Ventral body wall defects follow incomplete lateral folding.",
+   "links": []
+  },
+  {
+   "id": "E-fold-04",
+   "type": "sba",
+   "stem": "The septum transversum contributes to the:",
+   "options": [
+    "Lungs",
+    "Central tendon of the diaphragm and the liver's connective tissue",
+    "Heart valves",
+    "Kidneys",
+    "Spleen"
+   ],
+   "answer": 1,
+   "explanation": "Hepatic cells grow into it.",
+   "links": []
+  },
+  {
+   "id": "E-fold-05",
+   "type": "sba",
+   "stem": "The diaphragm develops from the septum transversum, pleuroperitoneal membranes, body wall and:",
+   "options": [
+    "Neural crest",
+    "Dorsal mesentery of the oesophagus",
+    "Pericardium",
+    "Yolk sac",
+    "Allantois"
+   ],
+   "answer": 1,
+   "explanation": "Muscle cells migrate from cervical somites C3 to C5, explaining phrenic nerve supply.",
+   "links": []
+  },
+  {
+   "id": "E-fold-06",
+   "type": "sba",
+   "stem": "A congenital diaphragmatic hernia most often occurs:",
+   "options": [
+    "Anteriorly on the right",
+    "Posterolaterally on the left (Bochdalek)",
+    "At the oesophageal hiatus only",
+    "Centrally",
+    "In the central tendon only"
+   ],
+   "answer": 1,
+   "explanation": "Failure of the left pleuroperitoneal membrane lets gut into the chest, causing pulmonary hypoplasia.",
+   "links": []
+  },
+  {
+   "id": "E-fold-07",
+   "type": "sba",
+   "stem": "The phrenic nerve arises from C3 to C5 because:",
+   "options": [
+    "The diaphragm develops in the neck region and then descends",
+    "It is a cranial nerve",
+    "The lungs develop there",
+    "The heart pulls it",
+    "Of the vagus"
+   ],
+   "answer": 0,
+   "explanation": "The septum transversum lies opposite cervical somites early on.",
+   "links": []
+  },
+  {
+   "id": "E-fold-08",
+   "type": "sba",
+   "stem": "The pericardioperitoneal canals become the:",
+   "options": [
+    "Peritoneal cavity",
+    "Pleural cavities",
+    "Pericardial cavity",
+    "Lesser sac",
+    "Inguinal canal"
+   ],
+   "answer": 1,
+   "explanation": "Lung buds grow into them; pleuroperitoneal folds close them off.",
+   "links": []
+  },
+  {
+   "id": "E-fold-09",
+   "type": "sba",
+   "stem": "The intraembryonic coelom is lined by:",
+   "options": [
+    "Endoderm",
+    "Mesoderm (mesothelium)",
+    "Ectoderm",
+    "Neural crest",
+    "Trophoblast"
+   ],
+   "answer": 1,
+   "explanation": "Somatic layer becomes parietal serosa, splanchnic layer visceral serosa.",
+   "links": []
+  },
+  {
+   "id": "E-fold-10",
+   "type": "sba",
+   "stem": "The vitelline duct connects the midgut to the:",
+   "options": [
+    "Allantois",
+    "Yolk sac",
+    "Amnion",
+    "Placenta",
+    "Bladder"
+   ],
+   "answer": 1,
+   "explanation": "It normally obliterates; remnants cause Meckel diverticulum.",
+   "links": []
+  },
+  {
+   "id": "E-fold-11",
+   "type": "sba",
+   "stem": "Gastroschisis differs from omphalocele because in gastroschisis:",
+   "options": [
+    "The bowel is covered by amnion",
+    "The defect is to the right of the umbilicus and the bowel is not covered by a membrane",
+    "Liver is always inside the sac",
+    "It is associated with trisomy 18 commonly",
+    "It involves the cord directly"
+   ],
+   "answer": 1,
+   "explanation": "Omphalocele is a herniation through the umbilical ring covered by amnion and often linked to chromosomal anomalies.",
+   "links": []
+  },
+  {
+   "id": "E-fold-12",
+   "type": "sba",
+   "stem": "The tail fold carries the connecting stalk and allantois to the:",
+   "options": [
+    "Dorsal side",
+    "Ventral surface",
+    "Head",
+    "Yolk sac",
+    "Notochord"
+   ],
+   "answer": 1,
+   "explanation": "The cloacal membrane then lies ventral.",
+   "links": []
+  },
+  {
+   "id": "E-fold-13",
+   "type": "sba",
+   "stem": "The dorsal mesentery suspends the:",
+   "options": [
+    "Liver",
+    "Gut from the posterior body wall",
+    "Heart",
+    "Lungs",
+    "Kidneys"
+   ],
+   "answer": 1,
+   "explanation": "The ventral mesentery exists only around the foregut.",
+   "links": []
+  },
+  {
+   "id": "E-fold-14",
+   "type": "sba",
+   "stem": "The lesser sac forms because of:",
+   "options": [
+    "Rotation of the stomach",
+    "Herniation of the gut",
+    "Lung development",
+    "Liver regression",
+    "Kidney ascent"
+   ],
+   "answer": 0,
+   "explanation": "Stomach rotation moves the dorsal mesogastrium to the left, creating the omental bursa.",
+   "links": []
+  },
+  {
+   "id": "E-fold-15",
+   "type": "sba",
+   "stem": "The spleen develops in the:",
+   "options": [
+    "Ventral mesogastrium",
+    "Dorsal mesogastrium",
+    "Septum transversum",
+    "Allantois",
+    "Foregut endoderm"
+   ],
+   "answer": 1,
+   "explanation": "It is mesodermal, unlike the gut-derived organs.",
+   "links": []
+  },
+  {
+   "id": "E-fold-16",
+   "type": "sba",
+   "stem": "The falciform ligament derives from the:",
+   "options": [
+    "Dorsal mesentery",
+    "Ventral mesentery between the liver and the anterior body wall",
+    "Pleuroperitoneal folds",
+    "Allantois",
+    "Vitelline duct"
+   ],
+   "answer": 1,
+   "explanation": "It carries the umbilical vein, which becomes the ligamentum teres.",
+   "links": []
+  },
+  {
+   "id": "E-fold-17",
+   "type": "sba",
+   "stem": "Pulmonary hypoplasia in diaphragmatic hernia results from:",
+   "options": [
+    "Infection",
+    "Abdominal organs compressing the developing lung",
+    "Surfactant excess",
+    "Heart failure",
+    "Ciliary defects"
+   ],
+   "answer": 1,
+   "explanation": "Severe hypoplasia limits survival.",
+   "links": []
+  },
+  {
+   "id": "E-fold-18",
+   "type": "sba",
+   "stem": "Body wall muscles (hypaxial) derive from:",
+   "options": [
+    "Splanchnic mesoderm",
+    "Somite myotomes",
+    "Neural crest",
+    "Intermediate mesoderm",
+    "Endoderm"
+   ],
+   "answer": 1,
+   "explanation": "Hypaxial myoblasts form the abdominal wall and limb muscles.",
+   "links": []
+  },
+  {
+   "id": "E-fold-19",
+   "type": "sba",
+   "stem": "Embryonic folding converts the trilaminar disc into a body with the endoderm:",
+   "options": [
+    "On the outside",
+    "Inside, forming the gut tube",
+    "Forming the skin",
+    "Lining the amnion",
+    "Forming the neural tube"
+   ],
+   "answer": 1,
+   "explanation": "Ectoderm covers the outside.",
+   "links": []
+  },
+  {
+   "id": "E-fold-20",
+   "type": "sba",
+   "stem": "Ectopia cordis results from failure of the:",
+   "options": [
+    "Neural tube",
+    "Ventral body wall to close over the heart",
+    "Septum primum",
+    "Truncus arteriosus",
+    "Diaphragm"
+   ],
+   "answer": 1,
+   "explanation": "The heart lies outside the thorax.",
+   "links": []
+  }
+ ]
+}

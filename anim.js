@@ -4,8 +4,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { t as tr } from './i18n.js?v=e1';
-import { STAGES, loadStage } from './embryo3d.js?v=e1';
+import { t as tr } from './i18n.js?v=e2';
+import { STAGES, loadStage } from './embryo3d.js?v=e2';
 
 const $ = (s) => document.querySelector(s);
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));

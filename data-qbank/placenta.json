@@ -1,0 +1,306 @@
+{
+ "id": "placenta",
+ "title": "Placenta, membranes and twins",
+ "questions": [
+  {
+   "id": "E-placenta-01",
+   "type": "sba",
+   "stem": "The fetal part of the placenta is the:",
+   "options": [
+    "Decidua basalis",
+    "Chorion frondosum",
+    "Decidua capsularis",
+    "Amnion",
+    "Chorion laeve"
+   ],
+   "answer": 1,
+   "explanation": "Villi persist only at the chorion frondosum, which faces the decidua basalis (maternal part).",
+   "links": []
+  },
+  {
+   "id": "E-placenta-02",
+   "type": "sba",
+   "stem": "Exchange between mother and fetus in the mature placenta occurs across:",
+   "options": [
+    "Mixing of blood",
+    "The villous syncytiotrophoblast, basal lamina and fetal capillary endothelium",
+    "The amnion",
+    "The decidua",
+    "The umbilical cord"
+   ],
+   "answer": 1,
+   "explanation": "Maternal blood bathes the villi in the intervillous space; it does not mix with fetal blood.",
+   "links": []
+  },
+  {
+   "id": "E-placenta-03",
+   "type": "sba",
+   "stem": "The umbilical cord normally contains:",
+   "options": [
+    "Two veins and one artery",
+    "Two arteries and one vein",
+    "One artery and one vein",
+    "Three arteries",
+    "Two of each"
+   ],
+   "answer": 1,
+   "explanation": "A single umbilical artery is linked with other anomalies.",
+   "links": []
+  },
+  {
+   "id": "E-placenta-04",
+   "type": "sba",
+   "stem": "The umbilical vein carries:",
+   "options": [
+    "Deoxygenated blood to the placenta",
+    "Oxygenated blood from the placenta to the fetus",
+    "Lymph",
+    "Urine",
+    "Amniotic fluid"
+   ],
+   "answer": 1,
+   "explanation": "It enters the liver; most blood bypasses it through the ductus venosus.",
+   "links": []
+  },
+  {
+   "id": "E-placenta-05",
+   "type": "sba",
+   "stem": "Wharton jelly is:",
+   "options": [
+    "Amniotic fluid",
+    "Mucous connective tissue protecting the umbilical vessels",
+    "Placental villi",
+    "Decidua",
+    "Yolk"
+   ],
+   "answer": 1,
+   "explanation": "It is rich in hyaluronan.",
+   "links": []
+  },
+  {
+   "id": "E-placenta-06",
+   "type": "sba",
+   "stem": "The placenta produces all of the following except:",
+   "options": [
+    "hCG",
+    "Progesterone",
+    "Human placental lactogen",
+    "Oestrogen (with the fetal adrenal)",
+    "Insulin"
+   ],
+   "answer": 4,
+   "explanation": "The placenta is a major endocrine organ; insulin is made by fetal and maternal islets.",
+   "links": []
+  },
+  {
+   "id": "E-placenta-07",
+   "type": "sba",
+   "stem": "Which maternal antibody crosses the placenta?",
+   "options": [
+    "IgM",
+    "IgG",
+    "IgA",
+    "IgE",
+    "IgD"
+   ],
+   "answer": 1,
+   "explanation": "IgG is actively transported, giving passive immunity; also causes haemolytic disease in Rh incompatibility.",
+   "links": []
+  },
+  {
+   "id": "E-placenta-08",
+   "type": "sba",
+   "stem": "Oligohydramnios is often associated with:",
+   "options": [
+    "Oesophageal atresia",
+    "Bilateral renal agenesis or urinary obstruction",
+    "Anencephaly",
+    "Duodenal atresia",
+    "Maternal diabetes"
+   ],
+   "answer": 1,
+   "explanation": "After 16 weeks, fetal urine is the main source of amniotic fluid.",
+   "links": []
+  },
+  {
+   "id": "E-placenta-09",
+   "type": "sba",
+   "stem": "Polyhydramnios is associated with:",
+   "options": [
+    "Renal agenesis",
+    "Oesophageal atresia and anencephaly",
+    "Pulmonary hypoplasia",
+    "Prune belly",
+    "Posterior urethral valves"
+   ],
+   "answer": 1,
+   "explanation": "Fetuses that cannot swallow fluid accumulate it.",
+   "links": []
+  },
+  {
+   "id": "E-placenta-10",
+   "type": "sba",
+   "stem": "Potter sequence (flattened face, limb deformities, lung hypoplasia) results from:",
+   "options": [
+    "Excess amniotic fluid",
+    "Oligohydramnios",
+    "Maternal infection",
+    "Chromosome 21",
+    "Twins"
+   ],
+   "answer": 1,
+   "explanation": "Too little fluid compresses the fetus and limits lung growth.",
+   "links": []
+  },
+  {
+   "id": "E-placenta-11",
+   "type": "sba",
+   "stem": "Placenta accreta means the villi:",
+   "options": [
+    "Detach early",
+    "Attach directly to the myometrium because the decidua basalis is deficient",
+    "Lie over the os",
+    "Are cystic",
+    "Are infected"
+   ],
+   "answer": 1,
+   "explanation": "Previous caesarean scars increase the risk; it can cause severe postpartum bleeding.",
+   "links": []
+  },
+  {
+   "id": "E-placenta-12",
+   "type": "sba",
+   "stem": "Placental abruption is:",
+   "options": [
+    "Abnormal implantation site",
+    "Premature separation of a normally sited placenta",
+    "Retained placenta",
+    "A tumour",
+    "Twin transfusion"
+   ],
+   "answer": 1,
+   "explanation": "It causes painful bleeding and fetal distress.",
+   "links": []
+  },
+  {
+   "id": "E-placenta-13",
+   "type": "sba",
+   "stem": "Twin-twin transfusion syndrome occurs in:",
+   "options": [
+    "Dizygotic twins",
+    "Monochorionic monozygotic twins with vascular anastomoses",
+    "Dichorionic twins",
+    "Singletons",
+    "Conjoined twins only"
+   ],
+   "answer": 1,
+   "explanation": "Blood is shunted from donor to recipient twin.",
+   "links": []
+  },
+  {
+   "id": "E-placenta-14",
+   "type": "sba",
+   "stem": "hCG is structurally similar to and acts like:",
+   "options": [
+    "FSH",
+    "LH",
+    "TSH only",
+    "Prolactin",
+    "Oxytocin"
+   ],
+   "answer": 1,
+   "explanation": "It maintains the corpus luteum until the placenta takes over progesterone production.",
+   "links": []
+  },
+  {
+   "id": "E-placenta-15",
+   "type": "sba",
+   "stem": "Choriocarcinoma arises from:",
+   "options": [
+    "Amnion",
+    "Trophoblast",
+    "Decidua",
+    "Yolk sac",
+    "Myometrium"
+   ],
+   "answer": 1,
+   "explanation": "A malignant trophoblastic tumour with very high hCG, often after a molar pregnancy.",
+   "links": []
+  },
+  {
+   "id": "E-placenta-16",
+   "type": "sba",
+   "stem": "The amnion fuses with the chorion at about:",
+   "options": [
+    "Week 2",
+    "Week 12",
+    "Week 30",
+    "Birth",
+    "Never"
+   ],
+   "answer": 1,
+   "explanation": "Expansion of the amniotic cavity obliterates the chorionic cavity.",
+   "links": []
+  },
+  {
+   "id": "E-placenta-17",
+   "type": "sba",
+   "stem": "The allantois becomes the:",
+   "options": [
+    "Ureter",
+    "Urachus (median umbilical ligament)",
+    "Ductus arteriosus",
+    "Yolk stalk",
+    "Ligamentum teres"
+   ],
+   "answer": 1,
+   "explanation": "A patent urachus leaks urine from the umbilicus.",
+   "links": []
+  },
+  {
+   "id": "E-placenta-18",
+   "type": "sba",
+   "stem": "Amniotic band syndrome causes:",
+   "options": [
+    "Cleft palate",
+    "Constriction rings and amputations of limbs",
+    "Heart defects",
+    "Renal agenesis",
+    "Neural tube defects"
+   ],
+   "answer": 1,
+   "explanation": "Strands of ruptured amnion entangle fetal parts.",
+   "links": []
+  },
+  {
+   "id": "E-placenta-19",
+   "type": "sba",
+   "stem": "The decidua capsularis covers the:",
+   "options": [
+    "Myometrium",
+    "Embryo on the luminal side",
+    "Placenta",
+    "Cervix",
+    "Ovary"
+   ],
+   "answer": 1,
+   "explanation": "It fuses with the decidua parietalis as the fetus grows.",
+   "links": []
+  },
+  {
+   "id": "E-placenta-20",
+   "type": "sba",
+   "stem": "Erythroblastosis fetalis occurs when:",
+   "options": [
+    "Rh-positive mother carries Rh-negative fetus",
+    "Rh-negative mother sensitised by an earlier Rh-positive fetus makes IgG that destroys fetal red cells",
+    "ABO compatibility exists",
+    "IgM crosses the placenta",
+    "Mother has anaemia"
+   ],
+   "answer": 1,
+   "explanation": "Anti-D prophylaxis prevents sensitisation.",
+   "links": []
+  }
+ ]
+}

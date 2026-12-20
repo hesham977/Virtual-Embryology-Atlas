@@ -1,0 +1,306 @@
+{
+ "id": "heart",
+ "title": "Heart development",
+ "questions": [
+  {
+   "id": "E-heart-01",
+   "type": "sba",
+   "stem": "The heart begins to beat at about:",
+   "options": [
+    "Week 1",
+    "Day 22 to 23",
+    "Week 8",
+    "Week 12",
+    "Week 20"
+   ],
+   "answer": 1,
+   "explanation": "It is the first organ to function; blood circulates by the end of week 3.",
+   "links": []
+  },
+  {
+   "id": "E-heart-02",
+   "type": "sba",
+   "stem": "The primary heart field arises from:",
+   "options": [
+    "Endoderm",
+    "Splanchnic mesoderm in the cardiogenic area",
+    "Neural crest",
+    "Somites",
+    "Ectoderm"
+   ],
+   "answer": 1,
+   "explanation": "Paired endocardial tubes fuse into a single heart tube.",
+   "links": []
+  },
+  {
+   "id": "E-heart-03",
+   "type": "sba",
+   "stem": "Dextrocardia with situs inversus results from abnormal:",
+   "options": [
+    "Septation",
+    "Direction of heart looping",
+    "Valve formation",
+    "Neural crest migration",
+    "Coronary development"
+   ],
+   "answer": 1,
+   "explanation": "The heart tube normally loops to the right.",
+   "links": []
+  },
+  {
+   "id": "E-heart-04",
+   "type": "sba",
+   "stem": "The atrial septum forms from the septum primum and septum secundum; the foramen ovale lies in:",
+   "options": [
+    "Septum primum",
+    "Septum secundum",
+    "Ventricular septum",
+    "Truncus",
+    "Sinus venosus"
+   ],
+   "answer": 1,
+   "explanation": "The flap of septum primum closes against the septum secundum after birth.",
+   "links": []
+  },
+  {
+   "id": "E-heart-05",
+   "type": "sba",
+   "stem": "The commonest type of atrial septal defect is:",
+   "options": [
+    "Sinus venosus defect",
+    "Ostium secundum defect",
+    "Ostium primum defect",
+    "Coronary sinus defect",
+    "Common atrium"
+   ],
+   "answer": 1,
+   "explanation": "Excess resorption of septum primum or a short septum secundum.",
+   "links": []
+  },
+  {
+   "id": "E-heart-06",
+   "type": "sba",
+   "stem": "Endocardial cushions contribute to all of the following except:",
+   "options": [
+    "Atrioventricular valves",
+    "Membranous ventricular septum",
+    "Closure of ostium primum",
+    "Septum secundum",
+    "Atrioventricular canal division"
+   ],
+   "answer": 3,
+   "explanation": "Septum secundum grows from the atrial roof. Cushion defects are common in Down syndrome.",
+   "links": []
+  },
+  {
+   "id": "E-heart-07",
+   "type": "sba",
+   "stem": "The most common congenital heart defect is a:",
+   "options": [
+    "Atrial septal defect",
+    "Ventricular septal defect, usually membranous",
+    "Tetralogy of Fallot",
+    "Transposition",
+    "Coarctation"
+   ],
+   "answer": 1,
+   "explanation": "Small VSDs often close spontaneously.",
+   "links": []
+  },
+  {
+   "id": "E-heart-08",
+   "type": "sba",
+   "stem": "The aorticopulmonary septum is formed by:",
+   "options": [
+    "Endoderm",
+    "Neural crest cells migrating into the truncal and conal ridges",
+    "Somites",
+    "Septum transversum",
+    "Endocardial cushions alone"
+   ],
+   "answer": 1,
+   "explanation": "Neural crest defects cause outflow tract anomalies (as in DiGeorge).",
+   "links": []
+  },
+  {
+   "id": "E-heart-09",
+   "type": "sba",
+   "stem": "Tetralogy of Fallot results from anterosuperior displacement of the:",
+   "options": [
+    "Septum primum",
+    "Infundibular (conotruncal) septum",
+    "Sinus venosus",
+    "Atrioventricular cushions",
+    "Interventricular foramen"
+   ],
+   "answer": 1,
+   "explanation": "This gives pulmonary stenosis, VSD, overriding aorta and right ventricular hypertrophy.",
+   "links": []
+  },
+  {
+   "id": "E-heart-10",
+   "type": "sba",
+   "stem": "Transposition of the great arteries is due to:",
+   "options": [
+    "VSD",
+    "Failure of the aorticopulmonary septum to spiral",
+    "Coarctation",
+    "Patent ductus",
+    "Septum primum defect"
+   ],
+   "answer": 1,
+   "explanation": "It is incompatible with life without a shunt; the commonest cyanotic lesion in newborns of diabetic mothers.",
+   "links": []
+  },
+  {
+   "id": "E-heart-11",
+   "type": "sba",
+   "stem": "Persistent truncus arteriosus results from:",
+   "options": [
+    "Excess septation",
+    "Failure of the truncal ridges to fuse and form the aorticopulmonary septum",
+    "Valve stenosis",
+    "Absent ductus",
+    "Atrial defect"
+   ],
+   "answer": 1,
+   "explanation": "A single vessel leaves the heart, always with a VSD.",
+   "links": []
+  },
+  {
+   "id": "E-heart-12",
+   "type": "sba",
+   "stem": "The sinus venosus right horn becomes:",
+   "options": [
+    "Left atrium",
+    "Smooth part of the right atrium (sinus venarum)",
+    "Coronary arteries",
+    "Pulmonary trunk",
+    "Right ventricle"
+   ],
+   "answer": 1,
+   "explanation": "The left horn becomes the coronary sinus.",
+   "links": []
+  },
+  {
+   "id": "E-heart-13",
+   "type": "sba",
+   "stem": "The smooth part of the left atrium derives from:",
+   "options": [
+    "Sinus venosus",
+    "Incorporation of the pulmonary veins",
+    "Bulbus cordis",
+    "Truncus arteriosus",
+    "Septum secundum"
+   ],
+   "answer": 1,
+   "explanation": "The rough trabeculated auricle comes from the primitive atrium.",
+   "links": []
+  },
+  {
+   "id": "E-heart-14",
+   "type": "sba",
+   "stem": "The bulbus cordis forms the:",
+   "options": [
+    "Atria",
+    "Smooth outflow parts of both ventricles (conus) and the proximal outflow",
+    "Left ventricle trabeculae",
+    "Sinus venosus",
+    "AV valves"
+   ],
+   "answer": 1,
+   "explanation": "The primitive ventricle forms most of the left ventricle.",
+   "links": []
+  },
+  {
+   "id": "E-heart-15",
+   "type": "sba",
+   "stem": "A ventricular septal defect causes a shunt from:",
+   "options": [
+    "Right to left at birth",
+    "Left to right, increasing pulmonary flow",
+    "Aorta to pulmonary artery",
+    "Atria to ventricle",
+    "No shunt"
+   ],
+   "answer": 1,
+   "explanation": "Left ventricular pressure is higher; uncorrected large shunts may reverse (Eisenmenger).",
+   "links": []
+  },
+  {
+   "id": "E-heart-16",
+   "type": "sba",
+   "stem": "Coarctation of the aorta near the ductus causes:",
+   "options": [
+    "Strong femoral pulses",
+    "Weak delayed femoral pulses and upper-limb hypertension, with rib notching later",
+    "Cyanosis of the hands",
+    "Low upper-body pressure",
+    "Facial swelling"
+   ],
+   "answer": 1,
+   "explanation": "Collateral flow through intercostal arteries notches the ribs.",
+   "links": []
+  },
+  {
+   "id": "E-heart-17",
+   "type": "sba",
+   "stem": "Coarctation is associated with:",
+   "options": [
+    "Down syndrome",
+    "Turner syndrome and bicuspid aortic valve",
+    "Marfan syndrome only",
+    "DiGeorge",
+    "Klinefelter"
+   ],
+   "answer": 1,
+   "explanation": "Turner syndrome (45,X) often has coarctation.",
+   "links": []
+  },
+  {
+   "id": "E-heart-18",
+   "type": "sba",
+   "stem": "Ebstein anomaly involves:",
+   "options": [
+    "Mitral valve",
+    "Downward displacement of the tricuspid valve leaflets",
+    "Aortic valve",
+    "Pulmonary valve",
+    "Septum secundum"
+   ],
+   "answer": 1,
+   "explanation": "Associated with lithium exposure in pregnancy.",
+   "links": []
+  },
+  {
+   "id": "E-heart-19",
+   "type": "sba",
+   "stem": "Hypoplastic left heart syndrome requires for survival after birth a patent:",
+   "options": [
+    "Foramen ovale only",
+    "Ductus arteriosus",
+    "Ductus venosus",
+    "Umbilical artery",
+    "Coronary sinus"
+   ],
+   "answer": 1,
+   "explanation": "The right ventricle supplies the systemic circulation through the ductus.",
+   "links": []
+  },
+  {
+   "id": "E-heart-20",
+   "type": "sba",
+   "stem": "The muscular interventricular septum grows up from the:",
+   "options": [
+    "Atrial roof",
+    "Floor of the primitive ventricle",
+    "Truncus",
+    "Sinus venosus",
+    "Septum transversum"
+   ],
+   "answer": 1,
+   "explanation": "The membranous part closes the interventricular foramen with cushion and conal tissue.",
+   "links": []
+  }
+ ]
+}

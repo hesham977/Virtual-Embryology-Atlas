@@ -1,0 +1,306 @@
+{
+ "id": "uro",
+ "title": "Urinary system development",
+ "questions": [
+  {
+   "id": "E-uro-01",
+   "type": "sba",
+   "stem": "The definitive (permanent) kidney develops from the:",
+   "options": [
+    "Pronephros",
+    "Metanephros",
+    "Mesonephros",
+    "Allantois",
+    "Paramesonephric duct"
+   ],
+   "answer": 1,
+   "explanation": "It begins in week 5 and starts producing urine by week 10 to 12.",
+   "links": []
+  },
+  {
+   "id": "E-uro-02",
+   "type": "sba",
+   "stem": "The ureteric bud gives rise to:",
+   "options": [
+    "Glomeruli and nephrons",
+    "Ureter, renal pelvis, calyces and collecting ducts",
+    "Bladder",
+    "Urethra",
+    "Adrenal gland"
+   ],
+   "answer": 1,
+   "explanation": "It grows from the mesonephric duct into the metanephric blastema.",
+   "links": []
+  },
+  {
+   "id": "E-uro-03",
+   "type": "sba",
+   "stem": "Nephrons (glomerulus to distal tubule) derive from the:",
+   "options": [
+    "Ureteric bud",
+    "Metanephric mesenchyme (blastema)",
+    "Mesonephric duct",
+    "Urogenital sinus",
+    "Neural crest"
+   ],
+   "answer": 1,
+   "explanation": "Reciprocal induction between bud and mesenchyme is essential.",
+   "links": []
+  },
+  {
+   "id": "E-uro-04",
+   "type": "sba",
+   "stem": "Bilateral renal agenesis results from failure of the:",
+   "options": [
+    "Cloaca",
+    "Ureteric bud to form or reach the metanephric mesenchyme",
+    "Bladder",
+    "Urethra",
+    "Allantois"
+   ],
+   "answer": 1,
+   "explanation": "It causes oligohydramnios and Potter sequence, incompatible with life.",
+   "links": []
+  },
+  {
+   "id": "E-uro-05",
+   "type": "sba",
+   "stem": "A horseshoe kidney is held low because its isthmus is trapped by the:",
+   "options": [
+    "Superior mesenteric artery",
+    "Inferior mesenteric artery",
+    "Coeliac trunk",
+    "Renal vein",
+    "Aorta"
+   ],
+   "answer": 1,
+   "explanation": "Fusion of the lower poles; associated with Turner syndrome.",
+   "links": []
+  },
+  {
+   "id": "E-uro-06",
+   "type": "sba",
+   "stem": "The kidneys ascend during development from the:",
+   "options": [
+    "Thorax to the abdomen",
+    "Pelvis to the lumbar region",
+    "Abdomen to thorax",
+    "They do not move",
+    "Neck to abdomen"
+   ],
+   "answer": 1,
+   "explanation": "They gain new arteries as they ascend; persistent lower ones become accessory renal arteries.",
+   "links": []
+  },
+  {
+   "id": "E-uro-07",
+   "type": "sba",
+   "stem": "A duplicated ureter results from:",
+   "options": [
+    "Two kidneys",
+    "Early splitting of the ureteric bud or two buds",
+    "Bladder defect",
+    "Urethral valve",
+    "Allantois"
+   ],
+   "answer": 1,
+   "explanation": "An ectopic ureter may open into the vagina or urethra, causing constant dribbling in girls.",
+   "links": []
+  },
+  {
+   "id": "E-uro-08",
+   "type": "sba",
+   "stem": "The bladder derives mainly from the:",
+   "options": [
+    "Mesonephros",
+    "Urogenital sinus (endoderm)",
+    "Allantois only",
+    "Ureteric bud",
+    "Paramesonephric duct"
+   ],
+   "answer": 1,
+   "explanation": "The trigone incorporates the mesonephric ducts initially.",
+   "links": []
+  },
+  {
+   "id": "E-uro-09",
+   "type": "sba",
+   "stem": "Posterior urethral valves occur in:",
+   "options": [
+    "Girls",
+    "Boys",
+    "Both equally",
+    "Only twins",
+    "Only in Down syndrome"
+   ],
+   "answer": 1,
+   "explanation": "They obstruct urine outflow, causing hydronephrosis and oligohydramnios.",
+   "links": []
+  },
+  {
+   "id": "E-uro-10",
+   "type": "sba",
+   "stem": "A patent urachus presents with:",
+   "options": [
+    "Haematuria",
+    "Urine leaking from the umbilicus",
+    "Bowel contents at the umbilicus",
+    "Hernia",
+    "Pus in urine only"
+   ],
+   "answer": 1,
+   "explanation": "The urachus connects the bladder to the umbilicus via the allantois.",
+   "links": []
+  },
+  {
+   "id": "E-uro-11",
+   "type": "sba",
+   "stem": "Bladder exstrophy results from failure of the:",
+   "options": [
+    "Urorectal septum",
+    "Lower anterior abdominal wall to close over the bladder",
+    "Ureteric bud",
+    "Kidneys",
+    "Urachus"
+   ],
+   "answer": 1,
+   "explanation": "Epispadias usually accompanies it.",
+   "links": []
+  },
+  {
+   "id": "E-uro-12",
+   "type": "sba",
+   "stem": "Polycystic kidney disease of infancy (autosomal recessive) involves:",
+   "options": [
+    "Few large cysts",
+    "Dilated collecting ducts with liver fibrosis",
+    "Wilms tumour",
+    "Agenesis",
+    "Horseshoe"
+   ],
+   "answer": 1,
+   "explanation": "Adult (autosomal dominant) disease shows large cysts and berry aneurysms.",
+   "links": []
+  },
+  {
+   "id": "E-uro-13",
+   "type": "sba",
+   "stem": "Wilms tumour (nephroblastoma) arises from:",
+   "options": [
+    "Ureteric bud",
+    "Metanephric blastema remnants",
+    "Adrenal medulla",
+    "Bladder",
+    "Urethra"
+   ],
+   "answer": 1,
+   "explanation": "It is the commonest renal tumour of children; linked to WT1 mutations.",
+   "links": []
+  },
+  {
+   "id": "E-uro-14",
+   "type": "sba",
+   "stem": "The mesonephric duct in males becomes the:",
+   "options": [
+    "Uterine tube",
+    "Epididymis, vas deferens and seminal vesicle",
+    "Prostate",
+    "Urethra",
+    "Bladder"
+   ],
+   "answer": 1,
+   "explanation": "In females it largely regresses.",
+   "links": []
+  },
+  {
+   "id": "E-uro-15",
+   "type": "sba",
+   "stem": "Multicystic dysplastic kidney results from:",
+   "options": [
+    "Infection",
+    "Abnormal interaction between ureteric bud and metanephric mesenchyme",
+    "Trauma",
+    "Excess blood flow",
+    "Tumour"
+   ],
+   "answer": 1,
+   "explanation": "It is usually unilateral and non-functioning.",
+   "links": []
+  },
+  {
+   "id": "E-uro-16",
+   "type": "sba",
+   "stem": "The pelvic kidney results from:",
+   "options": [
+    "Excess ascent",
+    "Failure of the kidney to ascend",
+    "Agenesis",
+    "Fusion",
+    "Duplication"
+   ],
+   "answer": 1,
+   "explanation": "It may be mistaken for a pelvic mass.",
+   "links": []
+  },
+  {
+   "id": "E-uro-17",
+   "type": "sba",
+   "stem": "Urine production by the fetus begins at about:",
+   "options": [
+    "Week 4",
+    "Week 10 to 12",
+    "Week 20 only",
+    "Birth",
+    "Week 36"
+   ],
+   "answer": 1,
+   "explanation": "The placenta clears waste; fetal urine forms most of the amniotic fluid later.",
+   "links": []
+  },
+  {
+   "id": "E-uro-18",
+   "type": "sba",
+   "stem": "The pronephros:",
+   "options": [
+    "Forms the adult kidney",
+    "Is rudimentary and non-functional, regressing by week 4",
+    "Forms the bladder",
+    "Forms the adrenal",
+    "Forms the gonad"
+   ],
+   "answer": 1,
+   "explanation": "The mesonephros functions briefly; the metanephros becomes the kidney.",
+   "links": []
+  },
+  {
+   "id": "E-uro-19",
+   "type": "sba",
+   "stem": "Ureteropelvic junction obstruction causes:",
+   "options": [
+    "Bladder dilatation",
+    "Hydronephrosis with a normal ureter",
+    "Urethral valves",
+    "Polyhydramnios",
+    "Agenesis"
+   ],
+   "answer": 1,
+   "explanation": "It is the commonest cause of hydronephrosis detected antenatally.",
+   "links": []
+  },
+  {
+   "id": "E-uro-20",
+   "type": "sba",
+   "stem": "Vesicoureteric reflux in children is due to:",
+   "options": [
+    "Long intravesical ureter",
+    "A short intravesical course of the ureter so the valve mechanism fails",
+    "Urethral valves always",
+    "Kidney agenesis",
+    "Bladder exstrophy"
+   ],
+   "answer": 1,
+   "explanation": "It predisposes to recurrent pyelonephritis and renal scarring.",
+   "links": []
+  }
+ ]
+}

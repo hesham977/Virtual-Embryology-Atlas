@@ -1,0 +1,306 @@
+{
+ "id": "limbs",
+ "title": "Limbs and musculoskeletal system",
+ "questions": [
+  {
+   "id": "E-limbs-01",
+   "type": "sba",
+   "stem": "Limb buds appear at the end of week:",
+   "options": [
+    "2",
+    "4",
+    "8",
+    "12",
+    "16"
+   ],
+   "answer": 1,
+   "explanation": "Upper limb buds appear around day 26 to 27, slightly before lower limb buds.",
+   "links": []
+  },
+  {
+   "id": "E-limbs-02",
+   "type": "sba",
+   "stem": "The apical ectodermal ridge (AER) controls:",
+   "options": [
+    "Dorsoventral pattern",
+    "Proximodistal outgrowth of the limb via FGFs",
+    "Anteroposterior pattern",
+    "Muscle formation",
+    "Nerve growth"
+   ],
+   "answer": 1,
+   "explanation": "Removal of the AER truncates the limb.",
+   "links": []
+  },
+  {
+   "id": "E-limbs-03",
+   "type": "sba",
+   "stem": "The zone of polarising activity (ZPA) controls:",
+   "options": [
+    "Proximodistal growth",
+    "Anteroposterior (digit) patterning via sonic hedgehog",
+    "Dorsoventral pattern",
+    "Bone ossification",
+    "Apoptosis"
+   ],
+   "answer": 1,
+   "explanation": "Extra ZPA activity causes polydactyly.",
+   "links": []
+  },
+  {
+   "id": "E-limbs-04",
+   "type": "sba",
+   "stem": "Separation of the fingers depends on:",
+   "options": [
+    "Cell proliferation",
+    "Apoptosis of the tissue between the digital rays",
+    "Muscle contraction",
+    "Nerve growth",
+    "Blood flow"
+   ],
+   "answer": 1,
+   "explanation": "Failure gives syndactyly.",
+   "links": []
+  },
+  {
+   "id": "E-limbs-05",
+   "type": "sba",
+   "stem": "During week 7 the upper limbs rotate:",
+   "options": [
+    "Medially 90 degrees",
+    "Laterally 90 degrees",
+    "Not at all",
+    "180 degrees",
+    "Only the lower limbs rotate"
+   ],
+   "answer": 1,
+   "explanation": "Upper limbs rotate laterally so the elbow points back; lower limbs rotate medially so the knee points forward.",
+   "links": []
+  },
+  {
+   "id": "E-limbs-06",
+   "type": "sba",
+   "stem": "Thalidomide taken between weeks 4 and 6 causes:",
+   "options": [
+    "Neural tube defects",
+    "Phocomelia (absent long bones with hands attached near the trunk)",
+    "Cleft palate",
+    "Deafness",
+    "Heart defects only"
+   ],
+   "answer": 1,
+   "explanation": "It shows the critical period for limb development.",
+   "links": []
+  },
+  {
+   "id": "E-limbs-07",
+   "type": "sba",
+   "stem": "Limb skeletal elements derive from:",
+   "options": [
+    "Somites",
+    "Lateral plate (somatic) mesoderm",
+    "Neural crest",
+    "Ectoderm",
+    "Endoderm"
+   ],
+   "answer": 1,
+   "explanation": "Limb muscles come from somite myotomes that migrate in.",
+   "links": []
+  },
+  {
+   "id": "E-limbs-08",
+   "type": "sba",
+   "stem": "Developmental dysplasia of the hip is more common in:",
+   "options": [
+    "Boys and cephalic births",
+    "Girls, breech presentation and first-born babies",
+    "Preterm boys only",
+    "Twins only",
+    "Black infants mainly"
+   ],
+   "answer": 1,
+   "explanation": "Screening uses Ortolani and Barlow tests.",
+   "links": []
+  },
+  {
+   "id": "E-limbs-09",
+   "type": "sba",
+   "stem": "Clubfoot (talipes equinovarus) is:",
+   "options": [
+    "Always genetic",
+    "A foot in plantar flexion and inversion, often linked to oligohydramnios",
+    "Absent foot",
+    "Extra toes",
+    "A fracture"
+   ],
+   "answer": 1,
+   "explanation": "It is treated with serial casting (Ponseti method).",
+   "links": []
+  },
+  {
+   "id": "E-limbs-10",
+   "type": "sba",
+   "stem": "Klippel-Feil syndrome involves:",
+   "options": [
+    "Long neck",
+    "Fused cervical vertebrae with a short neck and low hairline",
+    "Rib absence",
+    "Scoliosis only",
+    "Sacral agenesis"
+   ],
+   "answer": 1,
+   "explanation": "It results from failed segmentation of cervical somites.",
+   "links": []
+  },
+  {
+   "id": "E-limbs-11",
+   "type": "sba",
+   "stem": "A vertebra forms from:",
+   "options": [
+    "One whole sclerotome",
+    "The caudal half of one sclerotome and the cranial half of the next",
+    "The notochord",
+    "The dermatome",
+    "Neural crest"
+   ],
+   "answer": 1,
+   "explanation": "This resegmentation lets spinal nerves exit between vertebrae and muscles span two vertebrae.",
+   "links": []
+  },
+  {
+   "id": "E-limbs-12",
+   "type": "sba",
+   "stem": "Cervical ribs arise from:",
+   "options": [
+    "Excess ossification of C7 costal process",
+    "Thoracic somites",
+    "Clavicle",
+    "Scapula",
+    "Sternum"
+   ],
+   "answer": 0,
+   "explanation": "They may compress the brachial plexus or subclavian artery (thoracic outlet syndrome).",
+   "links": []
+  },
+  {
+   "id": "E-limbs-13",
+   "type": "sba",
+   "stem": "The clavicle ossifies first and mainly by:",
+   "options": [
+    "Endochondral ossification only",
+    "Intramembranous ossification",
+    "No ossification",
+    "Sesamoid formation",
+    "Fibrous replacement"
+   ],
+   "answer": 1,
+   "explanation": "Cleidocranial dysplasia (RUNX2) affects clavicles and skull.",
+   "links": []
+  },
+  {
+   "id": "E-limbs-14",
+   "type": "sba",
+   "stem": "Achondroplasia results in:",
+   "options": [
+    "Long limbs",
+    "Short limbs with a large head and normal trunk",
+    "Brittle bones",
+    "Fused fingers",
+    "Absent limbs"
+   ],
+   "answer": 1,
+   "explanation": "Activating FGFR3 mutations slow growth plate cartilage.",
+   "links": []
+  },
+  {
+   "id": "E-limbs-15",
+   "type": "sba",
+   "stem": "Dermatomes of the limbs are arranged as they are because:",
+   "options": [
+    "Of skin growth",
+    "Limb buds grow out carrying segmental nerves with them, then rotate",
+    "Of random innervation",
+    "Of muscle fusion",
+    "Of blood supply"
+   ],
+   "answer": 1,
+   "explanation": "This explains the spiral pattern of lower-limb dermatomes.",
+   "links": []
+  },
+  {
+   "id": "E-limbs-16",
+   "type": "sba",
+   "stem": "Muscle cells of the limbs derive from:",
+   "options": [
+    "Lateral plate mesoderm",
+    "Somitic (hypaxial) myoblasts",
+    "Neural crest",
+    "Ectoderm",
+    "Intermediate mesoderm"
+   ],
+   "answer": 1,
+   "explanation": "They form dorsal (extensor) and ventral (flexor) muscle masses.",
+   "links": []
+  },
+  {
+   "id": "E-limbs-17",
+   "type": "sba",
+   "stem": "Amelia means:",
+   "options": [
+    "Short limbs",
+    "Complete absence of a limb",
+    "Extra limb",
+    "Fused limbs",
+    "Club hand"
+   ],
+   "answer": 1,
+   "explanation": "Meromelia is partial absence.",
+   "links": []
+  },
+  {
+   "id": "E-limbs-18",
+   "type": "sba",
+   "stem": "Skull sutures allow:",
+   "options": [
+    "Breathing",
+    "Moulding during birth and brain growth",
+    "Blood flow",
+    "CSF production",
+    "Tooth eruption"
+   ],
+   "answer": 1,
+   "explanation": "Early fusion (craniosynostosis) causes abnormal head shape.",
+   "links": []
+  },
+  {
+   "id": "E-limbs-19",
+   "type": "sba",
+   "stem": "The anterior fontanelle usually closes at about:",
+   "options": [
+    "Birth",
+    "18 months",
+    "6 years",
+    "Puberty",
+    "3 months"
+   ],
+   "answer": 1,
+   "explanation": "The posterior fontanelle closes by about 2 to 3 months.",
+   "links": []
+  },
+  {
+   "id": "E-limbs-20",
+   "type": "sba",
+   "stem": "Polydactyly is often inherited as:",
+   "options": [
+    "X-linked recessive",
+    "Autosomal dominant",
+    "Mitochondrial",
+    "Y-linked",
+    "Never inherited"
+   ],
+   "answer": 1,
+   "explanation": "It can also occur in syndromes such as trisomy 13.",
+   "links": []
+  }
+ ]
+}

@@ -1,0 +1,306 @@
+{
+ "id": "gastru",
+ "title": "Week 3: gastrulation, notochord and somites",
+ "questions": [
+  {
+   "id": "E-gastru-01",
+   "type": "sba",
+   "stem": "Gastrulation begins with formation of the:",
+   "options": [
+    "Neural tube",
+    "Primitive streak on the epiblast",
+    "Notochord",
+    "Somites",
+    "Heart tube"
+   ],
+   "answer": 1,
+   "explanation": "Epiblast cells migrate through the streak to form mesoderm and endoderm.",
+   "links": []
+  },
+  {
+   "id": "E-gastru-02",
+   "type": "sba",
+   "stem": "Cells that pass through the primitive streak first replace the hypoblast to form:",
+   "options": [
+    "Mesoderm",
+    "Definitive endoderm",
+    "Ectoderm",
+    "Neural crest",
+    "Notochord"
+   ],
+   "answer": 1,
+   "explanation": "Later cells form mesoderm between epiblast and endoderm; remaining epiblast is ectoderm.",
+   "links": []
+  },
+  {
+   "id": "E-gastru-03",
+   "type": "sba",
+   "stem": "Sacrococcygeal teratoma arises from remnants of the:",
+   "options": [
+    "Notochord",
+    "Primitive streak",
+    "Neural crest",
+    "Yolk sac",
+    "Allantois"
+   ],
+   "answer": 1,
+   "explanation": "It is the commonest tumour in newborns, more frequent in girls.",
+   "links": []
+  },
+  {
+   "id": "E-gastru-04",
+   "type": "sba",
+   "stem": "The notochord induces the overlying ectoderm to form the:",
+   "options": [
+    "Skin",
+    "Neural plate",
+    "Lens",
+    "Otic placode",
+    "Teeth"
+   ],
+   "answer": 1,
+   "explanation": "Through signals such as sonic hedgehog.",
+   "links": []
+  },
+  {
+   "id": "E-gastru-05",
+   "type": "sba",
+   "stem": "In adults the notochord persists as the:",
+   "options": [
+    "Spinal cord",
+    "Nucleus pulposus of intervertebral discs",
+    "Anulus fibrosus",
+    "Vertebral bodies",
+    "Dura"
+   ],
+   "answer": 1,
+   "explanation": "Chordoma is a tumour of notochord remnants.",
+   "links": []
+  },
+  {
+   "id": "E-gastru-06",
+   "type": "sba",
+   "stem": "Paraxial mesoderm segments into:",
+   "options": [
+    "Nephrotomes",
+    "Somites",
+    "Lateral plate",
+    "Heart tube",
+    "Gonads"
+   ],
+   "answer": 1,
+   "explanation": "About 42 to 44 pairs form, then differentiate into sclerotome, myotome and dermatome.",
+   "links": []
+  },
+  {
+   "id": "E-gastru-07",
+   "type": "sba",
+   "stem": "Sclerotome gives rise to:",
+   "options": [
+    "Skeletal muscle",
+    "Vertebrae and ribs",
+    "Dermis of the back",
+    "Kidneys",
+    "Limbs muscles"
+   ],
+   "answer": 1,
+   "explanation": "Sclerotome cells surround the notochord and neural tube.",
+   "links": []
+  },
+  {
+   "id": "E-gastru-08",
+   "type": "sba",
+   "stem": "Intermediate mesoderm forms the:",
+   "options": [
+    "Heart",
+    "Urogenital system (kidneys and gonads)",
+    "Limbs",
+    "Vertebrae",
+    "Gut lining"
+   ],
+   "answer": 1,
+   "explanation": "Nephrogenic cord and gonadal ridges derive from it.",
+   "links": []
+  },
+  {
+   "id": "E-gastru-09",
+   "type": "sba",
+   "stem": "The lateral plate mesoderm splits into somatic and splanchnic layers enclosing the:",
+   "options": [
+    "Amniotic cavity",
+    "Intraembryonic coelom",
+    "Yolk sac",
+    "Neural tube",
+    "Chorionic cavity"
+   ],
+   "answer": 1,
+   "explanation": "The coelom becomes pericardial, pleural and peritoneal cavities.",
+   "links": []
+  },
+  {
+   "id": "E-gastru-10",
+   "type": "sba",
+   "stem": "Splanchnic mesoderm forms:",
+   "options": [
+    "The body wall",
+    "The smooth muscle and connective tissue of the gut and the heart",
+    "The dermis",
+    "Skeletal muscle of limbs",
+    "Kidneys"
+   ],
+   "answer": 1,
+   "explanation": "Somatic mesoderm forms the body wall and limb connective tissue.",
+   "links": []
+  },
+  {
+   "id": "E-gastru-11",
+   "type": "sba",
+   "stem": "Caudal dysgenesis (sirenomelia) results from insufficient:",
+   "options": [
+    "Neural crest",
+    "Mesoderm in the caudal region",
+    "Endoderm",
+    "Notochord",
+    "Trophoblast"
+   ],
+   "answer": 1,
+   "explanation": "It is associated with maternal diabetes.",
+   "links": []
+  },
+  {
+   "id": "E-gastru-12",
+   "type": "sba",
+   "stem": "Left-right asymmetry is established during gastrulation by:",
+   "options": [
+    "The placenta",
+    "Cilia at the node creating a leftward flow and signals such as Nodal and PITX2",
+    "The heart",
+    "The yolk sac",
+    "Maternal position"
+   ],
+   "answer": 1,
+   "explanation": "Defective nodal cilia cause laterality disorders.",
+   "links": []
+  },
+  {
+   "id": "E-gastru-13",
+   "type": "sba",
+   "stem": "Situs inversus with immotile cilia is called:",
+   "options": [
+    "Turner syndrome",
+    "Kartagener syndrome",
+    "DiGeorge syndrome",
+    "Marfan syndrome",
+    "Down syndrome"
+   ],
+   "answer": 1,
+   "explanation": "It is a form of primary ciliary dyskinesia.",
+   "links": []
+  },
+  {
+   "id": "E-gastru-14",
+   "type": "sba",
+   "stem": "Blood islands that form the first blood cells and vessels appear in the:",
+   "options": [
+    "Liver",
+    "Mesoderm of the yolk sac wall",
+    "Bone marrow",
+    "Spleen",
+    "Thymus"
+   ],
+   "answer": 1,
+   "explanation": "Haematopoiesis moves from yolk sac to liver, then to marrow.",
+   "links": []
+  },
+  {
+   "id": "E-gastru-15",
+   "type": "sba",
+   "stem": "The oropharyngeal membrane consists of:",
+   "options": [
+    "Ectoderm and mesoderm",
+    "Ectoderm and endoderm without mesoderm",
+    "Mesoderm and endoderm",
+    "Only endoderm",
+    "Notochord"
+   ],
+   "answer": 1,
+   "explanation": "The cloacal membrane is similar; both later rupture.",
+   "links": []
+  },
+  {
+   "id": "E-gastru-16",
+   "type": "sba",
+   "stem": "The neural crest arises from:",
+   "options": [
+    "Endoderm",
+    "The edges of the neural folds",
+    "Paraxial mesoderm",
+    "Notochord",
+    "Yolk sac"
+   ],
+   "answer": 1,
+   "explanation": "Neural crest cells migrate widely to form many tissues.",
+   "links": []
+  },
+  {
+   "id": "E-gastru-17",
+   "type": "sba",
+   "stem": "The dermatome of a somite forms the:",
+   "options": [
+    "Vertebrae",
+    "Dermis of the skin of the back",
+    "Epidermis",
+    "Skeletal muscle",
+    "Tendons only"
+   ],
+   "answer": 1,
+   "explanation": "Epidermis comes from surface ectoderm.",
+   "links": []
+  },
+  {
+   "id": "E-gastru-18",
+   "type": "sba",
+   "stem": "Myotome cells form:",
+   "options": [
+    "Smooth muscle",
+    "Skeletal muscle of the back, body wall and limbs",
+    "Cardiac muscle",
+    "Dermis",
+    "Bone"
+   ],
+   "answer": 1,
+   "explanation": "Epimere (epaxial) and hypomere (hypaxial) divisions.",
+   "links": []
+  },
+  {
+   "id": "E-gastru-19",
+   "type": "sba",
+   "stem": "The embryonic period of greatest sensitivity to teratogens is:",
+   "options": [
+    "Weeks 1 to 2",
+    "Weeks 3 to 8",
+    "Months 4 to 6",
+    "Months 7 to 9",
+    "After birth"
+   ],
+   "answer": 1,
+   "explanation": "Organogenesis takes place in weeks 3 to 8; earlier insults usually kill the embryo or have no effect.",
+   "links": []
+  },
+  {
+   "id": "E-gastru-20",
+   "type": "sba",
+   "stem": "Holoprosencephaly is linked to defective signalling by:",
+   "options": [
+    "FGFR3",
+    "Sonic hedgehog",
+    "Fibrillin",
+    "Dystrophin",
+    "Collagen"
+   ],
+   "answer": 1,
+   "explanation": "Failure of forebrain separation with midline facial defects; also caused by alcohol and maternal diabetes.",
+   "links": []
+  }
+ ]
+}

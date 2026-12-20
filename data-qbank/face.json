@@ -1,0 +1,306 @@
+{
+ "id": "face",
+ "title": "Pharyngeal arches, face and palate",
+ "questions": [
+  {
+   "id": "E-face-01",
+   "type": "sba",
+   "stem": "Muscles of mastication derive from the:",
+   "options": [
+    "Second arch",
+    "First pharyngeal arch",
+    "Third arch",
+    "Fourth arch",
+    "Occipital somites"
+   ],
+   "answer": 1,
+   "explanation": "First arch: trigeminal nerve (V3), muscles of mastication, malleus and incus, Meckel cartilage.",
+   "links": []
+  },
+  {
+   "id": "E-face-02",
+   "type": "sba",
+   "stem": "Muscles of facial expression derive from the:",
+   "options": [
+    "First arch",
+    "Second arch",
+    "Third arch",
+    "Fourth arch",
+    "Sixth arch"
+   ],
+   "answer": 1,
+   "explanation": "Second arch: facial nerve, stapes, styloid process and lesser horn of hyoid.",
+   "links": []
+  },
+  {
+   "id": "E-face-03",
+   "type": "sba",
+   "stem": "The stylopharyngeus muscle derives from the third arch and is supplied by the:",
+   "options": [
+    "Facial nerve",
+    "Glossopharyngeal nerve",
+    "Vagus",
+    "Hypoglossal",
+    "Trigeminal"
+   ],
+   "answer": 1,
+   "explanation": "The third arch also forms the greater horn of the hyoid.",
+   "links": []
+  },
+  {
+   "id": "E-face-04",
+   "type": "sba",
+   "stem": "Laryngeal cartilages and intrinsic laryngeal muscles derive from the:",
+   "options": [
+    "First and second arches",
+    "Fourth and sixth arches",
+    "Third arch",
+    "Somites",
+    "Neural tube"
+   ],
+   "answer": 1,
+   "explanation": "Supplied by the superior (4th) and recurrent (6th) laryngeal branches of the vagus.",
+   "links": []
+  },
+  {
+   "id": "E-face-05",
+   "type": "sba",
+   "stem": "The first pharyngeal cleft becomes the:",
+   "options": [
+    "Eustachian tube",
+    "External acoustic meatus",
+    "Tonsillar fossa",
+    "Thymus",
+    "Middle ear"
+   ],
+   "answer": 1,
+   "explanation": "Other clefts are normally obliterated; persistence forms branchial cysts.",
+   "links": []
+  },
+  {
+   "id": "E-face-06",
+   "type": "sba",
+   "stem": "The first pharyngeal pouch forms the:",
+   "options": [
+    "Palatine tonsil",
+    "Middle ear cavity and auditory tube",
+    "Thymus",
+    "Parathyroids",
+    "Thyroid"
+   ],
+   "answer": 1,
+   "explanation": "Second pouch: tonsillar fossa. Third: thymus and inferior parathyroids. Fourth: superior parathyroids and ultimobranchial body.",
+   "links": []
+  },
+  {
+   "id": "E-face-07",
+   "type": "sba",
+   "stem": "A lateral cervical (branchial) cyst lies along the anterior border of the sternocleidomastoid and arises from:",
+   "options": [
+    "The thyroglossal duct",
+    "Persistence of the cervical sinus (second cleft)",
+    "The first pouch",
+    "The thymus",
+    "Lymph nodes"
+   ],
+   "answer": 1,
+   "explanation": "It does not move with swallowing, unlike a thyroglossal cyst.",
+   "links": []
+  },
+  {
+   "id": "E-face-08",
+   "type": "sba",
+   "stem": "A midline neck cyst that moves upward when the tongue is protruded is a:",
+   "options": [
+    "Branchial cyst",
+    "Thyroglossal duct cyst",
+    "Dermoid cyst",
+    "Cystic hygroma",
+    "Ranula"
+   ],
+   "answer": 1,
+   "explanation": "The thyroid descends from the foramen caecum, attached to the tongue by the thyroglossal duct.",
+   "links": []
+  },
+  {
+   "id": "E-face-09",
+   "type": "sba",
+   "stem": "Cleft lip results from failure of fusion of the:",
+   "options": [
+    "Palatine shelves",
+    "Maxillary prominence with the medial nasal prominence",
+    "Mandibular prominences",
+    "Lateral nasal prominences",
+    "Frontonasal and mandibular"
+   ],
+   "answer": 1,
+   "explanation": "It may be unilateral or bilateral.",
+   "links": []
+  },
+  {
+   "id": "E-face-10",
+   "type": "sba",
+   "stem": "Cleft palate results from failure of fusion of the:",
+   "options": [
+    "Medial nasal prominences",
+    "Palatine shelves with each other and the primary palate",
+    "Mandibular arches",
+    "First pharyngeal pouches",
+    "Tongue swellings"
+   ],
+   "answer": 1,
+   "explanation": "Palatal shelves elevate and fuse in weeks 7 to 10.",
+   "links": []
+  },
+  {
+   "id": "E-face-11",
+   "type": "sba",
+   "stem": "The philtrum of the upper lip and the primary palate derive from the:",
+   "options": [
+    "Maxillary prominences",
+    "Intermaxillary segment formed by fused medial nasal prominences",
+    "Lateral nasal prominences",
+    "Mandibular prominences",
+    "Second arch"
+   ],
+   "answer": 1,
+   "explanation": "The intermaxillary segment also carries the four incisor teeth.",
+   "links": []
+  },
+  {
+   "id": "E-face-12",
+   "type": "sba",
+   "stem": "DiGeorge syndrome is a defect of the:",
+   "options": [
+    "First arch",
+    "Third and fourth pharyngeal pouches",
+    "Second cleft",
+    "Frontonasal prominence",
+    "Otic placode"
+   ],
+   "answer": 1,
+   "explanation": "Absent thymus and parathyroids with cardiac outflow defects; 22q11.2 deletion.",
+   "links": []
+  },
+  {
+   "id": "E-face-13",
+   "type": "sba",
+   "stem": "Treacher Collins syndrome affects structures of the:",
+   "options": [
+    "Second arch",
+    "First arch (neural crest), with small mandible and malar bones and ear defects",
+    "Fourth arch",
+    "Neural tube",
+    "Somites"
+   ],
+   "answer": 1,
+   "explanation": "Neural crest of the first arch fails to migrate properly.",
+   "links": []
+  },
+  {
+   "id": "E-face-14",
+   "type": "sba",
+   "stem": "The anterior two thirds of the tongue develops from the:",
+   "options": [
+    "Third and fourth arches",
+    "First arch (lateral lingual swellings and tuberculum impar)",
+    "Second arch only",
+    "Occipital somites",
+    "Thyroid"
+   ],
+   "answer": 1,
+   "explanation": "General sensation is from V3; taste is from chorda tympani (VII).",
+   "links": []
+  },
+  {
+   "id": "E-face-15",
+   "type": "sba",
+   "stem": "Tongue muscles derive from:",
+   "options": [
+    "Pharyngeal arches",
+    "Occipital somites (supplied by the hypoglossal nerve)",
+    "Neural crest",
+    "Lateral plate",
+    "First arch"
+   ],
+   "answer": 1,
+   "explanation": "Palatoglossus is the exception (vagus).",
+   "links": []
+  },
+  {
+   "id": "E-face-16",
+   "type": "sba",
+   "stem": "Pharyngeal arch cartilages and skeletal tissue of the face derive mainly from:",
+   "options": [
+    "Paraxial mesoderm",
+    "Neural crest",
+    "Endoderm",
+    "Surface ectoderm",
+    "Lateral plate mesoderm"
+   ],
+   "answer": 1,
+   "explanation": "Muscles of the arches come from paraxial mesoderm.",
+   "links": []
+  },
+  {
+   "id": "E-face-17",
+   "type": "sba",
+   "stem": "The lens placode is derived from:",
+   "options": [
+    "Neural crest",
+    "Surface ectoderm",
+    "Mesoderm",
+    "Endoderm",
+    "Neural tube"
+   ],
+   "answer": 1,
+   "explanation": "It invaginates to form the lens vesicle.",
+   "links": []
+  },
+  {
+   "id": "E-face-18",
+   "type": "sba",
+   "stem": "The nasolacrimal duct forms between the:",
+   "options": [
+    "Medial nasal and maxillary prominences",
+    "Lateral nasal and maxillary prominences",
+    "Mandibular and maxillary",
+    "Two medial nasal prominences",
+    "Frontonasal and mandibular"
+   ],
+   "answer": 1,
+   "explanation": "Failure leaves an oblique facial cleft.",
+   "links": []
+  },
+  {
+   "id": "E-face-19",
+   "type": "sba",
+   "stem": "Fetal alcohol syndrome typically shows:",
+   "options": [
+    "Cleft palate only",
+    "Smooth philtrum, thin upper lip, short palpebral fissures and microcephaly",
+    "Long face",
+    "Large ears",
+    "Macroglossia"
+   ],
+   "answer": 1,
+   "explanation": "Alcohol affects neural crest and the midline.",
+   "links": []
+  },
+  {
+   "id": "E-face-20",
+   "type": "sba",
+   "stem": "The superior parathyroid glands derive from the:",
+   "options": [
+    "Third pouch",
+    "Fourth pouch",
+    "Second pouch",
+    "First pouch",
+    "Thyroid diverticulum"
+   ],
+   "answer": 1,
+   "explanation": "Inferior parathyroids come from the third pouch and migrate further with the thymus, so they are more variable in position.",
+   "links": []
+  }
+ ]
+}
