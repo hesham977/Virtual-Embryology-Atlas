@@ -1,6 +1,6 @@
 /* ---------- 9. Midgut: herniation and rotation */
 import * as THREE from 'three';
-import { C, M, V, VarTube, ball, lerp, setOp, ss, win } from '../anim.js?v=e6';
+import { C, M, V, VarTube, ball, lerp, setOp, ss, win } from '../anim.js?v=e7';
 
 export default {
   id: 'midgut', title: 'Digestive system: midgut herniation and rotation', ch: 'Systemic embryology', dur: 44, poster: 0.4,

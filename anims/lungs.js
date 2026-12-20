@@ -1,6 +1,6 @@
 /* ---------- 8. Lungs: from lung bud to bronchial tree */
 import * as THREE from 'three';
-import { M, V, ball, lerp, makeTree, rnd, setOp, splitDirs, ss } from '../anim.js?v=e6';
+import { M, V, ball, lerp, makeTree, rnd, setOp, splitDirs, ss } from '../anim.js?v=e7';
 
 export default {
   id: 'lungs', title: 'Respiratory system: lung bud to bronchial tree', ch: 'Systemic embryology', dur: 42, poster: 0.9,

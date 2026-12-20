@@ -238,5 +238,85 @@
 "dur": 50.0,
 "poster": 0.6,
 "sys": "General embryology"
+},
+{
+"id": "asd",
+"title": "Atrial septal defects (ASD)",
+"ch": "Clinical embryology",
+"dur": 46.0,
+"poster": 0.42,
+"sys": "Cardiovascular system"
+},
+{
+"id": "vsd",
+"title": "Ventricular septal defects (VSD) and Eisenmenger syndrome",
+"ch": "Clinical embryology",
+"dur": 46.0,
+"poster": 0.4,
+"sys": "Cardiovascular system"
+},
+{
+"id": "tof",
+"title": "Tetralogy of Fallot",
+"ch": "Clinical embryology",
+"dur": 48.0,
+"poster": 0.6,
+"sys": "Cardiovascular system"
+},
+{
+"id": "tga",
+"title": "Transposition of the great arteries",
+"ch": "Clinical embryology",
+"dur": 46.0,
+"poster": 0.5,
+"sys": "Cardiovascular system"
+},
+{
+"id": "avsd",
+"title": "Atrioventricular septal defect (endocardial cushion defect)",
+"ch": "Clinical embryology",
+"dur": 46.0,
+"poster": 0.5,
+"sys": "Cardiovascular system"
+},
+{
+"id": "coarct",
+"title": "Patent ductus arteriosus and coarctation of the aorta",
+"ch": "Clinical embryology",
+"dur": 48.0,
+"poster": 0.62,
+"sys": "Cardiovascular system"
+},
+{
+"id": "hlhs",
+"title": "Hypoplastic left heart syndrome",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.55,
+"sys": "Cardiovascular system"
+},
+{
+"id": "veins",
+"title": "Venous system: vitelline, umbilical and cardinal veins",
+"ch": "Systemic embryology",
+"dur": 52.0,
+"poster": 0.86,
+"sys": "Cardiovascular system"
+},
+{
+"id": "abdwall",
+"title": "Physiological herniation, omphalocele and gastroschisis",
+"ch": "Clinical embryology",
+"dur": 48.0,
+"poster": 0.78,
+"sys": "Digestive system"
+},
+{
+"id": "meckel",
+"title": "Vitelline duct anomalies and Meckel's diverticulum",
+"ch": "Clinical embryology",
+"dur": 46.0,
+"poster": 0.82,
+"sys": "Digestive system"
 }
 ]

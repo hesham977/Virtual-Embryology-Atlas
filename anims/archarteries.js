@@ -1,6 +1,6 @@
 /* ---------- 13. Aortic (pharyngeal) arch arteries */
 import * as THREE from 'three';
-import { C, M, V, ellip, keyCam, lerp, mixC, reTube, setOp, ss, tube } from '../anim.js?v=e6';
+import { C, M, V, ellip, keyCam, lerp, mixC, reTube, setOp, ss, tube } from '../anim.js?v=e7';
 
 export default {
   id: 'archarteries', title: 'Pharyngeal arch arteries and their adult derivatives', ch: 'Systemic embryology', dur: 50, poster: 0.72,

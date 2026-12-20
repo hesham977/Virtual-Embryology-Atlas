@@ -9,8 +9,8 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
-import { t as tr } from './i18n.js?v=e6';
-import { STAGES, loadStage } from './embryo3d.js?v=e6';
+import { t as tr } from './i18n.js?v=e7';
+import { STAGES, loadStage } from './embryo3d.js?v=e7';
 
 const $ = (s) => document.querySelector(s);
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -218,7 +218,7 @@ const ellip = (mat, p, s) => { const m = new THREE.Mesh(orgGeo(), mat); m.positi
 class Flow {
   constructor(g, pts, n, color, r = 0.045, speed = 0.6) {
     this.curve = crv(pts); this.len = this.curve.getLength(); this.n = n; this.r = r; this.speed = speed;
-    this.mesh = new THREE.InstancedMesh(SPHs, M(color, { em: color, emI: 0.35 }), n); this.mesh.frustumCulled = false; g.add(this.mesh);
+    this.mesh = new THREE.InstancedMesh(SPHs, M(color, { em: color, emI: 0.35 }), n); this.mesh.frustumCulled = false; g.add(this.mesh); this.mesh.visible = false;
     this.m4 = new THREE.Matrix4(); this.p = V();
   }
   update(sec, on = 1) {
@@ -296,7 +296,7 @@ function RoundedBox(w, h, d, r = 0.12) {
 
 /* ================================================================ the animations
    Each animation lives in anims/<id>.js and is loaded only when opened; anims/index.json lists them for the gallery. */
-export const ANIMS = await fetch('anims/index.json?v=e6').then(r => r.json()).catch(() => []);
+export const ANIMS = await fetch('anims/index.json?v=e7').then(r => r.json()).catch(() => []);
 const FULL = {};
 
 /* ================================================================ player */
@@ -398,12 +398,12 @@ let lastStep = -1;
 /* narration: one recorded clip per step; the timeline waits at the end of a step until its clip has finished */
 const VO = { on: true, man: null, a: null, k: -1, done: true };
 try { VO.on = localStorage.getItem('embryo.voice') !== '0'; } catch { /* storage blocked */ }
-fetch('data-embryo/voice/index.json?v=e6').then(r => r.ok ? r.json() : null).then(m => { VO.man = m; }).catch(() => {});
+fetch('data-embryo/voice/index.json?v=e7').then(r => r.ok ? r.json() : null).then(m => { VO.man = m; }).catch(() => {});
 function voStop() { if (VO.a) { VO.a.pause(); VO.a = null; } VO.k = -1; VO.done = true; }
 function voPlay(k) {
   voStop();
   if (!VO.on || !VO.man || !VO.man[cur.id]) return;
-  const a = new Audio(`data-embryo/voice/${cur.id}-${k}.mp3?v=e6`); a.playbackRate = speed;
+  const a = new Audio(`data-embryo/voice/${cur.id}-${k}.mp3?v=e7`); a.playbackRate = speed;
   VO.a = a; VO.k = k; VO.done = false;
   a.onended = () => { if (VO.a === a) { VO.done = true; kick(); } };
   a.play().catch(() => { VO.done = true; });
@@ -429,7 +429,7 @@ function toggle() { if (!playing && T >= 1) T = 0; play(!playing); }
 export async function openAnim(id, opts = {}) {
   init();
   const meta = ANIMS.find(x => x.id === id) || ANIMS[0]; id = meta.id;
-  if (!FULL[id]) FULL[id] = (await import(`./anims/${id}.js?v=e6`)).default;
+  if (!FULL[id]) FULL[id] = (await import(`./anims/${id}.js?v=e7`)).default;
   const a = FULL[id];
   if (root) { scene.remove(root); root.traverse(o => { if (o.geometry && o.geometry !== SPH && o.geometry !== SPHs && o.geometry !== CYL) o.geometry.dispose(); }); }
   root = new THREE.Group(); scene.add(root);
@@ -445,6 +445,6 @@ export async function openAnim(id, opts = {}) {
 }
 export function stopAnim() { play(false); voStop(); }
 export function animLang() { lastStep = -1; if (cur) { $('#aSpeed').textContent = `${speed}×`; kick(); } }
-if (typeof window !== 'undefined') window.__anim = { open: openAnim, seek: (x) => { T = x; render(); }, list: () => ANIMS.map(a => a.id), poster: (id) => (ANIMS.find(a => a.id === id) || {}).poster, labels: (on) => { showLabels = on; } };
+if (typeof window !== 'undefined') window.__anim = { open: openAnim, seek: (x) => { T = x; render(); }, list: () => ANIMS.map(a => a.id), poster: (id) => (ANIMS.find(a => a.id === id) || {}).poster, labels: (on) => { showLabels = on; }, root: () => root };
 
 export { $, Blobs, C, CYL, Flow, Labels, M, MarchingCubes, ORG, RoundedBox, SPH, SPHs, STAGES, Slab, TISSUE, UP, V, VarTube, ball, cl, crv, ellip, fib, keyCam, lerp, loadStage, makeTree, mixC, orgGeo, reTube, recolor, ribbonGeom, rnd, setOp, sheetGeom, slabGeom, splitDirs, ss, stripLoop, tube, tubeG, win };
