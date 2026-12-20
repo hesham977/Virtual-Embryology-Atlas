@@ -1,0 +1,242 @@
+[
+{
+"id": "week1",
+"title": "Week 1: from fertilization to blastocyst",
+"ch": "General embryology",
+"dur": 46.0,
+"poster": 0.78,
+"sys": "General embryology"
+},
+{
+"id": "week2",
+"title": "Week 2: implantation and the bilaminar disc",
+"ch": "General embryology",
+"dur": 46.0,
+"poster": 0.9,
+"sys": "General embryology"
+},
+{
+"id": "gastrulation",
+"title": "Week 3: gastrulation and the three germ layers",
+"ch": "General embryology",
+"dur": 44.0,
+"poster": 0.62,
+"sys": "General embryology"
+},
+{
+"id": "neurulation",
+"title": "Neurulation: neural plate to neural tube",
+"ch": "General embryology",
+"dur": 40.0,
+"poster": 0.5,
+"sys": "General embryology"
+},
+{
+"id": "folding",
+"title": "Week 4: folding of the embryo",
+"ch": "General embryology",
+"dur": 46.0,
+"poster": 0.42,
+"sys": "General embryology"
+},
+{
+"id": "heart",
+"title": "Heart tube formation and cardiac looping",
+"ch": "Systemic embryology",
+"dur": 40.0,
+"poster": 0.8,
+"sys": "Cardiovascular system"
+},
+{
+"id": "growth",
+"title": "Weeks 4–8: the embryo grows (real embryos, Carnegie stages 12–23)",
+"ch": "3D embryo models",
+"dur": 42.0,
+"poster": 0.55,
+"sys": "General embryology"
+},
+{
+"id": "lungs",
+"title": "Respiratory system: lung bud to bronchial tree",
+"ch": "Systemic embryology",
+"dur": 42.0,
+"poster": 0.9,
+"sys": "Respiratory system and body cavities"
+},
+{
+"id": "midgut",
+"title": "Digestive system: midgut herniation and rotation",
+"ch": "Systemic embryology",
+"dur": 44.0,
+"poster": 0.4,
+"sys": "Digestive system"
+},
+{
+"id": "kidney",
+"title": "Urinary system: pronephros, mesonephros and metanephros",
+"ch": "Systemic embryology",
+"dur": 46.0,
+"poster": 0.72,
+"sys": "Urogenital system"
+},
+{
+"id": "atrial",
+"title": "Heart: atrial septation and the foramen ovale",
+"ch": "Systemic embryology",
+"dur": 46.0,
+"poster": 0.7,
+"sys": "Cardiovascular system"
+},
+{
+"id": "outflow",
+"title": "Heart: the spiral aorticopulmonary septum and the ventricular septum",
+"ch": "Systemic embryology",
+"dur": 46.0,
+"poster": 0.62,
+"sys": "Cardiovascular system"
+},
+{
+"id": "archarteries",
+"title": "Pharyngeal arch arteries and their adult derivatives",
+"ch": "Systemic embryology",
+"dur": 50.0,
+"poster": 0.72,
+"sys": "Cardiovascular system"
+},
+{
+"id": "fetalcirc",
+"title": "Fetal circulation and the changes at birth",
+"ch": "Systemic embryology",
+"dur": 52.0,
+"poster": 0.36,
+"sys": "Cardiovascular system"
+},
+{
+"id": "pharyngeal",
+"title": "Pharyngeal arches, pouches and clefts",
+"ch": "Systemic embryology",
+"dur": 52.0,
+"poster": 0.2,
+"sys": "Head and neck"
+},
+{
+"id": "face",
+"title": "Face and palate formation",
+"ch": "Systemic embryology",
+"dur": 50.0,
+"poster": 0.38,
+"sys": "Head and neck"
+},
+{
+"id": "brain",
+"title": "Brain vesicles, flexures and ventricles",
+"ch": "Systemic embryology",
+"dur": 46.0,
+"poster": 0.56,
+"sys": "Nervous system and special senses"
+},
+{
+"id": "eye",
+"title": "Eye development: optic cup and lens",
+"ch": "Systemic embryology",
+"dur": 48.0,
+"poster": 0.62,
+"sys": "Nervous system and special senses"
+},
+{
+"id": "foregut",
+"title": "Foregut: stomach rotation, liver and pancreas",
+"ch": "Systemic embryology",
+"dur": 52.0,
+"poster": 0.74,
+"sys": "Digestive system"
+},
+{
+"id": "genital",
+"title": "Genital system: indifferent gonad to testis or ovary",
+"ch": "Systemic embryology",
+"dur": 54.0,
+"poster": 0.7,
+"sys": "Urogenital system"
+},
+{
+"id": "limb",
+"title": "Limb development: bud, AER, digits and rotation",
+"ch": "Systemic embryology",
+"dur": 50.0,
+"poster": 0.62,
+"sys": "Limbs and musculoskeletal system"
+},
+{
+"id": "diaphragm",
+"title": "Development of the diaphragm",
+"ch": "Systemic embryology",
+"dur": 48.0,
+"poster": 0.5,
+"sys": "Respiratory system and body cavities"
+},
+{
+"id": "placenta",
+"title": "Placenta and fetal membranes",
+"ch": "General embryology",
+"dur": 52.0,
+"poster": 0.56,
+"sys": "Placenta and twins"
+},
+{
+"id": "twins",
+"title": "Twins: chorionicity and amnionicity",
+"ch": "General embryology",
+"dur": 50.0,
+"poster": 0.5,
+"sys": "Placenta and twins"
+},
+{
+"id": "extgenitalia",
+"title": "External genitalia: indifferent stage to male and female",
+"ch": "Systemic embryology",
+"dur": 50.0,
+"poster": 0.72,
+"sys": "Urogenital system"
+},
+{
+"id": "cloaca",
+"title": "Partition of the cloaca: bladder, urethra and rectum",
+"ch": "Systemic embryology",
+"dur": 50.0,
+"poster": 0.6,
+"sys": "Urogenital system"
+},
+{
+"id": "ear",
+"title": "Ear development: inner, middle and external ear",
+"ch": "Systemic embryology",
+"dur": 54.0,
+"poster": 0.5,
+"sys": "Nervous system and special senses"
+},
+{
+"id": "spinalcord",
+"title": "Spinal cord: plates, horns and its ascent",
+"ch": "Systemic embryology",
+"dur": 52.0,
+"poster": 0.36,
+"sys": "Nervous system and special senses"
+},
+{
+"id": "tongue",
+"title": "Development of the tongue",
+"ch": "Systemic embryology",
+"dur": 46.0,
+"poster": 0.7,
+"sys": "Head and neck"
+},
+{
+"id": "neuralcrest",
+"title": "Neural crest: migration and derivatives",
+"ch": "General embryology",
+"dur": 50.0,
+"poster": 0.6,
+"sys": "General embryology"
+}
+]

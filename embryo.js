@@ -1,11 +1,11 @@
 /* Embryology atlas: openly licensed images by chapter (Wikimedia Commons; each image keeps its own author and licence),
    plus real 3D embryos (embryo3d.js). Website-only material (data-embryo/): not part of the offline app. */
-import { t } from './i18n.js?v=e5';
-import { show3d, lang3d } from './embryo3d.js?v=e5';
-import { ANIMS, openAnim, stopAnim, animLang } from './anim.js?v=e5';
+import { t } from './i18n.js?v=e6';
+import { show3d, lang3d } from './embryo3d.js?v=e6';
+import { ANIMS, openAnim, stopAnim, animLang } from './anim.js?v=e6';
 
 const $ = (s) => document.querySelector(s);
-const DIR = 'data-embryo/', VER = 'e5';
+const DIR = 'data-embryo/', VER = 'e6';
 const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const SECS = ['general', 'systemic', 'models'];
 let IDX = null;
@@ -104,15 +104,25 @@ function open3d(cs) {
   show3d(cs).catch((e) => console.error(e));
 }
 function hideAnim() { if (!$('#anim').hidden) { stopAnim(); $('#anim').hidden = true; } }
+function animTile(a) {
+  const d = document.createElement('button'); d.className = 'hTile aTile';
+  d.innerHTML = `<i style="background-image:url(${DIR}anim/${a.id}.webp?v=${VER});background-size:cover;background-position:center"></i><b class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></b><span>${esc(a.title)}</span><small>${esc(a.sys || a.ch)}</small>`;
+  d.onclick = () => showAnim(a.id); return d;
+}
 function animCards(g, all) {
-  if (all) g.insertAdjacentHTML('beforeend', `<p class="hint">${esc(t('e_anim_note'))}</p>`);
-  else { const h = document.createElement('h3'); h.textContent = t('e_anims'); g.appendChild(h); }
-  const grid = document.createElement('div'); grid.className = 'hGrid big aGrid';
-  for (const a of ANIMS) {
-    const d = document.createElement('button'); d.className = 'hTile aTile';
-    d.innerHTML = `<i style="background-image:url(${DIR}anim/${a.id}.webp?v=${VER});background-size:cover;background-position:center"></i><b class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></b><span>${esc(a.title)}</span><small>${esc(a.ch)}</small>`;
-    d.onclick = () => showAnim(a.id); grid.appendChild(d);
+  if (all) {
+    g.insertAdjacentHTML('beforeend', `<p class="hint">${esc(t('e_anim_note'))}</p>`);
+    const groups = new Map(); for (const a of ANIMS) { const k = a.sys || a.ch; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(a); }
+    for (const [k, list] of groups) {
+      const h = document.createElement('h3'); h.textContent = `${k} · ${list.length}`; g.appendChild(h);
+      const grid = document.createElement('div'); grid.className = 'hGrid big aGrid'; list.forEach(a => grid.appendChild(animTile(a))); g.appendChild(grid);
+    }
+    return;
   }
+  const h = document.createElement('h3'); h.textContent = t('e_anims'); g.appendChild(h);
+  const grid = document.createElement('div'); grid.className = 'hGrid big aGrid';
+  ANIMS.slice(0, 8).forEach(a => grid.appendChild(animTile(a)));
+  if (ANIMS.length > 8) { const b = document.createElement('button'); b.className = 'hTile aTile aMore'; b.innerHTML = `<span>${esc(t('e_anims'))} · ${ANIMS.length} →</span>`; b.onclick = () => animList(); grid.appendChild(b); }
   g.appendChild(grid);
 }
 function animList() {
@@ -136,8 +146,10 @@ function search(q) {
   for (const c of IDX.chapters) c.words.forEach((w, k) => {
     if (n < 240 && words.every(x => w.includes(x))) { grid.appendChild(tile(c.id, k, c.titles[k], c.name)); n++; }
   });
-  g.innerHTML = `<header><h2>${esc(t('h_results', n))}</h2></header>`;
-  if (n) g.appendChild(grid); else g.insertAdjacentHTML('beforeend', `<p class="hint">${esc(t('h_none'))}</p>`);
+  const am = ANIMS.filter(x => words.every(w => `${x.title} ${x.sys || ''} ${x.ch}`.toLowerCase().includes(w)));
+  g.innerHTML = `<header><h2>${esc(t('h_results', n + am.length))}</h2></header>`;
+  if (am.length) { const h = document.createElement('h3'); h.textContent = t('e_anims'); g.appendChild(h); const ag = document.createElement('div'); ag.className = 'hGrid big aGrid'; am.forEach(x => ag.appendChild(animTile(x))); g.appendChild(ag); }
+  if (n) g.appendChild(grid); else if (!am.length) g.insertAdjacentHTML('beforeend', `<p class="hint">${esc(t('h_none'))}</p>`);
 }
 
 /* ---------------------------------------------------------------- viewer */
