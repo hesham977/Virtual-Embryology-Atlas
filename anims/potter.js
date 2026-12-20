@@ -1,6 +1,6 @@
 /* ---------- 47. Renal agenesis and the Potter sequence */
 import * as THREE from 'three';
-import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e10';
+import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e12';
 
 export default {
   id: 'potter', look: 'real', title: 'Renal agenesis and the Potter sequence', ch: 'Clinical embryology', sys: 'Urinary system', dur: 46, poster: 0.72,
@@ -27,7 +27,11 @@ export default {
     const SK = 0xe3a88e, skM = M(SK, { bump: 0.4 });
     const head = ellip(skM, F.clone().add(V(0, 1.25, 0.1)), [0.62, 0.66, 0.6]); g.add(head);
     const nose = ellip(skM, F.clone().add(V(0, 1.15, 0.7)), [0.1, 0.1, 0.1]); g.add(nose);
-    const body = ellip(skM, F.clone().add(V(0, -0.1, 0)), [0.62, 0.9, 0.5]); g.add(body);
+    const body = ellip(skM, F.clone().add(V(0, -0.05, 0.02)), [0.55, 0.62, 0.46]); g.add(body);
+    const belly = ellip(skM, F.clone().add(V(0, -0.55, 0.12)), [0.58, 0.5, 0.5]); g.add(belly);
+    const neck = ellip(skM, F.clone().add(V(0, 0.62, 0.05)), [0.26, 0.2, 0.24]); g.add(neck);
+    const butt = ellip(skM, F.clone().add(V(0, -0.85, -0.12)), [0.55, 0.36, 0.42]); g.add(butt);
+    const hands = [0, 1].map(() => { const m = ellip(skM, V(), [0.1, 0.13, 0.07]); g.add(m); return m; });
     const earM = M(0xd8957c, { bump: 0.4 }), ear = ellip(earM, F.clone().add(V(0.6, 1.25, 0)), [0.08, 0.16, 0.1]); g.add(ear);
     const lungM = M(0xd88f90, { op: 0.75, fade: true, bump: 0.5 }), lR = ellip(lungM, F.clone().add(V(-0.25, 0.25, 0.1)), [0.22, 0.38, 0.2]), lLg = ellip(lungM, F.clone().add(V(0.25, 0.25, 0.1)), [0.2, 0.36, 0.2]); g.add(lR, lLg);
     const limbs = [0, 1, 2, 3].map(i => { const m = new THREE.Mesh(new THREE.BufferGeometry(), skM); g.add(m); return m; });
@@ -57,7 +61,7 @@ export default {
         const tip = O.clone().add(V(lerp(0.2, -0.95, grow), lerp(-0.6, 0.85, grow), 0.05));
         reTube(bud, [O.clone().add(V(0.22, -0.8, 0)), O.clone().add(V(-0.2, -0.3, 0.05)), tip], 0.08 * grow + 0.001, 20);
         const curl = pot;
-        const L = (a, b, c, i) => reTube(limbs[i], [a, b, c], 0.13, 20);
+        const L = (a, b, c, i) => { reTube(limbs[i], [a, b, c], i < 2 ? 0.11 : 0.14, 24); if (i < 2) hands[i].position.copy(c); };
         L(F.clone().add(V(-0.55, 0.5, 0.1)), F.clone().add(V(-0.9, lerp(-0.1, 0.2, curl), lerp(0.3, 0.5, curl))), F.clone().add(V(lerp(-0.6, -0.3, curl), lerp(-0.5, 0.4, curl), lerp(0.5, 0.65, curl))), 0);
         L(F.clone().add(V(0.55, 0.5, 0.1)), F.clone().add(V(0.9, lerp(-0.1, 0.2, curl), lerp(0.3, 0.5, curl))), F.clone().add(V(lerp(0.6, 0.3, curl), lerp(-0.5, 0.4, curl), lerp(0.5, 0.65, curl))), 1);
         const hip = (sd) => F.clone().add(V(sd * 0.32, -0.85, 0.1)), knee = (sd) => F.clone().add(V(sd * 0.55, lerp(-1.3, -0.6, curl), lerp(0.5, 0.9, curl))), ank = (sd) => F.clone().add(V(sd * lerp(0.45, 0.3, curl), lerp(-1.9, -1.4, curl), lerp(0.6, 0.6, curl)));

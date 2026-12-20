@@ -398,5 +398,325 @@
 "dur": 48.0,
 "poster": 0.66,
 "sys": "Digestive system"
+},
+{
+"id": "pyloric",
+"title": "Infantile hypertrophic pyloric stenosis",
+"ch": "Clinical embryology",
+"dur": 42.0,
+"poster": 0.5,
+"sys": "Digestive system"
+},
+{
+"id": "annpanc",
+"title": "Pancreas development: annular pancreas and pancreas divisum",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.62,
+"sys": "Digestive system"
+},
+{
+"id": "biliary",
+"title": "Extrahepatic biliary atresia",
+"ch": "Clinical embryology",
+"dur": 42.0,
+"poster": 0.42,
+"sys": "Digestive system"
+},
+{
+"id": "hirsch",
+"title": "Hirschsprung disease (congenital aganglionic megacolon)",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.62,
+"sys": "Digestive system"
+},
+{
+"id": "anorectal",
+"title": "Anorectal malformations (imperforate anus)",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.5,
+"sys": "Digestive system"
+},
+{
+"id": "pkd",
+"title": "Cystic kidneys: polycystic and multicystic dysplastic kidney",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.5,
+"sys": "Urinary system"
+},
+{
+"id": "exstrophy",
+"title": "Exstrophy of the bladder and epispadias",
+"ch": "Clinical embryology",
+"dur": 40.0,
+"poster": 0.6,
+"sys": "Urinary system"
+},
+{
+"id": "urachus",
+"title": "Allantois and urachal anomalies",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.46,
+"sys": "Urinary system"
+},
+{
+"id": "testdesc",
+"title": "Descent of the testis: cryptorchidism, hydrocele and indirect inguinal hernia",
+"ch": "Clinical embryology",
+"dur": 48.0,
+"poster": 0.3,
+"sys": "Genital system"
+},
+{
+"id": "hypospadias",
+"title": "Hypospadias: closure of the urethral folds",
+"ch": "Clinical embryology",
+"dur": 42.0,
+"poster": 0.5,
+"sys": "Genital system"
+},
+{
+"id": "thyroid",
+"title": "Descent of the thyroid gland and thyroglossal duct cyst",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.62,
+"sys": "Head and neck"
+},
+{
+"id": "ntd",
+"title": "Neural tube defects: spina bifida and anencephaly",
+"ch": "Clinical embryology",
+"dur": 48.0,
+"poster": 0.56,
+"sys": "Nervous system"
+},
+{
+"id": "hydroceph",
+"title": "Cerebrospinal fluid, hydrocephalus and the Chiari II malformation",
+"ch": "Clinical embryology",
+"dur": 46.0,
+"poster": 0.5,
+"sys": "Nervous system"
+},
+{
+"id": "cleft",
+"title": "Cleft lip and cleft palate",
+"ch": "Clinical embryology",
+"dur": 46.0,
+"poster": 0.36,
+"sys": "Head and neck"
+},
+{
+"id": "branchial",
+"title": "Branchial cysts, sinuses and fistulas",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.62,
+"sys": "Head and neck"
+},
+{
+"id": "cdh",
+"title": "Congenital diaphragmatic hernia",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.5,
+"sys": "Respiratory system"
+},
+{
+"id": "uterus",
+"title": "Uterine anomalies: didelphys, bicornuate, septate and unicornuate uterus",
+"ch": "Clinical embryology",
+"dur": 48.0,
+"poster": 0.48,
+"sys": "Genital system"
+},
+{
+"id": "limbdef",
+"title": "Limb defects: syndactyly, polydactyly, meromelia and cleft hand",
+"ch": "Clinical embryology",
+"dur": 46.0,
+"poster": 0.36,
+"sys": "Musculoskeletal system"
+},
+{
+"id": "placentaab",
+"title": "Abnormal placentation: placenta previa and the accreta spectrum",
+"ch": "Clinical embryology",
+"dur": 46.0,
+"poster": 0.62,
+"sys": "Placenta and membranes"
+},
+{
+"id": "mole",
+"title": "Hydatidiform mole: complete and partial",
+"ch": "Clinical embryology",
+"dur": 46.0,
+"poster": 0.5,
+"sys": "Placenta and membranes"
+},
+{
+"id": "sacro",
+"title": "Sacrococcygeal teratoma: a remnant of the primitive streak",
+"ch": "Clinical embryology",
+"dur": 42.0,
+"poster": 0.62,
+"sys": "Early development"
+},
+{
+"id": "situs",
+"title": "Left-right asymmetry: situs inversus, dextrocardia and heterotaxy",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.5,
+"sys": "Early development"
+},
+{
+"id": "digeorge",
+"title": "Pharyngeal pouches, thymus and parathyroids: DiGeorge syndrome",
+"ch": "Clinical embryology",
+"dur": 46.0,
+"poster": 0.36,
+"sys": "Head and neck"
+},
+{
+"id": "coloboma",
+"title": "The optic fissure and coloboma",
+"ch": "Clinical embryology",
+"dur": 42.0,
+"poster": 0.5,
+"sys": "Eye and ear"
+},
+{
+"id": "holopros",
+"title": "Holoprosencephaly: when the forebrain fails to divide",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.5,
+"sys": "Nervous system"
+},
+{
+"id": "ectopic",
+"title": "Ectopic (tubal) pregnancy",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.62,
+"sys": "Early development"
+},
+{
+"id": "amnioband",
+"title": "Amniotic band sequence",
+"ch": "Clinical embryology",
+"dur": 40.0,
+"poster": 0.62,
+"sys": "Placenta and membranes"
+},
+{
+"id": "cranio",
+"title": "Skull sutures, fontanelles and craniosynostosis",
+"ch": "Clinical embryology",
+"dur": 46.0,
+"poster": 0.42,
+"sys": "Musculoskeletal system"
+},
+{
+"id": "pituitary",
+"title": "Development of the pituitary gland and craniopharyngioma",
+"ch": "Systemic embryology",
+"dur": 44.0,
+"poster": 0.5,
+"sys": "Head and neck"
+},
+{
+"id": "mammary",
+"title": "Mammary ridges and supernumerary nipples",
+"ch": "Systemic embryology",
+"dur": 40.0,
+"poster": 0.62,
+"sys": "Skin and integument"
+},
+{
+"id": "teratogens",
+"title": "Teratogens and critical periods of development",
+"ch": "Clinical embryology",
+"dur": 48.0,
+"poster": 0.5,
+"sys": "Early development"
+},
+{
+"id": "fas",
+"title": "Fetal alcohol syndrome",
+"ch": "Clinical embryology",
+"dur": 42.0,
+"poster": 0.5,
+"sys": "Head and neck"
+},
+{
+"id": "dsd",
+"title": "Disorders of sex development: congenital adrenal hyperplasia and androgen insensitivity",
+"ch": "Clinical embryology",
+"dur": 48.0,
+"poster": 0.3,
+"sys": "Genital system"
+},
+{
+"id": "adrenal",
+"title": "Development of the suprarenal gland: cortex and medulla",
+"ch": "Systemic embryology",
+"dur": 42.0,
+"poster": 0.5,
+"sys": "Urinary system"
+},
+{
+"id": "vertebrae",
+"title": "Development of the vertebrae: resegmentation, hemivertebra and congenital scoliosis",
+"ch": "Systemic embryology",
+"dur": 46.0,
+"poster": 0.62,
+"sys": "Musculoskeletal system"
+},
+{
+"id": "tooth",
+"title": "Development of the teeth: bud, cap and bell stages",
+"ch": "Systemic embryology",
+"dur": 46.0,
+"poster": 0.46,
+"sys": "Head and neck"
+},
+{
+"id": "achondro",
+"title": "The growth plate and achondroplasia",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.5,
+"sys": "Musculoskeletal system"
+},
+{
+"id": "caudalreg",
+"title": "Caudal regression syndrome and sirenomelia",
+"ch": "Clinical embryology",
+"dur": 42.0,
+"poster": 0.72,
+"sys": "Musculoskeletal system"
+},
+{
+"id": "ttts",
+"title": "Twin-twin transfusion syndrome",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.5,
+"sys": "Placenta and membranes"
+},
+{
+"id": "dandywalker",
+"title": "Dandy-Walker malformation of the cerebellum",
+"ch": "Clinical embryology",
+"dur": 42.0,
+"poster": 0.62,
+"sys": "Nervous system"
 }
 ]

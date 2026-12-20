@@ -1,6 +1,6 @@
 /* ---------- 2. Week 2: implantation and the bilaminar disc */
 import * as THREE from 'three';
-import { C, M, V, ball, cl, fib, lerp, rnd, setOp, ss, win } from '../anim.js?v=e10';
+import { C, M, V, ball, cl, fib, lerp, rnd, setOp, ss, win } from '../anim.js?v=e12';
 
 export default {
   id: 'week2', title: 'Week 2: implantation and the bilaminar disc', ch: 'General embryology', dur: 46, poster: 0.9,
