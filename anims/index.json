@@ -318,5 +318,85 @@
 "dur": 46.0,
 "poster": 0.82,
 "sys": "Digestive system"
+},
+{
+"id": "tricatresia",
+"title": "Tricuspid atresia",
+"ch": "Clinical embryology",
+"dur": 42.0,
+"poster": 0.62,
+"sys": "Cardiovascular system"
+},
+{
+"id": "ebstein",
+"title": "Ebstein anomaly of the tricuspid valve",
+"ch": "Clinical embryology",
+"dur": 40.0,
+"poster": 0.5,
+"sys": "Cardiovascular system"
+},
+{
+"id": "tapvr",
+"title": "Total anomalous pulmonary venous return",
+"ch": "Clinical embryology",
+"dur": 42.0,
+"poster": 0.6,
+"sys": "Cardiovascular system"
+},
+{
+"id": "tef",
+"title": "Esophageal atresia and tracheoesophageal fistula",
+"ch": "Clinical embryology",
+"dur": 48.0,
+"poster": 0.42,
+"sys": "Respiratory system"
+},
+{
+"id": "alveoli",
+"title": "Lung maturation, surfactant and respiratory distress syndrome",
+"ch": "Systemic embryology",
+"dur": 48.0,
+"poster": 0.6,
+"sys": "Respiratory system"
+},
+{
+"id": "kidneyasc",
+"title": "Ascent of the kidneys: pelvic and horseshoe kidney",
+"ch": "Clinical embryology",
+"dur": 46.0,
+"poster": 0.84,
+"sys": "Urinary system"
+},
+{
+"id": "potter",
+"title": "Renal agenesis and the Potter sequence",
+"ch": "Clinical embryology",
+"dur": 46.0,
+"poster": 0.72,
+"sys": "Urinary system"
+},
+{
+"id": "ureterdup",
+"title": "Duplicated and ectopic ureters",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.62,
+"sys": "Urinary system"
+},
+{
+"id": "duodatresia",
+"title": "Duodenal atresia and recanalization of the gut",
+"ch": "Clinical embryology",
+"dur": 46.0,
+"poster": 0.62,
+"sys": "Digestive system"
+},
+{
+"id": "malrot",
+"title": "Malrotation of the midgut and volvulus",
+"ch": "Clinical embryology",
+"dur": 48.0,
+"poster": 0.66,
+"sys": "Digestive system"
 }
 ]

@@ -1,6 +1,6 @@
 /* ---------- 11. Atrial septation */
 import * as THREE from 'three';
-import { $, Flow, M, V, ellip, keyCam, lerp, orgGeo, setOp, sheetGeom, ss, tube, win } from '../anim.js?v=e9';
+import { $, Flow, M, V, ellip, keyCam, lerp, orgGeo, setOp, sheetGeom, ss, tube, win } from '../anim.js?v=e10';
 
 export default {
   id: 'atrial', look: 'real', title: 'Heart: atrial septation and the foramen ovale', ch: 'Systemic embryology', dur: 46, poster: 0.7,

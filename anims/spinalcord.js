@@ -1,6 +1,6 @@
 /* ---------- 28. Spinal cord */
 import * as THREE from 'three';
-import { M, RoundedBox, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e9';
+import { M, RoundedBox, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e10';
 
 export default {
   id: 'spinalcord', title: 'Spinal cord: plates, horns and its ascent', ch: 'Systemic embryology', dur: 52, poster: 0.36,

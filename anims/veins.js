@@ -1,6 +1,6 @@
 /* ---------- 38. Venous system */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, mixC, setOp, ss, tube, reTube } from '../anim.js?v=e9';
+import { M, V, ellip, keyCam, lerp, mixC, setOp, ss, tube, reTube } from '../anim.js?v=e10';
 
 export default {
   id: 'veins', look: 'real', title: 'Venous system: vitelline, umbilical and cardinal veins', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 52, poster: 0.86,

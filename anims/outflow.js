@@ -1,6 +1,6 @@
 /* ---------- 12. Outflow tract and ventricles */
 import * as THREE from 'three';
-import { M, V, VarTube, crv, ellip, keyCam, lerp, mixC, ribbonGeom, setOp, ss } from '../anim.js?v=e9';
+import { M, V, VarTube, crv, ellip, keyCam, lerp, mixC, ribbonGeom, setOp, ss } from '../anim.js?v=e10';
 
 export default {
   id: 'outflow', look: 'real', title: 'Heart: the spiral aorticopulmonary septum and the ventricular septum', ch: 'Systemic embryology', dur: 46, poster: 0.62,
