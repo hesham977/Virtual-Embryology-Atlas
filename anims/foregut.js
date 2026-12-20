@@ -1,6 +1,6 @@
 /* ---------- 19. Foregut: stomach, liver and pancreas */
 import * as THREE from 'three';
-import { C, M, V, VarTube, cl, crv, ellip, keyCam, lerp, mixC, reTube, ribbonGeom, setOp, ss } from '../anim.js?v=e12';
+import { C, M, V, VarTube, cl, crv, ellip, keyCam, lerp, mixC, reTube, ribbonGeom, setOp, ss } from '../anim.js?v=e13';
 
 export default {
   id: 'foregut', title: 'Foregut: stomach rotation, liver and pancreas', ch: 'Systemic embryology', dur: 52, poster: 0.74,

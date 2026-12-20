@@ -1,6 +1,6 @@
 /* ---------- 49. Duodenal atresia and recanalization */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube, SPHs } from '../anim.js?v=e12';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube, SPHs } from '../anim.js?v=e13';
 
 export default {
   id: 'duodatresia', look: 'real', title: 'Duodenal atresia and recanalization of the gut', ch: 'Clinical embryology', sys: 'Digestive system', dur: 46, poster: 0.62,

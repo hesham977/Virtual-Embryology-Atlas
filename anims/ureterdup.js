@@ -1,6 +1,6 @@
 /* ---------- 48. Duplicated and ectopic ureters */
 import * as THREE from 'three';
-import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e12';
+import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e13';
 
 export default {
   id: 'ureterdup', look: 'real', title: 'Duplicated and ectopic ureters', ch: 'Clinical embryology', sys: 'Urinary system', dur: 44, poster: 0.62,
