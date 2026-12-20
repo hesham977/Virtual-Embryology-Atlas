@@ -1,6 +1,6 @@
 /* ---------- 45. Lung maturation, surfactant and RDS */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube, SPHs } from '../anim.js?v=e13';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube, SPHs } from '../anim.js?v=e14';
 
 export default {
   id: 'alveoli', look: 'real', title: 'Lung maturation, surfactant and respiratory distress syndrome', ch: 'Systemic embryology', sys: 'Respiratory system', dur: 48, poster: 0.6,

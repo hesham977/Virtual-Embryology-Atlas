@@ -1,6 +1,6 @@
 /* ---------- 109. Nasal cavities and choanal atresia */
 import * as THREE from 'three';
-import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e13';
+import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e14';
 
 export default {
   id: 'choanal', look: 'real', title: 'Development of the nasal cavities and choanal atresia', ch: 'Clinical embryology', sys: 'Head and neck', dur: 42, poster: 0.62,

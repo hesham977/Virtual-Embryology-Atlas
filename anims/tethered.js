@@ -1,6 +1,6 @@
 /* ---------- 105. Ascent of the conus medullaris and tethered cord */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e13';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e14';
 
 export default {
   id: 'tethered', look: 'real', title: 'Positional changes of the spinal cord and tethered cord syndrome', ch: 'Clinical embryology', sys: 'Nervous system', dur: 42, poster: 0.62,

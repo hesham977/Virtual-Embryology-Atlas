@@ -1,7 +1,7 @@
 /* ---------- 41. Tricuspid atresia */
 import * as THREE from 'three';
-import { Flow, V, keyCam, lerp, ss, win } from '../anim.js?v=e13';
-import { heart4, stdFlows, RED, BLUE, MIX, rbcOpts, REAL } from './_heart4.js?v=e13';
+import { Flow, V, keyCam, lerp, ss, win } from '../anim.js?v=e14';
+import { heart4, stdFlows, RED, BLUE, MIX, rbcOpts, REAL } from './_heart4.js?v=e14';
 
 export default {
   id: 'tricatresia', look: 'real', title: 'Tricuspid atresia', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 42, poster: 0.62,

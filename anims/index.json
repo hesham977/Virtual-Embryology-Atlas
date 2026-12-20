@@ -1038,5 +1038,325 @@
 "dur": 44.0,
 "poster": 0.62,
 "sys": "Musculoskeletal system"
+},
+{
+"id": "bicuspid",
+"title": "Bicuspid aortic valve and congenital aortic stenosis",
+"ch": "Clinical embryology",
+"dur": 46.0,
+"poster": 0.5,
+"sys": "Cardiovascular system"
+},
+{
+"id": "pulmsten",
+"title": "Pulmonary valve stenosis and pulmonary atresia",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.5,
+"sys": "Cardiovascular system"
+},
+{
+"id": "ectocordis",
+"title": "Ectopia cordis and failure of the ventral body wall",
+"ch": "Clinical embryology",
+"dur": 42.0,
+"poster": 0.62,
+"sys": "Cardiovascular system"
+},
+{
+"id": "alcapa",
+"title": "Development of the coronary arteries and anomalous left coronary artery",
+"ch": "Clinical embryology",
+"dur": 46.0,
+"poster": 0.5,
+"sys": "Cardiovascular system"
+},
+{
+"id": "conduction",
+"title": "Development of the conduction system and congenital heart block",
+"ch": "Systemic embryology",
+"dur": 44.0,
+"poster": 0.5,
+"sys": "Cardiovascular system"
+},
+{
+"id": "dorv",
+"title": "Double outlet right ventricle",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Cardiovascular system"
+},
+{
+"id": "larynx",
+"title": "Development of the larynx: laryngomalacia, webs and atresia",
+"ch": "Systemic embryology",
+"dur": 44.0,
+"poster": 0.55,
+"sys": "Respiratory system"
+},
+{
+"id": "serous",
+"title": "Dividing the body cavity: pericardial, pleural and peritoneal cavities",
+"ch": "General embryology",
+"dur": 46.0,
+"poster": 0.7,
+"sys": "Early development"
+},
+{
+"id": "lunghypo",
+"title": "Pulmonary agenesis, pulmonary hypoplasia and bronchogenic cysts",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.5,
+"sys": "Respiratory system"
+},
+{
+"id": "cortri",
+"title": "Incorporation of the pulmonary veins and cor triatriatum",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Cardiovascular system"
+},
+{
+"id": "liver",
+"title": "Development of the liver: hepatic bud, sinusoids and fetal blood formation",
+"ch": "Systemic embryology",
+"dur": 46.0,
+"poster": 0.62,
+"sys": "Digestive system"
+},
+{
+"id": "pancreas",
+"title": "Development of the pancreas, the islets and the infant of a diabetic mother",
+"ch": "Systemic embryology",
+"dur": 46.0,
+"poster": 0.4,
+"sys": "Digestive system"
+},
+{
+"id": "salivary",
+"title": "Development of the salivary glands",
+"ch": "Systemic embryology",
+"dur": 42.0,
+"poster": 0.7,
+"sys": "Head and neck"
+},
+{
+"id": "skull",
+"title": "Development of the skull: neurocranium and viscerocranium",
+"ch": "Systemic embryology",
+"dur": 44.0,
+"poster": 0.8,
+"sys": "Musculoskeletal system"
+},
+{
+"id": "gutdup",
+"title": "Recanalisation of the gut and duplication cysts",
+"ch": "Clinical embryology",
+"dur": 42.0,
+"poster": 0.62,
+"sys": "Digestive system"
+},
+{
+"id": "oesoph",
+"title": "Development of the oesophagus: stenosis and congenital hiatus hernia",
+"ch": "Clinical embryology",
+"dur": 42.0,
+"poster": 0.62,
+"sys": "Digestive system"
+},
+{
+"id": "retroperit",
+"title": "Mesenteries and secondarily retroperitoneal organs",
+"ch": "Systemic embryology",
+"dur": 44.0,
+"poster": 0.62,
+"sys": "Digestive system"
+},
+{
+"id": "sinuses",
+"title": "Paranasal sinuses and the nasolacrimal duct",
+"ch": "Systemic embryology",
+"dur": 42.0,
+"poster": 0.62,
+"sys": "Head and neck"
+},
+{
+"id": "robin",
+"title": "Pierre Robin sequence: small jaw, displaced tongue and cleft palate",
+"ch": "Clinical embryology",
+"dur": 42.0,
+"poster": 0.5,
+"sys": "Head and neck"
+},
+{
+"id": "caecum",
+"title": "Development of the caecum and appendix: subhepatic caecum and mobile caecum",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.62,
+"sys": "Digestive system"
+},
+{
+"id": "cerebellum",
+"title": "Development of the cerebellum and cerebellar hypoplasia",
+"ch": "Systemic embryology",
+"dur": 46.0,
+"poster": 0.62,
+"sys": "Nervous system"
+},
+{
+"id": "cranialn",
+"title": "Development of the cranial nerves and their ganglia",
+"ch": "Systemic embryology",
+"dur": 46.0,
+"poster": 0.62,
+"sys": "Nervous system"
+},
+{
+"id": "myelin",
+"title": "Myelination of the nervous system",
+"ch": "Systemic embryology",
+"dur": 44.0,
+"poster": 0.5,
+"sys": "Nervous system"
+},
+{
+"id": "autonomic",
+"title": "Development of the sympathetic and parasympathetic nervous system",
+"ch": "Systemic embryology",
+"dur": 44.0,
+"poster": 0.62,
+"sys": "Nervous system"
+},
+{
+"id": "chiari",
+"title": "Chiari malformations: hindbrain herniation through the foramen magnum",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.55,
+"sys": "Nervous system"
+},
+{
+"id": "anophthal",
+"title": "Anophthalmia, microphthalmia and cyclopia",
+"ch": "Clinical embryology",
+"dur": 42.0,
+"poster": 0.5,
+"sys": "Eye and ear"
+},
+{
+"id": "glaucoma",
+"title": "Development of the drainage angle and congenital glaucoma",
+"ch": "Clinical embryology",
+"dur": 42.0,
+"poster": 0.62,
+"sys": "Eye and ear"
+},
+{
+"id": "eyelids",
+"title": "Development of the eyelids and congenital ptosis",
+"ch": "Systemic embryology",
+"dur": 42.0,
+"poster": 0.36,
+"sys": "Eye and ear"
+},
+{
+"id": "kallmann",
+"title": "The olfactory placode, GnRH neurons and Kallmann syndrome",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Nervous system"
+},
+{
+"id": "moebius",
+"title": "Möbius syndrome: facial and abducent nerve palsy",
+"ch": "Clinical embryology",
+"dur": 42.0,
+"poster": 0.62,
+"sys": "Nervous system"
+},
+{
+"id": "turner",
+"title": "Turner syndrome (45,X): streak gonads and lymphatic defects",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.55,
+"sys": "Genital system"
+},
+{
+"id": "klinefelter",
+"title": "Klinefelter syndrome (47,XXY): small testes and infertility",
+"ch": "Clinical embryology",
+"dur": 42.0,
+"poster": 0.5,
+"sys": "Genital system"
+},
+{
+"id": "somites",
+"title": "Somite formation: the segmentation clock and vertebral segmentation defects",
+"ch": "General embryology",
+"dur": 46.0,
+"poster": 0.62,
+"sys": "Early development"
+},
+{
+"id": "notochord",
+"title": "The notochord: nucleus pulposus, disc herniation and chordoma",
+"ch": "General embryology",
+"dur": 44.0,
+"poster": 0.62,
+"sys": "Early development"
+},
+{
+"id": "ossification",
+"title": "Bone formation in a long bone and osteogenesis imperfecta",
+"ch": "Systemic embryology",
+"dur": 46.0,
+"poster": 0.62,
+"sys": "Musculoskeletal system"
+},
+{
+"id": "puv",
+"title": "Posterior urethral valves: lower urinary tract obstruction",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.62,
+"sys": "Urinary system"
+},
+{
+"id": "pujo",
+"title": "Pelviureteric junction obstruction and congenital hydronephrosis",
+"ch": "Clinical embryology",
+"dur": 42.0,
+"poster": 0.62,
+"sys": "Urinary system"
+},
+{
+"id": "hymen",
+"title": "Development of the vagina, imperforate hymen and vaginal atresia",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.62,
+"sys": "Genital system"
+},
+{
+"id": "torticollis",
+"title": "Congenital muscular torticollis",
+"ch": "Clinical embryology",
+"dur": 42.0,
+"poster": 0.55,
+"sys": "Musculoskeletal system"
+},
+{
+"id": "poland",
+"title": "Poland syndrome: absent pectoralis major and hand anomalies",
+"ch": "Clinical embryology",
+"dur": 42.0,
+"poster": 0.55,
+"sys": "Musculoskeletal system"
 }
 ]

@@ -1,6 +1,6 @@
 /* ---------- 62. Neural tube defects: spina bifida and anencephaly */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e13';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e14';
 
 export default {
   id: 'ntd', look: 'real', title: 'Neural tube defects: spina bifida and anencephaly', ch: 'Clinical embryology', sys: 'Nervous system', dur: 48, poster: 0.56,

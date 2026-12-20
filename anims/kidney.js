@@ -1,6 +1,6 @@
 /* ---------- 10. Kidneys: three successive systems and the ascent */
 import * as THREE from 'three';
-import { C, M, V, VarTube, ball, lerp, makeTree, rnd, setOp, splitDirs, ss } from '../anim.js?v=e13';
+import { C, M, V, VarTube, ball, lerp, makeTree, rnd, setOp, splitDirs, ss } from '../anim.js?v=e14';
 
 export default {
   id: 'kidney', title: 'Urinary system: pronephros, mesonephros and metanephros', ch: 'Systemic embryology', dur: 46, poster: 0.72,
