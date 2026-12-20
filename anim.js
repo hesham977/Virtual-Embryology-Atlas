@@ -4,8 +4,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { t as tr } from './i18n.js?v=e2';
-import { STAGES, loadStage } from './embryo3d.js?v=e2';
+import { t as tr } from './i18n.js?v=e3';
+import { STAGES, loadStage } from './embryo3d.js?v=e3';
 
 const $ = (s) => document.querySelector(s);
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -1106,10 +1106,12 @@ function init() {
   $('#aSeek').oninput = (e) => { seek(+e.target.value / 1000); };
   $('#aSeek').onpointerdown = () => { if (playing) { play(false); $('#aSeek').dataset.resume = '1'; } };
   $('#aSeek').onpointerup = () => { if ($('#aSeek').dataset.resume) { delete $('#aSeek').dataset.resume; play(true); } };
-  $('#aSpeed').onclick = () => { speed = speed === 1 ? 0.5 : speed === 0.5 ? 2 : 1; $('#aSpeed').textContent = `${speed}×`; };
+  $('#aSpeed').onclick = () => { speed = speed === 1 ? 0.5 : speed === 0.5 ? 2 : 1; $('#aSpeed').textContent = `${speed}×`; if (VO.a) VO.a.playbackRate = speed; };
   $('#aLabels').onclick = () => { showLabels = !showLabels; $('#aLabels').classList.toggle('on', showLabels); kick(); };
   $('#aCam').onclick = () => { autoCam = !autoCam; $('#aCam').classList.toggle('on', autoCam); kick(); };
   $('#aPrevStep').onclick = () => stepJump(-1); $('#aNextStep').onclick = () => stepJump(1);
+  $('#aVoice').onclick = () => { VO.on = !VO.on; try { localStorage.setItem('embryo.voice', VO.on ? '1' : '0'); } catch { /* storage blocked */ } voButton(); if (!VO.on) voStop(); else if (playing) { lastStep = -1; kick(); } };
+  voButton();
   addEventListener('keydown', (e) => {
     if ($('#anim').hidden || e.target.closest('input,textarea')) return;
     if (e.code === 'Space') { e.preventDefault(); toggle(); } else if (e.key === 'ArrowRight') stepJump(1); else if (e.key === 'ArrowLeft') stepJump(-1);
@@ -1124,7 +1126,14 @@ function frame(now) {
   raf = 0;
   if (!cur) return;
   const dt = last ? Math.min(0.1, (now - last) / 1000) : 0; last = now;
-  if (playing) { T += dt * speed / cur.dur; if (T >= 1) { T = 1; play(false); } }
+  if (playing) {
+    const vk = stepIndex(), vd = VO.on && VO.man && VO.man[cur.id] ? VO.man[cur.id][vk] : 0;
+    const s0 = cur.steps[vk][0], s1 = cur.steps[vk + 1] ? cur.steps[vk + 1][0] : 1;
+    let nt;
+    if (vd && VO.a && VO.k === vk && !VO.done) nt = Math.max(T, s0 + (s1 - s0) * Math.min(0.995, VO.a.currentTime / vd));   // follow the narration
+    else nt = T + dt * speed / cur.dur;
+    T = nt; if (T >= 1) { T = 1; play(false); }
+  }
   render();
   if (playing || ctl.update()) kick(); else last = 0;
 }
@@ -1138,20 +1147,35 @@ function render() {
   ui();
 }
 let lastStep = -1;
+/* narration: one recorded clip per step; the timeline waits at the end of a step until its clip has finished */
+const VO = { on: true, man: null, a: null, k: -1, done: true };
+try { VO.on = localStorage.getItem('embryo.voice') !== '0'; } catch { /* storage blocked */ }
+fetch('data-embryo/voice/index.json?v=e3').then(r => r.ok ? r.json() : null).then(m => { VO.man = m; }).catch(() => {});
+function voStop() { if (VO.a) { VO.a.pause(); VO.a = null; } VO.k = -1; VO.done = true; }
+function voPlay(k) {
+  voStop();
+  if (!VO.on || !VO.man || !VO.man[cur.id]) return;
+  const a = new Audio(`data-embryo/voice/${cur.id}-${k}.mp3?v=e3`); a.playbackRate = speed;
+  VO.a = a; VO.k = k; VO.done = false;
+  a.onended = () => { if (VO.a === a) { VO.done = true; kick(); } };
+  a.play().catch(() => { VO.done = true; });
+}
+function voButton() { const b = $('#aVoice'); if (!b) return; b.classList.toggle('on', VO.on); b.innerHTML = VO.on ? '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6"/></svg>'; }
 function ui() {
   $('#aSeek').value = Math.round(T * 1000);
   const k = stepIndex(); if (k !== lastStep) {
     lastStep = k; const s = cur.steps[k];
     $('#aCapH').textContent = s[1]; $('#aCapP').textContent = s[2]; $('#aCapN').textContent = tr('a_step', k + 1, cur.steps.length);
     for (const [i, b] of [...$('#aSteps').children].entries()) b.classList.toggle('on', i === k);
+    if (playing) voPlay(k); else voStop();
   }
   const s = Math.round(T * cur.dur), d = Math.round(cur.dur);
   $('#aTime').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} / ${Math.floor(d / 60)}:${String(d % 60).padStart(2, '0')}`;
 }
 const stepIndex = () => { let k = 0; cur.steps.forEach((s, i) => { if (T >= s[0] - 1e-6) k = i; }); return k; };
 function stepJump(d) { const k = cl(stepIndex() + d, 0, cur.steps.length - 1); seek(cur.steps[k][0] + 0.0005); }
-function seek(x) { T = cl(x); kick(); }
-function play(on) { playing = on; $('#aPlay').classList.toggle('on', on); $('#aPlay').innerHTML = on ? '<svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg>'; last = 0; if (on) kick(); }
+function seek(x) { T = cl(x); voStop(); lastStep = -1; kick(); }
+function play(on) { playing = on; if (VO.a) { if (on && !VO.done) VO.a.play().catch(() => {}); else if (!on) VO.a.pause(); } if (on && !VO.a && cur) { lastStep = -1; } $('#aPlay').classList.toggle('on', on); $('#aPlay').innerHTML = on ? '<svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg>'; last = 0; if (on) kick(); }
 function toggle() { if (!playing && T >= 1) T = 0; play(!playing); }
 
 export function openAnim(id, opts = {}) {
@@ -1169,6 +1193,6 @@ export function openAnim(id, opts = {}) {
   lastStep = -1; T = opts.t ?? 0; size(); render();
   play(opts.play ?? true);
 }
-export function stopAnim() { play(false); }
+export function stopAnim() { play(false); voStop(); }
 export function animLang() { lastStep = -1; if (cur) { $('#aSpeed').textContent = `${speed}×`; kick(); } }
 if (typeof window !== 'undefined') window.__anim = { open: openAnim, seek: (x) => { T = x; render(); }, list: () => ANIMS.map(a => a.id), poster: (id) => (ANIMS.find(a => a.id === id) || {}).poster, labels: (on) => { showLabels = on; } };

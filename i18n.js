@@ -370,6 +370,7 @@ const D = {
   a_cam: ["Auto camera", "Caméra auto", "Cámara automática", "Câmera automática", "Kamera automatisch", "كاميرا تلقائية", "自动镜头", "自動カメラ", "자동 카메라", "स्वचालित कैमरा"],
   a_play: ["Play / pause (space)", "Lecture / pause (espace)", "Reproducir / pausa (espacio)", "Reproduzir / pausar (espaço)", "Abspielen / Pause (Leertaste)", "تشغيل / إيقاف مؤقت (مسافة)", "播放 / 暂停（空格）", "再生 / 一時停止（スペース）", "재생 / 일시정지(스페이스)", "चलाएँ / रोकें (स्पेस)"],
   a_restart: ["Restart", "Recommencer", "Reiniciar", "Recomeçar", "Neu starten", "إعادة من البداية", "重新开始", "最初から", "처음부터", "फिर से शुरू"],
+  a_voice: ["Narration", "Narration", "Narración", "Narração", "Sprecher", "التعليق الصوتي", "旁白", "ナレーション", "내레이션", "वर्णन"],
   a_speed: ["Speed", "Vitesse", "Velocidad", "Velocidade", "Geschwindigkeit", "السرعة", "速度", "速度", "속도", "गति"],
   a_prev: ["Previous step (←)", "Étape précédente (←)", "Paso anterior (←)", "Etapa anterior (←)", "Vorheriger Schritt (←)", "الخطوة السابقة (←)", "上一步（←）", "前のステップ（←）", "이전 단계(←)", "पिछला चरण (←)"],
   a_next: ["Next step (→)", "Étape suivante (→)", "Paso siguiente (→)", "Próxima etapa (→)", "Nächster Schritt (→)", "الخطوة التالية (→)", "下一步（→）", "次のステップ（→）", "다음 단계(→)", "अगला चरण (→)"],

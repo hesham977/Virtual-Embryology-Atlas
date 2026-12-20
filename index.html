@@ -6,8 +6,8 @@
 <title>Virtual Embryology Atlas</title>
 <meta name="description" content="Free virtual embryology atlas: general and systemic (special) embryology with openly licensed images, real 3D human embryos (Carnegie stages 12–23) and step-by-step 3D animations, in 10 languages.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161719'/%3E%3Cpath d='M9 23 23 9' stroke='%23e7c98f' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='21' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='11' cy='24' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='21' cy='8' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='24' cy='11' r='2.6' fill='%23e7c98f'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=e2">
-<link rel="stylesheet" href="site.css?v=e2">
+<link rel="stylesheet" href="style.css?v=e3">
+<link rel="stylesheet" href="site.css?v=e3">
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
 </script>
@@ -35,7 +35,13 @@
 <aside id="side">
   <section id="histoPanel">
     <input id="hSearch" type="search" autocomplete="off" spellcheck="false" data-i18n-ph="e_search_ph" placeholder="Search embryology images">
+    <button id="qbJump" class="gold"><span data-i18n="mode_mcq">Question bank</span> · <span data-i18n="mode_case">Clinical cases</span> ↓</button>
     <div id="hLabsBox" hidden><ul id="hLabs"></ul><input id="hAll" type="checkbox" hidden><button id="hClear" hidden></button></div>
+    <h3><span data-i18n="h_chapters">Chapters</span></h3>
+    <div id="hNav"></div>
+    <details class="fold"><summary><span data-i18n="e_about">About these images</span><svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <p class="hint" data-i18n="e_about_t"></p></details>
+    <div id="qbSec">
     <h3><span data-i18n="mode_mcq">Question bank</span></h3>
     <p class="hint" data-i18n="qb_intro_e"></p>
     <div class="chips" id="quizMode"><button data-m="mcq" class="on" data-i18n="mode_mcq">Question bank</button><button data-m="case" data-i18n="mode_case">Clinical cases</button></div>
@@ -46,15 +52,12 @@
     <h4 id="quizLenH" data-i18n="questions">Questions</h4>
     <div class="chips" id="quizLen"><button data-n="10" class="on">10</button><button data-n="20">20</button><button data-n="30">30</button></div>
     <button id="quizStart" class="gold big" data-i18n="start_quiz">Start quiz</button>
-    <h3><span data-i18n="h_chapters">Chapters</span></h3>
-    <div id="hNav"></div>
-    <details class="fold"><summary><span data-i18n="e_about">About these images</span><svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <p class="hint" data-i18n="e_about_t"></p></details>
+    </div>
   </section>
   <div id="stats" hidden></div>
   <footer>
     <p>&copy; 2026 Prof. Hesham N. Mustafa. Interface, software and the original 3D animations. Underlying images and 3D embryo models remain the property of their owners under the licences below.</p>
-    <p>Images: Wikimedia Commons, each under its own open licence (public domain, CC0, CC BY or CC BY-SA), with author, licence and source shown on every image; see <a href="ATTRIBUTION.md">ATTRIBUTION</a>. 3D embryos: kbrowne, <a href="https://3d.nih.gov" target="_blank" rel="noopener">NIH 3D</a>, Virtual Human Embryo project (Carnegie Collection), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, adapted. Animations and code: original, MIT. Part of a set with the <a href="https://hesham977.github.io/Anatomy-Atlas/">3D Anatomy Atlas</a> and the <a href="https://hesham977.github.io/Virtual-Histology-Atlas/">Virtual Histology Atlas</a>. Question bank and clinical cases: original material written for this atlas. Free, non-commercial educational use; not a diagnostic tool.</p>
+    <p>Images: Wikimedia Commons, each under its own open licence (public domain, CC0, CC BY or CC BY-SA), with author, licence and source shown on every image; see <a href="ATTRIBUTION.md">ATTRIBUTION</a>. 3D embryos: kbrowne, <a href="https://3d.nih.gov" target="_blank" rel="noopener">NIH 3D</a>, Virtual Human Embryo project (Carnegie Collection), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, adapted. Animations and code: original, MIT. Narration: original script, synthetic voice (Kokoro-82M, Apache 2.0). Part of a set with the <a href="https://hesham977.github.io/Anatomy-Atlas/">3D Anatomy Atlas</a> and the <a href="https://hesham977.github.io/Virtual-Histology-Atlas/">Virtual Histology Atlas</a>. Question bank and clinical cases: original material written for this atlas. Free, non-commercial educational use; not a diagnostic tool.</p>
   </footer>
 </aside>
 
@@ -86,6 +89,7 @@
       <button id="aNextStep" class="icon" data-i18n-title="a_next"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
       <input id="aSeek" type="range" min="0" max="1000" value="0" step="1">
       <span id="aTime"></span>
+      <button id="aVoice" class="icon on" data-i18n-title="a_voice"></button>
       <button id="aSpeed" class="aBtn" data-i18n-title="a_speed">1×</button>
       <button id="aLabels" class="aBtn on" data-i18n="a_labels">Labels</button>
       <button id="aCam" class="aBtn on" data-i18n="a_cam">Auto camera</button>
@@ -112,8 +116,8 @@
   </div>
 </section>
 
-<script type="module" src="site.js?v=e2"></script>
-<script type="module" src="qbank.js?v=e2"></script>
-<script type="module" src="stats.js?v=e2"></script>
+<script type="module" src="site.js?v=e3"></script>
+<script type="module" src="qbank.js?v=e3"></script>
+<script type="module" src="stats.js?v=e3"></script>
 </body>
 </html>

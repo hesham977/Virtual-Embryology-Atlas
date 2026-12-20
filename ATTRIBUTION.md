@@ -655,3 +655,8 @@ The 3D animations are original work drawn in code for this atlas (MIT licence). 
 - Fötus 01 cropped — Beat Ruest — [CC BY-SA 4.0](cc-by-sa-4.0) — [source](https://commons.wikimedia.org/wiki/File:F%C3%B6tus_01_cropped.jpg)
 - Fötus 03 cropped — Beat Ruest — [CC BY-SA 4.0](cc-by-sa-4.0) — [source](https://commons.wikimedia.org/wiki/File:F%C3%B6tus_03_cropped.jpg)
 - Wax models of the embryo and fetus in situ (museum collection) — sailko — [CC BY-SA 3.0](cc-by-sa-3.0) — [source](https://commons.wikimedia.org/wiki/File:Istituto_di_anatomia_patologica,_museo,_cere,_vetrina_18.JPG)
+
+
+## Narration of the animations
+
+The spoken narration of the 3D animations was written for this atlas and voiced with the open-weight Kokoro-82M text-to-speech model (hexgrad, Apache 2.0 licence), run through kokoro-onnx (MIT licence), voice af_heart.

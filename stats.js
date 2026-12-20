@@ -1,7 +1,7 @@
 /* Public visit counters for this atlas (Firebase Firestore, free Spark plan).
    Loaded after the atlas so it never delays the page. Same project as the 3D Anatomy Atlas, own counter document. */
-import { firebaseConfig } from './firebase-config.js?v=e2';
-import { t } from './i18n.js?v=e2';
+import { firebaseConfig } from './firebase-config.js?v=e3';
+import { t } from './i18n.js?v=e3';
 const V = '11.0.2', CDN = `https://www.gstatic.com/firebasejs/${V}`;
 const PAGE = 'embryology', KEY = 'atlas.visitor.' + PAGE;
 const $ = (s) => document.querySelector(s);
