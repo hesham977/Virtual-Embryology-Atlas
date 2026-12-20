@@ -1,11 +1,11 @@
 /* ---------- 32. Ventricular septal defects */
 import * as THREE from 'three';
-import { Flow, V, keyCam, lerp, ss, win } from '../anim.js?v=e7';
-import { heart4, stdFlows, RED, BLUE, MIX } from './_heart4.js?v=e7';
+import { Flow, V, keyCam, lerp, ss, win } from '../anim.js?v=e9';
+import { heart4, stdFlows, RED, BLUE, MIX, rbcOpts, REAL } from './_heart4.js?v=e9';
 
 export default {
-  id: 'vsd', title: 'Ventricular septal defects (VSD) and Eisenmenger syndrome', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 46, poster: 0.4,
-  cam: [0.4, 0.3, 8.2, 0.05, 0.2, 0], view: keyCam([[0, 0.4, 0.3, 8.2, 0.05, 0.2, 0], [0.18, 1.0, -0.2, 6.4, 0.1, -0.1, 0], [0.4, -0.6, 0.2, 6.2, 0.05, 0.0, 0], [0.6, 0.8, 0.6, 6.8, 0.0, 0.3, 0], [0.8, -0.4, 0.2, 6.6, 0.05, 0.0, 0], [1, 0.4, 0.3, 8.2, 0.05, 0.2, 0]]),
+  id: 'vsd', look: 'real', title: 'Ventricular septal defects (VSD) and Eisenmenger syndrome', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 46, poster: 0.4,
+  cam: [0.372, 0.292, 7.544, 0.05, 0.2, 0], view: keyCam([[0, 0.372, 0.292, 7.544, 0.05, 0.2, 0], [0.18, 0.928, -0.192, 5.888, 0.1, -0.1, 0], [0.4, -0.548, 0.184, 5.704, 0.05, 0, 0], [0.6, 0.736, 0.576, 6.256, 0, 0.3, 0], [0.8, -0.364, 0.184, 6.072, 0.05, 0, 0], [1, 0.372, 0.292, 7.544, 0.05, 0.2, 0]]),
   steps: [
     [0, 'Normal ventricular septum', 'The interventricular septum has a thick muscular part, which rises from the floor of the ventricle, and a small membranous part, closed in week 7 by tissue from the endocardial cushions and the conal ridges.'],
     [0.16, 'Membranous VSD', 'The commonest congenital heart defect is a gap in the membranous septum, from failure of the cushion and conal tissue to close the interventricular foramen. Muscular defects can be single or many, like Swiss cheese.'],
@@ -15,11 +15,11 @@ export default {
     [0.86, 'Course and treatment', 'Many small muscular defects close on their own in the first years of life. Large defects causing heart failure or rising pulmonary pressure are closed surgically or with a device in infancy.'],
   ],
   build(S) {
-    const g = S.root, D = 46, H = heart4(g), P = H.P;
+    const g = S.root, D = 46, H = heart4(g, { real: true }), P = H.P;
     H.update({});
-    const F = stdFlows(g, P);
-    const lr = new Flow(g, [P.lv, V(0.3, -0.1, 0.25), P.vsd, V(-0.15, -0.15, 0.25), P.rv, P.rvOut, P.ptRoot, P.ptUp, P.ptBif], 26, RED, 0.05);
-    const rl = new Flow(g, [P.rv, V(-0.15, -0.15, 0.25), P.vsd, V(0.3, -0.1, 0.25), P.lv, P.lvOut, P.aoRoot, P.aoUp, V(0.3, 1.78, 0.05)], 26, BLUE, 0.05);
+    const F = stdFlows(g, P, { real: true });
+    const lr = new Flow(g, [P.lv, V(0.3, -0.1, 0.25), P.vsd, V(-0.15, -0.15, 0.25), P.rv, P.rvOut, P.ptRoot, P.ptUp, P.ptBif], 34, 0, 0.055, 0.45, rbcOpts(REAL.art));
+    const rl = new Flow(g, [P.rv, V(-0.15, -0.15, 0.25), P.vsd, V(0.3, -0.1, 0.25), P.lv, P.lvOut, P.aoRoot, P.aoUp, V(0.3, 1.78, 0.05)], 34, 0, 0.055, 0.45, rbcOpts(REAL.ven));
     S.lab('Right ventricle', P.rv.clone().add(V(-0.1, -0.15, 0.2)), 0, 1, [-36, 20]);
     S.lab('Left ventricle', P.lv.clone().add(V(0.1, -0.15, 0.2)), 0, 1, [36, 20]);
     S.lab('Muscular septum', V(0.08, -0.6, 0.35), 0.02, 0.16, [10, 40]);

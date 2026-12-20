@@ -1,11 +1,11 @@
 /* ---------- 31. Atrial septal defects */
 import * as THREE from 'three';
-import { Flow, M, V, keyCam, lerp, ss, win } from '../anim.js?v=e7';
-import { heart4, stdFlows, RED, BLUE, MIX } from './_heart4.js?v=e7';
+import { Flow, M, V, keyCam, lerp, ss, win } from '../anim.js?v=e9';
+import { heart4, stdFlows, rbcOpts, REAL, RED, BLUE, MIX } from './_heart4.js?v=e9';
 
 export default {
-  id: 'asd', title: 'Atrial septal defects (ASD)', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 46, poster: 0.42,
-  cam: [0.4, 0.5, 8.2, 0.05, 0.35, 0], view: keyCam([[0, 0.4, 0.5, 8.2, 0.05, 0.35, 0], [0.2, -0.8, 0.8, 6.6, -0.2, 0.5, 0], [0.42, 0.6, 1.0, 6.2, -0.1, 0.6, 0], [0.6, -0.6, 1.2, 6.2, -0.1, 0.6, 0], [0.78, 0.4, 0.6, 6.8, -0.1, 0.4, 0], [1, 0.5, 0.5, 8.2, 0.05, 0.35, 0]]),
+  id: 'asd', look: 'real', title: 'Atrial septal defects (ASD)', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 46, poster: 0.42,
+  cam: [0.2, 0.6, 7.8, 0.0, 0.45, 0], view: keyCam([[0, 0.2, 0.6, 7.8, 0.0, 0.45, 0], [0.16, -1.2, 1.0, 5.2, -0.15, 0.55, 0.1], [0.36, -0.6, 0.9, 3.6, -0.1, 0.6, 0.2], [0.54, 0.4, 0.4, 4.0, -0.15, 0.45, 0.2], [0.7, -0.9, 1.3, 4.4, -0.2, 0.75, 0.1], [0.86, 0.9, 0.7, 5.6, 0.0, 0.45, 0], [1, 0.2, 0.6, 7.6, 0.0, 0.45, 0]]),
   steps: [
     [0, 'The normal heart after birth', 'In this opened four-chamber view, blue venous blood enters the right atrium, passes to the right ventricle and the pulmonary trunk; red blood from the lungs fills the left atrium, left ventricle and aorta. The atrial septum is complete.'],
     [0.16, 'Secundum ASD', 'The commonest type lies at the fossa ovalis. It results from too much resorption of the septum primum, or a septum secundum too short to cover the ostium secundum. It is not the same as a probe-patent foramen ovale, which stays closed by pressure.'],
@@ -15,10 +15,10 @@ export default {
     [0.88, 'Treatment', 'Small defects may close on their own. Larger ones are closed with a device delivered through a catheter, or surgically for primum and sinus venosus types.'],
   ],
   build(S) {
-    const g = S.root, D = 46, H = heart4(g), P = H.P;
+    const g = S.root, D = 46, H = heart4(g, { real: true }), P = H.P;
     H.update({});
-    const F = stdFlows(g, P), fv = [F.sv, F.iv], fa = F.ar;
-    const fs = new Flow(g, [P.la, V(0.2, 0.66, 0.25), P.asd, V(-0.4, 0.56, 0.25), P.ra, P.tric, P.rv], 22, RED, 0.05);
+    const F = stdFlows(g, P, { real: true }), fv = [F.sv, F.iv], fa = F.ar;
+    const fs = new Flow(g, [P.la, V(0.2, 0.66, 0.25), P.asd, V(-0.4, 0.56, 0.25), P.ra, P.tric, P.rv], 34, 0, 0.06, 0.45, rbcOpts(REAL.art));
     const st = { y: P.asd.y };
     S.lab('Right atrium', P.ra.clone().add(V(-0.1, 0.1, 0.2)), 0, 1, [-36, -20]);
     S.lab('Left atrium', P.la.clone().add(V(0.1, 0.05, 0.2)), 0, 1, [36, -20]);

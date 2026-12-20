@@ -1,9 +1,9 @@
 /* ---------- 38. Venous system */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, mixC, setOp, ss, tube, reTube } from '../anim.js?v=e7';
+import { M, V, ellip, keyCam, lerp, mixC, setOp, ss, tube, reTube } from '../anim.js?v=e9';
 
 export default {
-  id: 'veins', title: 'Venous system: vitelline, umbilical and cardinal veins', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 52, poster: 0.86,
+  id: 'veins', look: 'real', title: 'Venous system: vitelline, umbilical and cardinal veins', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 52, poster: 0.86,
   cam: [1.6, 0.6, 10.2, 0, 0.5, 0], view: keyCam([[0, 1.6, 0.6, 10.2, 0, 0.5, 0], [0.14, 1.0, 0.4, 6.6, 0, 0.2, 0.2], [0.3, -1.0, 0.6, 6.6, 0, 0.3, 0.2], [0.46, 1.6, 1.6, 7.6, 0, 1.8, 0], [0.62, -1.8, 0.0, 7.4, 0, -0.6, 0], [0.8, 2.0, 0.6, 10.0, 0, 0.4, 0], [1, 1.4, 0.6, 10.2, 0, 0.5, 0]]),
   steps: [
     [0, 'Three pairs of veins (week 5)', 'Three paired veins drain into the horns of the sinus venosus: the vitelline veins from the yolk sac, the umbilical veins from the placenta, and the cardinal veins from the body of the embryo.'],

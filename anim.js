@@ -8,9 +8,11 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
-import { t as tr } from './i18n.js?v=e7';
-import { STAGES, loadStage } from './embryo3d.js?v=e7';
+import { t as tr } from './i18n.js?v=e9';
+import { STAGES, loadStage } from './embryo3d.js?v=e9';
 
 const $ = (s) => document.querySelector(s);
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -52,8 +54,8 @@ const TISSUE = (() => {
 function M(color, o = {}) {
   const op = o.op ?? 1;
   const m = new THREE.MeshPhysicalMaterial({
-    color, roughness: o.rough ?? 0.5, metalness: 0, clearcoat: o.coat ?? 0.25, clearcoatRoughness: 0.45,
-    sheen: o.sheen ?? 0.45, sheenColor: 0xffffff, sheenRoughness: 0.6,
+    color, roughness: o.rough ?? 0.5, metalness: 0, clearcoat: o.coat ?? 0.25, clearcoatRoughness: o.coatR ?? 0.45,
+    sheen: o.sheen ?? 0.45, sheenColor: o.sheenC ?? 0xffffff, sheenRoughness: o.sheenR ?? 0.6,
     transparent: op < 1 || !!o.fade, opacity: op, depthWrite: op >= 1 && !o.fade,
     side: o.side ?? THREE.FrontSide, vertexColors: !!o.vc, emissive: o.em ?? 0x000000, emissiveIntensity: o.emI ?? 0,
   });
@@ -76,6 +78,10 @@ const ORG = [11, 23, 37, 51, 67].map((seed) => {
   g.computeVertexNormals(); return g;
 });
 let orgI = 0; const orgGeo = () => ORG[orgI++ % ORG.length];
+// Red blood cell: a biconcave disc, for the realistic look.
+const RBC = (() => { const p = []; for (let i = 0; i <= 16; i++) { const r = i / 16, h = 0.18 + 0.42 * r * r - 0.42 * r ** 4; p.push(new THREE.Vector2(r, h)); } for (let i = 16; i >= 0; i--) { const r = i / 16, h = 0.18 + 0.42 * r * r - 0.42 * r ** 4; p.push(new THREE.Vector2(r, -h)); } const g = new THREE.LatheGeometry(p, 28); g.computeVertexNormals(); return g; })();
+// Realistic wet soft tissue: glossy coat, warm sheen at grazing angles standing in for light scattered under the surface.
+const tissue = (color, o = {}) => M(color, { rough: 0.42, coat: 1, coatR: 0.12, sheen: 1, sheenC: o.glow ?? 0xff7a6a, sheenR: 0.45, bump: 0.6, ...o });
 const CYL = new THREE.CylinderGeometry(1, 1, 1, 14, 1).translate(0, 0.5, 0);
 const UP = V(0, 1, 0);
 
@@ -216,16 +222,18 @@ function reTube(mesh, pts, r, seg) { mesh.geometry.dispose(); mesh.geometry = tu
 const ellip = (mat, p, s) => { const m = new THREE.Mesh(orgGeo(), mat); m.position.copy(p); m.scale.set(s[0], s[1], s[2]); return m; };
 // Particles streaming along a curve (blood, migrating cells). sec = animation clock in seconds, so seeking stays exact.
 class Flow {
-  constructor(g, pts, n, color, r = 0.045, speed = 0.6) {
-    this.curve = crv(pts); this.len = this.curve.getLength(); this.n = n; this.r = r; this.speed = speed;
-    this.mesh = new THREE.InstancedMesh(SPHs, M(color, { em: color, emI: 0.35 }), n); this.mesh.frustumCulled = false; g.add(this.mesh); this.mesh.visible = false;
+  constructor(g, pts, n, color, r = 0.045, speed = 0.6, o = {}) {
+    this.curve = crv(pts); this.len = this.curve.getLength(); this.n = n; this.r = r; this.speed = speed; this.o = o; this.q = new THREE.Quaternion(); this.tg = V(); this.sc = V(); this.spin = Array.from({ length: n }, (_, i) => new THREE.Quaternion().setFromAxisAngle(V(Math.sin(i * 7.1), Math.cos(i * 3.3), Math.sin(i * 1.7)).normalize(), i * 2.39));
+    this.mesh = new THREE.InstancedMesh(o.geo || SPHs, o.mat || M(color, { em: color, emI: 0.35 }), n); this.mesh.frustumCulled = false; g.add(this.mesh); this.mesh.visible = false;
     this.m4 = new THREE.Matrix4(); this.p = V();
   }
   update(sec, on = 1) {
     const { n, m4, p } = this; this.mesh.visible = on > 0.01; if (!this.mesh.visible) return;
     for (let i = 0; i < n; i++) {
       const u = (i / n + sec * this.speed / this.len) % 1, s = this.r * on * ss(u, 0, 0.05) * (1 - ss(u, 0.95, 1));
-      this.curve.getPointAt(u, p); m4.makeScale(s, s, s).setPosition(p); this.mesh.setMatrixAt(i, m4);
+      this.curve.getPointAt(u, p);
+      if (this.o.geo) { this.curve.getTangentAt(u, this.tg); this.q.setFromUnitVectors(V(0, 1, 0), this.tg).multiply(this.spin[i]); this.sc.set(s, s, s); m4.compose(p, this.q, this.sc); } else m4.makeScale(s, s, s).setPosition(p);
+      this.mesh.setMatrixAt(i, m4);
     }
     this.mesh.instanceMatrix.needsUpdate = true;
   }
@@ -296,11 +304,11 @@ function RoundedBox(w, h, d, r = 0.12) {
 
 /* ================================================================ the animations
    Each animation lives in anims/<id>.js and is loaded only when opened; anims/index.json lists them for the gallery. */
-export const ANIMS = await fetch('anims/index.json?v=e7').then(r => r.json()).catch(() => []);
+export const ANIMS = await fetch('anims/index.json?v=e9').then(r => r.json()).catch(() => []);
 const FULL = {};
 
 /* ================================================================ player */
-let composer = null, gtao = null, ren, scene, cam, ctl, labels, cur = null, upd = null, T = 0, playing = false, speed = 1, raf = 0, last = 0, autoCam = true, showLabels = true, root = null, inited = false;
+let composer = null, gtao = null, bloom = null, bokeh = null, LIGHTS = null, bgStd = null, bgReal = null, look = '', ren, scene, cam, ctl, labels, cur = null, upd = null, T = 0, playing = false, speed = 1, raf = 0, last = 0, autoCam = true, showLabels = true, root = null, inited = false;
 const S = { t: 0, dur: 40, kick: () => kick() };
 
 function init() {
@@ -313,8 +321,9 @@ function init() {
   const pm = new THREE.PMREMGenerator(ren); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.55;
   const k = new THREE.DirectionalLight(0xffffff, 1.5); k.position.set(3, 4, 5); scene.add(k);
   const f = new THREE.DirectionalLight(0xffe2d0, 0.5); f.position.set(-4, -1, 2); scene.add(f);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x404050, 0.5));
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x404050, 0.5); scene.add(hemi);
   const rim = new THREE.DirectionalLight(0xcfe0ff, 0.9); rim.position.set(-3, 2.5, -5); scene.add(rim);
+  LIGHTS = { k, f, hemi, rim };
 
   cam = new THREE.PerspectiveCamera(34, 1, 0.05, 80);
   // ambient occlusion gives contact shadows in folds and between structures (skipped on phones and weak GPUs)
@@ -332,18 +341,22 @@ function init() {
         hid.length = 0; scene.traverse((o) => { if (o.visible && o.isMesh && o.material && o.material.transparent) { hid.push(o); o.visible = false; } });
         const bgT = scene.background; scene.background = null; base(...a); scene.background = bgT; for (const o of hid) o.visible = true;
       };
-      composer.addPass(gtao); composer.addPass(new OutputPass());
+      composer.addPass(gtao);
+      bloom = new UnrealBloomPass(new THREE.Vector2(800, 600), 0.22, 0.45, 0.9); bloom.enabled = false; composer.addPass(bloom);
+      bokeh = new BokehPass(scene, cam, { focus: 6, aperture: 0.0012, maxblur: 0.006 }); bokeh.enabled = false; composer.addPass(bokeh);
+      composer.addPass(new OutputPass());
       // post-processing needs an opaque backdrop: paint the stage's own gradient behind the scene, and follow the theme
       const bg = () => {
         const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
         const light = document.documentElement.dataset.theme === 'light'; x.fillStyle = light ? '#e9ecf1' : '#0e0f12'; x.fillRect(0, 0, 256, 256);
         x.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--panel').trim() || '#1c1d22'; x.fillRect(0, 0, 256, 256);
         const gr = x.createRadialGradient(128, 102, 0, 128, 102, 200); gr.addColorStop(0, 'rgba(255,255,255,.07)'); gr.addColorStop(1, 'rgba(0,0,0,.18)'); x.fillStyle = gr; x.fillRect(0, 0, 256, 256);
-        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; if (scene.background) scene.background.dispose(); scene.background = t; kick();
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; if (bgStd) bgStd.dispose(); bgStd = t; if (look !== 'real') scene.background = t; kick();
       };
       bg(); new MutationObserver(bg).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     } catch { composer = null; }
   }
+  { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); const gr = x.createRadialGradient(128, 110, 10, 128, 128, 190); gr.addColorStop(0, '#3a1416'); gr.addColorStop(0.55, '#170809'); gr.addColorStop(1, '#050203'); x.fillStyle = gr; x.fillRect(0, 0, 256, 256); bgReal = new THREE.CanvasTexture(c); bgReal.colorSpace = THREE.SRGBColorSpace; }
   ctl = new OrbitControls(cam, cv); ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.minDistance = 1; ctl.maxDistance = 16;
   ctl.addEventListener('start', () => { autoCam = false; $('#aCam').classList.remove('on'); });
   ctl.addEventListener('change', kick);
@@ -389,6 +402,7 @@ function render() {
   S.t = T; upd(T);
   if (autoCam && cur.view) { const v = cur.view(T); cam.position.set(v[0], v[1], v[2]); ctl.target.set(v[3], v[4], v[5]); cam.lookAt(ctl.target); }
   ctl.update();
+  if (bokeh && bokeh.enabled) bokeh.uniforms.focus.value = cam.position.distanceTo(ctl.target);
   if (composer) composer.render(); else ren.render(scene, cam);
   const r = $('#aCv').getBoundingClientRect();
   labels.update(cam, T, showLabels, r.width, r.height);
@@ -398,12 +412,12 @@ let lastStep = -1;
 /* narration: one recorded clip per step; the timeline waits at the end of a step until its clip has finished */
 const VO = { on: true, man: null, a: null, k: -1, done: true };
 try { VO.on = localStorage.getItem('embryo.voice') !== '0'; } catch { /* storage blocked */ }
-fetch('data-embryo/voice/index.json?v=e7').then(r => r.ok ? r.json() : null).then(m => { VO.man = m; }).catch(() => {});
+fetch('data-embryo/voice/index.json?v=e9').then(r => r.ok ? r.json() : null).then(m => { VO.man = m; }).catch(() => {});
 function voStop() { if (VO.a) { VO.a.pause(); VO.a = null; } VO.k = -1; VO.done = true; }
 function voPlay(k) {
   voStop();
   if (!VO.on || !VO.man || !VO.man[cur.id]) return;
-  const a = new Audio(`data-embryo/voice/${cur.id}-${k}.mp3?v=e7`); a.playbackRate = speed;
+  const a = new Audio(`data-embryo/voice/${cur.id}-${k}.mp3?v=e9`); a.playbackRate = speed;
   VO.a = a; VO.k = k; VO.done = false;
   a.onended = () => { if (VO.a === a) { VO.done = true; kick(); } };
   a.play().catch(() => { VO.done = true; });
@@ -429,12 +443,14 @@ function toggle() { if (!playing && T >= 1) T = 0; play(!playing); }
 export async function openAnim(id, opts = {}) {
   init();
   const meta = ANIMS.find(x => x.id === id) || ANIMS[0]; id = meta.id;
-  if (!FULL[id]) FULL[id] = (await import(`./anims/${id}.js?v=e7`)).default;
+  if (!FULL[id]) FULL[id] = (await import(`./anims/${id}.js?v=e9`)).default;
   const a = FULL[id];
   if (root) { scene.remove(root); root.traverse(o => { if (o.geometry && o.geometry !== SPH && o.geometry !== SPHs && o.geometry !== CYL) o.geometry.dispose(); }); }
   root = new THREE.Group(); scene.add(root);
   labels.clear(); cur = a; S.dur = a.dur; S.root = root; S.lab = (...x) => labels.add(...x);
+  applyLook(a.look || '');
   upd = a.build(S);
+  if (a.look === 'real') wetify(root);
   cam.position.set(a.cam[0], a.cam[1], a.cam[2]); ctl.target.set(a.cam[3], a.cam[4], a.cam[5]); cam.lookAt(ctl.target);
   autoCam = true; $('#aCam').classList.add('on');
   $('#aTitle').textContent = a.title; $('#aCh').textContent = a.ch;
@@ -443,8 +459,29 @@ export async function openAnim(id, opts = {}) {
   lastStep = -1; T = opts.t ?? 0; size(); render();
   play(opts.play ?? true);
 }
+// 'real': cinematic medical look (warm backlight for subsurface glow, bloom on wet highlights, shallow depth of field)
+function wetify(r) {
+  const seen = new Set(), hsl = {};
+  r.traverse(o => { const ms = o.material ? [].concat(o.material) : []; for (const m of ms) {
+    if (seen.has(m) || !m.isMeshPhysicalMaterial || m.clearcoat >= 0.99 || m.emissiveIntensity > 0.05) continue; seen.add(m);
+    m.clearcoat = 0.9; m.clearcoatRoughness = 0.16; m.roughness = Math.min(m.roughness, 0.42);
+    m.color.getHSL(hsl); m.color.setHSL(hsl.h, Math.min(1, hsl.s * 1.08), hsl.l * 0.86);
+    m.sheen = 0.8; m.sheenColor.copy(m.color).lerp(new THREE.Color(0xffd6c8), 0.6); m.sheenRoughness = 0.35;
+    if (TISSUE && !m.normalMap && !m.flatShading) m.normalMap = TISSUE; if (m.normalMap) m.normalScale.set(0.55, 0.55);
+    m.needsUpdate = true; } });
+}
+function applyLook(l) {
+  look = l; const r = l === 'real', L = LIGHTS;
+  L.k.color.set(r ? 0xfff1e8 : 0xffffff); L.k.intensity = r ? 1.8 : 1.5;
+  L.f.intensity = r ? 0.35 : 0.5; L.hemi.intensity = r ? 0.3 : 0.5;
+  L.rim.color.set(r ? 0xffb8a0 : 0xcfe0ff); L.rim.intensity = r ? 2.6 : 0.9;
+  scene.environmentIntensity = r ? 0.75 : 0.55; ren.toneMappingExposure = r ? 1.0 : 1.0;
+  if (bloom) bloom.enabled = r; if (bokeh) bokeh.enabled = r;
+  scene.background = r && composer ? bgReal : (composer ? bgStd : null);
+  $('#aCv').classList.toggle('real', r);
+}
 export function stopAnim() { play(false); voStop(); }
 export function animLang() { lastStep = -1; if (cur) { $('#aSpeed').textContent = `${speed}×`; kick(); } }
 if (typeof window !== 'undefined') window.__anim = { open: openAnim, seek: (x) => { T = x; render(); }, list: () => ANIMS.map(a => a.id), poster: (id) => (ANIMS.find(a => a.id === id) || {}).poster, labels: (on) => { showLabels = on; }, root: () => root };
 
-export { $, Blobs, C, CYL, Flow, Labels, M, MarchingCubes, ORG, RoundedBox, SPH, SPHs, STAGES, Slab, TISSUE, UP, V, VarTube, ball, cl, crv, ellip, fib, keyCam, lerp, loadStage, makeTree, mixC, orgGeo, reTube, recolor, ribbonGeom, rnd, setOp, sheetGeom, slabGeom, splitDirs, ss, stripLoop, tube, tubeG, win };
+export { $, Blobs, C, CYL, Flow, Labels, M, MarchingCubes, ORG, RoundedBox, SPH, SPHs, STAGES, Slab, TISSUE, UP, V, VarTube, ball, cl, crv, ellip, fib, keyCam, lerp, loadStage, makeTree, mixC, orgGeo, reTube, recolor, ribbonGeom, rnd, setOp, sheetGeom, slabGeom, splitDirs, ss, stripLoop, tube, tubeG, win, RBC, tissue };

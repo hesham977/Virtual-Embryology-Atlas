@@ -1,11 +1,11 @@
 /* ---------- 33. Tetralogy of Fallot */
 import * as THREE from 'three';
-import { Flow, V, keyCam, lerp, ss, win } from '../anim.js?v=e7';
-import { heart4, stdFlows, RED, BLUE, MIX } from './_heart4.js?v=e7';
+import { Flow, V, keyCam, lerp, ss, win } from '../anim.js?v=e9';
+import { heart4, stdFlows, RED, BLUE, MIX, rbcOpts, REAL } from './_heart4.js?v=e9';
 
 export default {
-  id: 'tof', title: 'Tetralogy of Fallot', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 48, poster: 0.6,
-  cam: [0.4, 0.4, 8.2, 0.0, 0.35, 0], view: keyCam([[0, 0.4, 0.4, 8.2, 0.0, 0.35, 0], [0.16, -0.6, 0.6, 6.4, 0.0, 0.5, 0], [0.32, 0.8, 0.4, 6.2, 0.0, 0.3, 0], [0.48, -1.0, 0.4, 6.4, -0.2, 0.0, 0], [0.62, 0.6, 0.8, 6.8, 0.0, 0.5, 0], [0.8, -0.4, 0.4, 7.4, 0.0, 0.3, 0], [1, 0.4, 0.4, 8.2, 0.0, 0.35, 0]]),
+  id: 'tof', look: 'real', title: 'Tetralogy of Fallot', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 48, poster: 0.6,
+  cam: [0.368, 0.396, 7.544, 0, 0.35, 0], view: keyCam([[0, 0.368, 0.396, 7.544, 0, 0.35, 0], [0.16, -0.552, 0.592, 5.888, 0, 0.5, 0], [0.32, 0.736, 0.392, 5.704, 0, 0.3, 0], [0.48, -0.936, 0.368, 5.888, -0.2, 0, 0], [0.62, 0.552, 0.776, 6.256, 0, 0.5, 0], [0.8, -0.368, 0.392, 6.808, 0, 0.3, 0], [1, 0.368, 0.396, 7.544, 0, 0.35, 0]]),
   steps: [
     [0, 'One error, four features', 'Tetralogy of Fallot results from a single developmental error: the conotruncal septum is displaced forward and to the right, so the outflow is divided unequally. Watch the normal heart change.'],
     [0.14, '1. Pulmonary stenosis', 'The right ventricular outflow, the infundibulum, is left narrow, and the pulmonary valve is often small. This is the feature that decides how blue the child is.'],
@@ -16,10 +16,10 @@ export default {
     [0.88, 'Treatment', 'Complete surgical repair in infancy closes the VSD with a patch and widens the right ventricular outflow. Tetralogy is the commonest cyanotic congenital heart disease after the newborn period, and is associated with 22q11 deletion.'],
   ],
   build(S) {
-    const g = S.root, D = 48, H = heart4(g), P = H.P;
+    const g = S.root, D = 48, H = heart4(g, { real: true }), P = H.P;
     H.update({});
-    const F = stdFlows(g, P);
-    const rl = new Flow(g, [P.rv, V(-0.15, -0.15, 0.25), P.vsd, V(0.0, 0.4, 0.3), P.aoRoot, P.aoUp, V(0.3, 1.78, 0.05), V(0.75, 1.72, -0.3), V(0.98, 1.2, -0.5)], 30, MIX, 0.05);
+    const F = stdFlows(g, P, { real: true });
+    const rl = new Flow(g, [P.rv, V(-0.15, -0.15, 0.25), P.vsd, V(0.0, 0.4, 0.3), P.aoRoot, P.aoUp, V(0.3, 1.78, 0.05), V(0.75, 1.72, -0.3), V(0.98, 1.2, -0.5)], 39, 0, 0.055, 0.45, rbcOpts(REAL.mix));
     S.lab('Pulmonary stenosis', () => P.ptUp, 0.14, 1, [-40, -20]);
     S.lab('Overriding aorta', () => P.aoUp, 0.3, 1, [36, -20]);
     S.lab('Ventricular septal defect', V(0.08, -0.05, 0.35), 0.44, 1, [10, 40]);

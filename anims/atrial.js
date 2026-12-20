@@ -1,9 +1,9 @@
 /* ---------- 11. Atrial septation */
 import * as THREE from 'three';
-import { $, Flow, M, V, ellip, keyCam, lerp, orgGeo, setOp, sheetGeom, ss, tube, win } from '../anim.js?v=e7';
+import { $, Flow, M, V, ellip, keyCam, lerp, orgGeo, setOp, sheetGeom, ss, tube, win } from '../anim.js?v=e9';
 
 export default {
-  id: 'atrial', title: 'Heart: atrial septation and the foramen ovale', ch: 'Systemic embryology', dur: 46, poster: 0.7,
+  id: 'atrial', look: 'real', title: 'Heart: atrial septation and the foramen ovale', ch: 'Systemic embryology', dur: 46, poster: 0.7,
   cam: [-5.2, 0.9, 2.6, 0, -0.05, 0], view: keyCam([[0, -5.2, 0.9, 2.6, 0, -0.05, 0], [0.3, -5.6, 0.6, 1.6, 0, -0.1, 0], [0.62, -5.6, 0.2, 1.0, -0.1, -0.15, 0], [0.84, -5.2, 0.5, 1.8, -0.1, -0.2, 0], [1, -5.0, 1.0, 2.8, 0, -0.1, 0]]),
   steps: [
     [0, 'The common atrium (week 4)', 'By the end of week 4 the looped heart has a single primitive atrium. Endocardial cushions grow in the atrioventricular canal and will divide it into right and left channels.'],

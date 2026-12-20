@@ -1,11 +1,11 @@
 /* ---------- 37. Hypoplastic left heart syndrome */
 import * as THREE from 'three';
-import { Flow, V, keyCam, lerp, ss, win } from '../anim.js?v=e7';
-import { heart4, stdFlows, RED, BLUE, MIX } from './_heart4.js?v=e7';
+import { Flow, V, keyCam, lerp, ss, win } from '../anim.js?v=e9';
+import { heart4, stdFlows, RED, BLUE, MIX, rbcOpts, REAL } from './_heart4.js?v=e9';
 
 export default {
-  id: 'hlhs', title: 'Hypoplastic left heart syndrome', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.55,
-  cam: [0.4, 0.4, 8.2, 0.0, 0.3, 0], view: keyCam([[0, 0.4, 0.4, 8.2, 0.0, 0.3, 0], [0.2, 1.0, 0.4, 6.6, 0.2, 0.1, 0], [0.4, -0.4, 0.8, 6.8, 0.0, 0.5, 0], [0.62, 1.8, 1.2, 6.4, 0.3, 0.9, 0], [0.82, 0.2, 0.4, 7.4, 0.0, 0.3, 0], [1, 0.4, 0.4, 8.2, 0.0, 0.3, 0]]),
+  id: 'hlhs', look: 'real', title: 'Hypoplastic left heart syndrome', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.55,
+  cam: [0.368, 0.392, 7.544, 0, 0.3, 0], view: keyCam([[0, 0.368, 0.392, 7.544, 0, 0.3, 0], [0.2, 0.936, 0.376, 6.072, 0.2, 0.1, 0], [0.4, -0.368, 0.776, 6.256, 0, 0.5, 0], [0.62, 1.68, 1.176, 5.888, 0.3, 0.9, 0], [0.82, 0.184, 0.392, 6.808, 0, 0.3, 0], [1, 0.368, 0.392, 7.544, 0, 0.3, 0]]),
   steps: [
     [0, 'A heart with one working ventricle', 'In hypoplastic left heart syndrome the whole left side fails to grow: the mitral and aortic valves are tiny or closed, the left ventricle is a small slit, and the ascending aorta is thread-like.'],
     [0.2, 'Why it happens', 'Too little blood flows through the left heart before birth, for example because the foramen ovale is restrictive or the valves are stenotic. Without flow, the chambers and vessels do not grow.'],
@@ -14,12 +14,12 @@ export default {
     [0.82, 'Treatment', 'Staged surgery, the Norwood, Glenn and Fontan operations, rebuilds the circulation around the single right ventricle; heart transplantation is an alternative. It causes a large share of cardiac deaths in the first week of life.'],
   ],
   build(S) {
-    const g = S.root, D = 44, H = heart4(g), P = H.P;
+    const g = S.root, D = 44, H = heart4(g, { real: true }), P = H.P;
     H.update({});
-    const F = stdFlows(g, P);
-    const crossF = new Flow(g, [P.pv, V(0.8, 0.85, 0.0), P.la, V(0.2, 0.66, 0.25), P.asd, V(-0.4, 0.56, 0.25), P.ra, P.tric, P.rv], 26, MIX, 0.05);
-    const outF = new Flow(g, [P.rv, P.rvOut, P.ptRoot, P.ptUp, P.ptBif, V(0.6, 1.45, 0.1), H.aoCurve.getPointAt(0.86), V(0.98, 0.3, -0.62)], 36, MIX, 0.05);
-    const retroF = new Flow(g, [V(0.6, 1.5, 0.08), V(0.4, 1.76, 0.0), V(0.2, 1.4, 0.28), P.aoRoot], 12, MIX, 0.04);
+    const F = stdFlows(g, P, { real: true });
+    const crossF = new Flow(g, [P.pv, V(0.8, 0.85, 0.0), P.la, V(0.2, 0.66, 0.25), P.asd, V(-0.4, 0.56, 0.25), P.ra, P.tric, P.rv], 34, 0, 0.055, 0.45, rbcOpts(REAL.mix));
+    const outF = new Flow(g, [P.rv, P.rvOut, P.ptRoot, P.ptUp, P.ptBif, V(0.6, 1.45, 0.1), H.aoCurve.getPointAt(0.86), V(0.98, 0.3, -0.62)], 47, 0, 0.055, 0.45, rbcOpts(REAL.mix));
+    const retroF = new Flow(g, [V(0.6, 1.5, 0.08), V(0.4, 1.76, 0.0), V(0.2, 1.4, 0.28), P.aoRoot], 16, 0, 0.055, 0.45, rbcOpts(REAL.mix));
     S.lab('Tiny left ventricle', P.lv.clone().add(V(0.05, 0, 0.25)), 0.04, 1, [40, 20]);
     S.lab('Hypoplastic ascending aorta', () => P.aoUp, 0.06, 1, [40, -20]);
     S.lab('Atretic mitral valve', P.mit.clone().add(V(0, 0, 0.1)), 0.08, 0.4, [40, -10]);

@@ -1,9 +1,9 @@
 /* ---------- 13. Aortic (pharyngeal) arch arteries */
 import * as THREE from 'three';
-import { C, M, V, ellip, keyCam, lerp, mixC, reTube, setOp, ss, tube } from '../anim.js?v=e7';
+import { C, M, V, ellip, keyCam, lerp, mixC, reTube, setOp, ss, tube } from '../anim.js?v=e9';
 
 export default {
-  id: 'archarteries', title: 'Pharyngeal arch arteries and their adult derivatives', ch: 'Systemic embryology', dur: 50, poster: 0.72,
+  id: 'archarteries', look: 'real', title: 'Pharyngeal arch arteries and their adult derivatives', ch: 'Systemic embryology', dur: 50, poster: 0.72,
   cam: [3.2, 1.6, 5.6, 0, 0.3, 0], view: keyCam([[0, 3.6, 1.6, 6.6, 0, 0.3, 0], [0.18, 2.6, 1.8, 6.8, 0, 0.5, 0], [0.34, 1.8, 1.2, 7.0, 0, 0.5, 0], [0.5, 0.9, 1.2, 7.4, 0, 0.2, 0], [0.62, 1.5, 0.8, 7.2, 0, 0.0, 0], [0.76, 3.0, 0.6, 6.4, 0, 0.1, 0], [0.88, 1.3, 1.4, 7.4, 0, 0.2, 0], [1, 2.8, 1.6, 7.0, 0, 0.3, 0]]),
   steps: [
     [0, 'Pharyngeal arch arteries (weeks 4–6)', 'Each pharyngeal arch carries an artery from the aortic sac around the pharynx to the paired dorsal aortae. Five pairs form, numbered 1, 2, 3, 4 and 6, though they are never all present at once; the fifth fails to form or soon disappears.'],

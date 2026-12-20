@@ -1,9 +1,9 @@
 /* ---------- 12. Outflow tract and ventricles */
 import * as THREE from 'three';
-import { M, V, VarTube, crv, ellip, keyCam, lerp, mixC, ribbonGeom, setOp, ss } from '../anim.js?v=e7';
+import { M, V, VarTube, crv, ellip, keyCam, lerp, mixC, ribbonGeom, setOp, ss } from '../anim.js?v=e9';
 
 export default {
-  id: 'outflow', title: 'Heart: the spiral aorticopulmonary septum and the ventricular septum', ch: 'Systemic embryology', dur: 46, poster: 0.62,
+  id: 'outflow', look: 'real', title: 'Heart: the spiral aorticopulmonary septum and the ventricular septum', ch: 'Systemic embryology', dur: 46, poster: 0.62,
   cam: [1.6, 0.8, 8.4, 0, 0.1, 0], view: keyCam([[0, 1.6, 0.8, 8.4, 0, 0.1, 0], [0.16, 2.8, 1.8, 7.0, 0, 0.7, 0], [0.34, -2.2, 1.4, 7.4, 0, 0.6, 0], [0.5, 1.8, 0.4, 8.2, 0, 0.0, 0], [0.7, -0.8, -0.2, 7.4, 0, -0.9, 0], [0.86, 1.0, 0.4, 8.8, 0, -0.1, 0], [1, 2.2, 0.6, 8.6, 0, 0.0, 0]]),
   steps: [
     [0, 'Outflow of the looped heart (week 5)', 'Blood leaves the primitive ventricle through a single outflow tract: the conus cordis below and the truncus arteriosus above. Below it, the ventricle is beginning to divide into right and left chambers.'],

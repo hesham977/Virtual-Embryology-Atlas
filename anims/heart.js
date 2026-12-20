@@ -1,9 +1,9 @@
 /* ---------- 6. Heart tube formation and looping */
 import * as THREE from 'three';
-import { C, M, V, VarTube, lerp, setOp, ss, tube } from '../anim.js?v=e7';
+import { C, M, V, VarTube, lerp, setOp, ss, tube } from '../anim.js?v=e9';
 
 export default {
-  id: 'heart', title: 'Heart tube formation and cardiac looping', ch: 'Systemic embryology', dur: 40, poster: 0.8,
+  id: 'heart', look: 'real', title: 'Heart tube formation and cardiac looping', ch: 'Systemic embryology', dur: 40, poster: 0.8,
   cam: [0.4, 0.3, 5.4, 0, 0, 0], view: (t) => { const a = Math.sin(t * Math.PI * 1.3) * 0.9; return [Math.sin(a) * 5.2, 0.4, Math.cos(a) * 5.2, 0, 0, 0]; },
   steps: [
     [0, 'Paired endocardial tubes (day 18–19)', 'In the cardiogenic area of splanchnic mesoderm, cranial to the neural plate, angioblastic cords canalize into two endocardial heart tubes. Lateral folding brings them toward the midline.'],

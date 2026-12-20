@@ -1,6 +1,6 @@
 /* ---------- 39. Omphalocele and gastroschisis */
 import * as THREE from 'three';
-import { Blobs, M, V, keyCam, lerp, setOp, ss, win, reTube } from '../anim.js?v=e7';
+import { Blobs, M, V, keyCam, lerp, setOp, ss, win, reTube } from '../anim.js?v=e9';
 
 export default {
   id: 'abdwall', title: 'Physiological herniation, omphalocele and gastroschisis', ch: 'Clinical embryology', sys: 'Digestive system', dur: 48, poster: 0.78,

@@ -1,6 +1,6 @@
 /* ---------- 23. Placenta and fetal membranes */
 import * as THREE from 'three';
-import { Blobs, Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, rnd } from '../anim.js?v=e7';
+import { Blobs, Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, rnd } from '../anim.js?v=e9';
 
 export default {
   id: 'placenta', title: 'Placenta and fetal membranes', ch: 'General embryology', dur: 52, poster: 0.56,

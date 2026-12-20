@@ -1,9 +1,9 @@
 /* ---------- 14. Fetal circulation */
 import * as THREE from 'three';
-import { Flow, M, V, ball, ellip, keyCam, lerp, mixC, reTube, setOp, ss, tube } from '../anim.js?v=e7';
+import { Flow, M, V, ball, ellip, keyCam, lerp, mixC, reTube, setOp, ss, tube } from '../anim.js?v=e9';
 
 export default {
-  id: 'fetalcirc', title: 'Fetal circulation and the changes at birth', ch: 'Systemic embryology', dur: 52, poster: 0.36,
+  id: 'fetalcirc', look: 'real', title: 'Fetal circulation and the changes at birth', ch: 'Systemic embryology', dur: 52, poster: 0.36,
   cam: [1.0, 0.2, 10.8, 0.6, -0.4, 0], view: keyCam([[0, 1.0, 0.2, 10.8, 0.6, -0.4, 0], [0.12, 1.8, -0.8, 7.2, 0.5, -1.2, 0.4], [0.28, -0.4, 1.3, 4.8, -0.1, 1.0, 0], [0.44, 1.2, 1.6, 5.0, 0.15, 1.3, -0.2], [0.58, 1.8, -1.4, 6.0, 0.6, -1.7, 0.3], [0.7, 1.0, 0.4, 10.4, 0.6, -0.4, 0], [0.86, -0.8, 0.6, 9.4, 0.3, -0.3, 0], [1, 1.0, 0.4, 10.4, 0.5, -0.4, 0]]),
   steps: [
     [0, 'Overview of the fetal circulation', 'Before birth the placenta, not the lungs, oxygenates the blood. Three shunts let blood bypass the liver and the lungs: the ductus venosus, the foramen ovale and the ductus arteriosus.'],

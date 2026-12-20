@@ -1,6 +1,6 @@
 /* ---------- 26. Cloaca, bladder and urethra */
 import * as THREE from 'three';
-import { Blobs, M, V, keyCam, lerp, mixC, setOp, ss, win, tube, reTube } from '../anim.js?v=e7';
+import { Blobs, M, V, keyCam, lerp, mixC, setOp, ss, win, tube, reTube } from '../anim.js?v=e9';
 
 export default {
   id: 'cloaca', title: 'Partition of the cloaca: bladder, urethra and rectum', ch: 'Systemic embryology', dur: 50, poster: 0.6,
