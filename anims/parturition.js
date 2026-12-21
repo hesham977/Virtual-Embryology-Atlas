@@ -1,6 +1,7 @@
 /* ---------- 173. Parturition */
 import * as THREE from 'three';
 import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e16';
+import { fetus as fetusKit } from './_kit.js?v=e16';
 
 export default {
   id: 'parturition', look: 'real', title: 'Parturition: the onset and stages of labour', ch: 'General embryology', sys: 'Placenta and membranes', dur: 46, poster: 0.5,
@@ -17,7 +18,7 @@ export default {
     const utM = M(0xc87068, { bump: 0.6, op: 0.45, fade: true, side: THREE.DoubleSide }), ut = ellip(utM, V(0, 0.4, 0), [1.2, 1.6, 1.1]); g.add(ut);
     const cx = tube([V(0, -1.15, 0), V(0, -1.7, 0)], 0.22, M(0xd08070, { bump: 0.5 }), 8); g.add(cx);
     const fetus = new THREE.Group(); g.add(fetus);
-    const body = ellip(M(0xe8b8a0, { bump: 0.4 }), V(0, 0.6, 0), [0.55, 0.8, 0.5]); const head = ellip(M(0xe8b8a0, { bump: 0.4 }), V(0, -0.45, 0), [0.45, 0.45, 0.45]); fetus.add(body, head);
+    const FI = new THREE.Group(); FI.rotation.z = Math.PI; FI.scale.setScalar(1.05); FI.position.y = 0.05; fetus.add(FI); fetusKit(FI);
     const plM = M(0x8e3046, { bump: 0.9, fade: true }), pl = ellip(plM, V(0.95, 1.2, 0), [0.15, 0.55, 0.55]); g.add(pl);
     const afM = M(0x9ac8f0, { op: 0.25, fade: true }), af = ellip(afM, V(0, 0.4, 0), [1.08, 1.48, 1.0]); g.add(af);
     S.lab('Uterus', V(1.1, 0.0, 0.5), 0.02, 0.44, [44, 10]);

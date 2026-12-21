@@ -1,6 +1,7 @@
 /* ---------- 238. Placenta praevia */
 import * as THREE from 'three';
 import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e16';
+import { fetus as fetusKit } from './_kit.js?v=e16';
 
 export default {
   id: 'previa', look: 'real', title: 'Placenta praevia', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 44, poster: 0.55,
@@ -15,7 +16,7 @@ export default {
     const g = S.root, D = 44;
     const utM = M(0xc06a66, { bump: 0.6, op: 0.4, fade: true, side: THREE.DoubleSide }), ut = new THREE.Mesh(new THREE.SphereGeometry(1.6, 48, 32), utM); ut.scale.set(1, 1.3, 0.9); ut.position.y = 0.4; g.add(ut);
     const cx = tube([V(0, -1.6, 0), V(0, -2.6, 0)], 0.32, M(0xd08880, { bump: 0.5 }), 10); g.add(cx);
-    const fe = ellip(M(0xe8c0a8, { bump: 0.4 }), V(0, 0.5, 0), [0.8, 1.2, 0.7]); g.add(fe);
+    const fe = new THREE.Group(); fe.position.set(0, 0.5, 0); g.add(fe); const FI = new THREE.Group(); FI.rotation.z = Math.PI; FI.scale.setScalar(1.25); fe.add(FI); fetusKit(FI);
     const plM = M(0x8a2a3a, { bump: 0.8 }), pl = new THREE.Mesh(new THREE.SphereGeometry(1.5, 32, 16, 0, Math.PI * 2, 0, 0.7), plM); g.add(pl);
     const bdM = M(0xc01020, { em: 0x600010, emI: 0.3 }), bd = new Flow(g, [V(0, -1.5, 0), V(0, -2.2, 0), V(0, -3.2, 0)], 14, 0, 0.06, 0.6, { mat: bdM });
     S.lab('Placenta in the upper uterus', V(0, 2.2, 0), 0.02, 0.24, [44, -10]);

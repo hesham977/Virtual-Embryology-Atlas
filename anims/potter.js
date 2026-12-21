@@ -1,7 +1,7 @@
 /* ---------- 47. Renal agenesis and the Potter sequence */
 import * as THREE from 'three';
 import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e16';
-import { kidneyE } from './_kit.js?v=e16';
+import { kidneyE , skinMat } from './_kit.js?v=e16';
 
 export default {
   id: 'potter', look: 'real', title: 'Renal agenesis and the Potter sequence', ch: 'Clinical embryology', sys: 'Urinary system', dur: 46, poster: 0.72,
@@ -25,7 +25,7 @@ export default {
     // right scene: fetus in amniotic sac
     const sacM = M(0xcfe0ec, { op: 0.22, fade: true, side: THREE.DoubleSide, rough: 0.2, coat: 1 }), sac = ellip(sacM, F.clone(), [2.1, 2.5, 1.8]); g.add(sac);
     const wallM = M(0xa8545c, { op: 0.35, fade: true, side: THREE.BackSide, bump: 0.6 }), wall = ellip(wallM, F.clone(), [2.3, 2.7, 2.0]); g.add(wall);
-    const SK = 0xe3a88e, skM = M(SK, { bump: 0.4 });
+    const SK = 0xe3a88e, skM = skinMat({ c: 0xdc9e86 });
     const head = ellip(skM, F.clone().add(V(0, 1.25, 0.1)), [0.62, 0.66, 0.6]); g.add(head);
     const nose = ellip(skM, F.clone().add(V(0, 1.15, 0.7)), [0.1, 0.1, 0.1]); g.add(nose);
     const body = ellip(skM, F.clone().add(V(0, -0.05, 0.02)), [0.55, 0.62, 0.46]); g.add(body);
@@ -33,7 +33,7 @@ export default {
     const neck = ellip(skM, F.clone().add(V(0, 0.62, 0.05)), [0.26, 0.2, 0.24]); g.add(neck);
     const butt = ellip(skM, F.clone().add(V(0, -0.85, -0.12)), [0.55, 0.36, 0.42]); g.add(butt);
     const hands = [0, 1].map(() => { const m = ellip(skM, V(), [0.1, 0.13, 0.07]); g.add(m); return m; });
-    const earM = M(0xd8957c, { bump: 0.4 }), ear = ellip(earM, F.clone().add(V(0.6, 1.25, 0)), [0.08, 0.16, 0.1]); g.add(ear);
+    const earM = skinMat({ c: 0xd0907a }), ear = ellip(earM, F.clone().add(V(0.6, 1.25, 0)), [0.08, 0.16, 0.1]); g.add(ear);
     const lungM = M(0xd88f90, { op: 0.75, fade: true, bump: 0.5 }), lR = ellip(lungM, F.clone().add(V(-0.25, 0.25, 0.1)), [0.22, 0.38, 0.2]), lLg = ellip(lungM, F.clone().add(V(0.25, 0.25, 0.1)), [0.2, 0.36, 0.2]); g.add(lR, lLg);
     const limbs = [0, 1, 2, 3].map(i => { const m = new THREE.Mesh(new THREE.BufferGeometry(), skM); g.add(m); return m; });
     const feet = [0, 1].map(() => { const m = ellip(skM, V(), [0.12, 0.08, 0.2]); g.add(m); return m; });

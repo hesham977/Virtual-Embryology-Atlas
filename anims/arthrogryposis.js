@@ -1,10 +1,11 @@
 /* ---------- 204. Arthrogryposis and fetal akinesia */
 import * as THREE from 'three';
 import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e16';
+import { skinMat, torso, face } from './_kit.js?v=e16';
 
 export default {
   id: 'arthrogryposis', look: 'real', title: 'Arthrogryposis: joint contractures from lack of fetal movement', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 44, poster: 0.62,
-  cam: [0.4, 0.6, 6.0, 0, 0, 0], view: keyCam([[0, 0.4, 0.6, 6.0, 0, 0, 0], [0.26, 1.6, 0.6, 4.4, 0.6, 0.2, 0], [0.5, 0.4, 0.6, 5.6, 0, 0, 0], [0.74, -1.4, 0.4, 4.6, -0.4, -0.6, 0], [1, 0.4, 0.6, 6.0, 0, 0, 0]]),
+  cam: [0.4, 0.6, 6.8, 0, 0.25, 0], view: keyCam([[0, 0.4, 0.6, 6.8, 0, 0.25, 0], [0.26, 1.6, 0.6, 5.0, 0.5, 0.3, 0], [0.5, 0.4, 0.6, 6.4, 0, 0.2, 0], [0.74, -1.4, 0.2, 5.0, -0.3, -0.6, 0], [1, 0.4, 0.6, 6.8, 0, 0.25, 0]]),
   steps: [
     [0, 'Movement shapes joints', 'Synovial joints form by cavitation of the interzone between developing bones, but they only keep their shape and range if the fetus moves them. Fetal movements begin around week 8 and are essential for joints, muscles and lungs.'],
     [0.26, 'Fetal akinesia', 'Anything that reduces fetal movement for a long period, fetal akinesia, can cause multiple joint contractures present at birth: arthrogryposis multiplex congenita. Causes include disorders of the brain, spinal cord motor neurons, nerves or muscles, connective tissue abnormalities, oligohydramnios and maternal myasthenia gravis.'],
@@ -12,10 +13,10 @@ export default {
     [0.74, 'Associated findings and care', 'Reduced movement also causes pulmonary hypoplasia, a short umbilical cord and polyhydramnios from poor swallowing. Early physiotherapy, splinting and surgery improve function substantially.'],
   ],
   build(S) {
-    const g = S.root, D = 44, sk = M(0xe3a88e, { bump: 0.4 });
-    const tr = ellip(sk, V(0, 0.2, 0), [0.6, 0.9, 0.4]); g.add(tr);
-    const head = ellip(sk, V(0, 1.4, 0), [0.4, 0.45, 0.4]); g.add(head);
-    const mk = (sd, up) => { const grp = new THREE.Group(); grp.position.set(sd * (up ? 0.6 : 0.3), up ? 0.8 : -0.6, 0); g.add(grp); const a = tube([V(0, 0, 0), V(sd * 0.1, -0.6, 0)], 0.11, sk, 8); grp.add(a); const lo = new THREE.Group(); lo.position.set(sd * 0.1, -0.6, 0); grp.add(lo); const b = tube([V(0, 0, 0), V(0, -0.55, 0)], 0.09, sk, 8); lo.add(b); const e = ellip(sk, V(0, -0.6, 0.05), [0.09, 0.12, 0.06]); lo.add(e); return { grp, lo, e }; };
+    const g = S.root, D = 44, sk = skinMat({ c: 0xdc9e86 });
+    const TB = new THREE.Group(); TB.scale.setScalar(0.42); TB.position.y = 0.22; g.add(TB); torso(TB, { mat: sk, arms: false });
+    const F = face(TB, { mat: sk, neck: false }); F.G.position.y = 2.85; F.G.scale.setScalar(1.05);
+    const mk = (sd, up) => { const grp = new THREE.Group(); grp.position.set(sd * (up ? 0.46 : 0.24), up ? 0.8 : -0.42, 0); g.add(grp); const a = tube([V(0, 0, 0), V(sd * 0.1, -0.6, 0)], 0.11, sk, 8); grp.add(a); const lo = new THREE.Group(); lo.position.set(sd * 0.1, -0.6, 0); grp.add(lo); const b = tube([V(0, 0, 0), V(0, -0.55, 0)], 0.09, sk, 8); lo.add(b); const e = ellip(sk, V(0, -0.6, 0.05), [0.09, 0.12, 0.06]); lo.add(e); return { grp, lo, e }; };
     const arms = [-1, 1].map(sd => mk(sd, true)), legs = [-1, 1].map(sd => mk(sd, false));
     S.lab('Normal flexion and extension', V(0.7, 0.2, 0.2), 0.02, 0.26, [44, -10]);
     S.lab('Fixed joints at birth', V(0.7, 0.2, 0.2), 0.28, 0.74, [44, -10]);

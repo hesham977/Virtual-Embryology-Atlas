@@ -1,6 +1,7 @@
 /* ---------- 80. Mammary ridges and supernumerary nipples */
 import * as THREE from 'three';
 import { M, V, ellip, keyCam, setOp, ss, win, tube } from '../anim.js?v=e16';
+import { skinMat, torso } from './_kit.js?v=e16';
 
 export default {
   id: 'mammary', look: 'real', title: 'Mammary ridges and supernumerary nipples', ch: 'Systemic embryology', sys: 'Skin and integument', dur: 40, poster: 0.62,
@@ -13,7 +14,7 @@ export default {
   ],
   build(S) {
     const g = S.root, D = 40;
-    const sk = M(0xe3a88e, { bump: 0.4 }), tor = ellip(sk, V(0, 0, -0.3), [1.8, 2.7, 0.9]); g.add(tor);
+    const sk = skinMat({ c: 0xdc9e86 }), TB = new THREE.Group(); TB.scale.set(1.45, 1.45, 1.45); TB.position.set(0, -0.4, -0.35); g.add(TB); torso(TB, { mat: sk, arms: false });
     const rgM = M(0xd88a7a, { bump: 0.6, fade: true }), rL = tube([V(-1.25, 1.6, 0.35), V(-1.0, 0.2, 0.55), V(-0.6, -1.6, 0.6), V(-0.35, -2.3, 0.45)], 0.07, rgM, 30), rR = tube([V(1.25, 1.6, 0.35), V(1.0, 0.2, 0.55), V(0.6, -1.6, 0.6), V(0.35, -2.3, 0.45)], 0.07, rgM, 30); g.add(rL, rR);
     const nM = M(0xb86a68, { bump: 0.4, coat: 0.6 }), nL = ellip(nM, V(-0.9, 0.85, 0.55), [0.13, 0.13, 0.07]), nR = ellip(nM, V(0.9, 0.85, 0.55), [0.13, 0.13, 0.07]); g.add(nL, nR);
     const xM = M(0xb86a68, { bump: 0.4, coat: 0.6, fade: true }), x1 = ellip(xM, V(-0.85, -0.1, 0.62), [0.08, 0.08, 0.05]), x2 = ellip(xM, V(1.15, 1.45, 0.4), [0.07, 0.07, 0.05]); g.add(x1, x2);
