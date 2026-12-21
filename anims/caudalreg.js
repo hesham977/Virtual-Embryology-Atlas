@@ -1,6 +1,6 @@
 /* ---------- 88. Caudal regression and sirenomelia */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e14';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e15';
 
 export default {
   id: 'caudalreg', look: 'real', title: 'Caudal regression syndrome and sirenomelia', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 42, poster: 0.72,

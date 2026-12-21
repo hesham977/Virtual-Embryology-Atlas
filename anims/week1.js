@@ -1,6 +1,6 @@
 /* ---------- 1. Week 1: fertilization to blastocyst */
 import * as THREE from 'three';
-import { C, M, UP, V, ball, fib, lerp, rnd, setOp, ss, tube, win } from '../anim.js?v=e14';
+import { C, M, UP, V, ball, fib, lerp, rnd, setOp, ss, tube, win } from '../anim.js?v=e15';
 
 export default {
   id: 'week1', title: 'Week 1: from fertilization to blastocyst', ch: 'General embryology', dur: 46, poster: 0.78,

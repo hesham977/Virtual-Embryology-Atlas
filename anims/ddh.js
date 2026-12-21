@@ -1,6 +1,6 @@
 /* ---------- 128. Developmental dysplasia of the hip */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e14';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e15';
 
 export default {
   id: 'ddh', look: 'real', title: 'Joint development and developmental dysplasia of the hip', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 44, poster: 0.62,

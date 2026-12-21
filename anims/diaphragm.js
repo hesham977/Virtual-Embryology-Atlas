@@ -1,6 +1,6 @@
 /* ---------- 22. Diaphragm */
 import * as THREE from 'three';
-import { Blobs, M, V, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e14';
+import { Blobs, M, V, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e15';
 
 export default {
   id: 'diaphragm', title: 'Development of the diaphragm', ch: 'Systemic embryology', dur: 48, poster: 0.5,

@@ -1,6 +1,6 @@
 /* ---------- 54. Hirschsprung disease */
 import * as THREE from 'three';
-import { Flow, M, V, keyCam, lerp, setOp, ss, win, tube, reTube, SPHs, crv } from '../anim.js?v=e14';
+import { Flow, M, V, keyCam, lerp, setOp, ss, win, tube, reTube, SPHs, crv } from '../anim.js?v=e15';
 
 export default {
   id: 'hirsch', look: 'real', title: 'Hirschsprung disease (congenital aganglionic megacolon)', ch: 'Clinical embryology', sys: 'Digestive system', dur: 44, poster: 0.62,

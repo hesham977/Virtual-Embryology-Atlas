@@ -1,6 +1,6 @@
 /* ---------- 72. Left-right asymmetry: situs inversus and heterotaxy */
 import * as THREE from 'three';
-import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e14';
+import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e15';
 
 export default {
   id: 'situs', look: 'real', title: 'Left-right asymmetry: situs inversus, dextrocardia and heterotaxy', ch: 'Clinical embryology', sys: 'Early development', dur: 44, poster: 0.5,

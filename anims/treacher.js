@@ -1,6 +1,6 @@
 /* ---------- 106. First arch syndromes: Treacher Collins and Pierre Robin */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e14';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e15';
 
 export default {
   id: 'treacher', look: 'real', title: 'First arch syndromes: Treacher Collins syndrome and Robin sequence', ch: 'Clinical embryology', sys: 'Head and neck', dur: 44, poster: 0.5,

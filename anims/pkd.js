@@ -1,6 +1,6 @@
 /* ---------- 56. Cystic kidney diseases */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, setOp, ss, win, SPHs } from '../anim.js?v=e14';
+import { M, V, ellip, keyCam, setOp, ss, win, SPHs } from '../anim.js?v=e15';
 
 export default {
   id: 'pkd', look: 'real', title: 'Cystic kidneys: polycystic and multicystic dysplastic kidney', ch: 'Clinical embryology', sys: 'Urinary system', dur: 44, poster: 0.5,
