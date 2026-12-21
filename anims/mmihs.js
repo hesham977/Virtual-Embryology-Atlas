@@ -1,7 +1,7 @@
 /* ---------- 264. Megacystis-microcolon-intestinal hypoperistalsis syndrome */
 import * as THREE from 'three';
 import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e16';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e16';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat , kidneyE } from './_kit.js?v=e16';
 
 export default {
   id: 'mmihs', look: 'real', title: 'Megacystis-microcolon-intestinal hypoperistalsis syndrome', ch: 'Clinical embryology', sys: 'Digestive system', dur: 44, poster: 0.6,
@@ -15,7 +15,7 @@ export default {
   build(S) {
     const g = S.root, D = 44;
     const blM = M(0xd69a8c, { bump: 0.5, op: 0.6, fade: true }), bl = ellip(blM, V(0, -1.6, 0.2), [0.5, 0.42, 0.4]); g.add(bl);
-    const kd = [-1, 1].map(s => { const m = ellip(M(0x8e3236, { bump: 0.5 }), V(s * 1.2, 1.4, -0.4), [0.3, 0.5, 0.25]); g.add(m); return m; });
+    const kd = [-1, 1].map(s => { const m = kidneyE(M(0x8e3236, { bump: 0.5 }), V(s * 1.2, 1.4, -0.4), [0.3, 0.5, 0.25]); g.add(m); return m; });
     const ur = [-1, 1].map(s => { const m = tube([V(s * 1.1, 1.0, -0.3), V(s * 0.8, -0.4, -0.2), V(s * 0.35, -1.4, 0.0)], 0.06, M(0xe0bf9c, {}), 20); g.add(m); return m; });
     const smM = M(0xd88a7a, { bump: 0.6 }), sb = tube([V(-0.3, 1.4, 0.6), V(0.4, 1.0, 0.7), V(-0.4, 0.6, 0.75), V(0.5, 0.2, 0.7), V(-0.3, -0.2, 0.7), V(0.6, -0.4, 0.6)], 0.17, smM, 60); g.add(sb);
     const coM = M(0xc87868, { bump: 0.6 }), col = tube([V(0.6, -0.4, 0.6), V(1.0, 0.2, 0.4), V(1.0, 1.6, 0.3), V(-1.0, 1.7, 0.3), V(-1.05, 0.0, 0.3), V(-0.6, -1.0, 0.25), V(-0.15, -2.3, 0.1)], 0.18, coM, 60); g.add(col);

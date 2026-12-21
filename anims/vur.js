@@ -1,6 +1,7 @@
 /* ---------- 201. Vesicoureteric reflux */
 import * as THREE from 'three';
 import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, Flow } from '../anim.js?v=e16';
+import { kidneyE } from './_kit.js?v=e16';
 
 export default {
   id: 'vur', look: 'real', title: 'Vesicoureteric reflux: the valve at the ureteric orifice', ch: 'Clinical embryology', sys: 'Urinary system', dur: 44, poster: 0.62,
@@ -15,7 +16,7 @@ export default {
     const g = S.root, D = 44;
     const blM = M(0xd69a8c, { bump: 0.5, op: 0.55, fade: true, side: THREE.DoubleSide }), bl = ellip(blM, V(0, -0.8, 0), [0.8, 0.65, 0.6]); g.add(bl);
     const uM = M(0xe0bf9c, { bump: 0.3 }), ur = tube([V(0.6, -0.9, -0.2), V(0.9, -0.3, -0.3), V(1.0, 0.8, -0.3), V(0.9, 1.8, -0.3)], 0.07, uM, 30); g.add(ur);
-    const kid = ellip(M(0x8e3236, { bump: 0.5 }), V(1.05, 2.2, -0.35), [0.3, 0.5, 0.25]); g.add(kid);
+    const kid = kidneyE(M(0x8e3236, { bump: 0.5 }), V(1.05, 2.2, -0.35), [0.3, 0.5, 0.25]); g.add(kid);
     const tun = tube([V(0.3, -1.05, 0.1), V(0.5, -1.0, -0.1), V(0.62, -0.9, -0.2)], 0.075, M(0xf0c040, { em: 0xa08020, emI: 0.4, fade: true }), 12); g.add(tun);
     const scM = M(0xf0f0e0, { fade: true }), scar = ellip(scM, V(1.25, 2.4, -0.2), [0.08, 0.12, 0.05]); g.add(scar);
     const reflux = new Flow(g, [V(0.3, -1.05, 0.1), V(0.62, -0.9, -0.2), V(0.9, -0.3, -0.3), V(1.0, 0.8, -0.3), V(0.95, 1.9, -0.3)], 20, 0, 0.05, 0.6, { mat: M(0xe0d040, { em: 0xc0a020, emI: 0.5 }) });

@@ -1,7 +1,7 @@
 /* ---------- 229. Nephroblastoma (Wilms tumour) */
 import * as THREE from 'three';
 import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e16';
-import { R, dots } from './_kit.js?v=e16';
+import { R, dots , kidneyE } from './_kit.js?v=e16';
 
 export default {
   id: 'wilms', look: 'real', title: 'Nephroblastoma (Wilms tumour) and nephrogenic rests', ch: 'Clinical embryology', sys: 'Urinary system', dur: 44, poster: 0.6,
@@ -14,7 +14,7 @@ export default {
   ],
   build(S) {
     const g = S.root, D = 44;
-    const kM = M(0x8e3236, { bump: 0.6, op: 0.85, fade: true }), kd = ellip(kM, V(0, 0.4, 0), [1.0, 1.6, 0.8]); g.add(kd);
+    const kM = M(0x8e3236, { bump: 0.6, op: 0.85, fade: true }), kd = kidneyE(kM, V(0, 0.4, 0), [1.0, 1.6, 0.8]); g.add(kd);
     const bM = M(0x6070d0, { em: 0x3040a0, emI: 0.5 }), N = 46;
     const bl = dots(g, N, bM, (i, t) => { const a = R(i) * 6.28, b = (R(i + 9) - 0.5) * 2.6; return [V(1.0 * Math.cos(a) * Math.cos(b * 0.6), 0.4 + 1.6 * Math.sin(b * 0.6), 0.8 * Math.sin(a) * Math.cos(b * 0.6)).multiplyScalar(1.0).add(V(0, 0, 0)), 0.06 * (1 - ss(t, 0.05 + 0.003 * i, 0.2 + 0.003 * i))]; });
     const rM = M(0x7080e0, { em: 0x4050c0, emI: 0.7 }), rests = dots(g, 5, rM, (i, t) => { const a = [0.6, 2.2, 3.6, 4.6, 5.4][i], b = [0.3, -0.4, 0.5, 0.1, -0.2][i]; return [V(0.98 * Math.cos(a) * Math.cos(b), 0.4 + 1.55 * Math.sin(b), 0.78 * Math.sin(a) * Math.cos(b)), 0.09 * ss(t, 0.24, 0.32) * (i === 0 ? 1 : 1 - ss(t, 0.4, 0.5))]; });

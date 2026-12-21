@@ -1,6 +1,7 @@
 /* ---------- 56. Cystic kidney diseases */
 import * as THREE from 'three';
 import { M, V, ellip, keyCam, setOp, ss, win, SPHs } from '../anim.js?v=e16';
+import { kidneyE } from './_kit.js?v=e16';
 
 export default {
   id: 'pkd', look: 'real', title: 'Cystic kidneys: polycystic and multicystic dysplastic kidney', ch: 'Clinical embryology', sys: 'Urinary system', dur: 44, poster: 0.5,
@@ -14,7 +15,7 @@ export default {
   ],
   build(S) {
     const g = S.root, D = 44;
-    const kM = M(0x8e3236, { bump: 0.5, coat: 0.9, fade: true }), kL = ellip(kM, V(-1.15, 0, 0), [0.62, 1.05, 0.45]), kR = ellip(kM, V(1.15, 0, 0), [0.62, 1.05, 0.45]); g.add(kL, kR);
+    const kM = M(0x8e3236, { bump: 0.5, coat: 0.9, fade: true }), kL = kidneyE(kM, V(-1.15, 0, 0), [0.62, 1.05, 0.45]), kR = kidneyE(kM, V(1.15, 0, 0), [0.62, 1.05, 0.45]); g.add(kL, kR);
     const cyM = M(0xe8d4b6, { rough: 0.15, coat: 1, op: 0.78, fade: true }), N = 140, cy = new THREE.InstancedMesh(SPHs, cyM, N); g.add(cy);
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = V();
     const rnd = (i, k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };

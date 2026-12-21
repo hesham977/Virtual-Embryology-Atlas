@@ -1,7 +1,7 @@
 /* ---------- 98. Amniotic fluid: polyhydramnios and oligohydramnios */
 import * as THREE from 'three';
 import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e16';
-import { fetus } from './_kit.js?v=e16';
+import { fetus , kidneyE } from './_kit.js?v=e16';
 
 export default {
   id: 'amniofluid', look: 'real', title: 'Amniotic fluid: polyhydramnios and oligohydramnios', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 44, poster: 0.5,
@@ -18,7 +18,7 @@ export default {
     const sacM = M(0xbfd8ec, { op: 0.28, fade: true, rough: 0.08, coat: 1 }), sac = ellip(sacM, V(), [1, 1, 1]); g.add(sac);
     const ut = ellip(M(0xb85a5c, { bump: 0.6, op: 0.25, fade: true, side: THREE.BackSide }), V(), [1, 1, 1]); g.add(ut);
     const FG = new THREE.Group(); FG.scale.setScalar(1.25); FG.position.y = 0.05; g.add(FG); const FT = fetus(FG);
-    const kid = [ellip(M(0x8e3236, { fade: true }), V(-0.2, -0.3, -0.2), [0.08, 0.14, 0.06]), ellip(M(0x8e3236, { fade: true }), V(0.2, -0.3, -0.2), [0.08, 0.14, 0.06])]; kid.forEach(k => g.add(k));
+    const kid = [kidneyE(M(0x8e3236, { fade: true }), V(-0.2, -0.3, -0.2), [0.08, 0.14, 0.06]), kidneyE(M(0x8e3236, { fade: true }), V(0.2, -0.3, -0.2), [0.08, 0.14, 0.06])]; kid.forEach(k => g.add(k));
     const ur = new Flow(g, [V(0, -0.95, 0.3), V(0.5, -1.6, 0.9), V(1.4, -0.6, 1.0), V(1.0, 1.0, 1.0), V(0.15, 0.6, 0.55)], 26, 0xf4e8b0, 0.05, 0.45);
     const sw = new Flow(g, [V(0.1, 0.55, 0.55), V(0.05, 0.3, 0.3), V(0.0, -0.2, 0.2), V(0.6, -0.3, -0.6), V(2.0, 0.2, -1.4)], 18, 0xf4e8b0, 0.045, 0.45);
     S.lab('Amniotic fluid', V(1.6, 1.2, 0.6), 0.0, 0.22, [44, -10]);

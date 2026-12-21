@@ -1,6 +1,7 @@
 /* ---------- 166. Posterior urethral valves */
 import * as THREE from 'three';
 import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, reTube } from '../anim.js?v=e16';
+import { kidneyE } from './_kit.js?v=e16';
 
 export default {
   id: 'puv', look: 'real', title: 'Posterior urethral valves: lower urinary tract obstruction', ch: 'Clinical embryology', sys: 'Urinary system', dur: 44, poster: 0.62,
@@ -18,7 +19,7 @@ export default {
     const vM = M(0xf0d0c0, { fade: true, side: THREE.DoubleSide }), valve = new THREE.Mesh(new THREE.CircleGeometry(0.12, 20), vM); valve.rotation.x = -Math.PI / 2; valve.position.set(0, -1.45, 0.03); g.add(valve);
     const uM = M(0xe0bf9c, { bump: 0.3 }), uts = [-1, 1].map(sd => { const p = []; for (let i = 0; i <= 20; i++) { const u = i / 20; p.push(V(sd * (0.4 + 0.6 * u), -0.6 + u * 2.0, -0.3)); } const m = tube(p, 0.05, uM, 30); m.userData.p = p; g.add(m); return m; });
     let lastB = -1;
-    const kid = [-1, 1].map(sd => { const m = ellip(M(0x8e3236, { bump: 0.5 }), V(sd * 1.05, 1.6, -0.4), [0.35, 0.55, 0.3]); g.add(m); return m; });
+    const kid = [-1, 1].map(sd => { const m = kidneyE(M(0x8e3236, { bump: 0.5 }), V(sd * 1.05, 1.6, -0.4), [0.35, 0.55, 0.3]); g.add(m); return m; });
     const pel = [-1, 1].map(sd => { const m = ellip(M(0xe0d0a0, { op: 0.8, fade: true }), V(sd * 0.95, 1.55, -0.25), [0.1, 0.1, 0.1]); g.add(m); return m; });
     S.lab('Prostatic urethra', V(0, -1.6, 0.2), 0.02, 0.24, [44, 0]);
     S.lab('Valve leaflets', V(0, -1.45, 0.2), 0.26, 1, [44, 10]);

@@ -1,6 +1,7 @@
 /* ---------- 126. Prune belly syndrome */
 import * as THREE from 'three';
 import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e16';
+import { kidneyE } from './_kit.js?v=e16';
 
 export default {
   id: 'prunebelly', look: 'real', title: 'Prune belly syndrome: abdominal wall muscles and the urinary tract', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 42, poster: 0.62,
@@ -18,7 +19,7 @@ export default {
     const muM = M(0xb04a4e, { bump: 0.6, fade: true }), rect = [-1, 1].map(sd => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.6, 3.0, 0.15), muM); m.position.set(sd * 0.45, 0, 0.88); g.add(m); return m; }), obl = [-1, 1].map(sd => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.8, 2.6, 0.12), muM); m.position.set(sd * 1.25, 0, 0.75); m.rotation.z = sd * 0.4; g.add(m); return m; });
     const blM = M(0xd69a8c, { bump: 0.4 }), bl = ellip(blM, V(0, -1.0, 0.1), [0.6, 0.5, 0.5]); g.add(bl);
     const urM = M(0xe0bf9c, { bump: 0.3 }), urs = [-1, 1].map(sd => { const p = []; for (let i = 0; i <= 20; i++) { const u = i / 20; p.push(V(sd * (0.4 + 0.6 * u + 0.25 * Math.sin(u * 12)), -0.8 + u * 2.4, -0.3)); } const m = tube(p, 0.06, urM, 60); g.add(m); return m; });
-    const kid = [-1, 1].map(sd => { const m = ellip(M(0x8e3236, { bump: 0.5 }), V(sd * 1.1, 1.7, -0.5), [0.35, 0.6, 0.3]); g.add(m); return m; });
+    const kid = [-1, 1].map(sd => { const m = kidneyE(M(0x8e3236, { bump: 0.5 }), V(sd * 1.1, 1.7, -0.5), [0.35, 0.6, 0.3]); g.add(m); return m; });
     const tes = [-1, 1].map(sd => { const m = ellip(M(0xe8d8cc, { coat: 1 }), V(sd * 0.9, -0.3, -0.2), [0.15, 0.22, 0.13]); g.add(m); return m; });
     S.lab('Rectus abdominis', V(0.45, 0.8, 1.0), 0.0, 0.24, [44, -10]);
     S.lab('Oblique muscles', V(1.3, -0.4, 0.9), 0.02, 0.24, [44, 10]);

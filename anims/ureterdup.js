@@ -1,6 +1,7 @@
 /* ---------- 48. Duplicated and ectopic ureters */
 import * as THREE from 'three';
 import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e16';
+import { kidneyE } from './_kit.js?v=e16';
 
 export default {
   id: 'ureterdup', look: 'real', title: 'Duplicated and ectopic ureters', ch: 'Clinical embryology', sys: 'Urinary system', dur: 44, poster: 0.62,
@@ -14,7 +15,7 @@ export default {
   ],
   build(S) {
     const g = S.root, D = 44;
-    const kM = M(0x8e3236, { bump: 0.5, coat: 0.9, op: 0.8, fade: true }), kid = ellip(kM, V(1.3, 1.6, 0), [0.62, 1.05, 0.42]); g.add(kid);
+    const kM = M(0x8e3236, { bump: 0.5, coat: 0.9, op: 0.8, fade: true }), kid = kidneyE(kM, V(1.3, 1.6, 0), [0.62, 1.05, 0.42]); g.add(kid);
     const caM = M(0xf0d2b4, { bump: 0.3 });
     const urM = M(0xe0bf9c, { bump: 0.3 });
     const bM = M(0xd8a090, { op: 0.32, fade: true, bump: 0.4, side: THREE.DoubleSide }), blad = ellip(bM, V(0, -1.7, 0.3), [1.0, 0.75, 0.75]); g.add(blad);

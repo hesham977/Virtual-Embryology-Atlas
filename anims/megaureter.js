@@ -1,6 +1,7 @@
 /* ---------- 228. Primary megaureter */
 import * as THREE from 'three';
 import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, crv } from '../anim.js?v=e16';
+import { kidneyE } from './_kit.js?v=e16';
 
 export default {
   id: 'megaureter', look: 'real', title: 'Primary obstructive megaureter', ch: 'Clinical embryology', sys: 'Urinary system', dur: 44, poster: 0.55,
@@ -13,7 +14,7 @@ export default {
   ],
   build(S) {
     const g = S.root, D = 44;
-    const kd = ellip(M(0x8e3236, { bump: 0.5 }), V(1.1, 2.6, -0.3), [0.4, 0.65, 0.32]); g.add(kd);
+    const kd = kidneyE(M(0x8e3236, { bump: 0.5 }), V(1.1, 2.6, -0.3), [0.4, 0.65, 0.32]); g.add(kd);
     const pvM = M(0xe0c8a8, { bump: 0.3, fade: true }), pv = ellip(pvM, V(0.8, 2.3, 0), [0.15, 0.2, 0.12]); g.add(pv);
     const blM = M(0xd69a8c, { bump: 0.5, op: 0.55, fade: true }), bl = ellip(blM, V(0, -1.6, 0), [0.85, 0.65, 0.6]); g.add(bl);
     const C = crv([V(0.8, 2.1, 0), V(0.9, 1.2, 0), V(0.8, 0.2, 0), V(0.65, -0.6, 0), V(0.45, -1.2, 0.05)]);

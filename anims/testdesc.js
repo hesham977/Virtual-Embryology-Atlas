@@ -1,6 +1,7 @@
 /* ---------- 59. Descent of the testis, cryptorchidism, hydrocele and indirect hernia */
 import * as THREE from 'three';
 import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube, crv } from '../anim.js?v=e16';
+import { kidneyE } from './_kit.js?v=e16';
 
 export default {
   id: 'testdesc', look: 'real', title: 'Descent of the testis: cryptorchidism, hydrocele and indirect inguinal hernia', ch: 'Clinical embryology', sys: 'Genital system', dur: 48, poster: 0.3,
@@ -16,7 +17,7 @@ export default {
   build(S) {
     const g = S.root, D = 48;
     const path = crv([V(0.6, 2.0, -0.7), V(0.65, 0.6, -0.5), V(0.75, -0.9, -0.05), V(0.7, -1.6, 0.4), V(0.55, -2.3, 0.7), V(0.45, -3.0, 0.75)]);
-    const kid = ellip(M(0x8e3236, { bump: 0.5 }), V(0.75, 2.6, -0.9), [0.38, 0.6, 0.3]); g.add(kid);
+    const kid = kidneyE(M(0x8e3236, { bump: 0.5 }), V(0.75, 2.6, -0.9), [0.38, 0.6, 0.3]); g.add(kid);
     const wall = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 5.2), M(0xb04a4e, { bump: 0.5, op: 0.28, fade: true, side: THREE.DoubleSide })); wall.position.set(0.3, 0.4, 0.15); g.add(wall);
     const canM = M(0xe0c0a8, { op: 0.35, fade: true, side: THREE.DoubleSide }), can = tube([V(0.78, -0.85, -0.05), V(0.75, -1.3, 0.2), V(0.62, -1.75, 0.5)], 0.22, canM, 20); g.add(can);
     const scr = ellip(M(0xd89a84, { bump: 0.7, op: 0.38, fade: true, side: THREE.DoubleSide }), V(0.45, -3.0, 0.75), [0.6, 0.62, 0.55]); g.add(scr);

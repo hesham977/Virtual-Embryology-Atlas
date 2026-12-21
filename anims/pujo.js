@@ -1,6 +1,7 @@
 /* ---------- 167. Pelviureteric junction obstruction */
 import * as THREE from 'three';
 import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e16';
+import { kidneyE } from './_kit.js?v=e16';
 
 export default {
   id: 'pujo', look: 'real', title: 'Pelviureteric junction obstruction and congenital hydronephrosis', ch: 'Clinical embryology', sys: 'Urinary system', dur: 42, poster: 0.62,
@@ -13,7 +14,7 @@ export default {
   ],
   build(S) {
     const g = S.root, D = 42;
-    const kM = M(0x8e3236, { bump: 0.5, op: 0.55, fade: true, side: THREE.DoubleSide }), kid = ellip(kM, V(0, 1.0, 0), [0.75, 1.1, 0.5]); g.add(kid);
+    const kM = M(0x8e3236, { bump: 0.5, op: 0.55, fade: true, side: THREE.DoubleSide }), kid = kidneyE(kM, V(0, 1.0, 0), [0.75, 1.1, 0.5]); g.add(kid);
     const pM = M(0xe0d0a0, { coat: 1, op: 0.9, fade: true }), pel = ellip(pM, V(-0.25, 0.9, 0.05), [0.25, 0.3, 0.2]); g.add(pel);
     const cal = [[0.2, 1.6], [0.35, 1.0], [0.2, 0.4]].map(([x, y]) => { const m = ellip(pM, V(x, y, 0.05), [0.12, 0.1, 0.1]); g.add(m); return m; });
     const ur = tube([V(-0.4, 0.55, 0.05), V(-0.5, 0.2, 0.05), V(-0.4, -1.0, 0.1), V(-0.2, -2.2, 0.1)], 0.07, M(0xe0bf9c, { bump: 0.3 }), 20); g.add(ur);

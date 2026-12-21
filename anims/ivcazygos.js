@@ -1,7 +1,7 @@
 /* ---------- 253. Interrupted inferior vena cava with azygos continuation */
 import * as THREE from 'three';
 import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e16';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e16';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat , kidneyE } from './_kit.js?v=e16';
 
 export default {
   id: 'ivcazygos', look: 'real', title: 'Interrupted inferior vena cava with azygos continuation', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.6,
@@ -20,7 +20,7 @@ export default {
     const svc = tube([V(-0.2, 3.2, 0.1), V(-0.25, 2.2, 0.15)], 0.14, vM, 10); g.add(svc);
     const low = tube([V(-0.3, -2.6, -0.2), V(-0.3, -1.0, -0.2), V(-0.3, -0.5, -0.2)], 0.15, vM, 10); g.add(low);
     const ren = [-1, 1].map(s => { const m = tube([V(s * 1.0, -0.6, -0.3), V(-0.3, -0.55, -0.2)], 0.08, vM, 8); g.add(m); return m; });
-    const kd = [-1, 1].map(s => { const m = ellip(M(0x8e3236, { bump: 0.5 }), V(s * 1.25, -0.55, -0.35), [0.25, 0.42, 0.2]); g.add(m); return m; });
+    const kd = [-1, 1].map(s => { const m = kidneyE(M(0x8e3236, { bump: 0.5 }), V(s * 1.25, -0.55, -0.35), [0.25, 0.42, 0.2]); g.add(m); return m; });
     const hepM = M(0x52304c, { bump: 0.4, fade: true }), hep = tube([V(-0.3, -0.5, -0.2), V(-0.25, 0.6, -0.05), V(-0.1, 1.5, 0.15)], 0.15, hepM, 20); g.add(hep);
     const hv = tube([V(-0.1, 0.7, 0.1), V(-0.1, 1.5, 0.2)], 0.1, vM, 8); g.add(hv);
     const azM = M(0x6a2a5a, { bump: 0.4, fade: true }), az = tube([V(-0.3, -0.5, -0.2), V(-0.1, 0.4, -0.8), V(0.0, 2.2, -0.9), V(-0.1, 2.9, -0.5), V(-0.2, 2.7, 0.05)], 0.05, azM, 40); g.add(az);

@@ -1,6 +1,7 @@
 /* ---------- 230. Retrocaval ureter and the cardinal veins */
 import * as THREE from 'three';
 import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e16';
+import { kidneyE } from './_kit.js?v=e16';
 
 export default {
   id: 'retrocaval', look: 'real', title: 'Retrocaval ureter: an error in building the inferior vena cava', ch: 'Clinical embryology', sys: 'Urinary system', dur: 44, poster: 0.62,
@@ -13,7 +14,7 @@ export default {
   ],
   build(S) {
     const g = S.root, D = 44;
-    const kd = ellip(M(0x8e3236, { bump: 0.6 }), V(-1.3, 1.6, -0.2), [0.42, 0.7, 0.35]); g.add(kd);
+    const kd = kidneyE(M(0x8e3236, { bump: 0.6 }), V(-1.3, 1.6, -0.2), [0.42, 0.7, 0.35]); g.add(kd);
     const pcM = M(0x4f6fd0, { bump: 0.3, fade: true }), pc = tube([V(-1.2, 2.8, 0.45), V(-0.9, 0.6, 0.45), V(-0.6, -1.4, 0.45), V(-0.5, -2.6, 0.3)], 0.1, pcM, 30); g.add(pc);
     const scM = M(0x5aa0e0, { bump: 0.3, fade: true }), sc = tube([V(-0.4, 2.8, 0.2), V(-0.35, 0.8, 0.15), V(-0.3, -1.2, 0.1)], 0.09, scM, 30); g.add(sc);
     const spM = M(0x2f4fa0, { bump: 0.3, fade: true }), sp = tube([V(-0.3, 2.8, -0.45), V(-0.35, 0.6, -0.45), V(-0.4, -1.4, -0.4), V(-0.5, -2.6, -0.3)], 0.1, spM, 30); g.add(sp);

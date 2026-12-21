@@ -1,6 +1,7 @@
 /* ---------- 207. VACTERL association */
 import * as THREE from 'three';
 import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e16';
+import { kidneyE } from './_kit.js?v=e16';
 
 export default {
   id: 'vacterl', look: 'real', title: 'The VACTERL association', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 46, poster: 0.9,
@@ -20,7 +21,7 @@ export default {
     const spine = [...Array(14)].map((_, i) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.12, 12), M(0xeadfcf, { rough: 0.5, em: 0xffd040, emI: 0 })); m.position.set(0, 1.4 - i * 0.2, -0.35); if (i === 6) m.scale.set(0.6, 1, 1); g.add(m); return m; });
     const heart = ellip(M(0x8e2430, { bump: 0.5, em: 0xffd040, emI: 0 }), V(0.1, 0.9, 0.2), [0.3, 0.3, 0.25]); g.add(heart);
     const tr = tube([V(0, 1.8, 0.1), V(0, 1.0, 0.1)], 0.07, M(0xeadfcf, { em: 0xffd040, emI: 0 }), 8), oe = tube([V(0, 1.8, -0.1), V(0, 1.4, -0.1)], 0.07, M(0xd89a8a, { em: 0xffd040, emI: 0 }), 8), fis = tube([V(0, 1.3, 0.1), V(0, 1.25, -0.05)], 0.03, M(0xd89a8a, { em: 0xffd040, emI: 0 }), 4); g.add(tr, oe, fis);
-    const kid = [-1, 1].map(sd => { const m = ellip(M(0x8e3236, { bump: 0.5, em: 0xffd040, emI: 0 }), V(sd * 0.4, -0.3, -0.2), [0.18, 0.3, 0.15]); g.add(m); return m; }); kid[0].visible = true;
+    const kid = [-1, 1].map(sd => { const m = kidneyE(M(0x8e3236, { bump: 0.5, em: 0xffd040, emI: 0 }), V(sd * 0.4, -0.3, -0.2), [0.18, 0.3, 0.15]); g.add(m); return m; }); kid[0].visible = true;
     const rec = tube([V(0, -0.6, -0.2), V(0, -1.3, -0.25)], 0.12, M(0xd8a088, { em: 0xffd040, emI: 0 }), 8); g.add(rec);
     const arm = tube([V(0.95, 1.1, 0), V(1.2, 0.2, 0.1), V(1.25, -0.6, 0.2)], 0.12, M(0xe3a88e, { bump: 0.4, em: 0xffd040, emI: 0 }), 12), hand = ellip(M(0xe3a88e, { bump: 0.4, em: 0xffd040, emI: 0 }), V(1.25, -0.8, 0.2), [0.13, 0.15, 0.06]); g.add(arm, hand);
     const groups = [spine, [rec], [heart, tr, oe, fis], kid, [arm, hand]];

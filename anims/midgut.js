@@ -16,12 +16,12 @@ export default {
   build(S) {
     const g = S.root;
     const NP = 120;
-    const gut = new VarTube(NP * 2, 18, (u) => (u < 0.5 ? C.gut : C.colon), M(0xffffff, { vc: true, sheen: 0.7 })); g.add(gut.mesh);
+    const gut = new VarTube(NP * 2, 18, (u) => (u < 0.5 ? 0xe2a08e : 0xd4a27a), M(0xffffff, { vc: true, sheen: 0.7, bump: 0.6, coat: 0.6 })); g.add(gut.mesh);
     const sma = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1, 12).rotateX(Math.PI / 2).translate(0, 0, 0.5), M(C.blood)); g.add(sma);
     const aorta = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 4.4, 20), M(C.blood)); aorta.position.set(0, 0, -0.7); g.add(aorta);
     const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.62, 3.0, 40, 1, true).rotateX(Math.PI / 2).translate(0, 0, 3.0), M(0xbfd8e0, { op: 0.09, side: THREE.DoubleSide, fade: true })); g.add(cord);
     const wall = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.08, 10, 80), M(0xe9b3a4, { op: 0.5 })); wall.position.z = 1.35; g.add(wall);
-    const cecum = ball(1, M(0x3e9a52)); cecum.scale.setScalar(0.17); g.add(cecum);
+    const cecum = ball(1, M(0xc8966e, { bump: 0.6, coat: 0.6 })); cecum.scale.setScalar(0.17); g.add(cecum);
     const vd = new THREE.Mesh(new THREE.BufferGeometry(), M(C.yolk, { fade: true })); g.add(vd);
     const liver = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 24), M(0x8c3b33, { op: 0.75 })); liver.scale.set(1.6, 0.6, 0.8); liver.position.set(-0.4, 2.05, 0.2); g.add(liver);
     const curve = new THREE.CatmullRomCurve3(Array.from({ length: NP * 2 + 1 }, () => V()));

@@ -1,6 +1,7 @@
 /* ---------- 226. Ureterocele */
 import * as THREE from 'three';
 import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e16';
+import { kidneyE } from './_kit.js?v=e16';
 
 export default {
   id: 'ureterocele', look: 'real', title: 'Ureterocele', ch: 'Clinical embryology', sys: 'Urinary system', dur: 44, poster: 0.55,
@@ -15,9 +16,9 @@ export default {
     const g = S.root, D = 44;
     const blM = M(0xd69a8c, { bump: 0.5, op: 0.45, fade: true, side: THREE.DoubleSide }), bl = ellip(blM, V(0, -1.0, 0), [1.0, 0.8, 0.75]); g.add(bl);
     const uM = M(0xe0bf9c, { bump: 0.3 });
-    const kL = ellip(M(0x8e3236, { bump: 0.5 }), V(-1.3, 2.2, -0.4), [0.35, 0.6, 0.3]); g.add(kL);
+    const kL = kidneyE(M(0x8e3236, { bump: 0.5 }), V(-1.3, 2.2, -0.4), [0.35, 0.6, 0.3]); g.add(kL);
     const uL = tube([V(-1.2, 1.7, -0.4), V(-1.1, 0.5, -0.4), V(-0.7, -0.8, -0.2), V(-0.45, -1.2, 0.1)], 0.07, uM, 30); g.add(uL);
-    const kRu = ellip(M(0x8e3236, { bump: 0.5 }), V(1.4, 2.8, -0.4), [0.33, 0.38, 0.3]); const kRl = ellip(M(0x8e3236, { bump: 0.5 }), V(1.4, 2.0, -0.4), [0.35, 0.4, 0.3]); g.add(kRu, kRl);
+    const kRu = kidneyE(M(0x8e3236, { bump: 0.5 }), V(1.4, 2.8, -0.4), [0.33, 0.38, 0.3]); const kRl = kidneyE(M(0x8e3236, { bump: 0.5 }), V(1.4, 2.0, -0.4), [0.35, 0.4, 0.3]); g.add(kRu, kRl);
     const uRl = tube([V(1.3, 1.7, -0.4), V(1.1, 0.5, -0.4), V(0.75, -0.7, -0.2), V(0.5, -1.0, 0.1)], 0.07, uM, 30); g.add(uRl);
     const uRuM = M(0xe0bf9c, { bump: 0.3 }), uRu = tube([V(1.55, 2.6, -0.45), V(1.3, 0.5, -0.5), V(0.7, -0.9, -0.3), V(0.25, -1.4, 0.0)], 0.07, uRuM, 30); g.add(uRu);
     const ucM = M(0xf0d0c0, { op: 0.8, fade: true, bump: 0.3 }), uc = ellip(ucM, V(0.25, -1.4, 0.05), [0.1, 0.1, 0.1]); g.add(uc);

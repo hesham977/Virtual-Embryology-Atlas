@@ -271,3 +271,16 @@ export function adrenalGeo(s = 1) {
   for (let i = 0; i < p.count; i++) { let x = p.getX(i), y = p.getY(i), z = p.getZ(i); y = y > 0 ? y * (1 - 0.35 * Math.abs(x)) : y * 0.25; p.setXYZ(i, x * 0.45 * s, y * 0.42 * s, z * 0.16 * s); }
   ge.computeVertexNormals(); return ge;
 }
+
+// Drop-in replacement for ellip() that gives a bean-shaped kidney (unit-radius shape, so the same scale numbers work).
+const KGEO = {};
+function kidneyUnit(side) {
+  if (KGEO[side]) return KGEO[side];
+  const ge = new THREE.SphereGeometry(1, 48, 32), p = ge.attributes.position;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), med = -x * side, dent = Math.max(0, med) * Math.exp(-(y * y) / 0.14) * 0.5; p.setXYZ(i, x * (1 - dent * 0.85) + side * 0.08 * (1 - y * y), y, z * (1 - 0.15 * dent)); }
+  ge.computeVertexNormals(); KGEO[side] = ge; return ge;
+}
+export function kidneyE(mat, pos, s, side) { const sd = side ?? (pos.x >= 0 ? 1 : -1), m = new THREE.Mesh(kidneyUnit(sd), mat); m.position.copy(pos); m.scale.set(s[0], s[1], s[2]); return m; }
+// Drop-in adrenal (crescent cap), same scale semantics as ellip().
+let AGEO = null;
+export function adrE(mat, pos, s) { if (!AGEO) { AGEO = new THREE.SphereGeometry(1, 32, 20); const p = AGEO.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setY(i, y > 0 ? y * (1 - 0.4 * Math.abs(x)) + 0.15 * (1 - x * x) : y * 0.4); } AGEO.computeVertexNormals(); } const m = new THREE.Mesh(AGEO, mat); m.position.copy(pos); m.scale.set(s[0], s[1], s[2]); return m; }

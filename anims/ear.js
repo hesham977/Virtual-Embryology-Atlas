@@ -15,8 +15,8 @@ export default {
     [0.86, 'Clinical correlations', 'Rubella in weeks 7 and 8 damages the organ of Corti and causes deafness. Low-set or malformed ears accompany chromosomal syndromes and first-arch syndromes. Preauricular tags and pits are remnants of the hillocks.'],
   ],
   build(S) {
-    const g = S.root, EC = 0x4f8de8, OT = 0x9b7fe0, COCH = 0xf2be45, AM = 0xe0524c;
-    const hb = ellip(M(0x7b57d6, { op: 0.3, fade: true }), V(-2.2, 0, 0), [0.9, 1.6, 0.9]); g.add(hb);
+    const g = S.root, EC = 0xe2b4a0, OT = 0xc8b0d8, COCH = 0xe6c890, AM = 0xe0524c;
+    const hb = ellip(M(0xd8b4c4, { bump: 0.8, coat: 0.6, op: 0.3, fade: true }), V(-2.2, 0, 0), [0.9, 1.6, 0.9]); g.add(hb);
     const skin = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 3.4, 1, 1), M(EC, { op: 0.5, fade: true, side: THREE.DoubleSide })); skin.rotation.y = Math.PI / 2; skin.position.set(-0.4, 0, 0); g.add(skin);
     const oMat = M(0xffffff, { vc: true, sheen: 0.3, rough: 0.45, bump: 0.2 }), O = new Blobs(64, oMat, 1.4); g.add(O.mc);
     const canMat = M(OT, { sheen: 0.4 }), canals = [0, 1, 2].map(() => { const m = new THREE.Mesh(new THREE.BufferGeometry(), canMat); g.add(m); return m; });

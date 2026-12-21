@@ -1,6 +1,7 @@
 /* ---------- 46. Ascent of the kidneys: pelvic and horseshoe kidney */
 import * as THREE from 'three';
 import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e16';
+import { kidneyE, adrE } from './_kit.js?v=e16';
 
 export default {
   id: 'kidneyasc', look: 'real', title: 'Ascent of the kidneys: pelvic and horseshoe kidney', ch: 'Clinical embryology', sys: 'Urinary system', dur: 46, poster: 0.84,
@@ -21,9 +22,9 @@ export default {
     const ivc = tube([V(-0.42, 2.8, -0.45), V(-0.42, 0.5, -0.45), V(-0.38, -1.7, -0.45)], 0.15, M(VE, { bump: 0.35 }), 40); g.add(ivc);
     const sma = tube([V(0, 1.9, -0.3), V(0, 1.7, 0.3), V(0.05, 1.2, 0.7)], 0.07, aoM, 16); g.add(sma);
     const ima = tube([V(0, -0.75, -0.28), V(0.05, -0.8, 0.15), V(0.35, -1.25, 0.45)], 0.06, aoM, 16); g.add(ima);
-    const adr = [ellip(M(0xd8a24a, { bump: 0.5 }), V(-0.85, 2.15, -0.35), [0.3, 0.2, 0.15]), ellip(M(0xd8a24a, { bump: 0.5 }), V(0.85, 2.2, -0.35), [0.3, 0.2, 0.15])]; adr.forEach(a => g.add(a));
+    const adr = [adrE(M(0xd8a24a, { bump: 0.5 }), V(-0.85, 2.15, -0.35), [0.3, 0.2, 0.15]), adrE(M(0xd8a24a, { bump: 0.5 }), V(0.85, 2.2, -0.35), [0.3, 0.2, 0.15])]; adr.forEach(a => g.add(a));
     const blad = ellip(M(0xd69a8c, { bump: 0.35 }), V(0, -3.2, 0.6), [0.6, 0.45, 0.45]); g.add(blad);
-    const kM = M(KI, { bump: 0.5, coat: 0.9 }), kR = ellip(kM, V(), [0.38, 0.62, 0.26]), kL = ellip(kM, V(), [0.38, 0.62, 0.26]); g.add(kR, kL);
+    const kM = M(KI, { bump: 0.5, coat: 0.9 }), kR = kidneyE(kM, V(), [0.38, 0.62, 0.26], -1), kL = kidneyE(kM, V(), [0.38, 0.62, 0.26], 1); g.add(kR, kL);
     const hilM = M(0xe8c8a8, { bump: 0.3 }), hR = ellip(hilM, V(), [0.12, 0.16, 0.1]), hL = ellip(hilM, V(), [0.12, 0.16, 0.1]); g.add(hR, hL);
     const isM = M(KI, { bump: 0.5, coat: 0.9, fade: true }), isth = ellip(isM, V(0, -1.15, -0.05), [0.6, 0.2, 0.2]); g.add(isth);
     const urM = M(UR, { bump: 0.3 }), uR = new THREE.Mesh(new THREE.BufferGeometry(), urM), uL = new THREE.Mesh(new THREE.BufferGeometry(), urM); g.add(uR, uL);

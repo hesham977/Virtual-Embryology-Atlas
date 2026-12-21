@@ -1,7 +1,7 @@
 /* ---------- 227. Multicystic dysplastic kidney */
 import * as THREE from 'three';
 import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e16';
-import { R, dots } from './_kit.js?v=e16';
+import { R, dots , kidneyE } from './_kit.js?v=e16';
 
 export default {
   id: 'mcdk', look: 'real', title: 'Multicystic dysplastic kidney', ch: 'Clinical embryology', sys: 'Urinary system', dur: 44, poster: 0.55,
@@ -15,7 +15,7 @@ export default {
   build(S) {
     const g = S.root, D = 44;
     const kM = M(0x8e3236, { bump: 0.6, fade: true }), kL = ellip(kM, V(-1.0, 1.2, 0), [0.45, 0.75, 0.38]); g.add(kL);
-    const kR = ellip(M(0x8e3236, { bump: 0.6 }), V(1.0, 1.2, 0), [0.45, 0.75, 0.38]); g.add(kR);
+    const kR = kidneyE(M(0x8e3236, { bump: 0.6 }), V(1.0, 1.2, 0), [0.45, 0.75, 0.38]); g.add(kR);
     const uM = M(0xe0bf9c, { bump: 0.3 }), uL = tube([V(-0.8, 0.6, 0.1), V(-0.6, -0.4, 0.1), V(-0.35, -1.6, 0.1)], 0.07, uM, 20), uR = tube([V(0.8, 0.6, 0.1), V(0.6, -0.4, 0.1), V(0.35, -1.6, 0.1)], 0.07, uM, 20); g.add(uL, uR);
     const bl = ellip(M(0xd69a8c, { bump: 0.5 }), V(0, -2.0, 0), [0.7, 0.5, 0.5]); g.add(bl);
     const cyM = M(0xf0e0d0, { op: 0.82, fade: true, bump: 0.3 });

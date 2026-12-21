@@ -1,6 +1,7 @@
 /* ---------- 47. Renal agenesis and the Potter sequence */
 import * as THREE from 'three';
 import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e16';
+import { kidneyE } from './_kit.js?v=e16';
 
 export default {
   id: 'potter', look: 'real', title: 'Renal agenesis and the Potter sequence', ch: 'Clinical embryology', sys: 'Urinary system', dur: 46, poster: 0.72,
@@ -19,7 +20,7 @@ export default {
     const mdM = M(0xe2b48c, { bump: 0.35 }), md = tube([O.clone().add(V(0.2, 2.2, 0)), O.clone().add(V(0.25, 0.0, 0)), O.clone().add(V(0.0, -2.0, 0.2))], 0.11, mdM, 30); g.add(md);
     const bM = M(0xe2b48c, { bump: 0.35, fade: true }), bud = new THREE.Mesh(new THREE.BufferGeometry(), bM); g.add(bud);
     const blM = M(0xc9a8b8, { bump: 0.7, op: 0.85, fade: true }), blast = ellip(blM, O.clone().add(V(-1.3, 0.9, 0)), [0.55, 0.7, 0.5]); g.add(blast);
-    const kM = M(0x8e3236, { bump: 0.5, fade: true }), kid = ellip(kM, O.clone().add(V(-1.3, 0.9, 0)), [0.5, 0.75, 0.42]); g.add(kid);
+    const kM = M(0x8e3236, { bump: 0.5, fade: true }), kid = kidneyE(kM, O.clone().add(V(-1.3, 0.9, 0)), [0.5, 0.75, 0.42]); g.add(kid);
     const brM = M(0xf0c898, { fade: true, bump: 0.3 }), brs = []; for (let i = 0; i < 5; i++) { const a = -1 + i * 0.5; const m = tube([O.clone().add(V(-1.0, 0.85, 0.05)), O.clone().add(V(-1.3 + 0.15 * Math.cos(a * 2), 0.9 + 0.45 * Math.sin(a), 0.1)), O.clone().add(V(-1.55, 0.9 + 0.6 * Math.sin(a), 0.1))], 0.035, brM, 16); g.add(m); brs.push(m); }
     // right scene: fetus in amniotic sac
     const sacM = M(0xcfe0ec, { op: 0.22, fade: true, side: THREE.DoubleSide, rough: 0.2, coat: 1 }), sac = ellip(sacM, F.clone(), [2.1, 2.5, 1.8]); g.add(sac);
