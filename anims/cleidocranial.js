@@ -1,6 +1,6 @@
 /* ---------- 206. Cleidocranial dysplasia */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e15';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e16';
 
 export default {
   id: 'cleidocranial', look: 'real', title: 'Cleidocranial dysplasia: a defect of membrane bone', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 42, poster: 0.62,

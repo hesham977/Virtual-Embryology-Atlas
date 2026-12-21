@@ -1,6 +1,6 @@
 /* ---------- 113. Venae cavae anomalies: persistent left SVC and interrupted IVC */
 import * as THREE from 'three';
-import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e15';
+import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e16';
 
 export default {
   id: 'lsvc', look: 'real', title: 'Anomalies of the venae cavae: persistent left superior vena cava and interrupted IVC', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.5,

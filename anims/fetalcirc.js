@@ -1,6 +1,6 @@
 /* ---------- 14. Fetal circulation */
 import * as THREE from 'three';
-import { Flow, M, V, ball, ellip, keyCam, lerp, mixC, reTube, setOp, ss, tube } from '../anim.js?v=e15';
+import { Flow, M, V, ball, ellip, keyCam, lerp, mixC, reTube, setOp, ss, tube } from '../anim.js?v=e16';
 
 export default {
   id: 'fetalcirc', look: 'real', title: 'Fetal circulation and the changes at birth', ch: 'Systemic embryology', dur: 52, poster: 0.36,

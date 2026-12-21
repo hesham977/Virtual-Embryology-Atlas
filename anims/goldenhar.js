@@ -1,6 +1,6 @@
 /* ---------- 192. Hemifacial microsomia (Goldenhar syndrome) */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e15';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e16';
 
 export default {
   id: 'goldenhar', look: 'real', title: 'Hemifacial microsomia and Goldenhar syndrome', ch: 'Clinical embryology', sys: 'Head and neck', dur: 42, poster: 0.62,

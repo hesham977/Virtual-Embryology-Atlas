@@ -1,6 +1,6 @@
 /* ---------- 76. Ectopic pregnancy */
 import * as THREE from 'three';
-import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, crv } from '../anim.js?v=e15';
+import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, crv } from '../anim.js?v=e16';
 
 export default {
   id: 'ectopic', look: 'real', title: 'Ectopic (tubal) pregnancy', ch: 'Clinical embryology', sys: 'Early development', dur: 44, poster: 0.62,

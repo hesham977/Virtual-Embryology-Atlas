@@ -1,6 +1,6 @@
 /* ---------- 3. Week 3: gastrulation */
 import * as THREE from 'three';
-import { C, M, SPHs, V, cl, lerp, rnd, setOp, ss } from '../anim.js?v=e15';
+import { C, M, SPHs, V, cl, lerp, rnd, setOp, ss } from '../anim.js?v=e16';
 
 export default {
   id: 'gastrulation', title: 'Week 3: gastrulation and the three germ layers', ch: 'General embryology', dur: 44, poster: 0.62,

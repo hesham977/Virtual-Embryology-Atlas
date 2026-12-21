@@ -1,11 +1,11 @@
 /* Embryology atlas: openly licensed images by chapter (Wikimedia Commons; each image keeps its own author and licence),
    plus real 3D embryos (embryo3d.js). Website-only material (data-embryo/): not part of the offline app. */
-import { t } from './i18n.js?v=e15';
-import { show3d, lang3d } from './embryo3d.js?v=e15';
-import { ANIMS, openAnim, stopAnim, animLang } from './anim.js?v=e15';
+import { t } from './i18n.js?v=e16';
+import { show3d, lang3d } from './embryo3d.js?v=e16';
+import { ANIMS, openAnim, stopAnim, animLang } from './anim.js?v=e16';
 
 const $ = (s) => document.querySelector(s);
-const DIR = 'data-embryo/', VER = 'e15';
+const DIR = 'data-embryo/', VER = 'e16';
 const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const SECS = ['general', 'systemic', 'models'];
 let IDX = null;

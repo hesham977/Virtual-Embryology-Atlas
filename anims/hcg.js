@@ -1,6 +1,6 @@
 /* ---------- 172. Hormones of the placenta */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, SPHs } from '../anim.js?v=e15';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, SPHs } from '../anim.js?v=e16';
 
 export default {
   id: 'hcg', look: 'real', title: 'The placenta as an endocrine organ: hCG, progesterone and oestrogens', ch: 'General embryology', sys: 'Placenta and membranes', dur: 44, poster: 0.5,

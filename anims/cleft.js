@@ -1,6 +1,6 @@
 /* ---------- 64. Cleft lip and cleft palate */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win } from '../anim.js?v=e15';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win } from '../anim.js?v=e16';
 
 export default {
   id: 'cleft', look: 'real', title: 'Cleft lip and cleft palate', ch: 'Clinical embryology', sys: 'Head and neck', dur: 46, poster: 0.36,

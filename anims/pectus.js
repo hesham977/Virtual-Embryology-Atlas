@@ -1,6 +1,6 @@
 /* ---------- 210. Sternum development and pectus excavatum */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e15';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e16';
 
 export default {
   id: 'pectus', look: 'real', title: 'Development of the sternum and ribs: pectus excavatum and carinatum', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 44, poster: 0.62,

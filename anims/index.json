@@ -1678,5 +1678,325 @@
 "dur": 44.0,
 "poster": 0.62,
 "sys": "Musculoskeletal system"
+},
+{
+"id": "coronary",
+"title": "Development of the coronary arteries",
+"ch": "Systemic embryology",
+"dur": 44.0,
+"poster": 0.62,
+"sys": "Cardiovascular system"
+},
+{
+"id": "proepicard",
+"title": "The proepicardium and the epicardium",
+"ch": "Systemic embryology",
+"dur": 44.0,
+"poster": 0.42,
+"sys": "Cardiovascular system"
+},
+{
+"id": "valves",
+"title": "Formation of the heart valves",
+"ch": "Systemic embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Cardiovascular system"
+},
+{
+"id": "pulmatresia",
+"title": "Pulmonary atresia with intact ventricular septum",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.55,
+"sys": "Cardiovascular system"
+},
+{
+"id": "aortsten",
+"title": "Congenital aortic stenosis",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.55,
+"sys": "Cardiovascular system"
+},
+{
+"id": "ccam",
+"title": "Congenital pulmonary airway malformation",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.55,
+"sys": "Respiratory system"
+},
+{
+"id": "bronchocyst",
+"title": "Bronchogenic cyst",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.55,
+"sys": "Respiratory system"
+},
+{
+"id": "rds",
+"title": "Surfactant and neonatal respiratory distress syndrome",
+"ch": "Clinical embryology",
+"dur": 46.0,
+"poster": 0.3,
+"sys": "Respiratory system"
+},
+{
+"id": "laryngweb",
+"title": "Laryngeal web and laryngeal atresia",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.55,
+"sys": "Respiratory system"
+},
+{
+"id": "lobaremph",
+"title": "Congenital lobar overinflation (lobar emphysema)",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.55,
+"sys": "Respiratory system"
+},
+{
+"id": "ais",
+"title": "Androgen insensitivity syndrome",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.55,
+"sys": "Genital system"
+},
+{
+"id": "cah",
+"title": "Congenital adrenal hyperplasia",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.55,
+"sys": "Genital system"
+},
+{
+"id": "hydrocele",
+"title": "Processus vaginalis: hydrocele and inguinal hernia",
+"ch": "Clinical embryology",
+"dur": 46.0,
+"poster": 0.62,
+"sys": "Genital system"
+},
+{
+"id": "gartner",
+"title": "Remnants of the genital ducts: Gartner duct cysts and appendages",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.55,
+"sys": "Genital system"
+},
+{
+"id": "ureterocele",
+"title": "Ureterocele",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.55,
+"sys": "Urinary system"
+},
+{
+"id": "mrkh",
+"title": "Müllerian agenesis (Mayer-Rokitansky-Küster-Hauser syndrome)",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.62,
+"sys": "Genital system"
+},
+{
+"id": "mcdk",
+"title": "Multicystic dysplastic kidney",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.55,
+"sys": "Urinary system"
+},
+{
+"id": "megaureter",
+"title": "Primary obstructive megaureter",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.55,
+"sys": "Urinary system"
+},
+{
+"id": "wilms",
+"title": "Nephroblastoma (Wilms tumour) and nephrogenic rests",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Urinary system"
+},
+{
+"id": "retrocaval",
+"title": "Retrocaval ureter: an error in building the inferior vena cava",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.62,
+"sys": "Urinary system"
+},
+{
+"id": "lissen",
+"title": "Neuronal migration and lissencephaly",
+"ch": "Clinical embryology",
+"dur": 46.0,
+"poster": 0.6,
+"sys": "Nervous system"
+},
+{
+"id": "microceph",
+"title": "Microcephaly: too few neurons",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.62,
+"sys": "Nervous system"
+},
+{
+"id": "syrinx",
+"title": "Syringomyelia",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.55,
+"sys": "Nervous system"
+},
+{
+"id": "csf",
+"title": "Choroid plexus and the circulation of cerebrospinal fluid",
+"ch": "Systemic embryology",
+"dur": 46.0,
+"poster": 0.55,
+"sys": "Nervous system"
+},
+{
+"id": "retina",
+"title": "Development of the retina",
+"ch": "Systemic embryology",
+"dur": 46.0,
+"poster": 0.55,
+"sys": "Eye and ear"
+},
+{
+"id": "accreta",
+"title": "Placenta accreta spectrum",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.62,
+"sys": "Placenta and membranes"
+},
+{
+"id": "velament",
+"title": "Velamentous cord insertion and vasa praevia",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.62,
+"sys": "Placenta and membranes"
+},
+{
+"id": "previa",
+"title": "Placenta praevia",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.55,
+"sys": "Placenta and membranes"
+},
+{
+"id": "spiral",
+"title": "Spiral artery remodelling and pre-eclampsia",
+"ch": "Clinical embryology",
+"dur": 46.0,
+"poster": 0.42,
+"sys": "Placenta and membranes"
+},
+{
+"id": "umbhernia",
+"title": "Umbilical hernia in infants",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.55,
+"sys": "Digestive system"
+},
+{
+"id": "joints",
+"title": "Development of synovial joints",
+"ch": "Systemic embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Musculoskeletal system"
+},
+{
+"id": "kfeil",
+"title": "Klippel-Feil syndrome: fused cervical vertebrae",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.55,
+"sys": "Musculoskeletal system"
+},
+{
+"id": "hemivert",
+"title": "Hemivertebra and congenital scoliosis",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Musculoskeletal system"
+},
+{
+"id": "nails",
+"title": "Development of the nails",
+"ch": "Systemic embryology",
+"dur": 44.0,
+"poster": 0.62,
+"sys": "Skin and integument"
+},
+{
+"id": "piebald",
+"title": "Melanocyte migration: piebaldism and Waardenburg syndrome",
+"ch": "Clinical embryology",
+"dur": 46.0,
+"poster": 0.5,
+"sys": "Skin and integument"
+},
+{
+"id": "oi",
+"title": "Osteogenesis imperfecta",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.62,
+"sys": "Musculoskeletal system"
+},
+{
+"id": "pdivisum",
+"title": "Pancreas divisum",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.62,
+"sys": "Digestive system"
+},
+{
+"id": "thymus",
+"title": "Development of the thymus",
+"ch": "Systemic embryology",
+"dur": 46.0,
+"poster": 0.62,
+"sys": "Head and neck"
+},
+{
+"id": "cervrib",
+"title": "Cervical rib and thoracic outlet syndrome",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.62,
+"sys": "Musculoskeletal system"
+},
+{
+"id": "myogenesis",
+"title": "Skeletal muscle formation: myoblasts to fibres",
+"ch": "Systemic embryology",
+"dur": 46.0,
+"poster": 0.62,
+"sys": "Musculoskeletal system"
 }
 ]

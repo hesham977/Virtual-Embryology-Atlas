@@ -1,6 +1,6 @@
 /* ---------- 16. Face and palate */
 import * as THREE from 'three';
-import { Blobs, M, V, ball, ellip, keyCam, lerp, setOp, ss } from '../anim.js?v=e15';
+import { Blobs, M, V, ball, ellip, keyCam, lerp, setOp, ss } from '../anim.js?v=e16';
 
 export default {
   id: 'face', title: 'Face and palate formation', ch: 'Systemic embryology', dur: 50, poster: 0.38,

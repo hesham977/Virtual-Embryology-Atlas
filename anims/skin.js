@@ -1,6 +1,6 @@
 /* ---------- 124. Development of the skin and melanocytes */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, SPHs } from '../anim.js?v=e15';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, SPHs } from '../anim.js?v=e16';
 
 export default {
   id: 'skin', look: 'real', title: 'Development of the skin: epidermis, dermis and melanocytes', ch: 'Systemic embryology', sys: 'Skin and integument', dur: 44, poster: 0.62,

@@ -1,6 +1,6 @@
 /* ---------- 195. Branchio-oto-renal syndrome */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e15';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e16';
 
 export default {
   id: 'bor', look: 'real', title: 'Branchio-oto-renal syndrome: why ear pits and kidneys go together', ch: 'Clinical embryology', sys: 'Eye and ear', dur: 42, poster: 0.62,

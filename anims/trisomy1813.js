@@ -1,6 +1,6 @@
 /* ---------- 179. Edwards and Patau syndromes */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e15';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e16';
 
 export default {
   id: 'trisomy1813', look: 'real', title: 'Edwards syndrome (trisomy 18) and Patau syndrome (trisomy 13)', ch: 'Clinical embryology', sys: 'Early development', dur: 44, poster: 0.62,

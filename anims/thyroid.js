@@ -1,6 +1,6 @@
 /* ---------- 61. Descent of the thyroid and thyroglossal duct cyst */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube, crv } from '../anim.js?v=e15';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube, crv } from '../anim.js?v=e16';
 
 export default {
   id: 'thyroid', look: 'real', title: 'Descent of the thyroid gland and thyroglossal duct cyst', ch: 'Clinical embryology', sys: 'Head and neck', dur: 44, poster: 0.62,

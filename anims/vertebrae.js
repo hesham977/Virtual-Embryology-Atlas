@@ -1,6 +1,6 @@
 /* ---------- 85. Resegmentation of sclerotomes, hemivertebra and Klippel-Feil */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e15';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e16';
 
 export default {
   id: 'vertebrae', look: 'real', title: 'Development of the vertebrae: resegmentation, hemivertebra and congenital scoliosis', ch: 'Systemic embryology', sys: 'Musculoskeletal system', dur: 46, poster: 0.62,

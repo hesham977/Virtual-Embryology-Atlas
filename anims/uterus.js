@@ -1,6 +1,6 @@
 /* ---------- 67. Uterine anomalies */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e15';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e16';
 
 export default {
   id: 'uterus', look: 'real', title: 'Uterine anomalies: didelphys, bicornuate, septate and unicornuate uterus', ch: 'Clinical embryology', sys: 'Genital system', dur: 48, poster: 0.48,

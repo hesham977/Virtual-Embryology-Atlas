@@ -1,6 +1,6 @@
 /* ---------- 97. Umbilical cord anomalies */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e15';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e16';
 
 export default {
   id: 'cord', look: 'real', title: 'The umbilical cord and its anomalies', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 46, poster: 0.62,
