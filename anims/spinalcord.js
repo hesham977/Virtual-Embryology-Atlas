@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { M, RoundedBox, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e16';
 
 export default {
-  id: 'spinalcord', title: 'Spinal cord: plates, horns and its ascent', ch: 'Systemic embryology', dur: 52, poster: 0.36,
+  id: 'spinalcord', look: 'real', title: 'Spinal cord: plates, horns and its ascent', ch: 'Systemic embryology', dur: 52, poster: 0.36,
   cam: [1.6, 1.0, 5.4, 0, 0, 0], view: keyCam([[0, 1.6, 1.0, 5.4, 0, 0, 0], [0.18, 2.6, 1.6, 4.6, 0, 0.1, 0], [0.36, -1.4, 1.0, 5.2, 0, 0, 0], [0.52, 2.8, 0.8, 5.0, 0.3, 0, 0], [0.64, 1.4, 0.6, 5.4, 0, 0, 0], [0.7, 4.6, 0.8, 6.4, 0, 0.8, 0], [0.86, 4.4, 0.4, 6.0, 0, 0.2, 0], [1, 4.0, 0.4, 5.4, 0, 0.0, 0.3]]),
   steps: [
     [0, 'Layers of the neural tube', 'In cross-section, the wall of the neural tube has three layers: the neuroepithelial or ventricular layer around the lumen, which makes all the neurons and glia; the mantle layer, the future grey matter; and the marginal layer of growing axons, the future white matter.'],

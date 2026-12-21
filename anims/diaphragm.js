@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Blobs, M, V, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e16';
 
 export default {
-  id: 'diaphragm', title: 'Development of the diaphragm', ch: 'Systemic embryology', dur: 48, poster: 0.5,
+  id: 'diaphragm', look: 'real', title: 'Development of the diaphragm', ch: 'Systemic embryology', dur: 48, poster: 0.5,
   cam: [0.4, -5.6, 2.2, 0, 0.3, 0], view: keyCam([[0, 0.4, -5.6, 2.2, 0, 0.3, 0], [0.2, 1.6, -5.2, 2.6, 0, 0.3, 0], [0.42, -1.2, -5.4, 2.0, 0, 0.3, 0], [0.62, 0.8, -5.2, 3.0, 0, 0.3, 0], [0.74, 8.4, 1.6, 3.6, 0, 1.2, 0], [0.88, 8.4, 1.0, 3.8, 0, 0.6, 0], [1, 0.6, -5.4, 2.6, 0, 0.1, 0]]),
   steps: [
     [0, 'Four components', 'Seen from below, the diaphragm is built from four parts: the septum transversum, the two pleuroperitoneal membranes, the dorsal mesentery of the oesophagus and muscle from the body wall.'],

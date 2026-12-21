@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Blobs, Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, rnd } from '../anim.js?v=e16';
 
 export default {
-  id: 'placenta', title: 'Placenta and fetal membranes', ch: 'General embryology', dur: 52, poster: 0.56,
+  id: 'placenta', look: 'real', title: 'Placenta and fetal membranes', ch: 'General embryology', dur: 52, poster: 0.56,
   cam: [3.2, 0.8, 6.6, 0, 0.2, 0], view: keyCam([[0, 3.2, 0.8, 6.6, 0, 0.2, 0], [0.18, 2.2, 1.4, 5.0, 0, 0.9, 0], [0.36, 3.6, 0.6, 6.2, 0, 0.3, 0], [0.54, 1.6, 2.0, 4.4, 0, 1.4, 0], [0.7, 4.2, 0.4, 6.8, 0, 0.1, 0], [0.86, 2.8, 2.4, 5.6, 0, 1.0, 0], [1, 3.4, 0.8, 6.8, 0, 0.2, 0]]),
   steps: [
     [0, 'The conceptus in the uterus (week 4)', 'The chorionic sac is embedded in the endometrium, now called the decidua. Villi cover the whole surface of the chorion, and the amnion encloses the embryo inside it.'],

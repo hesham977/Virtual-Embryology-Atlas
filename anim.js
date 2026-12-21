@@ -10,6 +10,7 @@ import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
 import { t as tr } from './i18n.js?v=e16';
 import { STAGES, loadStage } from './embryo3d.js?v=e16';
@@ -49,7 +50,14 @@ const TISSUE = (() => {
     img.data[k] = (-dx / l * 0.5 + 0.5) * 255; img.data[k + 1] = (-dy / l * 0.5 + 0.5) * 255; img.data[k + 2] = (1 / l * 0.5 + 0.5) * 255; img.data[k + 3] = 255;
   }
   ctx.putImageData(img, 0, 0);
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 3); t.colorSpace = THREE.NoColorSpace; return t;
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 3); t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4;
+  // matching roughness field: moist hollows shine, raised ridges stay matte (green channel is read)
+  let lo = Infinity, hi = -Infinity; for (const v of h) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+  const c2 = document.createElement('canvas'); c2.width = c2.height = N; const x2 = c2.getContext('2d'), im2 = x2.createImageData(N, N);
+  for (let i = 0; i < N * N; i++) { const v = (h[i] - lo) / (hi - lo), r = Math.round((0.62 + 0.38 * v) * 255); im2.data[i * 4] = im2.data[i * 4 + 1] = im2.data[i * 4 + 2] = r; im2.data[i * 4 + 3] = 255; }
+  x2.putImageData(im2, 0, 0);
+  const rt = new THREE.CanvasTexture(c2); rt.wrapS = rt.wrapT = THREE.RepeatWrapping; rt.repeat.set(4, 3); rt.colorSpace = THREE.NoColorSpace; t.userData.rough = rt;
+  return t;
 })();
 function M(color, o = {}) {
   const op = o.op ?? 1;
@@ -59,7 +67,7 @@ function M(color, o = {}) {
     transparent: op < 1 || !!o.fade, opacity: op, depthWrite: op >= 1 && !o.fade,
     side: o.side ?? THREE.FrontSide, vertexColors: !!o.vc, emissive: o.em ?? 0x000000, emissiveIntensity: o.emI ?? 0,
   });
-  if (TISSUE && !o.flat && !o.em) { m.normalMap = TISSUE; const k = o.bump ?? 0.3; m.normalScale.set(k, k); }
+  if (TISSUE && !o.flat && !o.em) { m.normalMap = TISSUE; const k = o.bump ?? 0.3; m.normalScale.set(k, k); if (!o.op || o.op >= 1) m.roughnessMap = TISSUE.userData.rough; }
   m.userData.op = op;
   if (o.clip) m.clippingPlanes = o.clip;
   return m;
@@ -308,18 +316,18 @@ export const ANIMS = await fetch('anims/index.json?v=e16').then(r => r.json()).c
 const FULL = {};
 
 /* ================================================================ player */
-let composer = null, gtao = null, bloom = null, bokeh = null, LIGHTS = null, bgStd = null, bgReal = null, look = '', ren, scene, cam, ctl, labels, cur = null, upd = null, T = 0, playing = false, speed = 1, raf = 0, last = 0, autoCam = true, showLabels = true, root = null, inited = false;
+let vign = null, composer = null, gtao = null, bloom = null, bokeh = null, LIGHTS = null, bgStd = null, bgReal = null, look = '', ren, scene, cam, ctl, labels, cur = null, upd = null, T = 0, playing = false, speed = 1, raf = 0, last = 0, autoCam = true, showLabels = true, root = null, inited = false;
 const S = { t: 0, dur: 40, kick: () => kick() };
 
 function init() {
   if (inited) return; inited = true;
   const cv = $('#aCv');
   ren = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true });
-  ren.setPixelRatio(Math.min(2, devicePixelRatio || 1)); ren.outputColorSpace = THREE.SRGBColorSpace; ren.toneMapping = THREE.ACESFilmicToneMapping; ren.toneMappingExposure = 1.0;
+  ren.setPixelRatio(Math.min(2, devicePixelRatio || 1)); ren.shadowMap.enabled = true; ren.shadowMap.type = THREE.PCFSoftShadowMap; ren.outputColorSpace = THREE.SRGBColorSpace; ren.toneMapping = THREE.ACESFilmicToneMapping; ren.toneMappingExposure = 1.0;
   ren.localClippingEnabled = true;
   scene = new THREE.Scene();
   const pm = new THREE.PMREMGenerator(ren); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.55;
-  const k = new THREE.DirectionalLight(0xffffff, 1.5); k.position.set(3, 4, 5); scene.add(k);
+  const k = new THREE.DirectionalLight(0xffffff, 1.5); k.position.set(3, 4, 5); scene.add(k, k.target); k.castShadow = true; k.shadow.mapSize.set(2048, 2048); k.shadow.bias = -0.0004; k.shadow.normalBias = 0.025; k.shadow.radius = 6; k.shadow.blurSamples = 16;
   const f = new THREE.DirectionalLight(0xffe2d0, 0.5); f.position.set(-4, -1, 2); scene.add(f);
   const hemi = new THREE.HemisphereLight(0xffffff, 0x404050, 0.5); scene.add(hemi);
   const rim = new THREE.DirectionalLight(0xcfe0ff, 0.9); rim.position.set(-3, 2.5, -5); scene.add(rim);
@@ -330,7 +338,7 @@ function init() {
   const q = location.search, weak = /hq=0/.test(q) || (!/hq=1/.test(q) && (matchMedia('(pointer: coarse)').matches || (navigator.hardwareConcurrency || 4) < 4));
   if (!weak) {
     try {
-      composer = new EffectComposer(ren); composer.setPixelRatio(Math.min(1.5, devicePixelRatio || 1));
+      composer = new EffectComposer(ren, new THREE.WebGLRenderTarget(800, 600, { type: THREE.HalfFloatType, samples: 4 })); composer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
       composer.addPass(new RenderPass(scene, cam));
       gtao = new GTAOPass(scene, cam, 800, 600);
       gtao.updateGtaoMaterial({ radius: 0.45, distanceExponent: 1.4, thickness: 1.2, scale: 1.2, samples: 16 });
@@ -345,6 +353,9 @@ function init() {
       bloom = new UnrealBloomPass(new THREE.Vector2(800, 600), 0.22, 0.45, 0.9); bloom.enabled = false; composer.addPass(bloom);
       bokeh = new BokehPass(scene, cam, { focus: 6, aperture: 0.0012, maxblur: 0.006 }); bokeh.enabled = false; composer.addPass(bokeh);
       composer.addPass(new OutputPass());
+      vign = new ShaderPass({ uniforms: { tDiffuse: { value: null }, amt: { value: 0.0 } }, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+        fragmentShader: 'uniform sampler2D tDiffuse; uniform float amt; varying vec2 vUv; void main(){ vec4 c = texture2D(tDiffuse, vUv); vec2 d = vUv - 0.5; float v = smoothstep(0.85, 0.25, length(d * vec2(1.15, 1.0))); c.rgb *= mix(1.0, 0.55 + 0.45 * v, amt); float l = dot(c.rgb, vec3(0.299, 0.587, 0.114)); c.rgb = mix(vec3(l), c.rgb, 1.0 + 0.06 * amt); c.rgb = mix(c.rgb, c.rgb * c.rgb * (3.0 - 2.0 * c.rgb), 0.18 * amt); gl_FragColor = c; }' });
+      composer.addPass(vign);
       // post-processing needs an opaque backdrop: paint the stage's own gradient behind the scene, and follow the theme
       const bg = () => {
         const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
@@ -451,6 +462,7 @@ export async function openAnim(id, opts = {}) {
   applyLook(a.look || '');
   upd = a.build(S);
   if (a.look === 'real') wetify(root);
+  fitShadows();
   cam.position.set(a.cam[0], a.cam[1], a.cam[2]); ctl.target.set(a.cam[3], a.cam[4], a.cam[5]); cam.lookAt(ctl.target);
   autoCam = true; $('#aCam').classList.add('on');
   $('#aTitle').textContent = a.title; $('#aCh').textContent = a.ch;
@@ -470,13 +482,21 @@ function wetify(r) {
     if (TISSUE && !m.normalMap && !m.flatShading) m.normalMap = TISSUE; if (m.normalMap) m.normalScale.set(0.55, 0.55);
     m.needsUpdate = true; } });
 }
+function fitShadows() {
+  const L = LIGHTS.k; if (!L) return;
+  root.traverse(o => { if (o.isMesh || o.isInstancedMesh) { const ms = [].concat(o.material || []); const op = ms.every(m => !m.transparent || (m.userData.op ?? 1) >= 0.85); o.castShadow = op && !o.userData.noShadow; o.receiveShadow = true; } });
+  const b = new THREE.Box3().setFromObject(root), sp = b.getBoundingSphere(new THREE.Sphere()), r = Math.min(Math.max(sp.radius, 1), 12) * 1.15, c = sp.center;
+  if (!isFinite(r) || !isFinite(c.x)) return;
+  const dir = new THREE.Vector3(3, 4, 5).normalize(); L.target.position.copy(c); L.position.copy(c).addScaledVector(dir, r * 2.2);
+  const sc = L.shadow.camera; sc.left = -r; sc.right = r; sc.top = r; sc.bottom = -r; sc.near = 0.1; sc.far = r * 4.5; sc.updateProjectionMatrix(); L.shadow.needsUpdate = true;
+}
 function applyLook(l) {
   look = l; const r = l === 'real', L = LIGHTS;
   L.k.color.set(r ? 0xfff1e8 : 0xffffff); L.k.intensity = r ? 1.8 : 1.5;
   L.f.intensity = r ? 0.35 : 0.5; L.hemi.intensity = r ? 0.3 : 0.5;
   L.rim.color.set(r ? 0xffb8a0 : 0xcfe0ff); L.rim.intensity = r ? 2.6 : 0.9;
   scene.environmentIntensity = r ? 0.75 : 0.55; ren.toneMappingExposure = r ? 1.0 : 1.0;
-  if (bloom) bloom.enabled = r; if (bokeh) bokeh.enabled = r;
+  if (bloom) bloom.enabled = r; if (bokeh) bokeh.enabled = r; if (vign) vign.uniforms.amt.value = r ? 1 : 0.35;
   scene.background = r && composer ? bgReal : (composer ? bgStd : null);
   $('#aCv').classList.toggle('real', r);
 }

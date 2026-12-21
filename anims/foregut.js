@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { C, M, V, VarTube, cl, crv, ellip, keyCam, lerp, mixC, reTube, ribbonGeom, setOp, ss } from '../anim.js?v=e16';
 
 export default {
-  id: 'foregut', title: 'Foregut: stomach rotation, liver and pancreas', ch: 'Systemic embryology', dur: 52, poster: 0.74,
+  id: 'foregut', look: 'real', title: 'Foregut: stomach rotation, liver and pancreas', ch: 'Systemic embryology', dur: 52, poster: 0.74,
   cam: [4.4, 0.6, 7.2, 0, 0.4, 0], view: keyCam([[0, 4.4, 0.6, 7.2, 0, 0.4, 0], [0.14, 0.8, 7.2, 3.6, 0, 0.5, 0], [0.3, 0.4, 0.6, 8.2, 0, 0.3, 0], [0.46, -2.0, 0.4, 7.6, -0.3, 0.1, 0], [0.6, -3.0, -0.8, 5.8, -0.3, -0.3, -0.2], [0.78, 1.6, 0.4, 8.2, 0, -0.1, 0], [1, 3.0, 1.0, 7.8, 0, 0.1, 0]]),
   steps: [
     [0, 'Foregut and stomach (week 4)', 'Below the esophagus the foregut dilates into a spindle-shaped stomach. Its dorsal border grows faster than its ventral border and becomes the greater curvature. A dorsal mesogastrium ties it to the back wall and a ventral mesogastrium to the septum transversum.'],

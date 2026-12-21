@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Blobs, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e16';
 
 export default {
-  id: 'ear', title: 'Ear development: inner, middle and external ear', ch: 'Systemic embryology', dur: 54, poster: 0.5,
+  id: 'ear', look: 'real', title: 'Ear development: inner, middle and external ear', ch: 'Systemic embryology', dur: 54, poster: 0.5,
   cam: [0, 0.4, 6.4, 0, 0, 0], view: keyCam([[0, -1.2, 0.6, 4.6, -1.0, 0.2, 0], [0.14, -0.6, 0.8, 4.4, -0.4, 0.2, 0], [0.3, 1.4, 1.6, 4.6, 0.0, 0.3, 0], [0.48, -1.4, 0.8, 4.6, 0.0, 0.0, 0], [0.6, 1.0, 0.6, 5.6, 1.4, 0.0, 0], [0.74, 4.6, 0.6, 3.4, 3.0, 0.1, 0], [0.88, 3.0, 0.8, 7.6, 1.2, 0.1, 0], [1, 3.0, 0.8, 7.6, 1.2, 0.1, 0]]),
   steps: [
     [0, 'Otic placode (week 4)', 'The inner ear starts as a thickening of surface ectoderm beside the hindbrain, the otic placode. It sinks to form the otic pit, then pinches off as the otic vesicle, or otocyst.'],

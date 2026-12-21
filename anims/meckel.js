@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e16';
 
 export default {
-  id: 'meckel', title: "Vitelline duct anomalies and Meckel's diverticulum", ch: 'Clinical embryology', sys: 'Digestive system', dur: 46, poster: 0.82,
+  id: 'meckel', look: 'real', title: "Vitelline duct anomalies and Meckel's diverticulum", ch: 'Clinical embryology', sys: 'Digestive system', dur: 46, poster: 0.82,
   cam: [0.6, 0.6, 6.6, 0, 0, 0], view: keyCam([[0, 1.2, 0.8, 7.8, 0, 0.7, 0.4], [0.18, 2.0, 0.8, 7.2, 0, 0.8, 0.5], [0.36, -1.0, 0.8, 7.2, 0, 0.8, 0.5], [0.54, 1.4, 0.6, 6.6, 0, 0.5, 0.3], [0.72, 2.2, 1.0, 5.0, 0.2, 0.5, 0.3], [1, 1.0, 0.8, 7.4, 0, 0.6, 0.3]]),
   steps: [
     [0, 'The vitelline duct', 'In the early embryo the apex of the midgut loop is joined to the yolk sac by the vitelline duct, also called the omphaloenteric or omphalomesenteric duct. It normally narrows and disappears by week 7.'],

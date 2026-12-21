@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { C, M, V, VarTube, ball, lerp, makeTree, rnd, setOp, splitDirs, ss } from '../anim.js?v=e16';
 
 export default {
-  id: 'kidney', title: 'Urinary system: pronephros, mesonephros and metanephros', ch: 'Systemic embryology', dur: 46, poster: 0.72,
+  id: 'kidney', look: 'real', title: 'Urinary system: pronephros, mesonephros and metanephros', ch: 'Systemic embryology', dur: 46, poster: 0.72,
   cam: [1.2, 0.2, 6.2, 0, -0.3, 0], view: (t) => { const a = 0.25 - 0.45 * ss(t, 0.4, 0.95); return [Math.sin(a) * 6.2, lerp(0.6, 0.1, t), Math.cos(a) * 6.2, 0, lerp(0.3, -0.5, ss(t, 0.3, 0.6)), 0]; },
   steps: [
     [0, 'Intermediate mesoderm (week 4)', 'The urinary system develops from the intermediate mesoderm along the dorsal body wall, as the nephrogenic cord. Three kidney systems form one after another, from cranial to caudal.'],

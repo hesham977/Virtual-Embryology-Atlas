@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Blobs, M, V, keyCam, lerp, setOp, ss, win, reTube } from '../anim.js?v=e16';
 
 export default {
-  id: 'abdwall', title: 'Physiological herniation, omphalocele and gastroschisis', ch: 'Clinical embryology', sys: 'Digestive system', dur: 48, poster: 0.78,
+  id: 'abdwall', look: 'real', title: 'Physiological herniation, omphalocele and gastroschisis', ch: 'Clinical embryology', sys: 'Digestive system', dur: 48, poster: 0.78,
   cam: [0, 0.2, 6.6, 0, -0.2, 0], view: keyCam([[0, 0.8, 0.6, 6.4, 0, -0.3, 0.4], [0.2, 2.0, 0.4, 5.6, 0, -0.4, 0.8], [0.36, 0.6, 0.4, 6.2, 0, -0.3, 0.4], [0.5, 0.0, 0.4, 9.6, 0, -0.3, 0], [0.64, -2.2, 0.2, 5.6, -1.9, -0.4, 0.4], [0.8, 2.2, 0.2, 5.6, 1.9, -0.4, 0.4], [1, 0.0, 0.4, 9.6, 0, -0.3, 0]]),
   steps: [
     [0, 'The umbilical ring (week 6)', 'As the ventral body wall closes, the umbilical ring is left where the umbilical cord leaves the abdomen.'],

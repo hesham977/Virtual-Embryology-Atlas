@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { C, M, RoundedBox, SPHs, Slab, V, lerp, rnd, setOp, ss, stripLoop, tube } from '../anim.js?v=e16';
 
 export default {
-  id: 'neurulation', title: 'Neurulation: neural plate to neural tube', ch: 'General embryology', dur: 40, poster: 0.5,
+  id: 'neurulation', look: 'real', title: 'Neurulation: neural plate to neural tube', ch: 'General embryology', dur: 40, poster: 0.5,
   cam: [2.6, 1.7, 4.4, 0, -0.15, 0], view: (t) => [lerp(2.9, 1.6, t), lerp(1.9, 1.2, t), lerp(4.3, 4.6, t), 0, -0.15, 0],
   steps: [
     [0, 'Neural plate (day 18)', 'The notochord induces the overlying ectoderm to thicken into the neural plate (neuroectoderm, purple). Beside the notochord lies paraxial mesoderm; further out, intermediate and lateral plate mesoderm.'],

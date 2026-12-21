@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { $, C, Flow, M, V, ball, ellip, keyCam, lerp, mixC, reTube, setOp, ss, tube, tubeG, win } from '../anim.js?v=e16';
 
 export default {
-  id: 'genital', title: 'Genital system: indifferent gonad to testis or ovary', ch: 'Systemic embryology', dur: 54, poster: 0.7,
+  id: 'genital', look: 'real', title: 'Genital system: indifferent gonad to testis or ovary', ch: 'Systemic embryology', dur: 54, poster: 0.7,
   cam: [0.6, 0.4, 6.4, 0, -0.3, 0], view: keyCam([[0, 0.6, 0.4, 6.4, 0, -0.5, 0.3], [0.14, 1.4, 0.6, 6.0, 0, -0.2, 0], [0.34, 0.2, 0.6, 6.6, 0, -0.3, 0], [0.42, 0.2, 0.8, 10.2, 0, -0.5, 0], [0.56, -1.4, 0.4, 7.4, -2.2, -0.5, 0], [0.7, 1.4, 0.4, 7.4, 2.2, -0.5, 0], [0.78, -1.6, -0.4, 7.0, -2.3, -1.2, 0], [0.9, 0.4, 0.6, 10.6, 0, -0.8, 0], [1, 0.6, 0.8, 10.6, 0, -0.7, 0]]),
   steps: [
     [0, 'Primordial germ cells (weeks 4–6)', 'Germ cells first appear in the wall of the yolk sac. They migrate along the dorsal mesentery of the hindgut into the genital ridges, which form medial to the mesonephros.'],

@@ -1,6 +1,7 @@
 /* ---------- 194. Aniridia and PAX6 */
 import * as THREE from 'three';
 import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e16';
+import { irisSkin } from './_kit.js?v=e16';
 
 export default {
   id: 'aniridia', look: 'real', title: 'Aniridia: PAX6 and the development of the iris', ch: 'Clinical embryology', sys: 'Eye and ear', dur: 42, poster: 0.55,
@@ -14,7 +15,7 @@ export default {
   build(S) {
     const g = S.root, D = 42;
     const globe = new THREE.Mesh(new THREE.SphereGeometry(1.0, 48, 24), M(0xf4f2ee, { coat: 1, rough: 0.3 })); g.add(globe);
-    const irM = M(0x4a7aa0, { bump: 0.6, coat: 0.5, side: THREE.DoubleSide }), iris = new THREE.Mesh(new THREE.RingGeometry(0.18, 0.5, 48), irM); iris.position.z = 1.02; g.add(iris);
+    const irM = M(0x4a7aa0, { bump: 0.6, coat: 0.5, side: THREE.DoubleSide }), iris = new THREE.Mesh(new THREE.RingGeometry(0.18, 0.5, 48), irM); iris.position.z = 1.02; g.add(iris); irisSkin(iris);
     const pupil = new THREE.Mesh(new THREE.CircleGeometry(0.5, 40), M(0x101010, { side: THREE.DoubleSide })); pupil.position.z = 1.015; g.add(pupil);
     const cor = new THREE.Mesh(new THREE.SphereGeometry(0.58, 40, 20, 0, Math.PI * 2, 0, Math.PI * 0.4), M(0xd8ecff, { op: 0.3, fade: true, coat: 1, rough: 0.05 })); cor.rotation.x = Math.PI / 2; cor.position.z = 0.62; g.add(cor);
     const kid = ellip(M(0x8e3236, { bump: 0.5, fade: true }), V(1.8, -0.6, 0), [0.3, 0.5, 0.25]), wt = ellip(M(0xe0d0c0, { bump: 1.0, fade: true }), V(1.85, -0.45, 0.2), [0.18, 0.18, 0.15]); g.add(kid, wt);

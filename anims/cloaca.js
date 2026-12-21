@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Blobs, M, V, keyCam, lerp, mixC, setOp, ss, win, tube, reTube } from '../anim.js?v=e16';
 
 export default {
-  id: 'cloaca', title: 'Partition of the cloaca: bladder, urethra and rectum', ch: 'Systemic embryology', dur: 50, poster: 0.6,
+  id: 'cloaca', look: 'real', title: 'Partition of the cloaca: bladder, urethra and rectum', ch: 'Systemic embryology', dur: 50, poster: 0.6,
   cam: [0.6, 0.2, 6.6, 0, 0, 0], view: keyCam([[0, 0.6, 0.2, 6.6, 0, 0, 0], [0.2, 1.8, 0.6, 5.6, 0, -0.3, 0], [0.4, -0.8, 0.4, 6.0, 0, -0.2, 0], [0.6, 2.2, 0.8, 6.2, 0, 0, 0], [0.8, 0.4, 0.4, 6.8, 0, 0, 0], [1, 1.6, 0.6, 6.6, 0, 0, 0]]),
   steps: [
     [0, 'The cloaca (week 4)', 'Seen from the side, the end of the hindgut widens into the cloaca, an endoderm-lined chamber. The allantois leaves it in front, and the cloacal membrane closes it below. The mesonephric ducts open into it on each side.'],

@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { C, M, RoundedBox, Slab, V, ball, cl, lerp, setOp, ss, stripLoop, tube } from '../anim.js?v=e16';
 
 export default {
-  id: 'folding', title: 'Week 4: folding of the embryo', ch: 'General embryology', dur: 46, poster: 0.42,
+  id: 'folding', look: 'real', title: 'Week 4: folding of the embryo', ch: 'General embryology', dur: 46, poster: 0.42,
   cam: [5.4, 0.2, 0.9, 0, -0.45, 0], view: (t) => t < 0.56 ? [5.6, 0.25, lerp(1.1, 0.5, t), 0, -0.45, 0] : [lerp(1.6, 0.9, ss(t, 0.56, 0.7)), lerp(0.6, 0.4, t), 4.8, 0, -0.6, 0],
   steps: [
     [0, 'Before folding: a flat trilaminar disc (day 21)', 'Midline (sagittal) section. The disc lies between the amniotic cavity above and the yolk sac below. The heart tube and septum transversum lie cranial to the oropharyngeal membrane; the connecting stalk is attached at the caudal end.'],

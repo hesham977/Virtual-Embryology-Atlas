@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Blobs, M, V, keyCam, lerp, mixC, ss } from '../anim.js?v=e16';
 
 export default {
-  id: 'extgenitalia', title: 'External genitalia: indifferent stage to male and female', ch: 'Systemic embryology', dur: 50, poster: 0.72,
+  id: 'extgenitalia', look: 'real', title: 'External genitalia: indifferent stage to male and female', ch: 'Systemic embryology', dur: 50, poster: 0.72,
   cam: [0, -1.2, 5.6, 0, -0.1, 0], view: keyCam([[0, 0.6, -1.0, 5.2, 0, -0.1, 0], [0.18, -1.4, -1.6, 4.8, 0, -0.1, 0], [0.32, 0, -0.6, 8.6, 0, -0.1, 0], [0.46, -2.6, -1.4, 5.6, -1.6, -0.2, 0], [0.64, 2.6, -1.4, 5.6, 1.6, -0.2, 0], [0.8, 0, -1.0, 8.6, 0, -0.2, 0], [1, 0, -0.8, 8.4, 0, -0.2, 0]]),
   steps: [
     [0, 'Indifferent stage (weeks 4–7)', 'Around the cloacal membrane, mesenchyme forms the genital tubercle in front, a pair of urethral folds on either side of the urogenital groove, and larger labioscrotal swellings lateral to them. Male and female look alike until about week 9.'],

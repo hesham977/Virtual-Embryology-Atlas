@@ -1,6 +1,6 @@
 /* Small shared helpers for the later animation batches. */
 import * as THREE from 'three';
-import { SPHs, M, V, tube, ellip, crv } from '../anim.js?v=e16';
+import { SPHs, M, V, tube, ellip, crv, Blobs } from '../anim.js?v=e16';
 export const R = (i) => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
 // Reveal a tube (or any indexed geometry built along its length) from its start: f = 0..1.
 export function grow(mesh, f) { const g = mesh.geometry, n = g.index ? g.index.count : g.attributes.position.count, k = Math.min(1, Math.max(0, f)); g.setDrawRange(0, Math.floor(n * k / 6) * 6); mesh.visible = k > 0.002; }
@@ -71,3 +71,53 @@ export function torso(g, o = {}) {
   const arms = o.arms === false ? [] : [-1, 1].map(s => { const a = tube([V(s * 0.98, 1.38, 0), V(s * 1.25, 0.6, 0.05), V(s * 1.32, -0.3, 0.15), V(s * 1.3, -0.9, 0.25)], 0.2, mat, 24); g.add(a); return a; });
   return { mesh: m, mat, arms };
 }
+
+// A curled fetus modelled as one smooth surface (metaballs), facing +z, head near (0, 0.55, 0.05), about 2 units tall.
+// set({ head, girth, limbs, puffy }) rebuilds it when a value changes: microcephaly, macrosomia, growth restriction, hydrops.
+export function fetus(g, o = {}) {
+  const mat = skinMat({ c: 0xffffff, vc: true, bump: 0.08, sheen: 0.7, sheenC: 0xffd8c8, rough: 0.5 }), B = new Blobs(o.res ?? 84, mat, 1.25);
+  B.mc.position.set(0, -0.05, 0.15); g.add(B.mc);
+  const P = { head: 1, girth: 1, limbs: 1, puffy: 0 }, key = () => [P.head, P.girth, P.limbs, P.puffy].map(v => v.toFixed(3)).join();
+  const SK = o.c ?? 0xf2bca6, RD = 0xe89a8a, d = V(0, -0.05, 0.15);
+  const cap = (a, b, r0, r1, col = SK) => { const n = Math.max(2, Math.ceil(a.distanceTo(b) / (Math.min(r0, r1) * 0.55))); for (let i = 0; i <= n; i++) { const u = i / n, r = r0 + (r1 - r0) * u; B.add(a.clone().lerp(b, u).sub(d), [r, r, r], col); } };
+  const ball = (p, r, col = SK) => B.add(p.clone().sub(d), r, col);
+  let last = '';
+  const build = () => {
+    const h = P.head, gi = P.girth, lb = P.limbs, pf = 1 + 0.35 * P.puffy; last = key();
+    B.begin();
+    ball(V(0, 0.55, 0.05), [0.4 * h, 0.42 * h, 0.4 * h]); ball(V(0, 0.62 - 0.02 * (1 - h), -0.07), [0.37 * h, 0.39 * h, 0.35 * h]);
+    ball(V(0, 0.5, 0.42 * h), [0.05, 0.045, 0.05], RD); [-1, 1].forEach(sx => { ball(V(sx * 0.16 * h, 0.42, 0.33 * h), [0.1 * pf, 0.09 * pf, 0.08], 0xf0b0a0); ball(V(sx * 0.39 * h, 0.52, 0.02), [0.045, 0.09, 0.07], 0xeeb09c); });
+    ball(V(0, 0.29, 0.3 * h), [0.09, 0.07, 0.08]); ball(V(0, 0.37, 0.38 * h), [0.06, 0.025, 0.04], 0xd07070);
+    ball(V(0, 0.18, 0.06), [0.19 * pf, 0.17, 0.19 * pf]);
+    ball(V(0, -0.04, 0.06), [0.32 * gi * pf, 0.28, 0.29 * gi * pf]); ball(V(0, -0.34, 0.12), [0.31 * gi * gi * pf, 0.3, 0.31 * gi * gi * pf]);
+    ball(V(0, -0.63, 0.03), [0.29 * gi * pf, 0.23, 0.26 * gi * pf]); ball(V(0, -0.28, -0.09), [0.28 * gi, 0.4, 0.22 * gi]);
+    [-1, 1].forEach(sx => {
+      const ra = 0.07 * lb * pf, rl = 0.1 * lb * pf;
+      cap(V(sx * 0.27, 0.06, 0.04), V(sx * 0.33, -0.2, 0.3), ra * 1.25, ra); cap(V(sx * 0.33, -0.2, 0.3), V(sx * 0.12, 0.18, 0.47), ra, ra * 0.85);
+      ball(V(sx * 0.1, 0.22, 0.5), [0.07 * pf, 0.055 * pf, 0.06], 0xf0b4a0);
+      cap(V(sx * 0.2, -0.62, 0.12), V(sx * 0.26, -0.24, 0.6), rl * 1.4, rl); cap(V(sx * 0.26, -0.24, 0.6), V(sx * 0.17, -0.74, 0.62), rl, rl * 0.75);
+      ball(V(sx * 0.13, -0.8, 0.72), [0.07 * pf, 0.05, 0.13], 0xf0b4a0);
+    });
+    B.end();
+  };
+  build();
+  const lids = [-1, 1].map(sx => { const m = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.008, 6, 16, Math.PI), M(0x9a5a50, { flat: true })); m.rotation.z = Math.PI; g.add(m); return m; });
+  const place = () => lids.forEach((m, i) => { m.position.set((i ? 1 : -1) * 0.13 * P.head, 0.56, 0.39 * P.head + 0.005); });
+  place();
+  return { G: g, mc: B.mc, mat, P, set(q) { Object.assign(P, q); if (key() !== last) { build(); place(); } } };
+}
+
+// Painted iris for any flat iris disc or ring (planar UVs): radial stroma fibres, crypts, collarette and a dark limbal rim.
+const IRIS = {};
+export function irisTex(hex = 0x4a7aa0) {
+  if (IRIS[hex]) return IRIS[hex];
+  const N = 512, c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d'), col = new THREE.Color(hex), cx = N / 2;
+  const css = (k, a = 1) => `rgba(${Math.round(Math.min(255, col.r * 255 * k))},${Math.round(Math.min(255, col.g * 255 * k))},${Math.round(Math.min(255, col.b * 255 * k))},${a})`;
+  x.fillStyle = css(0.75); x.fillRect(0, 0, N, N);
+  for (let i = 0; i < 900; i++) { const a = R(i) * Math.PI * 2, r0 = N * (0.08 + 0.1 * R(i + 1)), r1 = N * (0.32 + 0.18 * R(i + 2)); x.strokeStyle = R(i + 3) > 0.5 ? css(1.35, 0.35) : css(0.5, 0.35); x.lineWidth = 0.6 + 1.6 * R(i + 4); x.beginPath(); x.moveTo(cx + Math.cos(a) * r0, cx + Math.sin(a) * r0); x.quadraticCurveTo(cx + Math.cos(a + 0.05) * (r0 + r1) / 2, cx + Math.sin(a + 0.05) * (r0 + r1) / 2, cx + Math.cos(a) * r1, cx + Math.sin(a) * r1); x.stroke(); }
+  for (let i = 0; i < 60; i++) { const a = R(i + 50) * Math.PI * 2, r = N * (0.2 + 0.2 * R(i + 51)); x.fillStyle = css(0.35, 0.5); x.beginPath(); x.ellipse(cx + Math.cos(a) * r, cx + Math.sin(a) * r, 2 + 5 * R(i + 52), 1.5 + 2 * R(i + 53), a, 0, Math.PI * 2); x.fill(); }
+  x.strokeStyle = css(1.5, 0.55); x.lineWidth = 5; x.beginPath(); x.arc(cx, cx, N * 0.2, 0, Math.PI * 2); x.stroke();
+  const gr = x.createRadialGradient(cx, cx, N * 0.38, cx, cx, N * 0.5); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(10,10,20,0.85)'); x.fillStyle = gr; x.fillRect(0, 0, N, N);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; IRIS[hex] = t; return t;
+}
+export function irisSkin(mesh, hex) { const m = mesh.material; m.map = irisTex(hex ?? m.color.getHex()); m.color.set(0xffffff); m.bumpScale = 0; if (m.normalMap) m.normalScale.set(0.15, 0.15); m.needsUpdate = true; }

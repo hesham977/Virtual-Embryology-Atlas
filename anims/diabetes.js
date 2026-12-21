@@ -1,7 +1,7 @@
 /* ---------- 294. Maternal diabetes and the fetus */
 import * as THREE from 'three';
 import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e16';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e16';
+import { fetus, R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e16';
 
 export default {
   id: 'diabetes', look: 'real', title: 'Maternal diabetes and the fetus', ch: 'Clinical embryology', sys: 'Early development', dur: 44, poster: 0.6,
@@ -18,9 +18,7 @@ export default {
     const afM = M(0x9ac8f0, { op: 0.22, fade: true }), af = new THREE.Mesh(new THREE.SphereGeometry(1.5, 40, 28), afM); af.scale.set(1, 1.12, 0.88); g.add(af);
     const plM = M(0x8a2a3a, { bump: 0.9 }), pl = new THREE.Mesh(new THREE.SphereGeometry(1.62, 40, 16, 0, Math.PI * 2, 0, 0.75), plM); pl.scale.set(1, 1.15, 0.9); g.add(pl);
     const fe = new THREE.Group(); fe.position.set(0, -0.2, 0); g.add(fe);
-    const fsk = skinMat({ c: 0xf0c4ac }), fh = ellip(fsk, V(0, 0.55, 0.05), [0.42, 0.45, 0.42]), fb = ellip(fsk, V(0, -0.2, 0.1), [0.38, 0.55, 0.36]); fe.add(fh, fb);
-    const fl = [[-0.3, -0.5, 0.35], [0.3, -0.5, 0.35]].map(p => { const m = tube([V(p[0], -0.5, 0.2), V(p[0] * 0.8, -0.65, 0.55), V(p[0] * 0.5, -0.35, 0.6)], 0.09, fsk, 12); fe.add(m); return m; });
-    const fa = [-1, 1].map(s => { const m = tube([V(s * 0.3, 0.15, 0.2), V(s * 0.35, -0.1, 0.5), V(s * 0.1, 0.15, 0.55)], 0.07, fsk, 12); fe.add(m); return m; });
+    const fsk = skinMat({ c: 0xf0c4ac }), FT = fetus(fe), fh = new THREE.Object3D(), fb = new THREE.Object3D(); fh.position.set(0, 0.55, 0.05); fe.add(fh, fb); const fl = [], fa = [];
     const cd = tube([V(0, -0.15, 0.45), V(0.6, 0.2, 0.6), V(0.4, 1.0, 0.3), V(0.0, 1.55, 0.1)], 0.05, M(0xe8e0f0, { bump: 0.3 }), 30); g.add(cd);
 
     const gl = dots(g, 60, M(0xffd040, { em: 0xc09020, emI: 0.5 }), (i, t) => { const u = ((i / 60) + t * 3) % 1; return [V(-0.5 + 1.0 * R(i), 2.6 - 2.4 * u, 0.3 * (R(i + 3) - 0.5)), 0.035 * (0.5 + 0.5 * ss(t, 0.04, 0.2))]; });
@@ -32,6 +30,6 @@ export default {
     S.lab('Organogenesis: heart, neural tube, sacral defects', () => fe.position.clone().add(V(0, -0.5, 0.3)), 0.26, 0.5, [-44, 10]);
     S.lab('Fetal hyperinsulinism: macrosomia', () => fe.position.clone().add(V(0.3, 0, 0.4)), 0.52, 0.74, [44, 10]);
     S.lab('Neonatal hypoglycaemia after the cord is cut', () => fe.position, 0.76, 1, [-44, -10]);
-    return (t) => { gl.set(t); ins.set(t); setOp(blk.material, win(t, 0.02, 0.24)); const mc = ss(t, 0.52, 0.66); fe.scale.set(1 + 0.25 * mc, 1 + 0.12 * mc, 1 + 0.25 * mc); fb.scale.set(0.38 * (1 + 0.2 * mc), 0.55, 0.36 * (1 + 0.2 * mc)); setOp(utM, 0.32); setOp(afM, 0.22 * (1 + 0.5 * mc)); };
+    return (t) => { gl.set(t); ins.set(t); setOp(blk.material, win(t, 0.02, 0.24)); const mc = ss(t, 0.52, 0.66); fe.scale.set(1 + 0.25 * mc, 1 + 0.12 * mc, 1 + 0.25 * mc); FT.set({ girth: 1 + 0.2 * mc }); setOp(utM, 0.32); setOp(afM, 0.22 * (1 + 0.5 * mc)); };
   },
 };

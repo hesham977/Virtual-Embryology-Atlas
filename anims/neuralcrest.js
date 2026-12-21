@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Blobs, Flow, M, V, ellip, keyCam, lerp, setOp, ss, win } from '../anim.js?v=e16';
 
 export default {
-  id: 'neuralcrest', title: 'Neural crest: migration and derivatives', ch: 'General embryology', dur: 50, poster: 0.6,
+  id: 'neuralcrest', look: 'real', title: 'Neural crest: migration and derivatives', ch: 'General embryology', dur: 50, poster: 0.6,
   cam: [0.8, 0.6, 7.0, 0, 0, 0], view: keyCam([[0, 0.8, 0.6, 6.4, 0, 0.8, 0], [0.16, 1.6, 1.2, 6.8, 0, 0.5, 0], [0.36, -1.6, 0.8, 7.0, 0, 0.2, 0], [0.56, 1.8, 0.4, 7.2, 0, -0.3, 0], [0.74, 0.6, 0.4, 7.6, 0, -0.2, 0], [1, 1.4, 0.8, 7.4, 0, 0, 0]]),
   steps: [
     [0, 'Origin at the neural folds', 'Neural crest cells arise at the edges of the neural plate. As the neural tube closes, they lose their adhesions, become migratory and leave the dorsal tube. Because they give rise to so many tissues they are sometimes called the fourth germ layer.'],

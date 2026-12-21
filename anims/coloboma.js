@@ -1,6 +1,7 @@
 /* ---------- 74. Optic fissure and coloboma */
 import * as THREE from 'three';
 import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e16';
+import { irisSkin } from './_kit.js?v=e16';
 
 export default {
   id: 'coloboma', look: 'real', title: 'The optic fissure and coloboma', ch: 'Clinical embryology', sys: 'Eye and ear', dur: 42, poster: 0.5,
@@ -19,7 +20,7 @@ export default {
     const stalk = tube([V(0, 0, -1.2), V(0, -0.1, -2.6)], 0.35, M(0xe8cdb8, { bump: 0.4 }), 16); g.add(stalk);
     const hyM = M(0xbf3544, { bump: 0.3, fade: true }), hy = tube([V(0, -0.6, -2.6), V(0, -0.55, -1.2), V(0, -0.2, -0.2), V(0, 0, 0.6)], 0.05, hyM, 30); g.add(hy);
     const lens = ellip(M(0xeef4ff, { op: 0.55, rough: 0.05, coat: 1 }), V(0, 0, 0.75), [0.55, 0.55, 0.32]); g.add(lens);
-    const irisM = M(0x5a7a9a, { bump: 0.6, fade: true }), iris = new THREE.Mesh(new THREE.RingGeometry(0.32, 1.05, 64), irisM); iris.position.set(0, 0, 1.05); g.add(iris);
+    const irisM = M(0x5a7a9a, { bump: 0.6, fade: true }), iris = new THREE.Mesh(new THREE.RingGeometry(0.32, 1.05, 64), irisM); iris.position.set(0, 0, 1.05); g.add(iris); irisSkin(iris);
     const pupM = M(0x050505, { flat: true, fade: true }), pup = new THREE.Mesh(new THREE.CircleGeometry(0.32, 40), pupM); pup.position.set(0, 0, 1.06); g.add(pup);
     const keyM = M(0x050505, { flat: true, fade: true }), key = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape([new THREE.Vector2(-0.18, -0.1), new THREE.Vector2(0.18, -0.1), new THREE.Vector2(0.28, -1.0), new THREE.Vector2(-0.28, -1.0)])), keyM); key.position.set(0, 0, 1.07); g.add(key);
     S.lab('Optic cup', V(0.9, 0.6, 0.0), 0.0, 0.42, [44, -10]);

@@ -1,6 +1,7 @@
 /* ---------- 103. Lens development, congenital cataract and glaucoma */
 import * as THREE from 'three';
 import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e16';
+import { irisSkin } from './_kit.js?v=e16';
 
 export default {
   id: 'cataract', look: 'real', title: 'Lens development, congenital cataract and congenital glaucoma', ch: 'Clinical embryology', sys: 'Eye and ear', dur: 44, poster: 0.62,
@@ -18,7 +19,7 @@ export default {
     const cupM = M(0x3a2a2a, { bump: 0.4, side: THREE.DoubleSide, fade: true }), cup = new THREE.Mesh(new THREE.SphereGeometry(1.1, 48, 32, 0, Math.PI * 2, 0, Math.PI * 0.62), cupM); cup.rotation.z = -Math.PI / 2; g.add(cup);
     const lensM = M(0xe8eef8, { op: 0.6, fade: true, rough: 0.05, coat: 1 }), lens = ellip(lensM, V(), [1, 1, 1]); g.add(lens);
     const eyeM = M(0xf6f4f0, { coat: 1, rough: 0.2, fade: true }), eye = ellip(eyeM, V(0, 0, 0), [1.2, 1.2, 1.2]); g.add(eye);
-    const irisM = M(0x5a7a9a, { bump: 0.6, fade: true }), iris = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.8, 64), irisM); iris.position.set(0, 0, 1.16); g.add(iris);
+    const irisM = M(0x5a7a9a, { bump: 0.6, fade: true }), iris = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.8, 64), irisM); iris.position.set(0, 0, 1.16); g.add(iris); irisSkin(iris);
     const pupM = M(0x050505, { flat: true, fade: true }), pup = new THREE.Mesh(new THREE.CircleGeometry(0.3, 40), pupM); pup.position.set(0, 0, 1.17); g.add(pup);
     const cornM = M(0xdfe8f4, { op: 0.3, fade: true, rough: 0.05, coat: 1 }), corn = ellip(cornM, V(0, 0, 0.95), [0.9, 0.9, 0.35]); g.add(corn);
     S.lab('Surface ectoderm: lens placode', V(1.5, 0.9, 0.3), 0.0, 0.22, [44, -10]);

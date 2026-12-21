@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { M, V, VarTube, ball, crv, keyCam, lerp, mixC, recolor, setOp, ss, tube, win } from '../anim.js?v=e16';
 
 export default {
-  id: 'brain', title: 'Brain vesicles, flexures and ventricles', ch: 'Systemic embryology', dur: 46, poster: 0.56,
+  id: 'brain', look: 'real', title: 'Brain vesicles, flexures and ventricles', ch: 'Systemic embryology', dur: 46, poster: 0.56,
   cam: [0.8, 0.2, 7.0, 0, 0, 0], view: keyCam([[0, 0.8, 0.2, 7.0, 0, 0, 0], [0.2, 2.2, 0.6, 6.6, 0, 0, 0], [0.42, 0.4, 0.4, 7.0, 0, 0, 0], [0.62, -2.4, 0.8, 6.4, 0, 0, 0], [0.8, 1.6, 1.4, 6.6, 0, 0, 0], [1, 3.0, 1.0, 6.2, 0, 0, 0]]),
   steps: [
     [0, 'Three primary vesicles (week 4)', 'Once the neural tube closes, its cranial end swells into three primary brain vesicles: the prosencephalon or forebrain, the mesencephalon or midbrain and the rhombencephalon or hindbrain. Caudally the tube continues as the spinal cord.'],

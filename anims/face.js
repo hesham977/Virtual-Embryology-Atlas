@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Blobs, M, V, ball, ellip, keyCam, lerp, setOp, ss } from '../anim.js?v=e16';
 
 export default {
-  id: 'face', title: 'Face and palate formation', ch: 'Systemic embryology', dur: 50, poster: 0.38,
+  id: 'face', look: 'real', title: 'Face and palate formation', ch: 'Systemic embryology', dur: 50, poster: 0.38,
   cam: [0.6, 0.4, 5.4, 0, 0.15, 0], view: keyCam([[0, 0.6, 0.4, 5.4, 0, 0.15, 0], [0.14, -0.4, 0.8, 4.4, 0, 0.5, 0], [0.28, 0.9, 0.3, 5.0, 0, 0.1, 0], [0.5, 0, 0.2, 4.6, 0, 0.1, 0], [0.56, 0, -0.6, 4.6, 0, -0.35, 0], [0.7, 0.8, -0.8, 4.4, 0, -0.35, 0], [0.86, 0.3, -4.0, 1.9, 0, -0.1, 0.1], [1, 0.6, -3.8, 2.2, 0, -0.1, 0.1]]),
   steps: [
     [0, 'Facial prominences (week 4)', 'The face forms around the stomodeum, the primitive mouth. Five prominences surround it: the single frontonasal prominence above, the paired maxillary prominences at the sides and the paired mandibular prominences below. All are filled with neural crest mesenchyme.'],

@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { M, V, ball, lerp, makeTree, rnd, setOp, splitDirs, ss } from '../anim.js?v=e16';
 
 export default {
-  id: 'lungs', title: 'Respiratory system: lung bud to bronchial tree', ch: 'Systemic embryology', dur: 42, poster: 0.9,
+  id: 'lungs', look: 'real', title: 'Respiratory system: lung bud to bronchial tree', ch: 'Systemic embryology', dur: 42, poster: 0.9,
   cam: [0.6, 0.0, 5.2, 0, -0.5, 0], view: (t) => { const a = -0.3 + t * 1.1; return [Math.sin(a) * 5.2, lerp(0.4, 0, t), Math.cos(a) * 5.2, 0, lerp(0.1, -0.7, ss(t, 0.2, 0.6)), 0]; },
   steps: [
     [0, 'Respiratory diverticulum (week 4)', 'A groove in the ventral wall of the foregut deepens into the respiratory (laryngotracheal) diverticulum, or lung bud. Its endoderm forms the epithelium of the larynx, trachea, bronchi and alveoli; the surrounding splanchnic mesoderm forms cartilage, muscle and connective tissue.'],

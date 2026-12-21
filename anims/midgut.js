@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { C, M, V, VarTube, ball, lerp, setOp, ss, win } from '../anim.js?v=e16';
 
 export default {
-  id: 'midgut', title: 'Digestive system: midgut herniation and rotation', ch: 'Systemic embryology', dur: 44, poster: 0.4,
+  id: 'midgut', look: 'real', title: 'Digestive system: midgut herniation and rotation', ch: 'Systemic embryology', dur: 44, poster: 0.4,
   cam: [5, 0.6, 3.6, 0, 0, 0.9], view: (t) => { const a = lerp(1.0, 0.12, ss(t, 0.36, 0.8)); const r = lerp(6.6, 6.0, t); return [Math.sin(a) * r, lerp(0.7, 0.25, t), Math.cos(a) * r, 0, 0, lerp(1.0, 0.1, ss(t, 0.5, 0.85))]; },
   steps: [
     [0, 'Midgut loop (week 5)', 'The midgut elongates into a U-shaped loop. Its cranial limb (yellow) becomes most of the small intestine; its caudal limb (green) becomes the lower ileum, cecum, appendix, ascending colon and proximal two thirds of the transverse colon. The superior mesenteric artery runs along the axis of the loop, and the apex joins the yolk sac by the vitelline duct.'],

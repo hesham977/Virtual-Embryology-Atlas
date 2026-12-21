@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Blobs, C, M, V, ball, ellip, keyCam, lerp, reTube, setOp, ss, tube, win } from '../anim.js?v=e16';
 
 export default {
-  id: 'pharyngeal', title: 'Pharyngeal arches, pouches and clefts', ch: 'Systemic embryology', dur: 52, poster: 0.2,
+  id: 'pharyngeal', look: 'real', title: 'Pharyngeal arches, pouches and clefts', ch: 'Systemic embryology', dur: 52, poster: 0.2,
   cam: [0.6, 0.3, 8.6, 0, 0, 0], view: keyCam([[0, 0.6, 0.3, 8.6, 0, 0.1, 0], [0.12, 1.8, 0.8, 7.8, 0.3, 0.4, 0], [0.26, -1.6, 0.4, 8.2, -0.4, 0.1, 0], [0.4, -2.6, 0.2, 7.8, -0.6, -0.3, 0], [0.52, 2.0, 0.6, 7.8, 0.5, 0.2, 0], [0.64, 1.8, -0.6, 8.2, 0.4, -0.7, 0], [0.78, 0.6, -0.2, 8.8, 0.1, -0.5, 0], [1, 0.4, 0.0, 9.2, 0, -0.5, 0]]),
   steps: [
     [0, 'The pharyngeal apparatus (weeks 4–5)', 'In a frontal section, the pharynx is flanked by the pharyngeal arches. Each arch is a bar of mesoderm and neural crest, covered by ectoderm outside and lined by endoderm inside. Between the arches, pouches bulge out from the endoderm and clefts dip in from the ectoderm.'],

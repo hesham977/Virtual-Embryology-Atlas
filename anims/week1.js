@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { C, M, UP, V, ball, fib, lerp, rnd, setOp, ss, tube, win } from '../anim.js?v=e16';
 
 export default {
-  id: 'week1', title: 'Week 1: from fertilization to blastocyst', ch: 'General embryology', dur: 46, poster: 0.78,
+  id: 'week1', look: 'real', title: 'Week 1: from fertilization to blastocyst', ch: 'General embryology', dur: 46, poster: 0.78,
   cam: [0, 0.7, 4.8, 0, 0, 0], view: (t) => { const a = -0.5 + t * 1.6; return [Math.sin(a) * 4.8, 0.7 + 0.5 * Math.sin(t * 3), Math.cos(a) * 4.8, 0, t > 0.86 ? 0.4 * ss(t, 0.86, 0.98) : 0, 0]; },
   steps: [
     [0, 'Sperm reach the oocyte', 'In the ampulla of the uterine tube, capacitated sperm pass between the cells of the corona radiata. The acrosome reaction releases enzymes that let a sperm penetrate the zona pellucida. The oocyte is arrested in metaphase of meiosis II, with the first polar body beside it.'],

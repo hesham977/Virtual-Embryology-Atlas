@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Blobs, M, V, ellip, keyCam, lerp, mixC, setOp, ss, win, tube, reTube } from '../anim.js?v=e16';
 
 export default {
-  id: 'limb', title: 'Limb development: bud, AER, digits and rotation', ch: 'Systemic embryology', dur: 50, poster: 0.62,
+  id: 'limb', look: 'real', title: 'Limb development: bud, AER, digits and rotation', ch: 'Systemic embryology', dur: 50, poster: 0.62,
   cam: [3.0, 0.6, 7.6, 0.9, -0.1, 0], view: keyCam([[0, 3.0, 0.6, 7.6, 0.9, -0.1, 0], [0.16, 2.6, 1.4, 6.4, 1.4, 0.6, 0], [0.4, 2.6, 0.8, 6.8, 1.6, 0.1, 0], [0.6, 2.4, 1.0, 7.2, 1.6, -0.15, 0], [0.76, 6.6, 0.8, 4.6, 1.2, -0.15, 0], [1, 4.4, 1.0, 7.6, 1.0, -0.15, 0]]),
   steps: [
     [0, 'Limb buds (end of week 4)', 'The limbs begin as small buds on the body wall: a core of lateral plate mesoderm covered by ectoderm. The upper limb buds appear first, opposite the lower cervical segments; the lower limb buds follow a few days later.'],

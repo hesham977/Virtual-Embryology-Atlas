@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Blobs, M, V, ellip, keyCam, lerp, setOp, ss, win } from '../anim.js?v=e16';
 
 export default {
-  id: 'twins', title: 'Twins: chorionicity and amnionicity', ch: 'General embryology', dur: 50, poster: 0.5,
+  id: 'twins', look: 'real', title: 'Twins: chorionicity and amnionicity', ch: 'General embryology', dur: 50, poster: 0.5,
   cam: [0, 1.6, 9.0, 0, 0, 0], view: keyCam([[0, -6.0, 1.4, 6.6, -6.0, 0, 0], [0.16, -6.0, 1.4, 6.0, -6.0, 0, 0], [0.3, -2.0, 1.4, 6.0, -2.0, 0, 0], [0.48, 2.0, 1.4, 6.0, 2.0, 0, 0], [0.64, 6.0, 1.4, 6.0, 6.0, 0, 0], [0.8, 0.0, 3.0, 13.5, 0.0, 0, 0], [1, 0.0, 2.6, 13.0, 0.0, 0, 0]]),
   steps: [
     [0, 'Dizygotic twins', 'Two oocytes fertilized by two sperm give dizygotic, or fraternal, twins, about two thirds of all twins. Each has its own amnion, chorion and placenta, although two placentas implanted close together may fuse. They can be of different sexes.'],

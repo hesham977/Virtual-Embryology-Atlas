@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { C, M, V, ball, cl, fib, lerp, rnd, setOp, ss, win } from '../anim.js?v=e16';
 
 export default {
-  id: 'week2', title: 'Week 2: implantation and the bilaminar disc', ch: 'General embryology', dur: 46, poster: 0.9,
+  id: 'week2', look: 'real', title: 'Week 2: implantation and the bilaminar disc', ch: 'General embryology', dur: 46, poster: 0.9,
   cam: [0.6, 0.9, 5.6, 0, -0.9, 0], view: (t) => [lerp(1.6, -0.6, t), lerp(1.4, 0.4, ss(t, 0.3, 0.6)), lerp(6, 4.3, ss(t, 0.3, 0.6)), 0, lerp(0.2, -1.05, ss(t, 0, 0.55)), 0],
   steps: [
     [0, 'Blastocyst in the uterine cavity (day 5–6)', 'After hatching, the blastocyst lies free in the uterine cavity. The endometrium is in the secretory phase: thick, with coiled glands and many blood vessels.'],

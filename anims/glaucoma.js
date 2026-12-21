@@ -1,6 +1,7 @@
 /* ---------- 157. Congenital glaucoma */
 import * as THREE from 'three';
 import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, SPHs } from '../anim.js?v=e16';
+import { irisSkin } from './_kit.js?v=e16';
 
 export default {
   id: 'glaucoma', look: 'real', title: 'Development of the drainage angle and congenital glaucoma', ch: 'Clinical embryology', sys: 'Eye and ear', dur: 42, poster: 0.62,
@@ -15,7 +16,7 @@ export default {
     const g = S.root, D = 42;
     const globeM = M(0xf4f2ee, { coat: 1, rough: 0.3, op: 0.5, fade: true, side: THREE.DoubleSide }), globe = new THREE.Mesh(new THREE.SphereGeometry(1.0, 48, 24), globeM); g.add(globe);
     const corM = M(0xd8ecff, { op: 0.35, fade: true, rough: 0.05, coat: 1 }), cor = new THREE.Mesh(new THREE.SphereGeometry(0.55, 40, 20, 0, Math.PI * 2, 0, Math.PI * 0.4), corM); cor.rotation.x = Math.PI / 2; g.add(cor);
-    const iris = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.48, 40), M(0x5a3a20, { side: THREE.DoubleSide })); iris.position.z = 0.82; g.add(iris);
+    const iris = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.48, 40), M(0x5a3a20, { side: THREE.DoubleSide })); iris.position.z = 0.82; g.add(iris); irisSkin(iris);
     const lens = ellip(M(0xe8f0f8, { op: 0.7, fade: true, coat: 1 }), V(0, 0, 0.62), [0.35, 0.35, 0.18]); g.add(lens);
     const tmM = M(0xf0c040, { em: 0xc09020, emI: 0.4, fade: true }), tm = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.04, 8, 48), tmM); tm.position.z = 0.86; g.add(tm);
     const N = 30, aq = new THREE.InstancedMesh(SPHs, M(0x80c0ff, { em: 0x4090d0, emI: 0.6, fade: true }), N); g.add(aq); const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = V();

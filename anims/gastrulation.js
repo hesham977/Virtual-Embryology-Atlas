@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { C, M, SPHs, V, cl, lerp, rnd, setOp, ss } from '../anim.js?v=e16';
 
 export default {
-  id: 'gastrulation', title: 'Week 3: gastrulation and the three germ layers', ch: 'General embryology', dur: 44, poster: 0.62,
+  id: 'gastrulation', look: 'real', title: 'Week 3: gastrulation and the three germ layers', ch: 'General embryology', dur: 44, poster: 0.62,
   cam: [0, 3.8, 3.6, 0, 0, 0.1], view: (t) => { const e = ss(t, 0.85, 0.97); return [lerp(0.4, 3.4, e), lerp(3.7, 1.2, e), lerp(3.7, 2.6, e), 0, lerp(0, 0.05, e), lerp(0.2, 0, e)]; },
   steps: [
     [0, 'Bilaminar disc, seen from the amniotic side', 'At the start of week 3 the embryo is a flat oval disc: epiblast (blue) facing the amniotic cavity, hypoblast (yellow) underneath. The amnion has been removed in this view; cranial is at the back, caudal at the front.'],

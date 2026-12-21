@@ -3,8 +3,8 @@ import * as THREE from 'three';
 import { $, STAGES, cl, lerp, loadStage, win } from '../anim.js?v=e16';
 
 export default {
-  id: 'growth', title: 'Weeks 4–8: the embryo grows (real embryos, Carnegie stages 12–23)', ch: '3D embryo models', dur: 42, poster: 0.55,
-  cam: [0, 0, 4.6, 0, 0, 0],
+  id: 'growth', look: 'real', title: 'Weeks 4–8: the embryo grows (real embryos, Carnegie stages 12–23)', ch: '3D embryo models', dur: 42, poster: 0.55,
+  cam: [0, 0, 3.3, 0, 0, 0],
   steps: STAGES.map((s, i) => [i / STAGES.length, `Carnegie stage ${s.cs} · ${s.age} · ${s.len}`, `${s.t}. ${s.d}`]),
   build(S) {
     const g = S.root, meshes = [];

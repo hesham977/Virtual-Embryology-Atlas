@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Blobs, M, V, keyCam, lerp, setOp, ss, tube, reTube } from '../anim.js?v=e16';
 
 export default {
-  id: 'tongue', title: 'Development of the tongue', ch: 'Systemic embryology', dur: 46, poster: 0.7,
+  id: 'tongue', look: 'real', title: 'Development of the tongue', ch: 'Systemic embryology', dur: 46, poster: 0.7,
   cam: [0, 5.4, 2.6, 0, 0, 0.1], view: keyCam([[0, 0, 5.4, 2.6, 0, 0, 0.1], [0.2, 1.4, 4.8, 3.0, 0, 0, 0.3], [0.42, -1.2, 5.0, 2.6, 0, 0, -0.1], [0.62, 0, 5.6, 1.6, 0, 0, 0], [0.8, 2.2, 3.4, 3.6, 0, 0, 0], [1, 0, 5.4, 2.4, 0, 0, 0]]),
   steps: [
     [0, 'Floor of the pharynx (week 4)', 'Looking down on the floor of the pharynx, swellings appear on the inner ends of the pharyngeal arches. They will build the tongue.'],
