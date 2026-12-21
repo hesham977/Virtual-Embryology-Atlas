@@ -1,6 +1,7 @@
 /* ---------- 117. Rotation of the stomach and the lesser sac */
 import * as THREE from 'three';
 import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e16';
+import { stomachGeo, spleenGeo } from './_kit.js?v=e16';
 
 export default {
   id: 'stomach', look: 'real', title: 'Rotation of the stomach and formation of the lesser sac', ch: 'Systemic embryology', sys: 'Digestive system', dur: 44, poster: 0.62,
@@ -14,14 +15,14 @@ export default {
   ],
   build(S) {
     const g = S.root, D = 44;
-    const st = ellip(M(0xd48474, { bump: 0.5 }), V(), [0.55, 1.3, 0.5]); g.add(st);
-    const gc = tube([V(0, 1.2, 0.45), V(0, 0, 0.6), V(0, -1.2, 0.45)], 0.07, M(0xf0c040, { em: 0xd09020, emI: 0.4 }), 20); g.add(gc);
+    const st = new THREE.Mesh(stomachGeo(1.05), M(0xd48474, { bump: 0.6, coat: 0.6 })); st.position.set(0.05, 0.1, 0); g.add(st);
+    const gc = tube([V(-0.2, 1.1, 0.42), V(-0.42, 0.3, 0.6), V(-0.3, -0.5, 0.55)], 0.07, M(0xf0c040, { em: 0xd09020, emI: 0.4 }), 20); g.add(gc);
     const lvn = tube([V(-0.5, 1.6, 0), V(-0.5, -1.0, 0)], 0.035, M(0xf4e8a0, {}), 10), rvn = tube([V(0.5, 1.6, 0), V(0.5, -1.0, 0)], 0.035, M(0xb0d0f0, {}), 10); g.add(lvn, rvn);
     const piv = new THREE.Group(); g.add(piv); [st, gc, lvn, rvn].forEach(m => { g.remove(m); piv.add(m); });
-    const es = tube([V(0, 2.8, 0), V(0, 1.4, 0)], 0.15, M(0xd58a7c, { bump: 0.4 }), 10), du = tube([V(0, -1.4, 0), V(0, -2.6, 0)], 0.17, M(0xd48474, { bump: 0.4 }), 10); g.add(es, du);
+    const es = tube([V(0, 2.8, 0), V(0, 1.4, 0)], 0.15, M(0xd58a7c, { bump: 0.4 }), 10), du = tube([V(0.85, -0.8, 0), V(1.15, -1.3, 0), V(0.9, -2.1, 0.05), V(0.3, -2.4, 0.1)], 0.16, M(0xd48474, { bump: 0.4 }), 30); g.add(es, du);
     const lsM = M(0xcfe0ec, { op: 0.35, fade: true }), ls = ellip(lsM, V(-0.2, 0.1, -0.7), [0.8, 1.0, 0.35]); g.add(ls);
-    const omM = M(0xf0d070, { bump: 0.7, op: 0.75, fade: true }), om = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.0, 8, 8), omM); om.position.set(0.3, -1.6, 0.7); g.add(om);
-    const spM = M(0x6a2040, { bump: 0.6, fade: true }), sp = ellip(spM, V(-1.4, 0.6, -0.6), [0.22, 0.38, 0.2]); g.add(sp);
+    const omM = M(0xf2d68a, { bump: 1.2, op: 0.8, fade: true, side: THREE.DoubleSide }), omG = new THREE.PlaneGeometry(2.2, 2.0, 24, 24), op_ = omG.attributes.position; for (let i = 0; i < op_.count; i++) { const x = op_.getX(i), y = op_.getY(i); op_.setZ(i, 0.07 * Math.sin(x * 7 + y * 3) + 0.05 * Math.sin(y * 9)); } omG.computeVertexNormals(); const om = new THREE.Mesh(omG, omM); om.position.set(0.3, -1.6, 0.7); g.add(om);
+    const spM = M(0x6a2040, { bump: 0.6, fade: true }), sp = new THREE.Mesh(spleenGeo(0.55), spM); sp.position.set(-1.4, 0.6, -0.6); g.add(sp);
     S.lab('Dorsal border becomes greater curvature', V(0, 0, 0.7), 0.02, 0.62, [44, 0]);
     S.lab('Left vagus becomes anterior', V(0, 0.8, 0.6), 0.26, 0.42, [-44, -10]);
     S.lab('Pylorus moves right and up', V(0.6, -1.0, 0.3), 0.44, 0.62, [44, 10]);

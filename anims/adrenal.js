@@ -1,6 +1,7 @@
 /* ---------- 84. Development of the suprarenal (adrenal) gland */
 import * as THREE from 'three';
 import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, SPHs } from '../anim.js?v=e16';
+import { kidneyGeo, adrenalGeo } from './_kit.js?v=e16';
 
 export default {
   id: 'adrenal', look: 'real', title: 'Development of the suprarenal gland: cortex and medulla', ch: 'Systemic embryology', sys: 'Urinary system', dur: 42, poster: 0.5,
@@ -14,8 +15,8 @@ export default {
   ],
   build(S) {
     const g = S.root, D = 42;
-    const kid = ellip(M(0x8e3236, { bump: 0.5, coat: 0.9 }), V(0, -0.9, 0), [0.8, 1.2, 0.55]); g.add(kid);
-    const cxM = M(0xd8a24a, { bump: 0.6, op: 0.6, fade: true }), cx = ellip(cxM, V(0, 0.7, 0), [0.9, 0.6, 0.45]); g.add(cx);
+    const kid = new THREE.Mesh(kidneyGeo(1, 1.35), M(0x8e3236, { bump: 0.5, coat: 0.9 })); kid.position.set(0, -0.95, 0); kid.rotation.z = 0.15; g.add(kid);
+    const cxM = M(0xd8a24a, { bump: 0.6, op: 0.6, fade: true }), cx = new THREE.Mesh(adrenalGeo(2), cxM); cx.position.set(-0.05, 0.45, 0); g.add(cx); cx.userData.b = [1, 1, 1];
     const fzM = M(0xe8c06a, { bump: 0.6, op: 0.5, fade: true }), fz = ellip(fzM, V(0, 0.7, 0), [0.72, 0.48, 0.36]); g.add(fz);
     const mdM = M(0x8a4a5a, { bump: 0.6, fade: true }), md = ellip(mdM, V(0, 0.7, 0), [0.25, 0.18, 0.15]); g.add(md);
     const gang = ellip(M(0xf0e0b8, { bump: 0.4 }), V(-1.8, 0.5, -0.6), [0.25, 0.25, 0.25]); g.add(gang);
@@ -30,7 +31,7 @@ export default {
     S.lab('Glomerulosa, fasciculata, reticularis', V(0.6, 0.7, 0.5), 0.74, 1, [44, 10]);
     return (t) => {
       const s = t * D, big = ss(t, 0.44, 0.56) * (1 - ss(t, 0.66, 0.78)), reg = ss(t, 0.66, 0.78);
-      const sc = 1 + 0.6 * big - 0.25 * reg; cx.scale.set(0.9 * sc, 0.6 * sc, 0.45 * sc); fz.scale.set(0.72 * sc * (1 - reg), 0.48 * sc * (1 - reg) + 0.001, 0.36 * sc * (1 - reg) + 0.001);
+      const sc = 1 + 0.6 * big - 0.25 * reg; cx.scale.set(sc, sc, sc * 1.6); fz.scale.set(0.72 * sc * (1 - reg), 0.48 * sc * (1 - reg) + 0.001, 0.36 * sc * (1 - reg) + 0.001);
       setOp(fzM, ss(t, 0.4, 0.46) * (1 - reg)); setOp(mdM, ss(t, 0.22, 0.34)); md.scale.setScalar(lerp(0.1, 0.25, ss(t, 0.22, 0.4)));
       zones.forEach((z, i) => setOp(z.material, ss(t, 0.74 + i * 0.03, 0.8 + i * 0.03) * 0.55)); setOp(cxM, 1 - 0.4 * ss(t, 0.74, 0.8));
       nc.update(s, win(t, 0.04, 0.4));

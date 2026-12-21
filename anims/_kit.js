@@ -238,3 +238,36 @@ export function handPlate(g, o = {}) {
     B.end(); };
   set([1, 1, 1, 1]); return { mc: B.mc, set };
 }
+
+// ---- organ shapes ----
+// Tube along points with radius r(u) (u = 0..1), closed with rounded ends: stomach, gut, ducts with varying calibre.
+export function varTubeGeo(pts, rf, o = {}) {
+  const c = new THREE.CatmullRomCurve3(pts), N = o.seg ?? 80, S2 = o.rad ?? 24, fr = c.computeFrenetFrames(N, false), P = [], I = [];
+  for (let i = 0; i <= N; i++) { const u = i / N, p = c.getPointAt(u), r = rf(u), n = fr.normals[i], b = fr.binormals[i]; for (let j = 0; j <= S2; j++) { const a = j / S2 * Math.PI * 2, sx = o.sx ?? 1; P.push(p.x + r * (Math.cos(a) * n.x * sx + Math.sin(a) * b.x), p.y + r * (Math.cos(a) * n.y * sx + Math.sin(a) * b.y), p.z + r * (Math.cos(a) * n.z * sx + Math.sin(a) * b.z)); } }
+  for (let i = 0; i < N; i++) for (let j = 0; j < S2; j++) { const a = i * (S2 + 1) + j, b = a + S2 + 1; I.push(a, b, a + 1, b, b + 1, a + 1); }
+  const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); ge.setIndex(I); ge.computeVertexNormals(); return ge;
+}
+// J-shaped stomach: fundus up-left, greater curvature on the left (+x... here -x), pylorus down-right; origin near the body.
+export function stomachGeo(s = 1) {
+  const pts = [V(-0.05, 1.25, 0), V(-0.3, 1.0, 0), V(-0.45, 0.4, 0), V(-0.35, -0.3, 0), V(0.05, -0.75, 0), V(0.5, -0.85, 0), V(0.8, -0.7, 0)].map(p => p.multiplyScalar(s));
+  const r = (u) => s * (u < 0.08 ? 0.12 + 1.6 * u : u < 0.3 ? 0.3 + 0.35 * Math.sin((u - 0.08) / 0.22 * Math.PI / 2) : 0.65 - 0.48 * Math.pow((u - 0.3) / 0.7, 1.3)) * (u > 0.94 ? 0.75 : 1);
+  return varTubeGeo(pts, r, { seg: 90, rad: 28, sx: 1 });
+}
+// Bean-shaped kidney with a medial hilum (hilum toward -x for side = 1).
+export function kidneyGeo(side = 1, s = 1) {
+  const ge = new THREE.SphereGeometry(1, 48, 32), p = ge.attributes.position;
+  for (let i = 0; i < p.count; i++) { let x = p.getX(i), y = p.getY(i), z = p.getZ(i); const med = -x * side; const dent = Math.max(0, med) * Math.exp(-(y * y) / 0.12) * 0.45; x = x * (1 - dent * 0.9); p.setXYZ(i, x * 0.55 * s, y * 1.0 * s, z * 0.38 * s); }
+  ge.computeVertexNormals(); return ge;
+}
+// Spleen: flattened, smooth convex diaphragmatic face and a notched superior border.
+export function spleenGeo(s = 1) {
+  const ge = new THREE.SphereGeometry(1, 48, 32), p = ge.attributes.position;
+  for (let i = 0; i < p.count; i++) { let x = p.getX(i), y = p.getY(i), z = p.getZ(i); if (z < 0) z *= 0.35; const notch = x > 0.6 ? 0.08 * Math.max(0, Math.sin(y * 18)) : 0; p.setXYZ(i, (x * 0.42 - notch) * s, y * 0.75 * s, z * 0.28 * s); }
+  ge.computeVertexNormals(); return ge;
+}
+// Suprarenal gland: a crescent cap that sits on the upper pole of the kidney.
+export function adrenalGeo(s = 1) {
+  const ge = new THREE.SphereGeometry(1, 40, 24), p = ge.attributes.position;
+  for (let i = 0; i < p.count; i++) { let x = p.getX(i), y = p.getY(i), z = p.getZ(i); y = y > 0 ? y * (1 - 0.35 * Math.abs(x)) : y * 0.25; p.setXYZ(i, x * 0.45 * s, y * 0.42 * s, z * 0.16 * s); }
+  ge.computeVertexNormals(); return ge;
+}

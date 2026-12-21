@@ -1,6 +1,7 @@
 /* ---------- 61. Descent of the thyroid and thyroglossal duct cyst */
 import * as THREE from 'three';
 import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube, crv } from '../anim.js?v=e16';
+import { dots, R } from './_kit.js?v=e16';
 
 export default {
   id: 'thyroid', look: 'real', title: 'Descent of the thyroid gland and thyroglossal duct cyst', ch: 'Clinical embryology', sys: 'Head and neck', dur: 44, poster: 0.62,
@@ -14,14 +15,14 @@ export default {
   ],
   build(S) {
     const g = S.root, D = 44;
-    const tng = ellip(M(0xc8606a, { bump: 0.6 }), V(0, 2.3, 0.4), [0.9, 0.35, 1.2]); g.add(tng);
+    const tng = ellip(M(0xc8606a, { bump: 1.2, coat: 0.7, coatR: 0.3 }), V(0, 2.3, 0.4), [0.9, 0.35, 1.2]); g.add(tng); const pap = dots(g, 220, M(0xd87a84, { bump: 0.5 }), (i) => { const a = R(i) * 6.283, r = Math.sqrt(R(i + 1)); const x = 0.82 * r * Math.cos(a), z = 0.4 + 1.1 * r * Math.sin(a); const y = 2.3 + 0.35 * Math.sqrt(Math.max(0, 1 - (x / 0.9) ** 2 - ((z - 0.4) / 1.2) ** 2)); return [V(x, y, z), 0.025]; });
     const fc = ellip(M(0x5a1828, { flat: true }), V(0, 2.62, -0.2), [0.08, 0.04, 0.08]); g.add(fc);
     const hy = tube([V(-0.9, 1.4, -0.1), V(0, 1.45, 0.45), V(0.9, 1.4, -0.1)], 0.09, M(0xeadfcf, { bump: 0.6, rough: 0.6 }), 24); g.add(hy);
     const lx = tube([V(0, 1.1, -0.05), V(0, 0.3, 0.0)], 0.42, M(0xd8c8b8, { bump: 0.5, op: 0.9 }), 20); g.add(lx);
     const tr = tube([V(0, 0.3, -0.05), V(0, -1.8, -0.1)], 0.3, M(0xe4c8b4, { bump: 0.5 }), 20); g.add(tr);
     for (let i = 0; i < 6; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.05, 8, 30), M(0xf1e2d2, {})); r.position.set(0, 0.0 - i * 0.3, -0.05); r.rotation.x = Math.PI / 2; g.add(r); }
     const path = crv([V(0, 2.55, -0.2), V(0, 2.1, 0.45), V(0, 1.5, 0.6), V(0, 0.8, 0.55), V(0, -0.4, 0.35)]);
-    const thM = M(0xb03a3a, { bump: 0.6 }), lobeL = ellip(thM, V(), [0.28, 0.55, 0.25]), lobeR = ellip(thM, V(), [0.28, 0.55, 0.25]), isth = ellip(thM, V(), [0.3, 0.14, 0.14]); g.add(lobeL, lobeR, isth);
+    const thM = M(0xa8343a, { bump: 1.0, coat: 0.7 }), lobeL = ellip(thM, V(), [0.28, 0.55, 0.25]), lobeR = ellip(thM, V(), [0.28, 0.55, 0.25]), isth = ellip(thM, V(), [0.3, 0.14, 0.14]); g.add(lobeL, lobeR, isth);
     const dM = M(0xe8c4a8, { fade: true, bump: 0.2 }), duct = new THREE.Mesh(new THREE.BufferGeometry(), dM); g.add(duct);
     const pyrM = M(0xb03a3a, { bump: 0.6, fade: true }), pyr = tube([V(0, -0.25, 0.45), V(0.05, 0.2, 0.5), V(0.08, 0.55, 0.52)], 0.07, pyrM, 12); g.add(pyr);
     const cyM = M(0xf0dcc0, { rough: 0.15, coat: 1, op: 0.85, fade: true }), cyst = ellip(cyM, V(0, 1.05, 0.72), [0.3, 0.3, 0.26]); g.add(cyst);

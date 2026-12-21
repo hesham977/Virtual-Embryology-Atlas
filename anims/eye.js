@@ -16,10 +16,10 @@ export default {
   ],
   build(S) {
     const g = S.root, R = 0.62, BASE = -0.85, STALK_R = 0.2, ALPHA = 2.25, TH = 0.07, TH2 = 0.15, ECX = 1.24;
-    const di = ball(1.35, M(C.neuro, { op: 0.28, fade: true }), V(-2.1, 0, 0)); g.add(di);
-    const ecMat = M(C.ecto, { op: 0.55, side: THREE.DoubleSide, fade: true }), ecto = new THREE.Mesh(new THREE.BoxGeometry(0.06, 3.2, 2.6), ecMat); ecto.position.x = ECX; g.add(ecto);
+    const di = ball(1.35, M(0xd8b4c4, { op: 0.3, fade: true, bump: 0.8, coat: 0.6 }), V(-2.1, 0, 0)); g.add(di);
+    const ecMat = M(0xe6bca6, { op: 0.6, side: THREE.DoubleSide, fade: true, bump: 0.8 }), ecto = new THREE.Mesh(new THREE.BoxGeometry(0.06, 3.2, 2.6), ecMat); ecto.position.x = ECX; g.add(ecto);
     const E = new THREE.Group(); E.position.set(BASE, 0, 0); E.rotation.z = -Math.PI / 2; g.add(E);
-    const outMat = M(0x6b4a3a, { side: THREE.DoubleSide, rough: 0.6 }), inMat = M(C.neuro, { side: THREE.DoubleSide });
+    const outMat = M(0x6b4a3a, { side: THREE.DoubleSide, rough: 0.6 }), inMat = M(0xb898c8, { side: THREE.DoubleSide, bump: 0.6 });
     const outer = new THREE.Mesh(new THREE.BufferGeometry(), outMat), inner = new THREE.Mesh(new THREE.BufferGeometry(), inMat); E.add(outer, inner);
     const lensMat = M(0x7fc4ea, { sheen: 0.8 }), lens = ball(1, lensMat); g.add(lens);
     const cav = ball(1, M(0x2b4a66, { op: 0.6, fade: true })); g.add(cav);
@@ -85,7 +85,7 @@ export default {
       rim.position.set(BASE + st.rimY, 0, 0); rim.scale.set(st.rimR, st.rimR, st.rimR); setOp(rimMat, ss(t, 0.72, 0.8));
       setOp(ecMat, lerp(0.55, 0.25, ss(t, 0.7, 0.8))); setOp(corMat, ss(t, 0.84, 0.9));
       const lf = ss(t, 0.86, 0.96); lids.forEach(({ m, s }) => { m.position.set(ECX + 0.16, s * lerp(1.0, 0.36, lf), 0); setOp(m.material, ss(t, 0.84, 0.88)); });
-      outMat.color.set(mixC(C.neuro, 0x6b4a3a, ss(t, 0.36, 0.5)));
+      outMat.color.set(mixC(0xb898c8, 0x6b4a3a, ss(t, 0.36, 0.5)));
     };
   },
 };

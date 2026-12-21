@@ -1,6 +1,7 @@
 /* ---------- 68. Limb defects */
 import * as THREE from 'three';
 import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e16';
+import { skinMat } from './_kit.js?v=e16';
 
 export default {
   id: 'limbdef', look: 'real', title: 'Limb defects: syndactyly, polydactyly, meromelia and cleft hand', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 46, poster: 0.36,
@@ -14,13 +15,13 @@ export default {
   ],
   build(S) {
     const g = S.root, D = 46;
-    const sk = M(0xe3a88e, { bump: 0.4 });
+    const sk = skinMat({ c: 0xd89880 });
     const arm = new THREE.Mesh(new THREE.BufferGeometry(), sk), fore = new THREE.Mesh(new THREE.BufferGeometry(), sk); g.add(arm, fore);
     const palm = ellip(sk, V(), [0.75, 0.65, 0.22]); g.add(palm);
     const fingers = [0, 1, 2, 3, 4, 5].map(() => { const m = new THREE.Mesh(new THREE.BufferGeometry(), sk); g.add(m); return m; });
-    const webM = M(0xe3a88e, { bump: 0.4, fade: true, op: 0.9 }), webs = [0, 1, 2, 3].map(() => { const w = ellip(webM, V(), [0.16, 0.5, 0.08]); g.add(w); return w; });
-    const synM = M(0xe3a88e, { bump: 0.4, fade: true }), syn = ellip(synM, V(), [0.14, 0.55, 0.09]); g.add(syn);
-    const trM = M(0xe3a88e, { bump: 0.4, fade: true }), trunk = ellip(trM, V(-2.2, -0.5, 0), [0.9, 2.2, 0.7]); g.add(trunk);
+    const webM = skinMat({ c: 0xdc9e86, fade: true, op: 0.9 }), webs = [0, 1, 2, 3].map(() => { const w = ellip(webM, V(), [0.16, 0.5, 0.08]); g.add(w); return w; });
+    const synM = skinMat({ c: 0xd89880, fade: true }), syn = ellip(synM, V(), [0.14, 0.55, 0.09]); g.add(syn);
+    const trM = skinMat({ c: 0xd89880, fade: true }), trunk = ellip(trM, V(-2.2, -0.5, 0), [0.9, 2.2, 0.7]); g.add(trunk);
     S.lab('Digital rays', V(0.3, 2.0, 0.2), 0.0, 0.18, [44, -10]);
     S.lab('Interdigital cell death', V(-0.25, 1.4, 0.2), 0.02, 0.18, [-44, 0]);
     S.lab('Cutaneous syndactyly', V(0.32, 1.6, 0.2), 0.2, 0.36, [44, -10]);

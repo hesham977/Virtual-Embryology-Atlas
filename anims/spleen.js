@@ -1,6 +1,7 @@
 /* ---------- 118. Development of the spleen: accessory spleens and asplenia */
 import * as THREE from 'three';
 import { M, V, ellip, keyCam, lerp, setOp, ss, win, SPHs } from '../anim.js?v=e16';
+import { stomachGeo, kidneyGeo, spleenGeo } from './_kit.js?v=e16';
 
 export default {
   id: 'spleen', look: 'real', title: 'Development of the spleen: accessory spleens and asplenia', ch: 'Clinical embryology', sys: 'Digestive system', dur: 40, poster: 0.62,
@@ -13,9 +14,9 @@ export default {
   ],
   build(S) {
     const g = S.root, D = 40;
-    const st = ellip(M(0xd48474, { bump: 0.5, op: 0.8 }), V(0, 0.3, 0.2), [0.9, 1.1, 0.55]); st.rotation.z = -0.5; g.add(st);
-    const kd = ellip(M(0x8e3236, { bump: 0.5 }), V(-1.3, -0.6, -0.8), [0.4, 0.7, 0.3]); g.add(kd);
-    const spM = M(0x6a2040, { bump: 0.6, coat: 0.8, fade: true }), sp = ellip(spM, V(), [0.3, 0.55, 0.22]); g.add(sp);
+    const st = new THREE.Mesh(stomachGeo(1.1), M(0xd48474, { bump: 0.6, coat: 0.6 })); st.position.set(0.1, 0.3, 0.3); st.rotation.y = Math.PI; g.add(st);
+    const kd = new THREE.Mesh(kidneyGeo(-1, 0.75), M(0x8e3236, { bump: 0.5, coat: 0.8 })); kd.position.set(-1.3, -0.6, -0.8); kd.rotation.z = -0.2; g.add(kd);
+    const spM = M(0x6a2040, { bump: 0.6, coat: 0.8, fade: true }), sp = new THREE.Mesh(spleenGeo(1), spM); sp.rotation.y = -0.6; g.add(sp);
     const N = 6, bits = new THREE.InstancedMesh(SPHs, M(0x6a2040, { bump: 0.6, coat: 0.8, fade: true }), N); g.add(bits);
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = V();
     S.lab('Mesenchymal masses fuse', V(-0.6, 0.6, -0.2), 0.02, 0.26, [-44, -10]);
@@ -25,7 +26,7 @@ export default {
     return (t) => {
       const fu = ss(t, 0.06, 0.2), mv = ss(t, 0.26, 0.42), acc = win(t, 0.5, 0.74), poly = ss(t, 0.76, 0.84);
       const c = V(lerp(-0.4, -1.5, mv), lerp(0.6, 0.4, mv), lerp(-0.6, -0.3, mv));
-      sp.position.copy(c); sp.scale.set(0.3 * fu, 0.55 * fu, 0.22 * fu); setOp(spM, fu * (1 - poly));
+      sp.position.copy(c); sp.scale.setScalar(Math.max(0.001, fu * 0.78)); setOp(spM, fu * (1 - poly));
       setOp(bits.material, 1); for (let i = 0; i < N; i++) { const pre = 1 - fu; const a = i * 1.05; let p = c.clone().add(V(0.2 * Math.cos(a), 0.3 * Math.sin(a), 0.1 * Math.sin(a * 2))), s = 0.12 * pre; if (i === 0 && acc > 0) { p = c.clone().add(V(0.4, -0.45, 0.25)); s = 0.09 * acc; } if (poly > 0) { p = c.clone().add(V(0.25 * Math.cos(a), 0.45 * Math.sin(a), 0.15 * Math.cos(a))); s = 0.13 * poly; } sc.setScalar(s); bits.setMatrixAt(i, m4.compose(p, q, sc)); } bits.instanceMatrix.needsUpdate = true;
     };
   },
