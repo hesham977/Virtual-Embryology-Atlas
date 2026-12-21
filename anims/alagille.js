@@ -5,7 +5,7 @@ import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?
 
 export default {
   id: 'alagille', look: 'real', title: 'Alagille syndrome: too few bile ducts', ch: 'Clinical embryology', sys: 'Digestive system', dur: 44, poster: 0.6,
-  cam: [0.4, 2.6, 4.4, 0, 0, 0], view: keyCam([[0, 0.4, 2.6, 4.4, 0, 0, 0], [0.24, 0.4, 2.2, 3.0, 0, 0, 0], [0.5, 0.4, 2.6, 4.2, 0, 0, 0], [0.74, 2.4, 1.6, 5.0, 1.6, 0, 0], [1, 0.4, 2.6, 4.4, 0, 0, 0]]),
+  cam: [1.2, 1.0, 4.2, 0, 0, 0], view: keyCam([[0, 1.2, 1.0, 4.2, 0, 0, 0], [0.24, 0.6, 0.8, 3.2, 0, 0, 0.3], [0.5, -1.2, 1.2, 4.0, 0, 0, 0], [0.72, -0.6, 1.0, 4.4, 0, 0, 0], [0.8, 4.9, 0.6, 4.8, 4.8, 0, 0], [1, 4.7, 0.8, 5.0, 4.8, 0, 0]]),
   steps: [
     [0, 'The ductal plate', 'Intrahepatic bile ducts form from hepatoblasts next to the branches of the portal vein. From about the eighth week these cells form a ring, the ductal plate, around each portal vein branch.'],
     [0.24, 'Remodelling into ducts', 'Signals from the portal mesenchyme through the Notch pathway, with the ligand Jagged1 and the receptor Notch2, turn parts of the ductal plate into bile duct cells. These segments form tubes that become the bile ducts, while the rest of the plate regresses.'],
@@ -13,24 +13,47 @@ export default {
     [0.74, 'A multisystem Notch disorder', 'Notch signalling is used elsewhere too, giving peripheral pulmonary artery stenosis or tetralogy of Fallot, butterfly vertebrae, a white ring at the edge of the cornea called posterior embryotoxon, kidney anomalies and a characteristic face with a broad forehead and pointed chin. Severity varies widely even within one family; some need liver transplantation.'],
   ],
   build(S) {
-    const g = S.root, D = 44;
-    const hx = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 0.3, 6), M(0xa04a3a, { bump: 0.9, op: 0.55, fade: true })); g.add(hx);
-    const cv = tube([V(0, -0.2, 0), V(0, 0.4, 0)], 0.12, M(0x52304c, {}), 6); g.add(cv);
-    const pt = [0, 1, 2, 3, 4, 5].map(i => { const a = i * Math.PI / 3, p = V(1.55 * Math.cos(a), 0.2, 1.55 * Math.sin(a)); const G = new THREE.Group(); G.position.copy(p); g.add(G);
-      const pv = tube([V(0, -0.1, 0), V(0, 0.3, 0)], 0.11, M(0x5a3a7a, {}), 6); const ha = tube([V(0.16, -0.1, 0.08), V(0.16, 0.3, 0.08)], 0.04, M(0xd02030, {}), 6); G.add(pv, ha); return G; });
-    const plM = M(0x40c070, { em: 0x208040, emI: 0.3, fade: true }), plates = pt.map(G => { const m = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.025, 6, 30), plM); m.rotation.x = Math.PI / 2; m.position.y = 0.15; G.add(m); return m; });
-    const bdM = M(0x40c070, { em: 0x208040, emI: 0.3, fade: true }), ducts = pt.map(G => { const m = tube([V(-0.15, -0.1, -0.1), V(-0.15, 0.32, -0.1)], 0.045, bdM, 6); G.add(m); return m; });
-    const bile = dots(g, 40, M(0x60d060, { em: 0x30a030, emI: 0.6 }), (i, t) => { const a = (i % 6) * Math.PI / 3, u = ((i / 40) + t * 5) % 1; return [V((1.55 - 1.4 * (1 - u)) * Math.cos(a), 0.18, (1.55 - 1.4 * (1 - u)) * Math.sin(a)), 0.03 * win(t, 0.3, 0.48)]; });
-    const ex = new THREE.Group(); ex.position.set(2.4, 0, 0); g.add(ex);
-    const bf = [-1, 1].map(s => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.35, 20, 1, false, s > 0 ? 0 : Math.PI, Math.PI), M(0xf0e6d6, { bump: 0.5, fade: true })); m.position.x = s * 0.05; m.rotation.y = Math.PI / 2; ex.add(m); return m; });
-    S.lab('Ductal plate around the portal vein', () => pt[0].position, 0.02, 0.24, [44, -10]);
-    S.lab('Notch signalling: plate remodels into ducts', () => pt[1].position, 0.24, 0.5, [44, -10]);
-    S.lab('Bile duct paucity: cholestasis', () => pt[0].position, 0.5, 0.74, [44, -10]);
-    S.lab('Butterfly vertebra', () => ex.position, 0.76, 1, [44, -10]);
+    const g = S.root;
+    // portal tract seen as a short block of liver
+    const mesM = M(0xe8c8b0, { bump: 0.5, op: 0.55, fade: true }), mes = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 1.6, 48), mesM); mes.rotation.x = Math.PI / 2; g.add(mes);
+    const pv = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 2.0, 40), M(0x6a4a9a, { coat: 0.6, bump: 0.3 })); pv.rotation.x = Math.PI / 2; g.add(pv);
+    const ha = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 2.0, 20), M(0xc02a30, { coat: 0.6 })); ha.rotation.x = Math.PI / 2; ha.position.set(0.66, 0.4, 0); g.add(ha);
+    // hepatocyte plates radiating out
+    const hcM = M(0xb85a48, { bump: 0.9 }), hcY = new THREE.Color(0xb85a48), hcB = new THREE.Color(0x9a9a38);
+    const hc = dots(g, 288, hcM, (i) => { const pl = i % 16, k = Math.floor(i / 16) % 6, z = Math.floor(i / 96), a = pl / 16 * Math.PI * 2 + 0.06 * Math.sin(k * 2 + pl), r = 1.08 + 0.19 * k; return [V(Math.cos(a) * r, Math.sin(a) * r, 0.55 - 0.45 * z), [0.085, 0.085, 0.2]]; }, new THREE.DodecahedronGeometry(1, 1));
+    // ductal plate: ring of cells around the portal vein, on the front face
+    const dpM = M(0x6ac08a, { bump: 0.3, em: 0x2a6a40, emI: 0.25, fade: true }), NC = 26;
+    const dp = dots(g, NC * 2, dpM, (i, t) => { const k = i % NC, l = Math.floor(i / NC), a = k / NC * Math.PI * 2, r = 0.5 + 0.09 * l; const keep = (k % 6 === 0 || k % 6 === 1) && l === 0; const fade = keep ? 1 : 1 - ss(t, 0.3, 0.44); return [V(Math.cos(a) * r, Math.sin(a) * r, 0.82), 0.055 * fade]; });
+    // bile duct tubes formed from the kept segments
+    const bdM = M(0x4aa86a, { coat: 0.6, bump: 0.3, fade: true }), bileM = M(0xc8d040, { em: 0x8a9a10, emI: 0.6, fade: true });
+    const ducts = [0, 6, 12, 18, 24].map(k => { const a = (k + 0.5) / NC * Math.PI * 2, x = Math.cos(a) * 0.52, y = Math.sin(a) * 0.52; const d = tube([V(x, y, 0.82), V(x, y, -0.9)], 0.065, bdM, 6); g.add(d); return d; });
+    const bile = dots(g, 40, bileM, (i, t) => { const k = [0, 6, 12, 18, 24][i % 5], a = (k + 0.5) / NC * Math.PI * 2, u = (i / 40 + t * 6) % 1; return [V(Math.cos(a) * 0.52, Math.sin(a) * 0.52, 0.8 - 1.7 * u), 0.03]; });
+    // multisystem features, off to the right
+    const F = new THREE.Group(); F.position.set(3.6, 0.1, 0); g.add(F);
+    const fc = face(F, { jawL: 0.62, jawR: 0.62, eyeGap: 0.36, neck: false }); fc.G.scale.setScalar(0.85);
+    const emb = fc.eyes.map(E => { const r = new THREE.Mesh(new THREE.TorusGeometry(0.037, 0.006, 6, 24), M(0xffffff, { em: 0xffffff, emI: 1.2, fade: true })); r.position.z = 0.04; E.add(r); return r; });
+    const VB = new THREE.Group(); VB.position.set(5.6, -0.1, 0); g.add(VB);
+    const boneM = M(0xeee2c8, { bump: 1.0, fade: true });
+    [-1, 1].forEach(sd => { const sh = new THREE.Shape(); sh.moveTo(sd * 0.04, -0.04); sh.lineTo(sd * 0.46, -0.24); sh.quadraticCurveTo(sd * 0.52, 0, sd * 0.46, 0.24); sh.lineTo(sd * 0.04, 0.04); sh.closePath();
+      const w = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.5, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 3 }), boneM); w.position.z = -0.25; VB.add(w); });
+    [-1, 1].forEach(sd => { const n = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.34, 40), boneM); n.scale.z = 0.6; n.position.y = sd * 0.58; VB.add(n); const dk = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.1, 40), M(0x9ab8d0, { fade: true, bump: 0.3 })); dk.scale.z = 0.6; dk.position.y = sd * 0.355; VB.add(dk); });
+    const cleft = { material: boneM };
+    S.lab('Ductal plate around the portal vein', V(0.0, 0.59, 0.85), 0.03, 0.24, [44, -10]);
+    S.lab('Portal vein branch', V(0, -0.3, 0.9), 0.03, 0.24, [-44, 10]);
+    S.lab('Jagged1–Notch2: segments become ducts', () => ducts[1].geometry.boundingSphere ? V(Math.cos(6.5 / NC * 6.283) * 0.52, Math.sin(6.5 / NC * 6.283) * 0.52, 0.85) : V(), 0.28, 0.5, [44, -10]);
+    S.lab('The rest of the plate regresses', V(-0.5, -0.2, 0.85), 0.32, 0.5, [-44, 10]);
+    S.lab('Too few ducts: bile backs up in liver cells', V(-1.15, 0.2, 0.6), 0.54, 0.74, [-44, -10]);
+    S.lab('Broad forehead, pointed chin', () => F.position.clone().add(V(0, -0.45, 0.8)), 0.78, 1, [44, 10]);
+    S.lab('Posterior embryotoxon', () => F.position.clone().add(V(-0.3, 0.35, 0.85)), 0.8, 1, [-44, -10]);
+    S.lab('Butterfly vertebra', () => VB.position.clone().add(V(0.3, 0.1, 0.3)), 0.82, 1, [44, -10]);
     return (t) => {
-      const r = ss(t, 0.24, 0.4), pa = ss(t, 0.5, 0.62);
-      setOp(plM, ss(t, 0.0, 0.08) * (1 - r)); ducts.forEach((m, i) => { m.visible = r > 0.05 && !(pa > 0.5 && i % 3 !== 0); }); setOp(bdM, r); bile.set(t);
-      bf.forEach(m => setOp(m.material, ss(t, 0.76, 0.84))); bf[0].position.x = -0.05 - 0.06 * ss(t, 0.8, 0.9); bf[1].position.x = 0.05 + 0.06 * ss(t, 0.8, 0.9);
+      dp.set(t); const keep = ss(t, 0.3, 0.46), lost = ss(t, 0.52, 0.62);
+      ducts.forEach((d, i) => { setOp(d.material, keep * (1 - lost * (i === 2 ? 0.0 : 1))); d.scale.setScalar(1); });
+      bile.set(t); setOp(bileM, keep * (1 - lost));
+      setOp(dpM, 1 - lost * 0.85);
+      const yl = ss(t, 0.56, 0.7); hcM.color.copy(hcY).lerp(hcB, yl);
+      const ms = ss(t, 0.74, 0.8); F.visible = VB.visible = ms > 0.01; emb.forEach(r => setOp(r.material, ms)); setOp(boneM, ms);
+      F.rotation.y = 0.3 * Math.sin(t * 40) * ms;
     };
   },
 };

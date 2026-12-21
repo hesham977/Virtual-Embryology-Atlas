@@ -10,7 +10,7 @@ export default {
     [0.2, 'In the male', 'Testosterone maintains the mesonephric duct as the epididymis, ductus deferens, seminal vesicle and ejaculatory duct. Anti-Müllerian hormone removes the paramesonephric duct, except for its cranial tip, the appendix of the testis, and its caudal end, the prostatic utricle.'],
     [0.4, 'Torsion of the appendix testis', 'The appendix testis, a small stalked body at the upper pole of the testis, can twist, causing acute scrotal pain in boys, sometimes with a blue dot visible through the skin. It must be distinguished from torsion of the testis itself.'],
     [0.6, 'In the female', 'Without testosterone the mesonephric duct regresses, leaving small remnants in the broad ligament: the epoophoron and paroophoron near the ovary, and the duct of Gartner along the side of the uterus and vagina.'],
-    [0.8, 'Gartner duct cyst', 'A cystic remnant of the mesonephric duct in the lateral wall of the vagina, a Gartner duct cyst, is usually small and harmless but may enlarge. Remnants near the ovary can form paraovarian cysts.'],
+    [0.8, 'Gartner duct cyst', 'A cystic remnant of the mesonephric duct in the anterolateral wall of the upper vagina, a Gartner duct cyst, is usually small and harmless but may enlarge and be mistaken for a cystocele. Remnants near the ovary can form paraovarian cysts.'],
   ],
   build(S) {
     const g = S.root, D = 46, A = V(-1.6, 0, 0), B = V(1.6, 0, 0);

@@ -1776,22 +1776,6 @@
 "sys": "Genital system"
 },
 {
-"id": "hydrocele",
-"title": "Processus vaginalis: hydrocele and inguinal hernia",
-"ch": "Clinical embryology",
-"dur": 46.0,
-"poster": 0.62,
-"sys": "Genital system"
-},
-{
-"id": "gartner",
-"title": "Remnants of the genital ducts: Gartner duct cysts and appendages",
-"ch": "Clinical embryology",
-"dur": 44.0,
-"poster": 0.55,
-"sys": "Genital system"
-},
-{
 "id": "ureterocele",
 "title": "Ureterocele",
 "ch": "Clinical embryology",
@@ -2398,5 +2382,21 @@
 "dur": 44.0,
 "poster": 0.6,
 "sys": "Digestive system"
+},
+{
+"id": "conjoined",
+"title": "Conjoined twins: incomplete splitting of one embryo",
+"ch": "Clinical embryology",
+"dur": 46.0,
+"poster": 0.62,
+"sys": "Placenta and twins"
+},
+{
+"id": "pgc",
+"title": "Primordial germ cells: from the yolk sac to the gonads",
+"ch": "Systemic embryology",
+"dur": 46.0,
+"poster": 0.42,
+"sys": "Urogenital system"
 }
 ]
