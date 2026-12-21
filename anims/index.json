@@ -1998,5 +1998,405 @@
 "dur": 46.0,
 "poster": 0.62,
 "sys": "Musculoskeletal system"
+},
+{
+"id": "pda",
+"title": "Patent ductus arteriosus",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Cardiovascular system"
+},
+{
+"id": "cctga",
+"title": "Congenitally corrected transposition of the great arteries",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Cardiovascular system"
+},
+{
+"id": "ivcazygos",
+"title": "Interrupted inferior vena cava with azygos continuation",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Cardiovascular system"
+},
+{
+"id": "shone",
+"title": "Shone complex: obstruction at four levels of the left heart",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Cardiovascular system"
+},
+{
+"id": "larcleft",
+"title": "Laryngotracheo-oesophageal cleft",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Respiratory system"
+},
+{
+"id": "trachmalacia",
+"title": "Tracheomalacia",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Respiratory system"
+},
+{
+"id": "pulmagenesis",
+"title": "Pulmonary agenesis, aplasia and hypoplasia",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Respiratory system"
+},
+{
+"id": "fetalbreathing",
+"title": "Fetal lung fluid, fetal breathing and the first breath",
+"ch": "Systemic embryology",
+"dur": 46.0,
+"poster": 0.4,
+"sys": "Respiratory system"
+},
+{
+"id": "alagille",
+"title": "Alagille syndrome: too few bile ducts",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Digestive system"
+},
+{
+"id": "mesentery",
+"title": "The mesenteries: lesser omentum, greater omentum and lesser sac",
+"ch": "Systemic embryology",
+"dur": 46.0,
+"poster": 0.6,
+"sys": "Digestive system"
+},
+{
+"id": "portal",
+"title": "Development of the portal vein from the vitelline veins",
+"ch": "Systemic embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Cardiovascular system"
+},
+{
+"id": "nec",
+"title": "Necrotising enterocolitis in the preterm gut",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Digestive system"
+},
+{
+"id": "gutarteries",
+"title": "Blood supply of the foregut, midgut and hindgut",
+"ch": "Systemic embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Digestive system"
+},
+{
+"id": "mmihs",
+"title": "Megacystis-microcolon-intestinal hypoperistalsis syndrome",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Digestive system"
+},
+{
+"id": "prostate",
+"title": "Development of the prostate and the male urethra",
+"ch": "Systemic embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Genital system"
+},
+{
+"id": "pmds",
+"title": "Persistent Müllerian duct syndrome",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Genital system"
+},
+{
+"id": "swyer",
+"title": "Swyer syndrome: 46,XY complete gonadal dysgenesis",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Genital system"
+},
+{
+"id": "srd5a2",
+"title": "5-alpha-reductase deficiency",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Genital system"
+},
+{
+"id": "ovligaments",
+"title": "Descent of the ovary: the ovarian and round ligaments",
+"ch": "Systemic embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Genital system"
+},
+{
+"id": "allantois",
+"title": "The allantois and its fate",
+"ch": "General embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Placenta and membranes"
+},
+{
+"id": "decidua",
+"title": "The decidua: basalis, capsularis and parietalis",
+"ch": "General embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Placenta and membranes"
+},
+{
+"id": "tonguetie",
+"title": "Ankyloglossia (tongue-tie)",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Head and neck"
+},
+{
+"id": "placodes",
+"title": "The ectodermal placodes",
+"ch": "General embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Nervous system"
+},
+{
+"id": "nasolacrimal",
+"title": "The nasolacrimal duct and its obstruction",
+"ch": "Systemic embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Head and neck"
+},
+{
+"id": "charge",
+"title": "CHARGE syndrome",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Head and neck"
+},
+{
+"id": "meninges",
+"title": "Development of the meninges",
+"ch": "Systemic embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Nervous system"
+},
+{
+"id": "polymicro",
+"title": "Polymicrogyria and schizencephaly",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Nervous system"
+},
+{
+"id": "ivh",
+"title": "Germinal matrix and intraventricular haemorrhage in preterm babies",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Nervous system"
+},
+{
+"id": "cornea",
+"title": "Development of the cornea and anterior chamber",
+"ch": "Systemic embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Eye and ear"
+},
+{
+"id": "duane",
+"title": "Duane retraction syndrome and the nerves of eye movement",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Eye and ear"
+},
+{
+"id": "cochlea",
+"title": "Development of the cochlea and the organ of Corti",
+"ch": "Systemic embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Eye and ear"
+},
+{
+"id": "pfv",
+"title": "Persistent fetal vasculature (hyaloid system)",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Eye and ear"
+},
+{
+"id": "retinoblastoma",
+"title": "Retinoblastoma and the two-hit hypothesis",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Eye and ear"
+},
+{
+"id": "limbrot",
+"title": "Rotation of the limbs and the twisted dermatomes",
+"ch": "Systemic embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Musculoskeletal system"
+},
+{
+"id": "holtoram",
+"title": "Holt-Oram syndrome: the heart-hand connection",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Musculoskeletal system"
+},
+{
+"id": "radioulnar",
+"title": "Congenital radioulnar synostosis",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Musculoskeletal system"
+},
+{
+"id": "growthplate",
+"title": "The growth plate: how long bones lengthen",
+"ch": "Systemic embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Musculoskeletal system"
+},
+{
+"id": "vernix",
+"title": "Fetal skin: periderm, lanugo and vernix caseosa",
+"ch": "Systemic embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Skin and integument"
+},
+{
+"id": "dermatoglyphics",
+"title": "Fingerprints: development of the epidermal ridges",
+"ch": "Systemic embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Skin and integument"
+},
+{
+"id": "ichthyosis",
+"title": "Congenital ichthyosis and the collodion baby",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Skin and integument"
+},
+{
+"id": "prenatal",
+"title": "Prenatal diagnosis: screening, NIPT, CVS and amniocentesis",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Placenta and membranes"
+},
+{
+"id": "dating",
+"title": "Dating a pregnancy: gestational age and fetal size",
+"ch": "General embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Early development"
+},
+{
+"id": "torch",
+"title": "Congenital infections: the TORCH group",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Placenta and membranes"
+},
+{
+"id": "diabetes",
+"title": "Maternal diabetes and the fetus",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Early development"
+},
+{
+"id": "fgr",
+"title": "Fetal growth restriction",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Placenta and membranes"
+},
+{
+"id": "hydrops",
+"title": "Hydrops fetalis",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Placenta and membranes"
+},
+{
+"id": "xinact",
+"title": "X-inactivation and dosage compensation",
+"ch": "General embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Early development"
+},
+{
+"id": "mosaic",
+"title": "Mosaicism: two cell lines in one person",
+"ch": "General embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Early development"
+},
+{
+"id": "ovulation",
+"title": "The ovarian and uterine cycles",
+"ch": "General embryology",
+"dur": 46.0,
+"poster": 0.6,
+"sys": "Genital system"
+},
+{
+"id": "bilirubin",
+"title": "Bilirubin before and after birth: neonatal jaundice",
+"ch": "Clinical embryology",
+"dur": 44.0,
+"poster": 0.6,
+"sys": "Digestive system"
 }
 ]
