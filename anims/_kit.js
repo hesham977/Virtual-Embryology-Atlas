@@ -13,7 +13,7 @@ export function dots(g, n, mat, fn, geo) {
 
 /* ---- Anatomical building blocks for clinical scenes ---- */
 export const SKIN = 0xe6b096;
-export const skinMat = (o = {}) => M(o.c ?? SKIN, { bump: 0.12, rough: 0.55, sheen: 0.6, sheenC: 0xffd0c0, ...o });
+export const skinMat = (o = {}) => { const m = M(o.c ?? SKIN, { bump: 0.12, rough: 0.55, sheen: 0.6, sheenC: 0xffd0c0, coat: 0.15, coatR: 0.6, ...o }); m.userData.skin = true; return m; };
 
 // A child's head facing +z: one smooth deformed surface plus eyes, nose, lips and ears.
 // o: { mat, jawL, jawR, earL, earR, eyeGap, occiput, neck }. F.set({jawL, jawR, occiput}) reshapes it.
@@ -23,27 +23,35 @@ function headPt(x, y, z, P) {
   let X = x * 0.8 * (1 - 0.3 * Math.pow(low, 1.4)) * jw, Y = y * 0.95, Z = z * 0.86;
   if (z > 0) { Z += 0.07 * z * (1 - Math.abs(y)); Z *= 1 + (jw - 1) * 0.6 * low; Y -= 0.06 * low * z; }
   if (z < 0) { Z *= 1 + 0.18 * P.occiput * (-z) * cl01(y + 0.6); }
-  const ax = Math.abs(x), ch = 0.05 * gs((ax - 0.55) ** 2 + (y + 0.15) ** 2 + (z - 0.75) ** 2, 0.05) * (x < 0 ? P.jawL : P.jawR);
-  const so = -0.035 * gs((ax - P.eye) ** 2 + (y - 0.22) ** 2, 0.012) * cl01(z * 3);
-  const k = 1 + ch + so; return V(X * k, Y * k, Z * k);
+  const ax = Math.abs(x), fr = cl01(z * 2.5), sj = x < 0 ? P.jawL : P.jawR;
+  const ch = 0.06 * gs((ax - 0.5) ** 2 + (y + 0.2) ** 2 + (z - 0.75) ** 2, 0.06) * sj;                        // full baby cheeks
+  const so = -0.05 * gs((ax - P.eye) ** 2 * 0.8 + (y - 0.2) ** 2 * 1.4, 0.012) * fr;                         // eye sockets
+  const br = 0.03 * gs((y - 0.36) ** 2, 0.006) * gs(ax * ax, 0.12) * fr;                                    // brow
+  const nb = 0.11 * (P.bridge ?? 1) * gs(x * x, 0.004) * cl01((0.3 - y) / 0.38) * gs((y + 0.05) ** 2, 0.06) * fr;              // nasal bridge
+  const nt = 0.09 * gs(x * x + (y + 0.07) ** 2, 0.006) * fr + 0.035 * gs((ax - 0.085) ** 2 + (y + 0.11) ** 2, 0.0025) * fr;  // tip and alae
+  const ul = 0.03 * gs(x * x * 0.35 + (y + 0.33) ** 2, 0.003) * fr - 0.012 * (P.philtrum ?? 1) * gs(x * x + (y + 0.25) ** 2 * 0.3, 0.0012) * fr; // upper lip, philtrum
+  const ml = -0.025 * gs(x * x * 0.2 + (y + 0.385) ** 2, 0.0006) * fr, ll = 0.03 * gs(x * x * 0.4 + (y + 0.44) ** 2, 0.003) * fr;
+  const cn = 0.035 * gs(x * x + (y + 0.66) ** 2, 0.012) * fr * Math.min(P.jawL, P.jawR);                    // chin
+  const zy = 0.045 * (P.zyg ?? 1) * gs((ax - 0.62) ** 2 + (y - 0.08) ** 2 * 2, 0.012) * cl01(z * 2);
+  const k = 1 + ch + so + br + nb + nt + ul + ml + ll + cn + zy; return V(X * k, Y * k, Z * k);
 }
 export function face(g, o = {}) {
   const G = new THREE.Group(); g.add(G);
-  const P = { jawL: o.jawL ?? 1, jawR: o.jawR ?? 1, occiput: o.occiput ?? 0, eye: o.eyeGap ?? 0.3 };
+  const P = { jawL: o.jawL ?? 1, jawR: o.jawR ?? 1, occiput: o.occiput ?? 0, eye: o.eyeGap ?? 0.3, bridge: o.bridge ?? 1, philtrum: o.philtrum ?? 1, zyg: o.zyg ?? 1 };
   const sk = o.mat || skinMat(), dk = M(0xb9785e, { bump: 0.15 });
   const geo = new THREE.SphereGeometry(1, 72, 56), base = geo.attributes.position.array.slice(); const head = new THREE.Mesh(geo, sk); head.position.y = 0.2; G.add(head);
   const surf = (d) => { const n = d.clone().normalize(); return headPt(n.x, n.y, n.z, P).add(head.position); };
   const reshape = () => { const p = geo.attributes.position.array; for (let i = 0; i < p.length; i += 3) { const q = headPt(base[i], base[i + 1], base[i + 2], P); p[i] = q.x; p[i + 1] = q.y; p[i + 2] = q.z; } geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); };
   reshape();
-  const eyes = [-1, 1].map(s => { const E = new THREE.Group(); const w = ellip(M(0xf6f2ec, { coat: 1, coatR: 0.05, rough: 0.2 }), V(), [0.075, 0.055, 0.05]); const ir = ellip(M(0x3a2618, { coat: 1, coatR: 0.05, rough: 0.2 }), V(0, 0, 0.038), [0.036, 0.036, 0.015]); const lid = new THREE.Mesh(new THREE.TorusGeometry(0.078, 0.016, 6, 20, Math.PI), sk); lid.position.z = 0.01; lid.scale.y = 0.8; const brow = tube([V(-0.09, 0.12, 0.0), V(0, 0.145, 0.02), V(0.09, 0.12, 0.0)], 0.013, M(0x7a5a46, {}), 8); E.add(w, ir, lid, brow); G.add(E); return E; });
-  const nose = new THREE.Group(); nose.add(ellip(sk, V(0, 0.06, -0.02), [0.06, 0.12, 0.06]), ellip(sk, V(0, -0.05, 0.03), [0.075, 0.06, 0.06]), ...[-1, 1].map(s => ellip(dk, V(s * 0.032, -0.085, 0.04), [0.017, 0.011, 0.02]))); G.add(nose);
-  const lipM = M(0xc8707a, { bump: 0.1, coat: 0.5 }), mouth = new THREE.Group(); mouth.add(ellip(lipM, V(0, 0.025, 0), [0.13, 0.03, 0.04]), ellip(lipM, V(0, -0.03, -0.005), [0.11, 0.032, 0.04])); G.add(mouth);
+  const eyes = [-1, 1].map(s => { const E = new THREE.Group(); const w = ellip(M(0xf6f2ec, { coat: 1, coatR: 0.05, rough: 0.2 }), V(), [0.075, 0.055, 0.05]); const ir = ellip(M(0x3a2618, { coat: 1, coatR: 0.05, rough: 0.2 }), V(0, 0, 0.038), [0.036, 0.036, 0.015]); const lid = new THREE.Mesh(new THREE.TorusGeometry(0.078, 0.016, 6, 20, Math.PI), sk); lid.position.z = 0.01; lid.scale.y = 0.8; const brow = tube([V(-0.09, 0.12, 0.0), V(0, 0.145, 0.02), V(0.09, 0.12, 0.0)], 0.013, M(0x7a5a46, {}), 8); const ul = new THREE.Mesh(new THREE.SphereGeometry(0.082, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.3), sk); ul.rotation.x = -0.15; ul.position.z = -0.005; const llid = new THREE.Mesh(new THREE.SphereGeometry(0.08, 24, 8, 0, Math.PI * 2, Math.PI * 0.72, Math.PI * 0.28), sk); llid.position.z = -0.006; const lash = new THREE.Mesh(new THREE.TorusGeometry(0.074, 0.006, 5, 24, Math.PI * 0.9), M(0x2a1a14, { flat: true })); lash.rotation.z = Math.PI * 0.05; lash.position.set(0, 0.03, 0.03); lash.rotation.x = -0.6; E.add(w, ir, lid, brow, ul, llid, lash); lid.visible = false; G.add(E); return E; });
+  const nose = new THREE.Group(); nose.add(ellip(sk, V(0, 0.0, -0.05), [0.035, 0.07, 0.035]), ellip(sk, V(0, -0.05, -0.01), [0.05, 0.04, 0.04]), ...[-1, 1].map(s => ellip(dk, V(s * 0.032, -0.085, 0.04), [0.017, 0.011, 0.02]))); G.add(nose);
+  const lipM = M(0xc98884, { bump: 0.05, coat: 0.2, rough: 0.45 }), mouth = new THREE.Group(); mouth.add(ellip(lipM, V(0, 0.022, -0.012), [0.12, 0.026, 0.03]), ellip(lipM, V(0, -0.028, -0.016), [0.1, 0.03, 0.03])); G.add(mouth);
   const lips = mouth.children;
   const ears = [-1, 1].map(s => { const E = new THREE.Group(); const I = new THREE.Group(); I.rotation.y = s * 1.25; const hx = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.035, 8, 28, Math.PI * 1.55), sk); hx.rotation.z = -Math.PI * 0.35; hx.scale.set(0.8, 1.15, 1); const cc = ellip(dk, V(0, 0, -0.01), [0.08, 0.11, 0.03]); const lb = ellip(sk, V(0.02, -0.15, 0), [0.05, 0.06, 0.035]); I.add(hx, cc, lb); E.add(I); G.add(E); return E; });
   const chin = new THREE.Object3D(); G.add(chin);
   const cheeks = [-1, 1].map(() => { const o3 = new THREE.Object3D(); G.add(o3); return o3; });
   const jaw = cheeks;
-  const neck = o.neck === false ? null : tube([V(0, -0.5, -0.12), V(0, -1.15, -0.12)], 0.34, sk, 10); if (neck) G.add(neck);
+  const neck = o.neck === false ? null : new THREE.Mesh(new THREE.LatheGeometry([[0.0, -1.5], [0.62, -1.48], [0.46, -1.32], [0.36, -1.12], [0.33, -0.85], [0.34, -0.55], [0.3, -0.42]].map(([r, y]) => new THREE.Vector2(r, y)), 40), sk); if (neck) { neck.position.z = -0.12; neck.scale.z = 0.9; G.add(neck); }
   const place = () => {
     eyes.forEach((E, i) => { const s = i ? 1 : -1; E.position.copy(surf(V(s * P.eye, 0.22, 0.93))).multiplyScalar(1).add(V(0, 0, -0.03)); });
     nose.position.copy(surf(V(0, -0.02, 1))).add(V(0, 0, 0.03));
@@ -53,6 +61,7 @@ export function face(g, o = {}) {
     cheeks.forEach((c, i) => c.position.copy(surf(V((i ? 1 : -1) * 0.55, -0.35, 0.75))));
   };
   place();
+  [nose, mouth, ...eyes, ...ears].forEach(o => o.traverse(c => { c.userData.noShadow = true; }));
   const set = (q) => { Object.assign(P, q); reshape(); place(); };
   if (o.earL != null) ears[0].scale.setScalar(o.earL); if (o.earR != null) ears[1].scale.setScalar(o.earR);
   return { G, sk, head, eyes, nose, mouth, lips, ears, chin, cheeks, jaw, neck, set, surf, P };
@@ -78,7 +87,7 @@ export function fetus(g, o = {}) {
   const mat = skinMat({ c: 0xffffff, vc: true, bump: 0.08, sheen: 0.7, sheenC: 0xffd8c8, rough: 0.5 }), B = new Blobs(o.res ?? 84, mat, 1.25);
   B.mc.position.set(0, -0.05, 0.15); g.add(B.mc);
   const P = { head: 1, girth: 1, limbs: 1, puffy: 0 }, key = () => [P.head, P.girth, P.limbs, P.puffy].map(v => v.toFixed(3)).join();
-  const SK = o.c ?? 0xf2bca6, RD = 0xe89a8a, d = V(0, -0.05, 0.15);
+  const SK = o.c ?? 0xe6a68e, RD = 0xd8867a, d = V(0, -0.05, 0.15);
   const cap = (a, b, r0, r1, col = SK) => { const n = Math.max(2, Math.ceil(a.distanceTo(b) / (Math.min(r0, r1) * 0.55))); for (let i = 0; i <= n; i++) { const u = i / n, r = r0 + (r1 - r0) * u; B.add(a.clone().lerp(b, u).sub(d), [r, r, r], col); } };
   const ball = (p, r, col = SK) => B.add(p.clone().sub(d), r, col);
   let last = '';
@@ -86,7 +95,7 @@ export function fetus(g, o = {}) {
     const h = P.head, gi = P.girth, lb = P.limbs, pf = 1 + 0.35 * P.puffy; last = key();
     B.begin();
     ball(V(0, 0.55, 0.05), [0.4 * h, 0.42 * h, 0.4 * h]); ball(V(0, 0.62 - 0.02 * (1 - h), -0.07), [0.37 * h, 0.39 * h, 0.35 * h]);
-    ball(V(0, 0.5, 0.42 * h), [0.05, 0.045, 0.05], RD); [-1, 1].forEach(sx => { ball(V(sx * 0.16 * h, 0.42, 0.33 * h), [0.1 * pf, 0.09 * pf, 0.08], 0xf0b0a0); ball(V(sx * 0.39 * h, 0.52, 0.02), [0.045, 0.09, 0.07], 0xeeb09c); });
+    ball(V(0, 0.5, 0.42 * h), [0.05, 0.045, 0.05], RD); [-1, 1].forEach(sx => { ball(V(sx * 0.16 * h, 0.42, 0.33 * h), [0.1 * pf, 0.09 * pf, 0.08], 0xe89a88); ball(V(sx * 0.39 * h, 0.52, 0.02), [0.045, 0.09, 0.07], 0xeeb09c); });
     ball(V(0, 0.29, 0.3 * h), [0.09, 0.07, 0.08]); ball(V(0, 0.37, 0.38 * h), [0.06, 0.025, 0.04], 0xd07070);
     ball(V(0, 0.18, 0.06), [0.19 * pf, 0.17, 0.19 * pf]);
     ball(V(0, -0.04, 0.06), [0.32 * gi * pf, 0.28, 0.29 * gi * pf]); ball(V(0, -0.34, 0.12), [0.31 * gi * gi * pf, 0.3, 0.31 * gi * gi * pf]);
@@ -94,9 +103,9 @@ export function fetus(g, o = {}) {
     [-1, 1].forEach(sx => {
       const ra = 0.07 * lb * pf, rl = 0.1 * lb * pf;
       cap(V(sx * 0.27, 0.06, 0.04), V(sx * 0.33, -0.2, 0.3), ra * 1.25, ra); cap(V(sx * 0.33, -0.2, 0.3), V(sx * 0.12, 0.18, 0.47), ra, ra * 0.85);
-      ball(V(sx * 0.1, 0.22, 0.5), [0.07 * pf, 0.055 * pf, 0.06], 0xf0b4a0);
+      ball(V(sx * 0.1, 0.22, 0.5), [0.07 * pf, 0.055 * pf, 0.06], 0xe4a088);
       cap(V(sx * 0.2, -0.62, 0.12), V(sx * 0.26, -0.24, 0.6), rl * 1.4, rl); cap(V(sx * 0.26, -0.24, 0.6), V(sx * 0.17, -0.74, 0.62), rl, rl * 0.75);
-      ball(V(sx * 0.13, -0.8, 0.72), [0.07 * pf, 0.05, 0.13], 0xf0b4a0);
+      ball(V(sx * 0.13, -0.8, 0.72), [0.07 * pf, 0.05, 0.13], 0xe4a088);
     });
     B.end();
   };

@@ -1,6 +1,7 @@
 /* ---------- 100. The fetal period: growth, dating and viability */
 import * as THREE from 'three';
 import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e16';
+import { fetus } from './_kit.js?v=e16';
 
 export default {
   id: 'fetalperiod', look: 'real', title: 'The fetal period: growth, dating and viability', ch: 'General embryology', sys: 'Early development', dur: 46, poster: 0.6,
@@ -14,10 +15,7 @@ export default {
   ],
   build(S) {
     const g = S.root, D = 46;
-    const sk = M(0xe3a88e, { bump: 0.4, coat: 0.6 });
-    const head = ellip(sk, V(), [1, 1, 1]), body = ellip(sk, V(), [1, 1, 1]); g.add(head, body);
-    const limbs = [0, 1, 2, 3].map(() => { const m = tube([V(0, 0, 0), V(0, -1, 0)], 1, sk, 8); g.add(m); return m; });
-    const eye = ellip(M(0x3a2018, { flat: true }), V(), [0.06, 0.06, 0.03]); g.add(eye);
+    const FG = new THREE.Group(); g.add(FG); const FT = fetus(FG);
     const bar = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1, 0.06), M(0xffd24a, { em: 0xffb000, emI: 0.5 })); g.add(bar);
     S.lab('Head about half the length', V(0, 0.9, 0.6), 0.02, 0.4, [44, -10]);
     S.lab('Crown-rump length', V(1.2, 0, 0), 0.2, 0.4, [44, 0]);
@@ -25,13 +23,11 @@ export default {
     S.lab('Limit of viability', V(0.8, 0.6, 0.6), 0.62, 0.8, [44, -10]);
     S.lab('Fat laid down', V(0.8, -0.2, 0.7), 0.82, 1, [44, 0]);
     return (t) => {
-      const gr = ss(t, 0.0, 0.95), h = lerp(0.42, 0.9, gr), bl = lerp(0.5, 1.6, gr), fat = ss(t, 0.82, 0.95);
-      head.scale.setScalar(h); head.position.set(0, bl * 0.55 + h * 0.6, 0.1);
-      body.scale.set(lerp(0.36, 0.85, gr) * (1 + 0.15 * fat), bl, lerp(0.32, 0.7, gr) * (1 + 0.15 * fat)); body.position.set(0, 0, 0);
-      const lw = lerp(0.07, 0.22, gr) * (1 + 0.2 * fat), ll = lerp(0.35, 1.5, ss(t, 0.1, 0.6));
-      limbs.forEach((m, i) => { const arm = i < 2, sd = i % 2 ? 1 : -1; m.scale.set(lw, ll * (arm ? 0.8 : 1.0), lw); m.position.set(sd * lerp(0.35, 0.85, gr), arm ? bl * 0.35 : -bl * 0.75, 0.2); m.rotation.set(arm ? -0.6 : -1.0, 0, sd * 0.3); });
-      eye.position.set(h * 0.4, head.position.y + h * 0.1, 0.1 + h * 0.88);
-      bar.position.set(1.1, (head.position.y + h - bl) / 2, 0.2); bar.scale.y = head.position.y + h + bl;
+      const gr = ss(t, 0.0, 0.95), fat = ss(t, 0.82, 0.95), q = (v) => Math.round(v * 20) / 20;
+      FT.set({ head: q(lerp(1.3, 0.95, gr)), limbs: q(lerp(0.55, 1.15, ss(t, 0.1, 0.6))), girth: q(lerp(0.85, 1.0, gr) + 0.12 * fat), puffy: 0 });
+      const sc = lerp(0.65, 1.55, gr); FG.scale.setScalar(sc); FG.position.y = 0;
+      const h = 0.42 * sc, bl = 0.95 * sc, head = { position: V(0, 0.55 * sc, 0) };
+      bar.position.set(0.9 * sc + 0.3, (0.97 * sc - 0.7 * sc) / 2, 0.2); bar.scale.y = 0.97 * sc + 0.7 * sc;
     };
   },
 };

@@ -1,6 +1,7 @@
 /* ---------- 89. Twin-twin transfusion syndrome */
 import * as THREE from 'three';
 import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e16';
+import { fetus } from './_kit.js?v=e16';
 
 export default {
   id: 'ttts', look: 'real', title: 'Twin-twin transfusion syndrome', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 44, poster: 0.5,
@@ -15,8 +16,7 @@ export default {
   build(S) {
     const g = S.root, D = 44;
     const pl = ellip(M(0x8a2a3a, { bump: 0.9, coat: 0.6 }), V(0, 1.6, -0.8), [2.4, 0.3, 1.3]); g.add(pl);
-    const sk = M(0xe3a88e, { bump: 0.4 });
-    const dB = ellip(sk, V(), [0.45, 0.7, 0.4]), dH = ellip(sk, V(), [0.35, 0.35, 0.35]); const rB = ellip(sk, V(), [0.55, 0.85, 0.5]), rH = ellip(sk, V(), [0.4, 0.4, 0.4]); g.add(dB, dH, rB, rH);
+    const DG = new THREE.Group(), RG = new THREE.Group(); g.add(DG, RG); const FD = fetus(DG, { res: 72 }), FR = fetus(RG, { res: 72 }); FR.set({ girth: 1.1 });
     const sacDM = M(0xcfe0ec, { op: 0.22, fade: true, rough: 0.1, coat: 1 }), sacD = ellip(sacDM, V(), [1, 1, 1]), sacRM = M(0xcfe0ec, { op: 0.22, fade: true, rough: 0.1, coat: 1 }), sacR = ellip(sacRM, V(), [1, 1, 1]); g.add(sacD, sacR);
     const cdM = M(0xd8c8d0, { bump: 0.3 }), cdD = tube([V(-1.2, 1.35, -0.5), V(-1.3, 0.8, 0), V(-1.4, 0.2, 0.2)], 0.07, cdM, 16), cdR = tube([V(1.0, 1.35, -0.5), V(1.1, 0.8, 0), V(1.2, 0.2, 0.2)], 0.09, cdM, 16); g.add(cdD, cdR);
     const anM = M(0xb83040, { bump: 0.3, fade: true }), an = tube([V(-1.2, 1.9, -0.3), V(-0.2, 2.0, -0.2), V(1.0, 1.9, -0.3)], 0.06, anM, 20); g.add(an);
@@ -33,8 +33,8 @@ export default {
       const s = t * D, tx = ss(t, 0.24, 0.6), cure = ss(t, 0.86, 0.92);
       const ds = lerp(1, 0.72, tx), rs = lerp(1, 1.15, tx);
       const dc = V(-1.4, lerp(-0.4, 0.1, tx), 0.3), rc = V(1.2, -0.4, 0.4);
-      dB.position.copy(dc); dB.scale.set(0.45 * ds, 0.7 * ds, 0.4 * ds); dH.position.copy(dc.clone().add(V(0, 0.75 * ds, 0))); dH.scale.setScalar(0.35 * ds);
-      rB.position.copy(rc); rB.scale.set(0.5 * rs, 0.78 * rs, 0.45 * rs); rH.position.copy(rc.clone().add(V(0, 0.8 * rs, 0))); rH.scale.setScalar(0.38 * rs);
+      DG.position.copy(dc).add(V(0, 0.2 * ds, 0)); DG.scale.setScalar(0.85 * ds); FD.set({ girth: Math.round((1 - 0.25 * tx) * 20) / 20, limbs: Math.round((1 - 0.15 * tx) * 20) / 20 });
+      RG.position.copy(rc).add(V(0, 0.2 * rs, 0)); RG.scale.setScalar(0.95 * rs);
       htR.position.copy(rc.clone().add(V(0, 0.25, 0.42 * rs))); htR.scale.setScalar(lerp(0.12, 0.22, ss(t, 0.62, 0.72)));
       sacD.position.copy(dc.clone().add(V(0, 0.3, 0))); sacD.scale.set(lerp(1.2, 0.62, tx), lerp(1.6, 1.15, tx), lerp(1.0, 0.55, tx));
       sacR.position.copy(rc.clone().add(V(0, 0.3, 0))); sacR.scale.set(lerp(1.2, 1.7, tx), lerp(1.6, 1.9, tx), lerp(1.0, 1.35, tx));

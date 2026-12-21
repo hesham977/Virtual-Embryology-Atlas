@@ -476,6 +476,7 @@ function wetify(r) {
   const seen = new Set(), hsl = {};
   r.traverse(o => { const ms = o.material ? [].concat(o.material) : []; for (const m of ms) {
     if (seen.has(m) || !m.isMeshPhysicalMaterial || m.clearcoat >= 0.99 || m.emissiveIntensity > 0.05) continue; seen.add(m);
+    if (m.userData.skin) { m.clearcoat = 0.25; m.clearcoatRoughness = 0.5; m.sheen = 0.35; m.sheenRoughness = 0.5; m.sheenColor.copy(m.color).lerp(new THREE.Color(0xffc8b0), 0.5); const hs = {}; m.color.getHSL(hs); m.color.setHSL(hs.h, Math.min(1, hs.s * 1.15), hs.l * 0.9); if (m.normalMap) m.normalScale.set(0.12, 0.12); m.needsUpdate = true; continue; }
     m.clearcoat = 0.9; m.clearcoatRoughness = 0.16; m.roughness = Math.min(m.roughness, 0.42);
     m.color.getHSL(hsl); m.color.setHSL(hsl.h, Math.min(1, hsl.s * 1.08), hsl.l * 0.86);
     m.sheen = 0.8; m.sheenColor.copy(m.color).lerp(new THREE.Color(0xffd6c8), 0.6); m.sheenRoughness = 0.35;

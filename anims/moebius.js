@@ -1,6 +1,7 @@
 /* ---------- 160. Möbius syndrome */
 import * as THREE from 'three';
 import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e16';
+import { face, skinMat } from './_kit.js?v=e16';
 
 export default {
   id: 'moebius', look: 'real', title: 'Möbius syndrome: facial and abducent nerve palsy', ch: 'Clinical embryology', sys: 'Nervous system', dur: 42, poster: 0.62,
@@ -16,20 +17,20 @@ export default {
     const bs = ellip(M(0xe8c0b0, { bump: 0.4, op: 0.85, fade: true }), V(-0.6, 0, -0.6), [0.35, 0.9, 0.35]); g.add(bs);
     const nM = (c) => M(c, { em: c, emI: 0.5, fade: true });
     const n7 = ellip(nM(0xffb060), V(-0.6, -0.1, -0.45), [0.08, 0.08, 0.08]), n6 = ellip(nM(0x80d0ff), V(-0.6, 0.05, -0.55), [0.07, 0.07, 0.07]); g.add(n7, n6);
-    const f7M = nM(0xffb060), f6M = nM(0x80d0ff), f7 = tube([V(-0.6, -0.1, -0.45), V(-0.6, 0.12, -0.6), V(-0.4, -0.1, -0.2), V(0.2, -0.3, 0.2), V(0.6, -0.2, 0.6)], 0.025, f7M, 30), f6 = tube([V(-0.6, 0.05, -0.55), V(-0.3, 0.2, -0.2), V(0.35, 0.25, 0.3)], 0.025, f6M, 20); g.add(f7, f6);
-    const face = ellip(M(0xe3a88e, { bump: 0.4, op: 0.9, fade: true }), V(0, 0.1, 0.3), [0.85, 1.0, 0.6]); g.add(face);
-    const eyeG = []; const eyes = [-1, 1].map(sd => { const e = ellip(M(0xf4f4f0, { coat: 1 }), V(sd * 0.3, 0.3, 0.82), [0.13, 0.09, 0.06]); const i = ellip(M(0x4a3020, {}), V(sd * 0.3, 0.3, 0.88), [0.05, 0.05, 0.02]); g.add(e, i); eyeG.push(e, i); return i; });
-    const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.03, 8, 30, Math.PI), M(0xb05050, {})); mouth.position.set(0, -0.3, 0.85); g.add(mouth);
+    const f7M = nM(0xffb060), f6M = nM(0x80d0ff), f7 = tube([V(-0.6, -0.1, -0.45), V(-0.6, 0.12, -0.6), V(-0.4, -0.1, -0.2), V(0.2, -0.3, 0.2), V(0.6, -0.2, 0.6)], 0.025, f7M, 30), f6 = tube([V(-0.6, 0.05, -0.55), V(-0.3, 0.2, -0.2), V(0.35, 0.25, 0.4), V(0.5, 0.3, 0.6)], 0.022, f6M, 30); g.add(f7, f6);
+    const skM = skinMat({ fade: true }), F = face(g, { mat: skM, neck: false }); F.G.scale.setScalar(1.05); F.G.position.set(0, 0.05, 0.05);
+    const W = (o) => o.getWorldPosition(V());
     S.lab('Facial nucleus (VII)', V(-0.6, -0.1, -0.35), 0.02, 0.5, [-44, 10]);
     S.lab('Abducent nucleus (VI)', V(-0.6, 0.05, -0.45), 0.02, 0.5, [-44, -10]);
     S.lab('Nuclei fail to develop', V(-0.6, 0.0, -0.4), 0.26, 0.5, [44, -10]);
-    S.lab('No smile, eyes cannot turn out', V(0.3, -0.3, 0.9), 0.52, 1, [44, 10]);
+    S.lab('No smile, eyes cannot turn out', () => W(F.mouth).add(V(0.1, 0, 0.05)), 0.52, 1, [44, 10]);
     return (t) => {
       const s = t * D, mb = ss(t, 0.24, 0.36), fc = ss(t, 0.46, 0.54);
-      setOp(bs.material, 0.85 * (1 - 0.6 * fc)); setOp(n7.material, 1 - 0.8 * mb); setOp(n6.material, 1 - 0.8 * mb); setOp(f7M, 1 - 0.8 * mb); setOp(f6M, 1 - 0.8 * mb); setOp(face.material, fc * 0.95);
-      eyeG.forEach(m => m.visible = fc > 0.4); mouth.visible = fc > 0.4;
-      const smile = (1 - mb) * (0.5 + 0.5 * Math.sin(s * 2)); mouth.rotation.z = Math.PI + 0; mouth.scale.set(1, lerp(0.05, 0.6, smile), 1);
-      const look = Math.sin(s * 1.5) * 0.06 * (1 - mb); eyes.forEach((e, i) => { e.position.x = (i ? 1 : -1) * 0.3 + look; });
+      setOp(bs.material, 0.85 * (1 - 0.6 * fc)); [n7.material, n6.material, f7M, f6M].forEach(m => setOp(m, (1 - 0.8 * mb) * (1 - 0.7 * fc)));
+      setOp(skM, 0.25 + 0.7 * fc); F.G.visible = true; [F.nose, F.mouth, ...F.eyes, ...F.ears].forEach(o => o.visible = fc > 0.3);
+      const smile = (t < 0.5 ? 1 : 0) * (0.5 + 0.5 * Math.sin(s * 2)) * (1 - mb);
+      F.mouth.scale.set(1 + 0.2 * smile, 1 - 0.3 * smile, 1);
+      const look = t > 0.5 ? 0.3 * Math.sin(s * 1.2) : 0; F.eyes.forEach((e, i) => { const ab = (i ? 1 : -1) * look > 0; e.children[1].position.x = ab ? 0 : 0.025 * Math.sign(look) * (i ? 1 : -1) * 0 + 0.02 * look; });
     };
   },
 };
