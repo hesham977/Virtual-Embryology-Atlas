@@ -1,6 +1,7 @@
 /* ---------- 223. Processus vaginalis, hydrocele and inguinal hernia */
 import * as THREE from 'three';
 import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e16';
+import { skinMat } from './_kit.js?v=e16';
 
 export default {
   id: 'hydrocele', look: 'real', title: 'Processus vaginalis: hydrocele and inguinal hernia', ch: 'Clinical embryology', sys: 'Genital system', dur: 46, poster: 0.62,
@@ -13,8 +14,9 @@ export default {
   ],
   build(S) {
     const g = S.root, D = 46;
-    const awM = M(0xc89080, { bump: 0.6, op: 0.3, fade: true, side: THREE.DoubleSide }), aw = new THREE.Mesh(new THREE.BoxGeometry(0.3, 3.0, 2.4), awM); aw.position.set(0, 0.6, 0); aw.rotation.z = 0.25; g.add(aw);
-    const scM = M(0xd8a898, { bump: 0.6, op: 0.45, fade: true }), scr = ellip(scM, V(0.9, -2.6, 0), [0.8, 0.8, 0.75]); g.add(scr);
+    const AW = new THREE.Group(); AW.position.set(0, 0.6, 0); AW.rotation.z = 0.25; g.add(AW); const awM = M(0xc89080, { op: 0.3, fade: true });
+    [[0xe6b096, -0.16, 0.05, 0.55], [0xd8b48a, -0.08, 0.07, 0.6], [0xa83a40, 0.01, 0.09, 0.55], [0x9a3a44, 0.1, 0.07, 0.55], [0xf0e4d4, 0.17, 0.03, 0.5]].forEach(([c, x, w, op]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, 3.0, 2.4), M(c, { bump: 0.7, op, fade: true, rough: 0.7 })); m.position.x = x; AW.add(m); });
+    const scM = skinMat({ c: 0xd8a088, bump: 0.5, op: 0.5, fade: true }), scr = ellip(scM, V(0.9, -2.6, 0), [0.8, 0.8, 0.75]); g.add(scr);
     const pvM = M(0xf0d8d0, { op: 0.55, fade: true, side: THREE.DoubleSide }), pv = tube([V(-0.6, 0.6, 0), V(0.1, -0.2, 0), V(0.6, -1.3, 0), V(0.9, -2.3, 0)], 0.2, pvM, 30); g.add(pv);
     const tsM = M(0xe8d8c8, { bump: 0.5 }), ts = ellip(tsM, V(-0.9, 0.9, -0.2), [0.28, 0.38, 0.25]); g.add(ts);
     const gbM = M(0xd8b890, { bump: 0.4 }), gb = tube([V(-0.9, 0.6, -0.2), V(0.2, -0.6, -0.25), V(0.9, -2.6, -0.25)], 0.06, gbM, 20); g.add(gb);
@@ -28,7 +30,7 @@ export default {
     return (t) => {
       const ds = ss(t, 0.24, 0.42), cl = ss(t, 0.36, 0.48) * (1 - ss(t, 0.5, 0.56));
       ts.position.set(lerp(-0.9, 0.9, ds), lerp(0.9, -2.6, ds), -0.2); gb.scale.set(1, 1, 1);
-      setOp(pvM, 0.55 * (1 - 0.8 * cl)); pv.scale.x = 1; setOp(awM, 1); setOp(scM, 0.45 * ss(t, 0.15, 0.3));
+      setOp(pvM, 0.55 * (1 - 0.8 * cl)); pv.scale.x = 1;  setOp(scM, 0.5 * ss(t, 0.15, 0.3));
       setOp(flM, 0.6 * win(t, 0.52, 0.76)); bw.visible = t > 0.74; bw.scale.setScalar(1); bw.position.set(0, 0, 0);
       bw.geometry.setDrawRange(0, Math.floor(bw.geometry.index.count * ss(t, 0.76, 0.88) / 6) * 6);
     };

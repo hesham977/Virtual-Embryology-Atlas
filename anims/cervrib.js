@@ -1,6 +1,6 @@
 /* ---------- 249. Cervical rib */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e16';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow, crv } from '../anim.js?v=e16';
 import { grow } from './_kit.js?v=e16';
 
 export default {
@@ -18,7 +18,9 @@ export default {
     const vt = [...Array(5)].map((_, i) => { const y = 2.2 - 0.6 * i, m = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.36, 28), bM); m.position.set(0, y, 0); g.add(m); const tp = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.12, 0.2), bM); tp.position.set(0, y, -0.2); g.add(tp); return y; });
     const rib = (y, mat) => tube([V(0.45, y, -0.2), V(1.2, y + 0.05, -0.1), V(1.9, y - 0.3, 0.4), V(2.0, y - 0.8, 1.0)], 0.07, mat, 40);
     const r1 = rib(vt[3], bM), r2 = rib(vt[4], bM); g.add(r1, r2);
-    const crM = M(0xf8e0b0, { bump: 0.6, em: 0x705020, emI: 0.15 }), cr = rib(vt[2], crM); g.add(cr);
+    const crM = M(0xf8d890, { bump: 0.6, em: 0xc08020, emI: 0.15 }), cr = rib(vt[2], crM); g.add(cr);
+    const ghM = M(0xf0e6d6, { op: 0.18, fade: true }), gh = rib(vt[2], ghM); g.add(gh);
+    const tpM = M(0xf8d890, { em: 0xc08020, emI: 0.5, fade: true }), tp = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 12), tpM); g.add(tp);
     const nvM = M(0xf0d050, { em: 0x908020, emI: 0.3 }), nv = tube([V(0.4, 1.0, 0.1), V(1.2, 1.2, 0.2), V(1.9, 0.9, 0.5), V(2.8, 0.2, 0.9)], 0.07, nvM, 30); g.add(nv);
     const saM = M(0xc02030, { bump: 0.3 }), sa = tube([V(0.6, 0.4, 0.5), V(1.3, 1.1, 0.45), V(1.95, 0.85, 0.7), V(2.8, 0.1, 1.0)], 0.08, saM, 30); g.add(sa);
     const hl = new Flow(g, [V(0.6, 0.4, 0.5), V(1.3, 1.1, 0.45), V(1.95, 0.85, 0.7), V(2.8, 0.1, 1.0)], 14, 0xd01a2a, 0.05, 0.6);
@@ -29,7 +31,7 @@ export default {
     S.lab('Subclavian artery compressed', V(1.95, 0.85, 0.7), 0.76, 1, [44, 10]);
     return (t) => {
       const s = t * D, k = ss(t, 0.46, 0.62), lift = ss(t, 0.6, 0.74);
-      grow(cr, 0.12 + 0.88 * k); nv.position.y = 0.35 * lift; sa.position.y = 0.3 * lift; hl.mesh.position.y = 0.3 * lift; hl.update(s, 1 - 0.6 * ss(t, 0.76, 0.84));
+      grow(cr, 0.12 + 0.88 * k); setOp(ghM, 0.18 * win(t, 0.3, 0.62)); crM.emissiveIntensity = 0.15 + 0.5 * win(t, 0.44, 0.66); const tc = crv([V(0.45, vt[2], -0.2), V(1.2, vt[2] + 0.05, -0.1), V(1.9, vt[2] - 0.3, 0.4), V(2.0, vt[2] - 0.8, 1.0)]).getPointAt(Math.min(0.999, 0.12 + 0.88 * k)); tp.position.copy(tc); setOp(tpM, win(t, 0.44, 0.64)); nv.position.y = 0.35 * lift; sa.position.y = 0.3 * lift; hl.mesh.position.y = 0.3 * lift; hl.update(s, 1 - 0.6 * ss(t, 0.76, 0.84));
       nvM.emissiveIntensity = 0.3 + 0.6 * ss(t, 0.76, 0.82) * (0.5 + 0.5 * Math.sin(s * 4));
     };
   },
