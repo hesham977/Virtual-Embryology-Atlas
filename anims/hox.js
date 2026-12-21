@@ -1,6 +1,7 @@
 /* ---------- 175. Hox genes and the body plan */
 import * as THREE from 'three';
 import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e16';
+import { vertebra } from './_kit.js?v=e16';
 
 export default {
   id: 'hox', look: 'real', title: 'Hox genes and the head-to-tail body plan', ch: 'General embryology', sys: 'Early development', dur: 44, poster: 0.5,
@@ -14,7 +15,7 @@ export default {
   build(S) {
     const g = S.root, D = 44;
     const cols = [0x6a8ae0, 0x60c0a0, 0xe0c050, 0xe08050, 0xd05080];
-    const vert = [...Array(20)].map((_, i) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.13, 20), M(0xeadfcf, { rough: 0.5, bump: 0.4 })); m.position.set(0, 2.0 - i * 0.2, 0); g.add(m); return m; });
+    const vert = [...Array(20)].map((_, i) => { const mt = M(0xeadfcf, { rough: 0.5, bump: 0.6, coat: 0.3 }); const m = vertebra(mt, { s: 0.6 + 0.35 * (i / 19), spine: i < 7 ? 0.14 : i < 14 ? 0.3 : 0.2, tp: i < 14 ? 0.12 : 0.22 }); m.position.set(0, 2.0 - i * 0.2, 0); m.rotation.y = 0.5; g.add(m); m.material = mt; return m; });
     const genes = [...Array(13)].map((_, i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.1, 0.14), M(cols[Math.min(4, Math.floor(i / 2.7))], { em: cols[Math.min(4, Math.floor(i / 2.7))], emI: 0.4, fade: true })); m.position.set(-1.6 + i * 0.16, 2.5, 0); g.add(m); return m; });
     const ribM = M(0xeadfcf, { rough: 0.5, fade: true }), rib = [-1, 1].map(sd => { const m = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.03, 6, 20, Math.PI * 0.6), ribM); m.position.set(sd * 0.2, 2.0 - 6 * 0.2, 0); m.rotation.z = sd > 0 ? -0.3 : Math.PI + 0.3; g.add(m); return m; });
     S.lab('Hox cluster on the chromosome', V(-0.6, 2.55, 0.1), 0.22, 0.74, [44, -10]);

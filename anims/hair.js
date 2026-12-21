@@ -1,6 +1,7 @@
 /* ---------- 125. Hair, glands and nails */
 import * as THREE from 'three';
 import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e16';
+import { skinBlock } from './_kit.js?v=e16';
 
 export default {
   id: 'hair', look: 'real', title: 'Development of hair follicles, sebaceous and sweat glands and nails', ch: 'Systemic embryology', sys: 'Skin and integument', dur: 44, poster: 0.5,
@@ -14,8 +15,7 @@ export default {
   ],
   build(S) {
     const g = S.root, D = 44;
-    const ep = new THREE.Mesh(new THREE.BoxGeometry(4, 0.3, 2), M(0xe8b8a0, { bump: 0.6 })); ep.position.y = 0.4; g.add(ep);
-    const der = new THREE.Mesh(new THREE.BoxGeometry(4, 2.4, 2), M(0xe8c0b0, { bump: 0.9, op: 0.45, fade: true })); der.position.y = -0.95; g.add(der);
+    const K = skinBlock(g, { w: 4, d: 2, h: 2.2, fadeDermis: true, dermisOp: 0.4 }); K.G.position.y = -0.05; K.der.renderOrder = 2;
     const fM = M(0xe0a890, { bump: 0.4 }), fol = tube([V(-0.4, 0.3, 0), V(-0.45, -0.6, 0), V(-0.5, -1.5, 0)], 0.16, fM, 16); g.add(fol);
     const bulb = ellip(fM, V(-0.5, -1.55, 0), [0.26, 0.22, 0.26]), pap = ellip(M(0xc06a6a, { bump: 0.6 }), V(-0.5, -1.62, 0), [0.12, 0.12, 0.12]); g.add(bulb, pap);
     const shM = M(0x3a2414, { bump: 0.2, fade: true }), sh = tube([V(-0.5, -1.45, 0), V(-0.45, 0.4, 0), V(-0.3, 1.6, 0.1)], 0.045, shM, 20); g.add(sh);
@@ -23,14 +23,14 @@ export default {
     const apM = M(0xb04a4e, { bump: 0.4, fade: true }), ap = tube([V(-0.4, -0.9, 0.05), V(0.2, -0.4, 0.05), V(0.6, 0.15, 0.05)], 0.035, apM, 12); g.add(ap);
     const swM = M(0xd8e8f0, { bump: 0.3, fade: true }), swp = []; for (let i = 0; i <= 30; i++) { const u = i / 30; swp.push(i < 14 ? V(1.2, 0.3 - u * 3.2, 0) : V(1.2 + 0.2 * Math.cos(u * 30), -1.3 - 0.05 * i + 0.7, 0.2 * Math.sin(u * 30))); }
     const sw = tube(swp, 0.05, swM, 80); g.add(sw);
-    const nM = M(0xf0e8e0, { coat: 1, rough: 0.2, fade: true }), nail = ellip(nM, V(0, 1.6, 0.9), [0.5, 0.05, 0.7]); g.add(nail);
+    const nM = M(0xf0e8e0, { coat: 1, rough: 0.2, fade: true }), nail = ellip(nM, V(2.6, 0.7, 0.4), [0.3, 0.04, 0.42]); g.add(nail);
     S.lab('Hair bud grows into the dermis', V(-0.5, -0.6, 0.3), 0.02, 0.22, [-44, 0]);
     S.lab('Dermal papilla', V(-0.5, -1.65, 0.3), 0.04, 0.42, [-44, 10]);
     S.lab('Hair shaft', V(-0.35, 1.0, 0.2), 0.24, 0.42, [-44, -10]);
     S.lab('Sebaceous gland', V(-0.25, -0.35, 0.3), 0.44, 0.62, [44, -10]);
     S.lab('Arrector pili muscle', V(0.2, -0.4, 0.2), 0.46, 0.62, [44, 10]);
     S.lab('Eccrine sweat gland', V(1.3, -1.0, 0.3), 0.64, 0.82, [44, 10]);
-    S.lab('Nail plate', V(0.4, 1.6, 1.0), 0.84, 1, [44, -10]);
+    S.lab('Nail plate', V(2.6, 0.75, 0.5), 0.84, 1, [44, -10]);
     return (t) => {
       const gr = ss(t, 0.02, 0.18); fol.scale.set(1, gr + 0.001, 1); fol.position.y = 0.3 * (1 - gr); bulb.visible = pap.visible = gr > 0.8;
       setOp(shM, ss(t, 0.22, 0.32)); setOp(sgM, ss(t, 0.42, 0.5)); setOp(apM, ss(t, 0.44, 0.52)); setOp(swM, ss(t, 0.62, 0.7)); setOp(nM, ss(t, 0.82, 0.88));

@@ -1,6 +1,7 @@
 /* ---------- 91. Gametogenesis: spermatogenesis and oogenesis */
 import * as THREE from 'three';
 import { M, V, ellip, keyCam, lerp, setOp, ss, win } from '../anim.js?v=e16';
+import { cellBody, chromosome, sperm, dots, R } from './_kit.js?v=e16';
 
 export default {
   id: 'gameto', look: 'real', title: 'Gametogenesis: spermatogenesis and oogenesis', ch: 'General embryology', sys: 'Early development', dur: 46, poster: 0.5,
@@ -14,25 +15,28 @@ export default {
   ],
   build(S) {
     const g = S.root, D = 46, A = V(-2.2, 0, 0), B = V(2.2, 0, 0);
-    const sM = M(0x8ab4e0, { coat: 1, rough: 0.2 }), oM = M(0xf0c8d8, { coat: 1, rough: 0.2 }), pbM = M(0xf0c8d8, { coat: 1, rough: 0.3, fade: true });
-    const sp = [0, 1, 2, 3, 4, 5, 6].map(() => { const m = ellip(sM, V(), [0.3, 0.3, 0.3]); g.add(m); return m; });
-    const tails = [0, 1, 2, 3].map(() => { const t = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.005, 1.0, 6), M(0xd8e4f0, { fade: true })); g.add(t); return t; });
-    const oo = ellip(oM, B.clone(), [0.7, 0.7, 0.7]), pb1 = ellip(pbM, V(), [0.15, 0.15, 0.15]), pb2 = ellip(pbM, V(), [0.13, 0.13, 0.13]); g.add(oo, pb1, pb2);
-    const zp = ellip(M(0xe8eef4, { op: 0.25, fade: true, side: THREE.DoubleSide }), B.clone(), [0.85, 0.85, 0.85]); g.add(zp);
+    const mk = (r, c, nuc = true) => cellBody(g, { r, c, nucleus: nuc, gran: 40, op: 0.4 });
+    const cells = [mk(0.42, 0xb8d0ec), mk(0.34, 0xb8d0ec), mk(0.34, 0xb8d0ec), mk(0.24, 0xb8d0ec), mk(0.24, 0xb8d0ec), mk(0.24, 0xb8d0ec), mk(0.24, 0xb8d0ec)];
+    const sps = [0, 1, 2, 3].map(() => sperm(g, { s: 0.85 }));
+    const oo = cellBody(g, { r: 0.7, c: 0xf2c8d4, nucleus: true, gran: 140, op: 0.45 }); oo.G.position.copy(B);
+    const zp = new THREE.Mesh(new THREE.SphereGeometry(0.86, 48, 32), M(0xe8f0f8, { op: 0.28, fade: true, coat: 1, rough: 0.1, side: THREE.DoubleSide, bump: 1.2 })); zp.position.copy(B); g.add(zp);
+    const crM = M(0xf0d8b8, { bump: 0.6 }), cor = dots(g, 70, crM, (i) => { const a = R(i) * 6.283, b = Math.acos(2 * R(i + 1) - 1), q = 0.98 + 0.12 * R(i + 2); return [B.clone().add(V(q * Math.sin(b) * Math.cos(a), q * Math.cos(b), q * Math.sin(b) * Math.sin(a))), [0.09, 0.07, 0.09]]; });
+    const pbM = M(0xf2c8d4, { coat: 1, rough: 0.3, fade: true }), pb1 = ellip(pbM, V(), [0.14, 0.14, 0.14]), pb2 = ellip(pbM, V(), [0.12, 0.12, 0.12]); g.add(pb1, pb2);
+    const ch = chromosome(0x6a4aa0, 0.22); ch.position.copy(B).add(V(0.12, 0.05, 0.4)); ch.rotation.z = 0.4; g.add(ch);
     S.lab('Spermatogonium (46)', A.clone().add(V(0, 1.4, 0.3)), 0.02, 0.22, [-44, -10]);
     S.lab('Four spermatids (23)', A.clone().add(V(0, -1.4, 0.3)), 0.24, 0.44, [-44, 10]);
-    S.lab('Acrosome and flagellum', A.clone().add(V(0.8, -1.4, 0.3)), 0.46, 0.62, [44, 10]);
+    S.lab('Acrosome and flagellum', () => sps[3].G.position.clone().add(V(0.05, -0.1, 0)), 0.46, 0.62, [44, 10]);
     S.lab('Primary oocyte arrested in prophase I', B.clone().add(V(0, 0.8, 0.4)), 0.62, 0.82, [44, -10]);
-    S.lab('First polar body', B.clone().add(V(0.8, 0.3, 0.3)), 0.84, 1, [44, -10]);
-    S.lab('Second polar body after fertilisation', B.clone().add(V(0.7, -0.5, 0.3)), 0.9, 1, [44, 10]);
+    S.lab('First polar body', () => pb1.position, 0.84, 1, [44, -10]);
+    S.lab('Second polar body after fertilisation', () => pb2.position, 0.9, 1, [44, 10]);
     return (t) => {
-      const d1 = ss(t, 0.26, 0.32), d2 = ss(t, 0.34, 0.4), sg = ss(t, 0.46, 0.56);
+      const sec = t * D, d1 = ss(t, 0.26, 0.32), d2 = ss(t, 0.34, 0.4), sg = ss(t, 0.46, 0.56);
       const pos = [A.clone().add(V(0, 1.4, 0)), A.clone().add(V(-0.6 * d1, 0.4, 0)), A.clone().add(V(0.6 * d1, 0.4, 0)),
         A.clone().add(V(-0.9, -0.8 - 0.6 * d2, 0)), A.clone().add(V(-0.3, -0.8 - 0.6 * d2, 0)), A.clone().add(V(0.3, -0.8 - 0.6 * d2, 0)), A.clone().add(V(0.9, -0.8 - 0.6 * d2, 0))];
-      sp.forEach((m, i) => { m.position.copy(pos[i]); const on = i === 0 ? 1 : i < 3 ? d1 * (1 - d2 * 0.0) : d2; m.scale.set(0.3 * on + 0.001, (i >= 3 ? lerp(0.3, 0.16, sg) : 0.3) * on + 0.001, 0.3 * on + 0.001); });
-      tails.forEach((tl, i) => { tl.position.copy(pos[3 + i]).add(V(0, -0.65, 0)); setOp(tl.material, sg); });
-      const m1 = ss(t, 0.84, 0.88), m2 = ss(t, 0.92, 0.96); pb1.position.copy(B.clone().add(V(0.78, 0.25, 0.2))); pb2.position.copy(B.clone().add(V(0.72, -0.45, 0.25)));
-      setOp(pbM, m1); pb2.visible = m2 > 0.05; oo.scale.setScalar(lerp(0.55, 0.7, ss(t, 0.62, 0.7)));
+      cells.forEach((c, i) => { c.G.position.copy(pos[i]); const on = i === 0 ? 1 : i < 3 ? d1 : d2 * (1 - sg); c.G.scale.setScalar(Math.max(0.001, on)); c.G.visible = on > 0.01; });
+      sps.forEach((p, i) => { p.G.position.copy(pos[3 + i]).add(V(0, -0.1, 0)); p.G.rotation.z = Math.PI; p.G.scale.setScalar(Math.max(0.001, sg)); p.G.visible = sg > 0.01; p.beat(sec); });
+      const m1 = ss(t, 0.84, 0.88), m2 = ss(t, 0.92, 0.96); pb1.position.copy(B.clone().add(V(0.6, 0.38, 0.25))); pb2.position.copy(B.clone().add(V(0.55, -0.42, 0.3)));
+      setOp(pbM, m1); pb2.visible = m2 > 0.05; oo.G.scale.setScalar(lerp(0.8, 1, ss(t, 0.62, 0.7))); ch.visible = t > 0.6 && t < 0.86;
     };
   },
 };

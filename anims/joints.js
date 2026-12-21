@@ -1,6 +1,7 @@
 /* ---------- 241. Development of synovial joints */
 import * as THREE from 'three';
 import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e16';
+import { longBoneGeo } from './_kit.js?v=e16';
 
 export default {
   id: 'joints', look: 'real', title: 'Development of synovial joints', ch: 'Systemic embryology', sys: 'Musculoskeletal system', dur: 44, poster: 0.6,
@@ -13,7 +14,7 @@ export default {
   ],
   build(S) {
     const g = S.root, D = 44;
-    const cM = M(0xd8dcf0, { bump: 0.4 }), top = new THREE.Mesh(new THREE.CapsuleGeometry(0.4, 1.6, 12, 32), cM), bot = new THREE.Mesh(new THREE.CapsuleGeometry(0.4, 1.6, 12, 32), cM); g.add(top, bot);
+    const cM = M(0xb8cce8, { bump: 0.35, coat: 0.8, coatR: 0.2, rough: 0.3 }), top = new THREE.Mesh(longBoneGeo(2.3, { r: 0.24, e: 1.75 }), cM), bot = new THREE.Mesh(longBoneGeo(2.3, { r: 0.24, e: 1.75 }), cM); g.add(top, bot);
     const izM = M(0x8a90c0, { bump: 0.5, fade: true }), iz = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.22, 32), izM); g.add(iz);
     const cavM = M(0x9ad0ff, { op: 0.6, fade: true }), cav = ellip(cavM, V(0, 0, 0), [0.38, 0.06, 0.38]); g.add(cav);
     const capM = M(0xf0e0c8, { op: 0.35, fade: true, side: THREE.DoubleSide }), cap = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.9, 32, 1, true), capM); g.add(cap);

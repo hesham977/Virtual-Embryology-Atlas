@@ -1,6 +1,7 @@
 /* ---------- 174. Programmed cell death in development */
 import * as THREE from 'three';
 import { V, M, ellip, keyCam, lerp, ss, win, setOp, SPHs } from '../anim.js?v=e16';
+import { handPlate } from './_kit.js?v=e16';
 
 export default {
   id: 'apoptosis', look: 'real', title: 'Programmed cell death: sculpting the digits and other structures', ch: 'General embryology', sys: 'Early development', dur: 42, poster: 0.62,
@@ -13,9 +14,7 @@ export default {
   ],
   build(S) {
     const g = S.root, D = 42;
-    const palm = ellip(M(0xe3a88e, { bump: 0.4 }), V(0, 0, -0.6), [0.8, 0.12, 0.6]); g.add(palm);
-    const dg = [-0.6, -0.3, 0, 0.3, 0.6].map((x, i) => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.8 - Math.abs(i - 2) * 0.1, 6, 12), M(0xe3a88e, { bump: 0.4 })); m.rotation.x = Math.PI / 2; m.position.set(x, 0, 0.3); g.add(m); return m; });
-    const webs = [-0.45, -0.15, 0.15, 0.45].map(x => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.1, 0.9), M(0xe0a088, { bump: 0.3, fade: true })); m.position.set(x, 0, 0.3); g.add(m); return m; });
+    const H = handPlate(g);
     const N = 60, dc = new THREE.InstancedMesh(SPHs, M(0x806060, { fade: true }), N); g.add(dc); const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = V();
     S.lab('Digital rays', V(0.3, 0.15, 0.6), 0.02, 0.26, [44, -10]);
     S.lab('Dying cells in the webs', V(0.15, 0.15, 0.5), 0.28, 0.5, [44, 10]);
@@ -23,7 +22,7 @@ export default {
     S.lab('Separated digits', V(0.3, 0.15, 0.6), 0.76, 1, [44, -10]);
     return (t) => {
       const die = ss(t, 0.3, 0.46) * (1 - win(t, 0.5, 0.74)), dots = win(t, 0.26, 0.5);
-      webs.forEach((m, i) => { const keep = win(t, 0.5, 0.74) > 0.5 && i === 2; const sc2 = keep ? 1 : 1 - die; m.scale.set(1, 1, Math.max(0.02, sc2)); m.position.z = 0.3 - 0.45 * (1 - sc2); setOp(m.material, keep ? 1 : 1 - die * 0.9); });
+      const q = (v) => Math.round(v * 12) / 12; H.set([0, 1, 2, 3].map(i => { const keep = win(t, 0.5, 0.74) > 0.5 && i === 2; return keep ? 1 : q(1 - die); }));
       setOp(dc.material, dots); for (let i = 0; i < N; i++) { const w = [-0.45, -0.15, 0.15, 0.45][i % 4]; sc.setScalar(0.025 * (1 - 0.5 * ss(t, 0.4, 0.5))); dc.setMatrixAt(i, m4.compose(V(w + 0.05 * Math.sin(i * 3), 0.08, 0.6 - (i / N) * 0.9), q, sc)); } dc.instanceMatrix.needsUpdate = true;
     };
   },

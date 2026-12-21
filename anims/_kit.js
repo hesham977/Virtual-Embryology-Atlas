@@ -1,6 +1,6 @@
 /* Small shared helpers for the later animation batches. */
 import * as THREE from 'three';
-import { SPHs, M, V, tube, ellip, crv, Blobs } from '../anim.js?v=e16';
+import { SPHs, M, V, tube, ellip, crv, Blobs, reTube } from '../anim.js?v=e16';
 export const R = (i) => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
 // Reveal a tube (or any indexed geometry built along its length) from its start: f = 0..1.
 export function grow(mesh, f) { const g = mesh.geometry, n = g.index ? g.index.count : g.attributes.position.count, k = Math.min(1, Math.max(0, f)); g.setDrawRange(0, Math.floor(n * k / 6) * 6); mesh.visible = k > 0.002; }
@@ -130,3 +130,111 @@ export function irisTex(hex = 0x4a7aa0) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; IRIS[hex] = t; return t;
 }
 export function irisSkin(mesh, hex) { const m = mesh.material; m.map = irisTex(hex ?? m.color.getHex()); m.color.set(0xffffff); m.bumpScale = 0; if (m.normalMap) m.normalScale.set(0.15, 0.15); m.needsUpdate = true; }
+
+// ---- cells and chromosomes ----
+const BANDS = {};
+function bandTex(hex) {
+  if (BANDS[hex]) return BANDS[hex];
+  const c = document.createElement('canvas'); c.width = 16; c.height = 128; const x = c.getContext('2d'), col = new THREE.Color(hex);
+  for (let i = 0; i < 128; i += 4) { const k = 0.7 + 0.45 * R(i * 3.1); x.fillStyle = `rgb(${Math.min(255, col.r * 255 * k)},${Math.min(255, col.g * 255 * k)},${Math.min(255, col.b * 255 * k)})`; x.fillRect(0, i, 16, 4 + Math.floor(4 * R(i))); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; BANDS[hex] = t; return t;
+}
+// A replicated chromosome: two banded sister chromatids joined at the centromere. o.single: one chromatid only.
+export function chromosome(hex = 0x4a8ae0, len = 0.5, o = {}) {
+  const G = new THREE.Group(), mat = M(0xffffff, { coat: 0.8, coatR: 0.3, rough: 0.35, bump: 0.15, fade: !!o.fade }); mat.map = bandTex(hex);
+  const arm = (sx) => { const c = new THREE.CatmullRomCurve3([V(sx * 0.06, -len / 2, 0), V(sx * 0.02, -len * 0.12, 0), V(sx * 0.005, 0, 0), V(sx * 0.02, len * 0.12, 0), V(sx * 0.06, len / 2, 0)]); const m = new THREE.Mesh(new THREE.TubeGeometry(c, 24, len * 0.11, 12, false), mat); const cap = (p) => { const s = new THREE.Mesh(new THREE.SphereGeometry(len * 0.11, 12, 8), mat); s.position.copy(p); m.add(s); }; cap(c.getPoint(0)); cap(c.getPoint(1)); return m; };
+  G.add(arm(-1)); if (!o.single) G.add(arm(1));
+  const cen = new THREE.Mesh(new THREE.SphereGeometry(len * 0.09, 12, 8), M(0xf0f0f0, { em: 0x606060, emI: 0.2, fade: !!o.fade })); G.add(cen);
+  G.userData.mats = [mat, cen.material]; return G;
+}
+// A cell: translucent membrane, granular cytoplasm and an optional nucleus.
+export function cellBody(g, o = {}) {
+  const G = new THREE.Group(); g.add(G); const r = o.r ?? 1;
+  const mem = new THREE.Mesh(new THREE.SphereGeometry(r, 48, 32), M(o.c ?? 0xf2d6c8, { op: o.op ?? 0.32, fade: true, coat: 1, coatR: 0.1, rough: 0.15, sheen: 0.8, sheenC: 0xffffff, bump: 0.4 })); G.add(mem);
+  const gr = dots(G, o.gran ?? 60, M(0xe8c0a8, { op: 0.6, fade: true }), (i) => { const a = R(i) * 6.283, b = Math.acos(2 * R(i + 1) - 1), q = r * 0.85 * Math.cbrt(R(i + 2)); return [V(q * Math.sin(b) * Math.cos(a), q * Math.cos(b), q * Math.sin(b) * Math.sin(a)), r * 0.03]; });
+  let nuc = null; if (o.nucleus) { nuc = new THREE.Mesh(new THREE.SphereGeometry(r * 0.38, 32, 20), M(0x9a6ab0, { op: 0.55, fade: true, coat: 0.6, bump: 0.5 })); nuc.position.set(r * 0.1, r * 0.05, 0); G.add(nuc); }
+  G.userData.mats = [mem.material, gr.mesh.material].concat(nuc ? [nuc.material] : []);
+  return { G, mem, nuc, setOp: (k) => G.userData.mats.forEach(m => setOpK(m, k)) };
+}
+const setOpK = (m, k) => { m.opacity = (m.userData.op ?? 1) * k; m.visible = k > 0.003; };
+// A spermatozoon pointing along -y: acrosome cap, nucleus, midpiece and a beating flagellum; returns { G, beat(sec) }.
+export function sperm(g, o = {}) {
+  const G = new THREE.Group(); g.add(G); const s = o.s ?? 1;
+  const hd = new THREE.Mesh(new THREE.SphereGeometry(0.1 * s, 24, 16), M(0xc8d8f0, { coat: 1, rough: 0.2 })); hd.scale.set(0.75, 1.3, 0.45); G.add(hd);
+  const ac = new THREE.Mesh(new THREE.SphereGeometry(0.105 * s, 24, 12, 0, Math.PI * 2, Math.PI * 0.55, Math.PI * 0.45), M(0x9adcf0, { coat: 1, op: 0.85, fade: true })); ac.scale.set(0.78, 1.32, 0.5); G.add(ac);
+  const mp = tube([V(0, 0.12 * s, 0), V(0, 0.3 * s, 0)], 0.025 * s, M(0xe0b878, { bump: 0.6 }), 8); G.add(mp);
+  const N = 40, pts = [...Array(N)].map((_, i) => V(0, (0.3 + 1.1 * i / (N - 1)) * s, 0)), tail = tube(pts, 0.012 * s, M(0xe8eef6, { coat: 0.5 }), 60); G.add(tail);
+  const beat = (sec) => { for (let i = 0; i < N; i++) { const u = i / (N - 1); pts[i].x = 0.09 * s * u * Math.sin(u * 9 - sec * 14); } reTube(tail, pts, 0.012 * s); };
+  G.userData.mats = [hd.material, ac.material, mp.material, tail.material]; return { G, beat };
+}
+
+// ---- a histology-style block of skin: wavy dermal papillae, then basal, spinous, granular and cornified layers of cells ----
+export function skinBlock(g, o = {}) {
+  const G = new THREE.Group(); g.add(G); const W = o.w ?? 4, Dp = o.d ?? 2, H = o.h ?? 1.3;
+  const wave = (x, z) => 0.09 * Math.sin(x * 4.2) * Math.cos(z * 3.1) + 0.04 * Math.sin(x * 9 + z * 5);
+  const dg = new THREE.BoxGeometry(W, H, Dp, 80, 4, 40), dp = dg.attributes.position;
+  for (let i = 0; i < dp.count; i++) { const y = dp.getY(i); if (y > H / 2 - 1e-4) dp.setY(i, y + wave(dp.getX(i), dp.getZ(i))); }
+  dg.computeVertexNormals();
+  const derM = M(0xe9c2b2, { bump: 1.1, rough: 0.6, fade: !!o.fadeDermis, op: o.dermisOp ?? 1 }), der = new THREE.Mesh(dg, derM); der.position.y = -H / 2; G.add(der);
+  const top = (x, z) => wave(x, z);
+  const nx = Math.round(W / 0.13), nz = Math.round(Dp / 0.13), lay = (n, fn, geo, mat) => { const d = dots(G, n, mat, fn, geo); return d; };
+  const basM = M(0xb87a6a, { bump: 0.3, rough: 0.5 }), spM = M(0xe8b8a4, { bump: 0.4, rough: 0.5 }), grM = M(0xd8a090, { bump: 0.3 }), coM = M(0xf2e2cc, { bump: 0.8, rough: 0.7 }), khM = M(0x6a4038, {});
+  const nB = nx * nz;
+  const bas = lay(nB, (i) => { const x = -W / 2 + 0.065 + (i % nx) * 0.13, z = -Dp / 2 + 0.065 + Math.floor(i / nx) * 0.13; return [V(x, top(x, z) + 0.06, z), [0.058, 0.075, 0.058]]; }, null, basM);
+  const sp = lay(nB * 2, (i) => { const k = i % nB, l = Math.floor(i / nB), x = -W / 2 + 0.065 + (k % nx) * 0.13 + (l ? 0.065 : 0), z = -Dp / 2 + 0.065 + Math.floor(k / nx) * 0.13 + (l ? 0.065 : 0); return [V(Math.min(W / 2 - 0.05, x), top(x, z) * (1 - 0.4 * l) + 0.19 + 0.12 * l, Math.min(Dp / 2 - 0.05, z)), [0.07, 0.065, 0.07]]; }, new THREE.DodecahedronGeometry(1, 0), spM);
+  const gr = lay(nB, (i) => { const x = -W / 2 + 0.065 + (i % nx) * 0.13, z = -Dp / 2 + 0.065 + Math.floor(i / nx) * 0.13; return [V(x, top(x, z) * 0.3 + 0.42, z), [0.07, 0.03, 0.07]]; }, null, grM);
+  const kh = lay(nB, (i) => { const x = -W / 2 + 0.065 + (i % nx) * 0.13 + 0.03 * (R(i) - 0.5), z = -Dp / 2 + 0.065 + Math.floor(i / nx) * 0.13; return [V(x, top(x, z) * 0.3 + 0.455, z), 0.012]; }, null, khM);
+  const cg = new THREE.BoxGeometry(1, 1, 1);
+  const co = lay(nB * 3, (i) => { const k = i % nB, l = Math.floor(i / nB), x = -W / 2 + 0.065 + (k % nx) * 0.13 + 0.05 * l, z = -Dp / 2 + 0.065 + Math.floor(k / nx) * 0.13 + 0.03 * l; return [V(Math.min(W / 2 - 0.08, x), 0.5 + 0.03 * l, Math.min(Dp / 2 - 0.08, z)), [0.16, 0.014, 0.15]]; }, cg, coM);
+  return { G, top, der, derM, layers: { bas, sp, gr, kh, co }, mats: { basM, spM, grM, coM, khM } };
+}
+
+// ---- bones ----
+// Long bone along y (length L): epiphyses, flared metaphyses, waisted diaphysis. o.cut: angle left open (cut-away), o.r: shaft radius.
+export function longBoneGeo(L = 2.8, o = {}) {
+  const r = o.r ?? 0.24, e = o.e ?? 2.0, h = L / 2, prof = [];
+  const R = (y) => { const u = Math.abs(y) / h; return r * (1 + (e - 1) * Math.pow(Math.max(0, (u - 0.55) / 0.45), 1.8)) * (u > 0.93 ? Math.sqrt(Math.max(0, 1 - ((u - 0.93) / 0.07) ** 2)) * 0.9 + 0.1 : 1); };
+  for (let i = 0; i <= 60; i++) { const y = -h + L * i / 60; prof.push(new THREE.Vector2(Math.max(0.001, R(y)), y)); }
+  const cut = o.cut ?? 0, ge = new THREE.LatheGeometry(prof, 48, cut / 2, Math.PI * 2 - cut); ge.computeVertexNormals(); return ge;
+}
+export const BONE = 0xeadfcf, CART = 0xa8c4e4;
+// Proximal femur: head on an angled neck, greater trochanter, shaft down the -y axis from the head at the origin.
+export function femur(g, mat, o = {}) {
+  const G = new THREE.Group(); g.add(G);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.4, 40, 28), o.headMat || mat); G.add(head);
+  const neck = tube([V(0, 0, 0), V(0.38, -0.3, 0), V(0.62, -0.55, 0)], 0.2, mat, 20); G.add(neck);
+  const gt = ellip(mat, V(0.82, -0.42, -0.05), [0.24, 0.3, 0.24]); G.add(gt);
+  const sh = new THREE.Mesh(longBoneGeo(2.6, { r: 0.21, e: 1.5 }), mat); sh.position.set(0.7, -1.9, 0); G.add(sh);
+  return { G, head, neck, shaft: sh };
+}
+// A foot from metaballs (heel at origin, toes toward +z, sole at y = -0.3).
+export function foot(g, o = {}) {
+  const B = new Blobs(o.res ?? 72, skinMat({ c: 0xffffff, vc: true, bump: 0.08 }), 1.5); g.add(B.mc); const C = 0xd8957c, T = 0xd88a78;
+  B.begin();
+  for (let i = 0; i <= 8; i++) { const u = i / 8; B.add(V(0, 0.9 - 0.9 * u, -0.05), [0.24 - 0.04 * u, 0.2, 0.24 - 0.04 * u], C); }
+  B.add(V(0, -0.1, -0.12), [0.27, 0.26, 0.3], C);
+  for (let i = 0; i <= 10; i++) { const u = i / 10; B.add(V(-0.04 + 0.06 * u, -0.12 - 0.05 * u + 0.08 * Math.sin(u * 3), 0.05 + 0.85 * u), [0.26 + 0.06 * u, 0.17 - 0.03 * u, 0.2], C); }
+  [-0.2, -0.08, 0.04, 0.15, 0.25].forEach((x, i) => { const z = 1.08 - Math.abs(i - 0.6) * 0.05 - (i ? 0.04 * i : 0); B.add(V(x * 1.05, -0.2, z), [i ? 0.055 : 0.08, 0.06, 0.1], T); B.add(V(x * 1.05, -0.2, z - 0.08), [i ? 0.06 : 0.085, 0.065, 0.08], C); });
+  B.end(); return B.mc;
+}
+
+// A vertebra seen from the front/side: body, pedicles and arch, spinous and transverse processes. Returns a Group with userData.mat.
+export function vertebra(mat, o = {}) {
+  const G = new THREE.Group(), s = o.s ?? 1;
+  const body = new THREE.Mesh(new THREE.LatheGeometry([[0.001, -0.07], [0.2, -0.07], [0.22, -0.05], [0.205, 0], [0.22, 0.05], [0.2, 0.07], [0.001, 0.07]].map(([r, y]) => new THREE.Vector2(r * s, y * s)), 28), mat); body.scale.z = 0.85; G.add(body);
+  const arch = new THREE.Mesh(new THREE.TorusGeometry(0.17 * s, 0.035 * s, 8, 24, Math.PI), mat); arch.rotation.x = Math.PI / 2; arch.rotation.z = Math.PI; arch.position.z = -0.2 * s; G.add(arch);
+  const sp = new THREE.Mesh(new THREE.ConeGeometry(0.04 * s, (o.spine ?? 0.22) * s, 10), mat); sp.rotation.x = -Math.PI / 2 - 0.5; sp.position.set(0, -0.04 * s, -0.47 * s); G.add(sp);
+  [-1, 1].forEach(sd => { const tp = new THREE.Mesh(new THREE.CapsuleGeometry(0.03 * s, (o.tp ?? 0.16) * s, 4, 8), mat); tp.rotation.z = Math.PI / 2; tp.rotation.y = sd * 0.35; tp.position.set(sd * 0.26 * s, 0, -0.27 * s); G.add(tp); });
+  G.userData.mat = mat; return G;
+}
+// A hand plate with digits and interdigital webs as one smooth surface; set(webs[0..1] x4) rebuilds.
+export function handPlate(g, o = {}) {
+  const B = new Blobs(o.res ?? 72, skinMat({ c: 0xffffff, vc: true, bump: 0.08 }), 1.3); g.add(B.mc); const C = o.c ?? 0xdc9a82, Wc = 0xe6a892;
+  const X = [-0.6, -0.3, 0, 0.3, 0.6], Lg = [0.62, 0.78, 0.85, 0.78, 0.66]; let last = '';
+  const set = (w) => { const k = w.map(v => v.toFixed(2)).join(); if (k === last) return; last = k; B.begin();
+    B.add(V(0, 0, -0.55), [0.78, 0.13, 0.55], C);
+    X.forEach((x, i) => { const n = 7; for (let j = 0; j <= n; j++) { const u = j / n; B.add(V(x * (1 + 0.08 * u), 0, -0.05 + Lg[i] * u), [0.11 - 0.015 * u, 0.1, 0.11], C); } });
+    for (let i = 0; i < 4; i++) { const x = (X[i] + X[i + 1]) / 2, k = w[i]; if (k < 0.02) continue; const L = 0.62 * k; for (let j = 0; j <= 5; j++) B.add(V(x, 0, -0.05 + L * j / 5), [0.12, 0.05, 0.1], Wc); }
+    B.end(); };
+  set([1, 1, 1, 1]); return { mc: B.mc, set };
+}

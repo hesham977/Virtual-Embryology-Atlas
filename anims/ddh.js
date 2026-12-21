@@ -1,6 +1,7 @@
 /* ---------- 128. Developmental dysplasia of the hip */
 import * as THREE from 'three';
 import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e16';
+import { femur } from './_kit.js?v=e16';
 
 export default {
   id: 'ddh', look: 'real', title: 'Joint development and developmental dysplasia of the hip', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 44, poster: 0.62,
@@ -15,10 +16,11 @@ export default {
   build(S) {
     const g = S.root, D = 44;
     const bone = M(0xeadfcf, { bump: 0.5, rough: 0.5 });
-    const pelvis = ellip(bone, V(-1.35, 0.6, -0.45), [0.7, 1.1, 0.35]); g.add(pelvis);
+    const il = new THREE.Shape(); il.moveTo(-0.3, -0.2); il.bezierCurveTo(-0.9, 0.4, -1.3, 1.4, -1.0, 2.0); il.bezierCurveTo(-0.6, 2.3, 0.2, 2.1, 0.35, 1.5); il.bezierCurveTo(0.2, 0.9, 0.1, 0.4, 0.2, -0.1); il.closePath();
+    const pelvis = new THREE.Mesh(new THREE.ExtrudeGeometry(il, { depth: 0.22, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.1, bevelSegments: 4, curveSegments: 24 }), bone); pelvis.position.set(-0.75, 0.05, -0.45); pelvis.rotation.y = 0.35; g.add(pelvis);
+    const isch = tube([V(-0.6, -0.1, -0.2), V(-0.7, -0.8, -0.1), V(-0.3, -1.2, 0.0), V(0.2, -1.0, 0.1)], 0.16, bone, 24); g.add(isch);
     const acM = M(0xd8e8f4, { op: 0.9, fade: true, side: THREE.DoubleSide }), ac = new THREE.Mesh(new THREE.SphereGeometry(0.5, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.5), acM); ac.rotation.z = Math.PI / 2; g.add(ac);
-    const head = ellip(M(0xd8e8f4, { coat: 1, rough: 0.2 }), V(), [0.42, 0.42, 0.42]); g.add(head);
-    const neck = tube([V(0, 0, 0), V(0.55, -0.4, 0), V(0.7, -2.4, 0)], 0.22, bone, 20); g.add(neck);
+    const FM = femur(g, bone, { headMat: M(0xd8e8f4, { coat: 1, rough: 0.2 }) }), head = FM.head, neck = FM.G; head.position.set(0, 0, 0);
     const capM = M(0xf0e0c8, { op: 0.35, fade: true }), cap = ellip(capM, V(), [0.75, 0.65, 0.6]); g.add(cap);
     S.lab('Acetabulum', V(-0.5, 0.9, 0.3), 0.02, 0.44, [-44, -10]);
     S.lab('Femoral head', V(0, 0.3, 0.5), 0.02, 0.44, [44, -10]);
@@ -28,7 +30,7 @@ export default {
     return (t) => {
       const dys = ss(t, 0.44, 0.56) * (1 - ss(t, 0.86, 0.96)), dep = 1 - 0.55 * dys;
       ac.position.set(-0.45, 0.2, 0); ac.scale.set(1 * dep, 1, 1);
-      const hp = V(lerp(-0.25, 0.25, dys), lerp(0.2, 0.75, dys), 0); head.position.copy(hp); neck.position.copy(hp); cap.position.copy(hp.clone().add(V(-0.15, 0, 0))); cap.scale.setScalar(1 + 0.25 * dys);
+      const hp = V(lerp(-0.25, 0.25, dys), lerp(0.2, 0.75, dys), 0); neck.position.copy(hp); cap.position.copy(hp.clone().add(V(-0.15, 0, 0))); cap.scale.setScalar(1 + 0.25 * dys);
       neck.rotation.z = 0.35 * ss(t, 0.88, 0.96);
     };
   },

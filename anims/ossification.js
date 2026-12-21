@@ -1,6 +1,7 @@
 /* ---------- 165. Endochondral ossification and osteogenesis imperfecta */
 import * as THREE from 'three';
 import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e16';
+import { longBoneGeo } from './_kit.js?v=e16';
 
 export default {
   id: 'ossification', look: 'real', title: 'Bone formation in a long bone and osteogenesis imperfecta', ch: 'Systemic embryology', sys: 'Musculoskeletal system', dur: 46, poster: 0.62,
@@ -14,11 +15,11 @@ export default {
   ],
   build(S) {
     const g = S.root, D = 46;
-    const cM = M(0x9ab8d8, { coat: 1, rough: 0.25 }), shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 2.4, 30), cM); g.add(shaft);
-    const ends = [-1, 1].map(sd => { const m = ellip(M(0x9ab8d8, { coat: 1, rough: 0.25 }), V(0, sd * 1.35, 0), [0.45, 0.35, 0.45]); g.add(m); return m; });
-    const bM = M(0xeadfcf, { rough: 0.55, bump: 0.6 }), bone = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 1, 30), bM); g.add(bone);
-    const sec = [-1, 1].map(sd => { const m = ellip(M(0xeadfcf, { rough: 0.55, bump: 0.6 }), V(0, sd * 1.4, 0), [0.01, 0.01, 0.01]); g.add(m); return m; });
-    const gp = [-1, 1].map(sd => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.06, 30), M(0x60a8f0, { em: 0x3070c0, emI: 0.6, fade: true })); m.position.y = sd * 1.12; g.add(m); return m; });
+    const cM = M(0xa8c4e4, { coat: 1, rough: 0.25, side: THREE.DoubleSide }), shaft = new THREE.Mesh(longBoneGeo(3.2, { r: 0.3, e: 1.65, cut: 1.4 }), cM); shaft.rotation.y = -0.5; g.add(shaft);
+    const inM = M(0x8aa8cc, { rough: 0.6, bump: 0.8, side: THREE.DoubleSide }), inner = new THREE.Mesh(longBoneGeo(3.16, { r: 0.285, e: 1.65, cut: 1.4 }), inM); inner.rotation.y = -0.5; inner.scale.setScalar(0.985); g.add(inner);
+    const bM = M(0xeadfcf, { rough: 0.55, bump: 0.6 }), bone = new THREE.Mesh(new THREE.CylinderGeometry(0.305, 0.305, 1, 40, 1, true, -0.2, Math.PI * 2 - 1.4), bM); bone.material.side = THREE.DoubleSide; bone.rotation.y = -0.5; g.add(bone);
+    const sec = [-1, 1].map(sd => { const m = ellip(M(0xeadfcf, { rough: 0.55, bump: 0.6 }), V(0, sd * 1.32, 0), [0.01, 0.01, 0.01]); g.add(m); return m; });
+    const gp = [-1, 1].map(sd => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.05, 40), M(0x60a8f0, { em: 0x3070c0, emI: 0.6, fade: true })); m.position.y = sd * 1.06; g.add(m); return m; });
     const vM = M(0xc0302e, { fade: true }), ves = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.6, 8), vM); ves.rotation.z = Math.PI / 2; ves.position.set(0.3, 0, 0); g.add(ves);
     const frM = M(0x302020, { fade: true }), fr = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.03, 0.7), frM); fr.rotation.z = 0.3; fr.position.y = 0.3; g.add(fr);
     S.lab('Hyaline cartilage model', V(0.3, 0.6, 0.3), 0.02, 0.2, [44, -10]);
