@@ -1,6 +1,7 @@
 /* ---------- 196. Beckwith-Wiedemann syndrome */
 import * as THREE from 'three';
 import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e16';
+import { skinMat, torso, face } from './_kit.js?v=e16';
 
 export default {
   id: 'bws', look: 'real', title: 'Beckwith-Wiedemann syndrome: overgrowth and an imprinting disorder', ch: 'Clinical embryology', sys: 'Digestive system', dur: 44, poster: 0.62,
@@ -12,10 +13,9 @@ export default {
     [0.74, 'Tumour surveillance', 'Children have an increased risk of embryonal tumours, especially Wilms tumour and hepatoblastoma, in early childhood, so they are screened with abdominal ultrasound and blood alpha-fetoprotein. Assisted reproduction carries a slightly higher risk of this imprinting disorder.'],
   ],
   build(S) {
-    const g = S.root, D = 44, sk = M(0xe3a88e, { bump: 0.4 });
-    const body = ellip(M(0xe3a88e, { bump: 0.4, fade: true }), V(0, -0.3, 0), [0.85, 1.0, 0.6]); g.add(body);
-    const head = ellip(sk, V(0, 1.35, 0), [0.55, 0.6, 0.55]); g.add(head);
-    const tg = ellip(M(0xd07878, { bump: 0.6 }), V(0, 1.05, 0.45), [0.14, 0.06, 0.1]); g.add(tg);
+    const g = S.root, D = 44, sk = skinMat({ c: 0xdc9e86 });
+    const TB = new THREE.Group(); TB.scale.setScalar(0.55); TB.position.y = -0.45; g.add(TB); const TT = torso(TB, { mat: skinMat({ c: 0xdc9e86, fade: true }) }); const body = TT.mesh; const F = face(TB, { mat: sk, neck: false }); F.G.position.y = 2.85; F.G.scale.setScalar(1.1); const head = F.head;
+    const tg = ellip(M(0xd07878, { bump: 0.6 }), V(0, 0.98, 0.56), [0.14, 0.06, 0.1]); g.add(tg);
     const omM = M(0xf0e6dc, { op: 0.7, fade: true }), om = ellip(omM, V(0, -0.5, 0.6), [0.3, 0.3, 0.3]); g.add(om);
     const lv = ellip(M(0x7a2a22, { bump: 0.6, fade: true }), V(-0.3, 0.1, 0.2), [0.45, 0.3, 0.3]); g.add(lv);
     const kM = M(0x8e3236, { bump: 0.5, fade: true }), kid = [-1, 1].map(sd => { const m = ellip(kM, V(sd * 0.45, -0.4, -0.2), [0.2, 0.32, 0.18]); g.add(m); return m; });

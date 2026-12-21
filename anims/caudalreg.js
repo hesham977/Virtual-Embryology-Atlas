@@ -1,6 +1,7 @@
 /* ---------- 88. Caudal regression and sirenomelia */
 import * as THREE from 'three';
 import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e16';
+import { skinMat, torso } from './_kit.js?v=e16';
 
 export default {
   id: 'caudalreg', look: 'real', title: 'Caudal regression syndrome and sirenomelia', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 42, poster: 0.72,
@@ -16,9 +17,9 @@ export default {
     const bone = M(0xeadfcf, { bump: 0.6, rough: 0.55 });
     const verts = []; for (let i = 0; i < 9; i++) { const v = new THREE.Mesh(new THREE.CylinderGeometry(0.32 - i * 0.02, 0.32 - i * 0.02, 0.32, 24), bone); v.position.set(0, 1.8 - i * 0.42, -0.4); g.add(v); verts.push(v); }
     const pelM = M(0xeadfcf, { bump: 0.6, rough: 0.55 }), ilL = ellip(pelM, V(-0.9, -0.6, -0.1), [0.35, 0.8, 0.5]), ilR = ellip(pelM, V(0.9, -0.6, -0.1), [0.35, 0.8, 0.5]); ilL.rotation.z = -0.4; ilR.rotation.z = 0.4; g.add(ilL, ilR);
-    const sk = M(0xe3a88e, { bump: 0.4, op: 0.35, fade: true }), trunk = ellip(sk, V(0, 0.2, -0.1), [1.4, 2.4, 0.9]); g.add(trunk);
-    const legM = M(0xe3a88e, { bump: 0.4 }), lL = new THREE.Mesh(new THREE.BufferGeometry(), legM), lR = new THREE.Mesh(new THREE.BufferGeometry(), legM); g.add(lL, lR);
-    const fusedM = M(0xe3a88e, { bump: 0.4, fade: true }), fused = tube([V(0, -1.4, 0.1), V(0, -2.6, 0.25), V(0, -3.8, 0.3)], 0.42, fusedM, 20); g.add(fused);
+    const sk = skinMat({ c: 0xdc9e86, op: 0.35, fade: true }), TB = new THREE.Group(); TB.scale.set(1.3, 1.25, 1.3); TB.position.set(0, -0.1, -0.15); g.add(TB); const trunk = torso(TB, { mat: sk, arms: false }).mesh;
+    const legM = skinMat({ c: 0xdc9e86 }), lL = new THREE.Mesh(new THREE.BufferGeometry(), legM), lR = new THREE.Mesh(new THREE.BufferGeometry(), legM); g.add(lL, lR);
+    const fusedM = skinMat({ c: 0xdc9e86, fade: true }), fused = tube([V(0, -1.4, 0.1), V(0, -2.6, 0.25), V(0, -3.8, 0.3)], 0.42, fusedM, 20); g.add(fused);
     S.lab('Lumbar vertebrae', V(0.35, 1.4, -0.3), 0.0, 0.24, [44, -10]);
     S.lab('Sacrum and coccyx', V(0.3, -0.9, -0.3), 0.02, 0.24, [44, 10]);
     S.lab('Absent sacrum', V(0.3, -0.9, -0.3), 0.26, 0.72, [44, 10]);

@@ -1,6 +1,7 @@
 /* ---------- 169. Congenital muscular torticollis */
 import * as THREE from 'three';
 import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, reTube } from '../anim.js?v=e16';
+import { skinMat, torso, face } from './_kit.js?v=e16';
 
 export default {
   id: 'torticollis', look: 'real', title: 'Congenital muscular torticollis', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 42, poster: 0.55,
@@ -12,12 +13,11 @@ export default {
     [0.74, 'Treatment', 'Most infants recover with gentle stretching exercises and positioning in the first year. Persistent cases need surgical release of the muscle. Torticollis can also come from cervical vertebral anomalies, such as Klippel-Feil syndrome, which must be excluded.'],
   ],
   build(S) {
-    const g = S.root, D = 42, sk = M(0xe3a88e, { bump: 0.4 });
-    const tr = ellip(sk, V(0, -0.8, 0), [1.0, 0.8, 0.5]); g.add(tr);
-    const neck = tube([V(0, -0.2, 0), V(0, 0.6, 0)], 0.3, M(0xe3a88e, { bump: 0.4, op: 0.5, fade: true }), 8); g.add(neck);
+    const g = S.root, D = 42, sk = skinMat({ c: 0xdc9e86 });
+    const TB = new THREE.Group(); TB.scale.setScalar(0.55); TB.position.y = -1.35; g.add(TB); torso(TB, { mat: sk });
+    const neck = tube([V(0, -0.2, 0), V(0, 0.6, 0)], 0.3, skinMat({ c: 0xdc9e86, op: 0.5, fade: true }), 8); g.add(neck);
     const head = new THREE.Group(); head.position.set(0, 0.7, 0); g.add(head);
-    const hd = ellip(sk, V(0, 0.55, 0.05), [0.55, 0.62, 0.55]); head.add(hd);
-    const nose = ellip(sk, V(0, 0.55, 0.6), [0.08, 0.12, 0.08]); head.add(nose);
+    const F = face(head, { mat: sk, neck: false }); F.G.position.set(0, 0.35, 0.05); F.G.scale.setScalar(0.62); const hd = F.head, nose = F.nose;
     const scmM = M(0xb04a4e, { bump: 0.6 }), scm = [-1, 1].map(sd => { const m = new THREE.Mesh(new THREE.BufferGeometry(), scmM.clone()); g.add(m); return m; });
     const lump = ellip(M(0xd8b0a0, { bump: 0.5, fade: true }), V(0.2, 0.1, 0.32), [0.1, 0.12, 0.1]); g.add(lump);
     S.lab('Sternocleidomastoid', V(0.25, 0.1, 0.35), 0.02, 0.26, [44, 0]);

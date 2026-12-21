@@ -1,6 +1,7 @@
 /* ---------- 71. Sacrococcygeal teratoma */
 import * as THREE from 'three';
 import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube, SPHs } from '../anim.js?v=e16';
+import { skinMat } from './_kit.js?v=e16';
 
 export default {
   id: 'sacro', look: 'real', title: 'Sacrococcygeal teratoma: a remnant of the primitive streak', ch: 'Clinical embryology', sys: 'Early development', dur: 42, poster: 0.62,
@@ -18,7 +19,7 @@ export default {
     const psM = M(0xc06a7a, { bump: 0.3, fade: true }), ps = new THREE.Mesh(new THREE.BufferGeometry(), psM); g.add(ps);
     const nodeM = M(0xffd24a, { em: 0xffaa00, emI: 0.5, fade: true }), node = ellip(nodeM, V(), [0.08, 0.06, 0.08]); g.add(node);
     const remM = M(0xff7a5a, { em: 0xff4a2a, emI: 0.5, fade: true }), rem = ellip(remM, A.clone().add(V(-1.28, 0.05, 0)), [0.1, 0.07, 0.1]); g.add(rem);
-    const sk = M(0xe3a88e, { bump: 0.4, fade: true });
+    const sk = skinMat({ c: 0xdc9e86, fade: true });
     const back = ellip(sk, B.clone().add(V(0, 0.9, -0.2)), [1.0, 1.3, 0.65]), bL = ellip(sk, B.clone().add(V(-0.45, -0.35, -0.1)), [0.55, 0.55, 0.55]), bR = ellip(sk, B.clone().add(V(0.45, -0.35, -0.1)), [0.55, 0.55, 0.55]); g.add(back, bL, bR);
     const legs = [tube([B.clone().add(V(-0.45, -0.6, 0.1)), B.clone().add(V(-0.5, -1.2, 0.6)), B.clone().add(V(-0.5, -1.5, 1.2))], 0.22, sk, 16), tube([B.clone().add(V(0.45, -0.6, 0.1)), B.clone().add(V(0.5, -1.2, 0.6)), B.clone().add(V(0.5, -1.5, 1.2))], 0.22, sk, 16)]; legs.forEach(l => g.add(l));
     const tuM = M(0xd88a8a, { bump: 0.8, coat: 0.9, fade: true }), N = 40, tu = new THREE.InstancedMesh(SPHs, tuM, N); g.add(tu);
