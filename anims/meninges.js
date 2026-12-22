@@ -1,13 +1,13 @@
 /* ---------- 276. Development of the meninges */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e18';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e18';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
 
 export default {
   id: 'meninges', look: 'real', title: 'Development of the meninges', ch: 'Systemic embryology', sys: 'Nervous system', dur: 44, poster: 0.6,
   cam: [0.56, 3.36, 5.6, 0.0, 0.0, 0.0], view: keyCam([[0.0, 0.56, 3.36, 5.6, 0.0, 0.0, 0.0], [0.24, 2.24, 2.24, 4.2, 0.6, 0.0, 0.0], [0.5, 0.56, 3.64, 4.2, 0.6, 0.0, 0.0], [0.74, 0.56, 3.36, 5.04, 0.0, 0.0, 0.0], [1.0, 0.56, 3.36, 5.6, 0.0, 0.0, 0.0]]),
   steps: [
-    [0, 'The meninx primitiva', 'Around the neural tube, mesenchyme condenses into a loose layer called the meninx primitiva. Around the brain it comes from neural crest and around the spinal cord from paraxial mesoderm.'],
+    [0, 'The meninx primitiva', 'Around the neural tube, mesenchyme condenses into a loose layer called the meninx primitiva. The dura mater comes mainly from mesoderm; the arachnoid and pia mater come largely from neural crest cells.'],
     [0.24, 'Splitting into layers', 'The outer part thickens into the dura mater, and the inner part, the leptomeninx, forms the arachnoid and the pia mater. Spaces appear within the leptomeninx and merge into the subarachnoid space, which fills with cerebrospinal fluid once the roof of the fourth ventricle opens.'],
     [0.5, 'Pia and arachnoid', 'The pia mater stays tightly applied to the surface of the brain and cord, carrying blood vessels. Thin strands, the arachnoid trabeculae, still connect it to the arachnoid, a reminder that they came from one layer. Meningeal cells also send signals that help organise the developing cortex.'],
     [0.74, 'Clinical relevance', 'Arachnoid cysts are fluid collections within splits of the arachnoid. A meningocele is a sac of meninges protruding through a defect in the skull or vertebrae. Between the dura and arachnoid there is normally no real space; bleeding from bridging veins opens one as a subdural haematoma.'],

@@ -1,6 +1,6 @@
 /* ---------- 69. Placenta previa and placenta accreta */
 import * as THREE from 'three';
-import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e18';
+import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e20';
 
 export default {
   id: 'placentaab', look: 'real', title: 'Abnormal placentation: placenta previa and the accreta spectrum', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 46, poster: 0.62,

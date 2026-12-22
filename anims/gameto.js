@@ -1,14 +1,14 @@
 /* ---------- 91. Gametogenesis: spermatogenesis and oogenesis */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win } from '../anim.js?v=e18';
-import { cellBody, chromosome, sperm, dots, R } from './_kit.js?v=e18';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win } from '../anim.js?v=e20';
+import { cellBody, chromosome, sperm, dots, R } from './_kit.js?v=e20';
 
 export default {
   id: 'gameto', look: 'real', title: 'Gametogenesis: spermatogenesis and oogenesis', ch: 'General embryology', sys: 'Early development', dur: 46, poster: 0.5,
   cam: [0, 0.4, 9.4, 0, 0, 0], view: keyCam([[0, 0, 0.6, 9.6, 0, 0, 0], [0.22, -2.4, 0.4, 7.4, -2.2, 0, 0], [0.44, -2.4, 0.6, 7.6, -2.2, 0, 0], [0.62, 2.4, 0.4, 7.4, 2.2, 0, 0], [0.82, 2.2, 0.6, 7.6, 2.2, 0, 0], [1, 0, 0.6, 9.6, 0, 0, 0]]),
   steps: [
     [0, 'Meiosis halves the chromosomes', 'Germ cells reduce their chromosome number from 46 to 23 by meiosis: two divisions with one round of DNA replication. Meiosis also shuffles the genes, by crossing over between homologous chromosomes and by random assortment.'],
-    [0.22, 'Spermatogenesis', 'From puberty, spermatogonia in the seminiferous tubules divide continuously. Each primary spermatocyte completes both meiotic divisions to give four equal spermatids, which mature into spermatozoa by spermiogenesis. The whole process takes about 64 days.'],
+    [0.22, 'Spermatogenesis', 'From puberty, spermatogonia in the seminiferous tubules divide continuously. Each primary spermatocyte completes both meiotic divisions to give four equal spermatids, which mature into spermatozoa by spermiogenesis. The whole process takes about 64 to 74 days.'],
     [0.44, 'Spermiogenesis', 'The spermatid condenses its nucleus, forms an acrosome cap from the Golgi apparatus, grows a flagellum and sheds most of its cytoplasm. Sperm gain full motility during passage through the epididymis.'],
     [0.62, 'Oogenesis begins before birth', 'Oogonia multiply in the fetal ovary and enter meiosis as primary oocytes before birth, then arrest in prophase of the first meiotic division. No new oocytes form after birth; about two million are present at birth and about 40,000 at puberty.'],
     [0.82, 'Unequal divisions', 'At each ovulation one oocyte completes meiosis I, giving a secondary oocyte and a small first polar body. Meiosis II stops at metaphase and is completed only if a sperm enters, producing a second polar body. One oocyte therefore yields a single large ovum.'],

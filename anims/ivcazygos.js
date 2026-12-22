@@ -1,7 +1,7 @@
 /* ---------- 253. Interrupted inferior vena cava with azygos continuation */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e18';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat , kidneyE } from './_kit.js?v=e18';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat , kidneyE } from './_kit.js?v=e20';
 
 export default {
   id: 'ivcazygos', look: 'real', title: 'Interrupted inferior vena cava with azygos continuation', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.6,

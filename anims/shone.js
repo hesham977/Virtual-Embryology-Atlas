@@ -1,8 +1,8 @@
 /* ---------- 254. Shone complex: obstruction at four levels of the left heart */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e18';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e18';
-import { heart4, stdFlows, rbcOpts, REAL } from './_heart4.js?v=e18';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
+import { heart4, stdFlows, rbcOpts, REAL } from './_heart4.js?v=e20';
 export default {
   id: 'shone', look: 'real', title: 'Shone complex: obstruction at four levels of the left heart', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.6,
   cam: [1.2, 1.0, 6.8, 0.2, 0.5, 0], view: keyCam([[0, 1.2, 1.0, 6.8, 0.2, 0.5, 0], [0.24, 1.6, 0.6, 4.2, 0.5, 0.3, 0], [0.5, 1.8, 1.0, 4.6, 0.4, 0.6, 0], [0.74, 1.6, 1.8, 4.6, 0.6, 1.2, 0], [1, 1.2, 1.0, 6.8, 0.2, 0.5, 0]]),

@@ -1,6 +1,6 @@
 /* ---------- 151. Development of the cerebellum */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, SPHs } from '../anim.js?v=e18';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, SPHs } from '../anim.js?v=e20';
 
 export default {
   id: 'cerebellum', look: 'real', title: 'Development of the cerebellum and cerebellar hypoplasia', ch: 'Systemic embryology', sys: 'Nervous system', dur: 46, poster: 0.62,

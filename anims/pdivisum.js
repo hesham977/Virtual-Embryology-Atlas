@@ -1,6 +1,6 @@
 /* ---------- 247. Pancreas divisum */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e18';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e20';
 
 export default {
   id: 'pdivisum', look: 'real', title: 'Pancreas divisum', ch: 'Clinical embryology', sys: 'Digestive system', dur: 44, poster: 0.62,

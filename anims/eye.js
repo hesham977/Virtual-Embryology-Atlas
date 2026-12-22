@@ -1,12 +1,12 @@
 /* ---------- 18. Eye */
 import * as THREE from 'three';
-import { $, C, M, V, ball, cl, ellip, keyCam, lerp, mixC, reTube, setOp, ss, win } from '../anim.js?v=e18';
+import { $, C, M, V, ball, cl, ellip, keyCam, lerp, mixC, reTube, setOp, ss, win } from '../anim.js?v=e20';
 
 export default {
   id: 'eye', look: 'real', title: 'Eye development: optic cup and lens', ch: 'Systemic embryology', dur: 48, poster: 0.62,
   cam: [2.6, 1.4, 4.8, 0.3, 0, 0], view: keyCam([[0, 0.8, 1.2, 5.6, -0.3, 0, 0], [0.16, 2.6, 1.2, 4.6, 0.6, 0, 0], [0.28, 1.6, 2.2, 4.6, 0.4, 0, 0], [0.44, 0.4, 0.8, 4.8, 0.3, 0, 0], [0.56, 1.6, -3.4, 2.8, 0.2, -0.1, 0], [0.7, 4.0, 0.6, 3.4, 0.3, 0, 0], [0.84, 4.6, 1.2, 2.6, 0.6, 0, 0], [1, 3.6, 1.6, 4.2, 0.3, 0, 0]]),
   steps: [
-    [0, 'Optic vesicle (weeks 4)', 'The eye begins as a groove in the forebrain. It bulges out as the optic vesicle, joined to the diencephalon by the optic stalk, and grows until it touches the surface ectoderm.'],
+    [0, 'Optic vesicle (week 4)', 'The eye begins as a groove in the forebrain. It bulges out as the optic vesicle, joined to the diencephalon by the optic stalk, and grows until it touches the surface ectoderm.'],
     [0.16, 'Lens placode', 'Contact with the optic vesicle induces the surface ectoderm to thicken into the lens placode.'],
     [0.28, 'Optic cup and lens vesicle (week 5)', 'The lens placode sinks in, forming the lens pit and then the lens vesicle, which separates from the surface. At the same time the optic vesicle folds in on itself and becomes a two-layered optic cup.'],
     [0.44, 'Two layers of the retina', 'The thin outer layer of the cup becomes the pigment layer of the retina. The thick inner layer becomes the neural retina, with rods, cones and ganglion cells. The space between them disappears, but it stays a weak plane: retinal detachment happens here.'],

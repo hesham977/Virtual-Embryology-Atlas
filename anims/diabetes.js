@@ -1,7 +1,7 @@
 /* ---------- 294. Maternal diabetes and the fetus */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e18';
-import { fetus, R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e18';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
+import { fetus, R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
 
 export default {
   id: 'diabetes', look: 'real', title: 'Maternal diabetes and the fetus', ch: 'Clinical embryology', sys: 'Early development', dur: 44, poster: 0.6,

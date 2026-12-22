@@ -1,6 +1,6 @@
 /* ---------- 217. Bronchogenic cyst */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e18';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e20';
 
 export default {
   id: 'bronchocyst', look: 'real', title: 'Bronchogenic cyst', ch: 'Clinical embryology', sys: 'Respiratory system', dur: 44, poster: 0.55,

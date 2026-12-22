@@ -1,6 +1,6 @@
 /* ---------- 102. External ear: auricular hillocks, preauricular sinus and microtia */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e18';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e20';
 
 export default {
   id: 'extear', look: 'real', title: 'The auricle: auricular hillocks, preauricular pits and microtia', ch: 'Clinical embryology', sys: 'Eye and ear', dur: 42, poster: 0.5,

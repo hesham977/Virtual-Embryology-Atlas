@@ -473,7 +473,7 @@ body.panelClosed #histoView{padding-left:0} [dir=rtl] body.panelClosed #histoVie
 #hNav{display:flex;flex-direction:column;gap:4px}
 #hNav .hSec{font-size:10.5px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:var(--mut);margin:10px 2px 2px}
 #hNav button{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;font-size:13.5px;text-align:start}
-#hNav button small{color:var(--mut);font-size:11.5px} #hNav button.on{background:rgba(228,192,126,.18);color:var(--gold);font-weight:700;border-color:var(--gold)}
+#hNav button small{color:var(--mut);font-size:11.5px;flex:none} #hNav button span{min-width:0;white-space:normal} #hNav button.on{background:rgba(228,192,126,.18);color:var(--gold);font-weight:700;border-color:var(--gold)}
 #hLabs{list-style:none;margin:6px 0;padding:0;max-height:300px;overflow:auto;border-radius:12px;border:1px solid var(--line);scrollbar-width:thin;direction:ltr;text-align:left}
 #hLabs li{padding:6px 10px;font-size:13px;cursor:pointer} #hLabs li:hover{background:var(--panel2)}
 #hLabs li.on{background:rgba(228,192,126,.18);color:var(--gold);font-weight:700}

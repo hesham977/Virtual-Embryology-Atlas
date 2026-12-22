@@ -1,7 +1,7 @@
 /* ---------- 223. Conjoined twins */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e18';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e18';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
 
 export default {
   id: 'conjoined', look: 'real', title: 'Conjoined twins: incomplete splitting of one embryo', ch: 'Clinical embryology', sys: 'Placenta and twins', dur: 46, poster: 0.62,

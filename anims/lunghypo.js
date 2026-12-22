@@ -1,6 +1,6 @@
 /* ---------- 139. Pulmonary agenesis, hypoplasia and bronchogenic cyst */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e18';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e20';
 
 export default {
   id: 'lunghypo', look: 'real', title: 'Pulmonary agenesis, pulmonary hypoplasia and bronchogenic cysts', ch: 'Clinical embryology', sys: 'Respiratory system', dur: 44, poster: 0.5,

@@ -1,7 +1,7 @@
 /* ---------- 249. Cervical rib */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow, crv } from '../anim.js?v=e18';
-import { grow } from './_kit.js?v=e18';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow, crv } from '../anim.js?v=e20';
+import { grow } from './_kit.js?v=e20';
 
 export default {
   id: 'cervrib', look: 'real', title: 'Cervical rib and thoracic outlet syndrome', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 44, poster: 0.62,

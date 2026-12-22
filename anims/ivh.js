@@ -1,7 +1,7 @@
 /* ---------- 278. Germinal matrix and intraventricular haemorrhage in preterm babies */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e18';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e18';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
 
 export default {
   id: 'ivh', look: 'real', title: 'Germinal matrix and intraventricular haemorrhage in preterm babies', ch: 'Clinical embryology', sys: 'Nervous system', dur: 44, poster: 0.6,

@@ -1,7 +1,7 @@
 /* ---------- 165. Endochondral ossification and osteogenesis imperfecta */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e18';
-import { longBoneGeo } from './_kit.js?v=e18';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e20';
+import { longBoneGeo } from './_kit.js?v=e20';
 
 export default {
   id: 'ossification', look: 'real', title: 'Bone formation in a long bone and osteogenesis imperfecta', ch: 'Systemic embryology', sys: 'Musculoskeletal system', dur: 46, poster: 0.62,

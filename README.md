@@ -3,12 +3,12 @@
 Free, non-commercial embryology atlas by Prof. Hesham N. Mustafa, covering **general embryology** and
 **systemic (special) embryology**:
 
-- **10 original 3D animations** with step-by-step captions and labels that follow the structures: week 1
+- **300 original 3D animations** with step-by-step captions and labels that follow the structures: week 1
   (fertilization to blastocyst), week 2 (implantation, bilaminar disc), gastrulation, neurulation, folding of the
   embryo, heart tube and cardiac looping, lung development, midgut herniation and rotation, kidney development,
   and the growth of real embryos from Carnegie stage 12 to 23.
 - **Real 3D human embryos** (Carnegie stages 12–23) to rotate and zoom.
-- **598 openly licensed images** in 14 chapters, each with its author, licence and source.
+- **504 openly licensed images** in 14 chapters, each with its author, licence and source.
 - Interface in 10 languages; content in English.
 
 Live site: https://hesham977.github.io/Virtual-Embryology-Atlas/  

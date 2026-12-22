@@ -1,7 +1,7 @@
 /* ---------- 167. Pelviureteric junction obstruction */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e18';
-import { kidneyE } from './_kit.js?v=e18';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e20';
+import { kidneyE } from './_kit.js?v=e20';
 
 export default {
   id: 'pujo', look: 'real', title: 'Pelviureteric junction obstruction and congenital hydronephrosis', ch: 'Clinical embryology', sys: 'Urinary system', dur: 42, poster: 0.62,

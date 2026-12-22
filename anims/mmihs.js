@@ -1,7 +1,7 @@
 /* ---------- 264. Megacystis-microcolon-intestinal hypoperistalsis syndrome */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e18';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat , kidneyE } from './_kit.js?v=e18';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat , kidneyE } from './_kit.js?v=e20';
 
 export default {
   id: 'mmihs', look: 'real', title: 'Megacystis-microcolon-intestinal hypoperistalsis syndrome', ch: 'Clinical embryology', sys: 'Digestive system', dur: 44, poster: 0.6,

@@ -1,6 +1,6 @@
 /* ---------- 23. Placenta and fetal membranes */
 import * as THREE from 'three';
-import { Blobs, Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, rnd } from '../anim.js?v=e18';
+import { Blobs, Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, rnd } from '../anim.js?v=e20';
 
 export default {
   id: 'placenta', look: 'real', title: 'Placenta and fetal membranes', ch: 'General embryology', dur: 52, poster: 0.56,
@@ -10,7 +10,7 @@ export default {
     [0.16, 'Three parts of the decidua', 'The decidua basalis lies under the conceptus and forms the maternal part of the placenta. The decidua capsularis covers the sac on the side of the cavity, and the decidua parietalis lines the rest of the uterus.'],
     [0.32, 'Chorion frondosum and chorion laeve', 'Villi facing the decidua basalis grow and branch into the bushy chorion frondosum, the fetal part of the placenta. Villi facing the capsularis are starved of blood and degenerate, leaving the smooth chorion laeve.'],
     [0.48, 'Villi and the intervillous space', 'Maternal blood from the spiral arteries spurts into the intervillous space and bathes the villi; it drains back through endometrial veins. Fetal blood stays inside the villous capillaries, separated by the placental membrane, so the two circulations never mix.'],
-    [0.66, 'Amnion and chorion fuse', 'The amniotic cavity grows faster than the chorionic cavity, and by about week 8 the amnion fuses with the chorion. The decidua capsularis then meets the parietalis and the uterine cavity is obliterated.'],
+    [0.66, 'Amnion and chorion fuse', 'The amniotic cavity grows faster than the chorionic cavity, and by the end of the third month the amnion fuses with the chorion. The decidua capsularis then meets the parietalis and the uterine cavity is obliterated.'],
     [0.82, 'The mature placenta', 'At term the placenta is a disc about 15 to 25 centimetres across and 500 grams in weight, divided on its maternal side into 15 to 20 cotyledons by decidual septa. Clinical: implantation near the cervix causes placenta praevia and painless bleeding; villi invading the myometrium cause placenta accreta.'],
   ],
   build(S) {

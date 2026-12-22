@@ -1,6 +1,6 @@
 /* ---------- 171. The yolk sac and primordial germ cells */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, SPHs, crv } from '../anim.js?v=e18';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, SPHs, crv } from '../anim.js?v=e20';
 
 export default {
   id: 'yolksac', look: 'real', title: 'The yolk sac and the migration of primordial germ cells', ch: 'General embryology', sys: 'Early development', dur: 46, poster: 0.5,

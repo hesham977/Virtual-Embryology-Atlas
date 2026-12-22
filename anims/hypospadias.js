@@ -1,6 +1,6 @@
 /* ---------- 60. Hypospadias */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e18';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e20';
 
 export default {
   id: 'hypospadias', look: 'real', title: 'Hypospadias: closure of the urethral folds', ch: 'Clinical embryology', sys: 'Genital system', dur: 42, poster: 0.5,

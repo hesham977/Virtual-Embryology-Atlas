@@ -1,6 +1,6 @@
 /* ---------- 120. Jejunoileal atresia */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e18';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e20';
 
 export default {
   id: 'intatresia', look: 'real', title: 'Intestinal atresia: a vascular accident', ch: 'Clinical embryology', sys: 'Digestive system', dur: 42, poster: 0.62,
