@@ -1,6 +1,6 @@
 /* ---------- 58. Urachal anomalies */
 import * as THREE from 'three';
-import { Flow, M, V, ellip, keyCam, setOp, ss, win, tube } from '../anim.js?v=e17';
+import { Flow, M, V, ellip, keyCam, setOp, ss, win, tube } from '../anim.js?v=e18';
 
 export default {
   id: 'urachus', look: 'real', title: 'Allantois and urachal anomalies', ch: 'Clinical embryology', sys: 'Urinary system', dur: 44, poster: 0.46,

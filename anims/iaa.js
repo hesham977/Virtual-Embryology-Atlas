@@ -1,6 +1,6 @@
 /* ---------- 187. Interrupted aortic arch */
 import * as THREE from 'three';
-import { Flow, V, M, ellip, keyCam, ss, win, setOp, tube } from '../anim.js?v=e17';
+import { Flow, V, M, ellip, keyCam, ss, win, setOp, tube } from '../anim.js?v=e18';
 
 export default {
   id: 'iaa', look: 'real', title: 'Interrupted aortic arch', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.55,

@@ -1,6 +1,6 @@
 /* ---------- 112. Aortic arch anomalies: vascular rings */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e17';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e18';
 
 export default {
   id: 'vascring', look: 'real', title: 'Aortic arch anomalies: double aortic arch, right arch and aberrant subclavian artery', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 46, poster: 0.42,

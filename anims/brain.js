@@ -1,6 +1,6 @@
 /* ---------- 17. Brain vesicles */
 import * as THREE from 'three';
-import { M, V, VarTube, ball, crv, keyCam, lerp, mixC, recolor, setOp, ss, tube, win } from '../anim.js?v=e17';
+import { M, V, VarTube, ball, crv, keyCam, lerp, mixC, recolor, setOp, ss, tube, win } from '../anim.js?v=e18';
 
 export default {
   id: 'brain', look: 'real', title: 'Brain vesicles, flexures and ventricles', ch: 'Systemic embryology', dur: 46, poster: 0.56,

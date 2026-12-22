@@ -1,7 +1,7 @@
 /* ---------- 74. Optic fissure and coloboma */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e17';
-import { irisSkin } from './_kit.js?v=e17';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e18';
+import { irisSkin } from './_kit.js?v=e18';
 
 export default {
   id: 'coloboma', look: 'real', title: 'The optic fissure and coloboma', ch: 'Clinical embryology', sys: 'Eye and ear', dur: 42, poster: 0.5,

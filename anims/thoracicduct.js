@@ -1,6 +1,6 @@
 /* ---------- 190. The thoracic duct and congenital chylothorax */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e17';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e18';
 
 export default {
   id: 'thoracicduct', look: 'real', title: 'Development of the thoracic duct and congenital chylothorax', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.62,

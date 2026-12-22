@@ -1,11 +1,11 @@
 /* Embryology atlas: openly licensed images by chapter (Wikimedia Commons; each image keeps its own author and licence),
    plus real 3D embryos (embryo3d.js). Website-only material (data-embryo/): not part of the offline app. */
-import { t } from './i18n.js?v=e17';
-import { show3d, lang3d } from './embryo3d.js?v=e17';
-import { ANIMS, openAnim, stopAnim, animLang } from './anim.js?v=e17';
+import { t } from './i18n.js?v=e18';
+import { show3d, lang3d } from './embryo3d.js?v=e18';
+import { ANIMS, openAnim, stopAnim, animLang } from './anim.js?v=e18';
 
 const $ = (s) => document.querySelector(s);
-const DIR = 'data-embryo/', VER = 'e17';
+const DIR = 'data-embryo/', VER = 'e18';
 const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const SECS = ['general', 'systemic', 'models'];
 let IDX = null;
@@ -41,7 +41,16 @@ function buildNav() {
     }
   }
 }
-function markNav() { for (const b of $('#hNav').querySelectorAll('button')) b.classList.toggle('on', b.dataset.c === (S.ch || '')); }
+const TOP = [['#goHome', 'home'], ['#go3d', '3d'], ['#goAn', 'anims']];
+function wireTop() {
+  const N = [IDX.chapters.reduce((a, c) => a + c.n, 0), 6, ANIMS.length], f = [home, () => open3d(), animList];
+  TOP.forEach(([id], j) => { $(id).querySelector('i').textContent = N[j]; $(id).onclick = () => { S.q = ''; $('#hSearch').value = ''; f[j](); }; });
+}
+function markNav() {
+  const cur = S.q ? '' : S.ch || 'home';
+  for (const [id, v] of TOP) $(id).classList.toggle('on', cur === v);
+  for (const b of $('#hNav').querySelectorAll('button')) b.classList.toggle('on', b.dataset.c === (S.ch || ''));
+}
 
 /* ---------------------------------------------------------------- gallery */
 const thumbStyle = (cid, n) => {
@@ -138,9 +147,9 @@ function showAnim(id) {
 }
 function search(q) {
   S.q = q.trim().toLowerCase();
-  if (!S.q) { S.ch ? gallery(S.ch) : home(); return; }
+  if (!S.q) { S.ch === '3d' ? open3d() : S.ch === 'anims' ? animList() : S.ch ? gallery(S.ch) : home(); return; }
   const words = S.q.split(/\s+/);
-  $('#hViewer').hidden = true; $('#e3d').hidden = true; hideAnim(); $('#hGal').hidden = false; $('#hLabsBox').hidden = true; S.i = -1;
+  $('#hViewer').hidden = true; $('#e3d').hidden = true; hideAnim(); $('#hGal').hidden = false; $('#hLabsBox').hidden = true; S.i = -1; markNav();
   const g = $('#hGal'); g.innerHTML = '';
   const grid = document.createElement('div'); grid.className = 'hGrid'; let n = 0;
   for (const c of IDX.chapters) c.words.forEach((w, k) => {
@@ -318,7 +327,7 @@ async function nextQ() {
 export async function openEmbryo() {
   if (location.protocol === 'app:') return;   // website only
   if (!started) { started = true; wire(); }
-  if (!IDX) { $('#hBusy').hidden = false; IDX = await (await get('index.json')).json(); $('#hBusy').hidden = true; buildNav(); home(); }
+  if (!IDX) { $('#hBusy').hidden = false; IDX = await (await get('index.json')).json(); $('#hBusy').hidden = true; buildNav(); wireTop(); home(); }
   else if (S.i >= 0 && img) { fit(); draw(); }
 }
 export function embryoLang() {

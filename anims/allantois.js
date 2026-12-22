@@ -1,7 +1,7 @@
 /* ---------- 270. The allantois and its fate */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e17';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e17';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e18';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e18';
 
 export default {
   id: 'allantois', look: 'real', title: 'The allantois and its fate', ch: 'General embryology', sys: 'Placenta and membranes', dur: 44, poster: 0.6,

@@ -1,6 +1,6 @@
 /* ---------- 86. Development of the teeth */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e17';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e18';
 
 export default {
   id: 'tooth', look: 'real', title: 'Development of the teeth: bud, cap and bell stages', ch: 'Systemic embryology', sys: 'Head and neck', dur: 46, poster: 0.46,

@@ -1,6 +1,6 @@
 /* ---------- 181. Vasculogenesis and angiogenesis */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, SPHs } from '../anim.js?v=e17';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, SPHs } from '../anim.js?v=e18';
 
 export default {
   id: 'angiogenesis', look: 'real', title: 'Formation of blood vessels: vasculogenesis and angiogenesis', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.62,

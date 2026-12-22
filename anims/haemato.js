@@ -1,6 +1,6 @@
 /* ---------- 116. Sites of haematopoiesis */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, SPHs } from '../anim.js?v=e17';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, SPHs } from '../anim.js?v=e18';
 
 export default {
   id: 'haemato', look: 'real', title: 'Where blood is made: yolk sac, liver, spleen and bone marrow', ch: 'General embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.42,

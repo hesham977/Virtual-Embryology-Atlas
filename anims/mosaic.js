@@ -1,7 +1,7 @@
 /* ---------- 298. Mosaicism: two cell lines in one person */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e17';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e17';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e18';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e18';
 
 export default {
   id: 'mosaic', look: 'real', title: 'Mosaicism: two cell lines in one person', ch: 'General embryology', sys: 'Early development', dur: 44, poster: 0.6,

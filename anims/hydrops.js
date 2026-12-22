@@ -1,7 +1,7 @@
 /* ---------- 296. Hydrops fetalis */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e17';
-import { fetus, R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e17';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e18';
+import { fetus, R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e18';
 
 export default {
   id: 'hydrops', look: 'real', title: 'Hydrops fetalis', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 44, poster: 0.6,

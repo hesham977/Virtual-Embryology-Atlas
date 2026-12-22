@@ -1,7 +1,7 @@
 /* ---------- 215. Congenital aortic stenosis */
 import * as THREE from 'three';
-import { Flow, V, M, ellip, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e17';
-import { heart4, stdFlows, rbcOpts, REAL } from './_heart4.js?v=e17';
+import { Flow, V, M, ellip, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e18';
+import { heart4, stdFlows, rbcOpts, REAL } from './_heart4.js?v=e18';
 
 export default {
   id: 'aortsten', look: 'real', title: 'Congenital aortic stenosis', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.55,

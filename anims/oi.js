@@ -1,6 +1,6 @@
 /* ---------- 246. Osteogenesis imperfecta */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e17';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e18';
 
 export default {
   id: 'oi', look: 'real', title: 'Osteogenesis imperfecta', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 44, poster: 0.62,

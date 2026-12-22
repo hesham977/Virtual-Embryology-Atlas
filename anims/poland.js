@@ -1,7 +1,7 @@
 /* ---------- 170. Poland syndrome */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e17';
-import { skinMat, torso } from './_kit.js?v=e17';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e18';
+import { skinMat, torso } from './_kit.js?v=e18';
 
 export default {
   id: 'poland', look: 'real', title: 'Poland syndrome: absent pectoralis major and hand anomalies', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 42, poster: 0.55,

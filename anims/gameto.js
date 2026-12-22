@@ -1,7 +1,7 @@
 /* ---------- 91. Gametogenesis: spermatogenesis and oogenesis */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win } from '../anim.js?v=e17';
-import { cellBody, chromosome, sperm, dots, R } from './_kit.js?v=e17';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win } from '../anim.js?v=e18';
+import { cellBody, chromosome, sperm, dots, R } from './_kit.js?v=e18';
 
 export default {
   id: 'gameto', look: 'real', title: 'Gametogenesis: spermatogenesis and oogenesis', ch: 'General embryology', sys: 'Early development', dur: 46, poster: 0.5,

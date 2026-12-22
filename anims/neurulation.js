@@ -1,6 +1,6 @@
 /* ---------- 4. Neurulation */
 import * as THREE from 'three';
-import { C, M, RoundedBox, SPHs, Slab, V, lerp, rnd, setOp, ss, stripLoop, tube } from '../anim.js?v=e17';
+import { C, M, RoundedBox, SPHs, Slab, V, lerp, rnd, setOp, ss, stripLoop, tube } from '../anim.js?v=e18';
 
 export default {
   id: 'neurulation', look: 'real', title: 'Neurulation: neural plate to neural tube', ch: 'General embryology', dur: 40, poster: 0.5,

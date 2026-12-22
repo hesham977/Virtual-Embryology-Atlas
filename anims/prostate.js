@@ -1,7 +1,7 @@
 /* ---------- 265. Development of the prostate and the male urethra */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e17';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e17';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e18';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e18';
 
 export default {
   id: 'prostate', look: 'real', title: 'Development of the prostate and the male urethra', ch: 'Systemic embryology', sys: 'Genital system', dur: 44, poster: 0.6,

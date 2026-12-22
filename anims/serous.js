@@ -1,6 +1,6 @@
 /* ---------- 138. Body cavities and serous membranes */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e17';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e18';
 
 export default {
   id: 'serous', look: 'real', title: 'Dividing the body cavity: pericardial, pleural and peritoneal cavities', ch: 'General embryology', sys: 'Early development', dur: 46, poster: 0.7,

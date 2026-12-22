@@ -1,6 +1,6 @@
 /* Small shared helpers for the later animation batches. */
 import * as THREE from 'three';
-import { SPHs, M, V, tube, ellip, crv, Blobs, reTube } from '../anim.js?v=e17';
+import { SPHs, M, V, tube, ellip, crv, Blobs, reTube } from '../anim.js?v=e18';
 export const R = (i) => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
 // Reveal a tube (or any indexed geometry built along its length) from its start: f = 0..1.
 export function grow(mesh, f) { const g = mesh.geometry, n = g.index ? g.index.count : g.attributes.position.count, k = Math.min(1, Math.max(0, f)); g.setDrawRange(0, Math.floor(n * k / 6) * 6); mesh.visible = k > 0.002; }

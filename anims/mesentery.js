@@ -1,7 +1,7 @@
 /* ---------- 260. The mesenteries: lesser omentum, greater omentum and lesser sac */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e17';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e17';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e18';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e18';
 
 export default {
   id: 'mesentery', look: 'real', title: 'The mesenteries: lesser omentum, greater omentum and lesser sac', ch: 'Systemic embryology', sys: 'Digestive system', dur: 46, poster: 0.6,
