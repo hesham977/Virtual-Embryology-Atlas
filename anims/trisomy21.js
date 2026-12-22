@@ -1,7 +1,7 @@
 /* ---------- 178. Down syndrome */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e16';
-import { heart4 } from './_heart4.js?v=e16';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e17';
+import { heart4 } from './_heart4.js?v=e17';
 
 export default {
   id: 'trisomy21', look: 'real', title: 'Down syndrome (trisomy 21): features and associated malformations', ch: 'Clinical embryology', sys: 'Early development', dur: 46, poster: 0.62,

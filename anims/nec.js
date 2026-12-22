@@ -1,7 +1,7 @@
 /* ---------- 262. Necrotising enterocolitis in the preterm gut */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e16';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e16';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e17';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e17';
 
 export default {
   id: 'nec', look: 'real', title: 'Necrotising enterocolitis in the preterm gut', ch: 'Clinical embryology', sys: 'Digestive system', dur: 44, poster: 0.6,

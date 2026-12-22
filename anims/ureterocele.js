@@ -1,7 +1,7 @@
 /* ---------- 226. Ureterocele */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e16';
-import { kidneyE } from './_kit.js?v=e16';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e17';
+import { kidneyE } from './_kit.js?v=e17';
 
 export default {
   id: 'ureterocele', look: 'real', title: 'Ureterocele', ch: 'Clinical embryology', sys: 'Urinary system', dur: 44, poster: 0.55,

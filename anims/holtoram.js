@@ -1,8 +1,8 @@
 /* ---------- 285. Holt-Oram syndrome: the heart-hand connection */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e16';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e16';
-import { heart4 } from './_heart4.js?v=e16';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e17';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e17';
+import { heart4 } from './_heart4.js?v=e17';
 export default {
   id: 'holtoram', look: 'real', title: 'Holt-Oram syndrome: the heart-hand connection', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 44, poster: 0.6,
   cam: [0.4, 0.6, 7.4, 0.4, 0.2, 0], view: keyCam([[0, 0.4, 0.6, 7.4, 0.4, 0.2, 0], [0.24, 2.6, 0.4, 4.4, 1.6, -0.4, 0], [0.5, 0.4, 0.6, 4.6, -0.6, 0.6, 0], [0.74, 0.4, 0.6, 7.0, 0.4, 0.2, 0], [1, 0.4, 0.6, 7.4, 0.4, 0.2, 0]]),

@@ -1,6 +1,6 @@
 /* ---------- 50. Malrotation of the midgut and volvulus */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e16';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e17';
 
 export default {
   id: 'malrot', look: 'real', title: 'Malrotation of the midgut and volvulus', ch: 'Clinical embryology', sys: 'Digestive system', dur: 48, poster: 0.66,

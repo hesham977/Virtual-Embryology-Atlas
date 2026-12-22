@@ -1,7 +1,7 @@
 /* ---------- 214. Pulmonary atresia with intact ventricular septum */
 import * as THREE from 'three';
-import { Flow, V, M, keyCam, ss, win, setOp } from '../anim.js?v=e16';
-import { heart4, stdFlows, rbcOpts, REAL } from './_heart4.js?v=e16';
+import { Flow, V, M, keyCam, ss, win, setOp } from '../anim.js?v=e17';
+import { heart4, stdFlows, rbcOpts, REAL } from './_heart4.js?v=e17';
 
 export default {
   id: 'pulmatresia', look: 'real', title: 'Pulmonary atresia with intact ventricular septum', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.55,

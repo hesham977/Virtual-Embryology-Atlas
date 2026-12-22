@@ -1,7 +1,7 @@
 /* ---------- 245. Melanocyte migration: piebaldism and Waardenburg syndrome */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e16';
-import { R, dots, face, torso, torsoPt, skinMat } from './_kit.js?v=e16';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e17';
+import { R, dots, face, torso, torsoPt, skinMat } from './_kit.js?v=e17';
 
 export default {
   id: 'piebald', look: 'real', title: 'Melanocyte migration: piebaldism and Waardenburg syndrome', ch: 'Clinical embryology', sys: 'Skin and integument', dur: 46, poster: 0.5,

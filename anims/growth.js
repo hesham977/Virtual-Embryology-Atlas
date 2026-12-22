@@ -1,6 +1,6 @@
 /* ---------- 7. Growth series: real Carnegie embryos CS12 to CS23 */
 import * as THREE from 'three';
-import { $, STAGES, cl, lerp, loadStage, win } from '../anim.js?v=e16';
+import { $, STAGES, cl, lerp, loadStage, win } from '../anim.js?v=e17';
 
 export default {
   id: 'growth', look: 'real', title: 'Weeks 4–8: the embryo grows (real embryos, Carnegie stages 12–23)', ch: '3D embryo models', dur: 42, poster: 0.55,

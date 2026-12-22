@@ -1,7 +1,7 @@
 /* ---------- 293. Congenital infections: the TORCH group */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e16';
-import { fetus, R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e16';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e17';
+import { fetus, R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e17';
 
 export default {
   id: 'torch', look: 'real', title: 'Congenital infections: the TORCH group', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 44, poster: 0.6,

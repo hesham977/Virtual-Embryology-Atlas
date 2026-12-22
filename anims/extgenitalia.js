@@ -1,6 +1,6 @@
 /* ---------- 25. External genitalia */
 import * as THREE from 'three';
-import { Blobs, M, V, keyCam, lerp, mixC, ss } from '../anim.js?v=e16';
+import { Blobs, M, V, keyCam, lerp, mixC, ss } from '../anim.js?v=e17';
 
 export default {
   id: 'extgenitalia', look: 'real', title: 'External genitalia: indifferent stage to male and female', ch: 'Systemic embryology', dur: 50, poster: 0.72,

@@ -1,6 +1,6 @@
 /* ---------- 221. Androgen insensitivity syndrome */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e16';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e17';
 
 export default {
   id: 'ais', look: 'real', title: 'Androgen insensitivity syndrome', ch: 'Clinical embryology', sys: 'Genital system', dur: 44, poster: 0.55,

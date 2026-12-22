@@ -1,6 +1,6 @@
 /* ---------- 177. Genomic imprinting: Prader-Willi and Angelman syndromes */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e16';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e17';
 
 export default {
   id: 'imprinting', look: 'real', title: 'Genomic imprinting: Prader-Willi and Angelman syndromes', ch: 'Clinical embryology', sys: 'Early development', dur: 44, poster: 0.5,

@@ -1,7 +1,7 @@
 /* ---------- 236. Placenta accreta spectrum */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e16';
-import { R, dots } from './_kit.js?v=e16';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e17';
+import { R, dots } from './_kit.js?v=e17';
 
 export default {
   id: 'accreta', look: 'real', title: 'Placenta accreta spectrum', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 44, poster: 0.62,

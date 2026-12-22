@@ -1,7 +1,7 @@
 /* ---------- 235. Development of the retina */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e16';
-import { R, dots } from './_kit.js?v=e16';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e17';
+import { R, dots } from './_kit.js?v=e17';
 
 const cap = (r, col, o = {}) => new THREE.Mesh(new THREE.SphereGeometry(r, 48, 24, 0, Math.PI * 2, Math.PI * 0.42, Math.PI * 0.58), M(col, { side: THREE.DoubleSide, ...o }));
 

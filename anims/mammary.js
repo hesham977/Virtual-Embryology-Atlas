@@ -1,7 +1,7 @@
 /* ---------- 80. Mammary ridges and supernumerary nipples */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, setOp, ss, win, tube } from '../anim.js?v=e16';
-import { skinMat, torso } from './_kit.js?v=e16';
+import { M, V, ellip, keyCam, setOp, ss, win, tube } from '../anim.js?v=e17';
+import { skinMat, torso } from './_kit.js?v=e17';
 
 export default {
   id: 'mammary', look: 'real', title: 'Mammary ridges and supernumerary nipples', ch: 'Systemic embryology', sys: 'Skin and integument', dur: 40, poster: 0.62,

@@ -1,6 +1,6 @@
 /* ---------- 198. The meninges and arachnoid cysts */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e16';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e17';
 
 export default {
   id: 'arachnoid', look: 'real', title: 'Development of the meninges and arachnoid cysts', ch: 'Clinical embryology', sys: 'Nervous system', dur: 42, poster: 0.62,
