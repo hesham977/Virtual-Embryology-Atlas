@@ -1,7 +1,7 @@
 /* ---------- 265. Development of the prostate and the male urethra */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'prostate', look: 'real', title: 'Development of the prostate and the male urethra', ch: 'Systemic embryology', sys: 'Genital system', dur: 44, poster: 0.6,
@@ -30,7 +30,7 @@ export default {
     S.lab('Transition zone: site of benign hyperplasia', () => tz.position, 0.76, 1, [-44, -10]);
     return (t) => {
       const b = ss(t, 0.26, 0.5); buds.forEach((m, i) => grow(m, ss(t, 0.26 + 0.008 * i, 0.46 + 0.008 * i))); dht.set(t);
-      setOp(prM, 0.45 * ss(t, 0.5, 0.62)); bu.forEach(m => setOp(m.material, ss(t, 0.52, 0.6))); setOp(tzM, ss(t, 0.76, 0.82)); tz.scale.set(0.25, 0.3, 0.25).multiplyScalar(1 + 0.6 * ss(t, 0.8, 0.95)); setOp(blM, 0.7); setOp(urM, 0.85);
+      setOp(prM, 1 * ss(t, 0.5, 0.62)); bu.forEach(m => setOp(m.material, ss(t, 0.52, 0.6))); setOp(tzM, ss(t, 0.76, 0.82)); tz.scale.set(0.25, 0.3, 0.25).multiplyScalar(1 + 0.6 * ss(t, 0.8, 0.95)); setOp(blM, 0.7); setOp(urM, 0.85);
     };
   },
 };

@@ -1,6 +1,6 @@
 /* ---------- 40. Vitelline duct anomalies */
 import * as THREE from 'three';
-import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e20';
+import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e21';
 
 export default {
   id: 'meckel', look: 'real', title: "Vitelline duct anomalies and Meckel's diverticulum", ch: 'Clinical embryology', sys: 'Digestive system', dur: 46, poster: 0.82,

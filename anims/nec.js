@@ -1,7 +1,7 @@
 /* ---------- 262. Necrotising enterocolitis in the preterm gut */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'nec', look: 'real', title: 'Necrotising enterocolitis in the preterm gut', ch: 'Clinical embryology', sys: 'Digestive system', dur: 44, poster: 0.6,
@@ -23,6 +23,6 @@ export default {
     S.lab('Bacteria invade the injured mucosa', V(0.4, 0.4, 0.3), 0.26, 0.5, [44, -10]);
     S.lab('Gas in the bowel wall (pneumatosis)', V(0.6, 0.55, 0.2), 0.52, 0.74, [44, -10]);
     S.lab('Necrotic segment, risk of perforation', () => nz.position, 0.6, 1, [44, 10]);
-    return (t) => { vi.set(t); bac.set(t); gas.set(t); setOp(nM, 0.55 * ss(t, 0.5, 0.64)); setOp(wM, 0.55); };
+    return (t) => { vi.set(t); bac.set(t); gas.set(t); setOp(nM, 0.55 * ss(t, 0.5, 0.64)); setOp(wM, 1); };
   },
 };

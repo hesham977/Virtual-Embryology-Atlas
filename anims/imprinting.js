@@ -1,6 +1,6 @@
 /* ---------- 177. Genomic imprinting: Prader-Willi and Angelman syndromes */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e20';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e21';
 
 export default {
   id: 'imprinting', look: 'real', title: 'Genomic imprinting: Prader-Willi and Angelman syndromes', ch: 'Clinical embryology', sys: 'Early development', dur: 44, poster: 0.5,
@@ -21,12 +21,12 @@ export default {
     const meM = [...Array(4)].map((_, i) => { const m = ellip(M(0x303030, { fade: true }), V(-0.26, 0.35 + i * 0.1, 0), [0.04, 0.04, 0.04]); pat.add(m); return m; });
     S.lab('Paternal chromosome 15', V(-0.7, -1.4, 0.3), 0.02, 1, [-44, 10]);
     S.lab('Maternal chromosome 15', V(0.7, -1.4, 0.3), 0.02, 1, [44, 10]);
-    S.lab('Methylated (silenced) copy', V(0.95, 0.5, 0.1), 0.06, 0.24, [44, -10]);
+    S.lab('Methylated on the maternal copy', V(0.95, 0.5, 0.1), 0.06, 0.24, [44, -10]);
     S.lab('Paternal region lost: Prader-Willi', V(-0.7, 0.5, 0.3), 0.52, 0.74, [-44, -10]);
     S.lab('Maternal region lost: Angelman', V(0.7, 0.5, 0.3), 0.76, 1, [44, -10]);
     return (t) => {
       setOp(pr.material, 1 - win(t, 0.5, 0.74)); setOp(mr.material, 1 - win(t, 0.74, 1));
-      meP.forEach(m => setOp(m.material, ss(t, 0.06, 0.12) * (1 - win(t, 0.74, 1)))); meM.forEach(m => setOp(m.material, ss(t, 0.06, 0.12) * (1 - win(t, 0.5, 0.74))));
+      meP.forEach(m => setOp(m.material, ss(t, 0.06, 0.12) * (1 - win(t, 0.74, 1)))); meM.forEach(m => { m.visible = false; });   // only the maternal imprinting centre is methylated
       pr.scale.y = 1 - 0.95 * win(t, 0.5, 0.74); mr.scale.y = 1 - 0.95 * win(t, 0.74, 1);
     };
   },

@@ -1,7 +1,7 @@
 /* ---------- 179. Edwards and Patau syndromes */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e20';
-import { face, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e21';
+import { face, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'trisomy1813', look: 'real', title: 'Edwards syndrome (trisomy 18) and Patau syndrome (trisomy 13)', ch: 'Clinical embryology', sys: 'Early development', dur: 44, poster: 0.62,
@@ -17,7 +17,7 @@ export default {
     const L = new THREE.Group(); L.position.set(-1.25, 0.1, 0); L.scale.setScalar(0.78); g.add(L); const Rg = new THREE.Group(); Rg.position.set(1.25, 0.1, 0); Rg.scale.setScalar(0.78); g.add(Rg);
     const A = face(L, { occiput: 1, jawL: 0.72, jawR: 0.72, eyeGap: 0.3 }), B = face(Rg, { eyeGap: 0.2 });
     A.ears.forEach(e => { e.position.y -= 0.18; e.scale.setScalar(0.85); }); A.mouth.scale.setScalar(0.75);
-    B.eyes.forEach(e => e.scale.setScalar(0.7));
+    B.eyes.forEach(e => { e.scale.setScalar(0.7); e.position.z += 0.02; });
     const clM = M(0x7a2a34, {}), cleft = ellip(clM, V(0, 0.02, 0.02), [0.025, 0.07, 0.03]); cleft.position.copy(B.mouth.position).add(V(-0.04, 0.05, 0.02)); Rg.add(cleft);
     const scM = M(0xa04848, { bump: 0.3 }), scalp = ellip(scM, V(0, 1.12, -0.2), [0.14, 0.04, 0.12]); Rg.add(scalp);
     const sk = skinMat();

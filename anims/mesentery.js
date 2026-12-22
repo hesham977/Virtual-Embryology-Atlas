@@ -1,7 +1,7 @@
 /* ---------- 260. The mesenteries: lesser omentum, greater omentum and lesser sac */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'mesentery', look: 'real', title: 'The mesenteries: lesser omentum, greater omentum and lesser sac', ch: 'Systemic embryology', sys: 'Digestive system', dur: 46, poster: 0.6,
@@ -81,11 +81,11 @@ export default {
         for (let a = 0; a <= 8; a++) { const ang = -Math.PI / 2 - a / 8 * Math.PI * 0.75; const [x, z] = rotY(0.5 * 0.82 * Math.cos(ang), -0.5 * 0.52 * Math.sin(ang) * -1, th); pts.push([sc.S.x + x * 1.08, sc.S.z + z * 1.08]); }
         pts.push([sc.L.x + 0.05, sc.L.z - 0.1], [-0.35, -0.6]);
         sh.moveTo(pts[0][0], -pts[0][1]); pts.slice(1).forEach(p => sh.lineTo(p[0], -p[1]));
-        ls = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: H * 0.9, bevelEnabled: false }), lsM); ls.rotation.x = -Math.PI / 2; ls.position.y = -H * 0.45; g.add(ls); setOp(lsM, 0.42 * lk);
+        ls = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: H * 0.9, bevelEnabled: false }), lsM); ls.rotation.x = -Math.PI / 2; ls.position.y = -H * 0.45; g.add(ls); setOp(lsM, 1 * lk);
       }
       setOp(goM, 0.82 * ss(t, 0.76, 0.8)); go.scale.set(0.9, 0.02 + om, 1); go.position.set(sc.S.x * 0.3 + 0.15, -H / 2, 1.0);
       const io = ss(t, 0.72, 0.78); ints.forEach(m => setOp(m.material, io)); setOp(tc.material, io);
-      setOp(wM, 0.6 * (1 - 0.5 * io)); setOp(pM, 0.5 * (1 - 0.65 * io));
+      setOp(wM, 0.6 * (1 - 0.5 * io)); setOp(pM, 1 * (1 - 0.65 * io));
     };
   },
 };

@@ -1,6 +1,6 @@
 /* ---------- 153. Myelination */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e20';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e21';
 
 export default {
   id: 'myelin', look: 'real', title: 'Myelination of the nervous system', ch: 'Systemic embryology', sys: 'Nervous system', dur: 44, poster: 0.5,
@@ -20,8 +20,8 @@ export default {
     const om = [[-0.6, -0.5], [1.4, -0.5], [0.4, -1.0], [-1.6, -1.0]].map(([x, y]) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.85, 24), oM); m.rotation.z = Math.PI / 2; m.position.set(x, y, 0); g.add(m); return m; });
     const pr = om.map(m => { const tb = tube([V(0.6, -0.1, 0.6), V((0.6 + m.position.x) / 2, (m.position.y - 0.1) / 2 + 0.1, 0.4), V(m.position.x, m.position.y, 0.15)], 0.025, M(0xa0b0e0, { fade: true }), 12); g.add(tb); return tb; });
     S.lab('Axon', V(-2.0, 0.5, 0.2), 0.02, 0.24, [-44, -10]);
-    S.lab('Schwann cell wraps one segment', V(-0.6, 0.5, 0.25), 0.24, 0.5, [44, -20]);
-    S.lab('Node of Ranvier', V(-0.1, 0.5, 0.1), 0.26, 0.5, [-44, -20]);
+    S.lab('Schwann cell wraps one segment', V(-0.6, 0.5, 0.25), 0.24, 0.5, [-44, -30]);
+    S.lab('Node of Ranvier', V(-0.1, 0.5, 0.1), 0.26, 0.5, [44, -30]);
     S.lab('Oligodendrocyte myelinates many axons', V(0.6, -0.1, 0.8), 0.52, 1, [44, 10]);
     return (t) => {
       const w = ss(t, 0.24, 0.42); sw.forEach((m, i) => { m.scale.set(lerp(0.4, 1, w), lerp(0.05, 1, ss(t, 0.24 + i * 0.03, 0.36 + i * 0.03)), lerp(0.4, 1, w)); });

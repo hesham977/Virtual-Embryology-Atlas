@@ -1,17 +1,19 @@
 /* ---------- 202. Meconium and meconium ileus */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, reTube } from '../anim.js?v=e20';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, reTube } from '../anim.js?v=e21';
+import { mirrored } from './_kit.js?v=e21';
 
 export default {
   id: 'meconium', look: 'real', title: 'Meconium, meconium ileus and cystic fibrosis', ch: 'Clinical embryology', sys: 'Digestive system', dur: 44, poster: 0.62,
-  cam: [0.4, 0.6, 5.6, 0, 0, 0], view: keyCam([[0, 0.4, 0.6, 5.6, 0, 0, 0], [0.24, 1.4, 0.4, 4.0, 0.4, -0.3, 0], [0.5, 1.6, 0.6, 3.4, 0.8, -0.6, 0], [0.74, 0.4, 0.6, 5.6, 0, 0, 0], [1, 0.4, 0.6, 5.6, 0, 0, 0]]),
+  cam: [-0.4, 0.6, 5.6, 0, 0, 0], view: keyCam([[0, -0.4, 0.6, 5.6, 0, 0, 0], [0.24, -1.4, 0.4, 4.0, -0.4, -0.3, 0], [0.5, -1.6, 0.6, 3.4, -0.8, -0.6, 0], [0.74, -0.4, 0.6, 5.6, 0, 0, 0], [1, -0.4, 0.6, 5.6, 0, 0, 0]]),
   steps: [
     [0, 'What meconium is', 'From about week 12 the fetus swallows amniotic fluid. Shed intestinal cells, lanugo hair, mucus, bile and swallowed debris accumulate as meconium, a sticky dark green material that is normally passed within 48 hours of birth.'],
     [0.24, 'Meconium ileus', 'In meconium ileus the meconium is so thick and dry that it plugs the terminal ileum, causing obstruction at birth: abdominal distension, bilious vomiting and failure to pass meconium. Above the plug the ileum is dilated; below it the colon is small and unused, a microcolon.'],
     [0.5, 'Cystic fibrosis', 'More than 90 percent of babies with meconium ileus have cystic fibrosis. Mutations in the CFTR chloride channel make intestinal and pancreatic secretions thick, and pancreatic enzyme deficiency starts before birth.'],
     [0.74, 'Complications and management', 'The distended bowel may twist, perforate before birth and cause meconium peritonitis, seen as calcification on X-ray. Simple cases can be cleared with water-soluble contrast enemas; complicated cases need surgery. A sweat test and genetic testing confirm cystic fibrosis.'],
   ],
-  build(S) {
+  build(S0) {
+    const S = mirrored(S0);
     const g = S.root, D = 44, gm = M(0xd8a088, { bump: 0.5, op: 0.7, fade: true });
     const il = new THREE.Mesh(new THREE.BufferGeometry(), gm); g.add(il);
     const cp = [V(1.3, -0.8, 0), V(1.4, 0.6, 0), V(0, 1.1, 0), V(-1.4, 0.6, 0), V(-1.4, -1.2, 0)], col = tube(cp, 0.2, M(0xd8a088, { bump: 0.5 }), 40); g.add(col);

@@ -1,6 +1,6 @@
 /* ---------- 105. Ascent of the conus medullaris and tethered cord */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e21';
 
 export default {
   id: 'tethered', look: 'real', title: 'Positional changes of the spinal cord and tethered cord syndrome', ch: 'Clinical embryology', sys: 'Nervous system', dur: 42, poster: 0.62,
@@ -19,14 +19,16 @@ export default {
     const fiM = M(0xe8e0d0, { bump: 0.2 }), fil = new THREE.Mesh(new THREE.BufferGeometry(), fiM); g.add(fil);
     const rM = M(0xf4e8a0, { bump: 0.2 }), roots = [0, 1, 2, 3, 4, 5].map(() => { const m = new THREE.Mesh(new THREE.BufferGeometry(), rM); g.add(m); return m; });
     const lipM = M(0xf0d878, { bump: 0.6, fade: true }), lip = ellip(lipM, V(0, -2.2, 0.1), [0.22, 0.32, 0.22]); g.add(lip);
-    S.lab('Conus medullaris', V(0, 0.0, 0.3), 0.04, 0.72, [44, 0]);
-    S.lab('Cauda equina', V(0.1, -1.2, 0.3), 0.5, 0.72, [44, 10]);
-    S.lab('Filum terminale', V(0, -2.0, 0.2), 0.5, 0.72, [-44, 10]);
+    const st = { end: -2.3 };
+    S.lab('Conus medullaris', () => V(0.08, st.end + 0.12, 0.14), 0.04, 0.72, [44, 0]);
+    S.lab('Cauda equina', () => V(0.12, (st.end - 2.4) / 2, 0.1), 0.5, 0.72, [44, 10]);
+    S.lab('Filum terminale', V(0.02, -2.0, 0.02), 0.5, 0.72, [-44, 10]);
     S.lab('Thick, fatty filum holds the cord low', V(0, -2.2, 0.3), 0.74, 1, [44, 10]);
-    let last = -1;
+    let last = -1; 
     return (t) => {
       const key = Math.round(t * 300), asc = ss(t, 0.24, 0.42) * (1 - ss(t, 0.72, 0.8)), teth = ss(t, 0.72, 0.8);
       const end = lerp(-2.3, -0.3, asc) + (teth > 0 ? lerp(0, -1.7, teth) : 0);
+      st.end = end;
       if (key !== last) {
         last = key;
         reTube(cord, [V(0, 2.6, 0), V(0, 0.8, 0), V(0, end, 0)], 0.16 * (1 - 0.3 * teth), 30);

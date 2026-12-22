@@ -1,7 +1,7 @@
 /* ---------- 296. Hydrops fetalis */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
-import { fetus, R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
+import { fetus, R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'hydrops', look: 'real', title: 'Hydrops fetalis', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 44, poster: 0.6,
@@ -32,6 +32,6 @@ export default {
     S.lab('Immune: maternal antibodies destroy fetal red cells', V(0.4, 1.6, 0.3), 0.26, 0.5, [44, -10]);
     S.lab('Non-immune: heart, chromosomes, infection, anaemia', () => ht.position.clone().add(fe.position), 0.52, 0.74, [44, 10]);
     S.lab('Intrauterine transfusion', V(0.4, 1.0, 0.3), 0.76, 1, [44, -10]);
-    return (t) => { const h = 0.3 + 0.7 * ss(t, 0.0, 0.16) * (1 - 0.6 * ss(t, 0.84, 0.96)); setOp(edM, 0.35 * h); asc.scale.set(0.22, 0.25, 0.2).multiplyScalar(0.5 + 0.7 * h); pe.forEach(m => setOp(peM, 0.6 * h)); ab.set(t); setOp(utM, 0.32); setOp(afM, 0.3); pl.scale.set(1, 1.15, 0.9 * (1 + 0.05 * h)); };
+    return (t) => { const h = 0.3 + 0.7 * ss(t, 0.0, 0.16) * (1 - 0.6 * ss(t, 0.84, 0.96)); setOp(edM, 1 * h); asc.scale.set(0.22, 0.25, 0.2).multiplyScalar(0.5 + 0.7 * h); pe.forEach(m => setOp(peM, 1 * h)); ab.set(t); setOp(utM, 1); setOp(afM, 0.3); pl.scale.set(1, 1.15, 0.9 * (1 + 0.05 * h)); };
   },
 };

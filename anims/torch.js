@@ -1,7 +1,7 @@
 /* ---------- 293. Congenital infections: the TORCH group */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
-import { fetus, R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
+import { fetus, R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'torch', look: 'real', title: 'Congenital infections: the TORCH group', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 44, poster: 0.6,
@@ -30,6 +30,6 @@ export default {
     S.lab('Rubella: cataract, deafness, PDA', () => fe.position.clone().add(V(0.2, 0.6, 0.4)), 0.3, 0.5, [-44, 10]);
     S.lab('CMV: microcephaly, hearing loss', () => fe.position.clone().add(V(0, 0.75, 0.3)), 0.52, 0.74, [44, -10]);
     S.lab('Vaccination and hygiene prevent many', V(0, 2.0, 0.6), 0.76, 1, [44, -10]);
-    return (t) => { pa.set(t); ca.set(t); setOp(utM, 0.32); setOp(afM, 0.22); FT.set({ head: 1 - 0.15 * ss(t, 0.52, 0.62) }); };
+    return (t) => { pa.set(t); ca.set(t); setOp(utM, 1); setOp(afM, 1); FT.set({ head: 1 - 0.15 * ss(t, 0.52, 0.62) }); };
   },
 };

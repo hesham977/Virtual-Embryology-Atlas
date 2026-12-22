@@ -1,6 +1,6 @@
 /* ---------- 120. Jejunoileal atresia */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e21';
 
 export default {
   id: 'intatresia', look: 'real', title: 'Intestinal atresia: a vascular accident', ch: 'Clinical embryology', sys: 'Digestive system', dur: 42, poster: 0.62,
@@ -19,9 +19,9 @@ export default {
     const smM = M(0xc0394a, { bump: 0.3 }), sma = tube([V(0, 1.4, -0.6), V(0, -1.4, -0.6)], 0.08, smM, 12); g.add(sma);
     const brs = [-1.4, -0.7, 0, 0.7, 1.4].map(x => { const b = tube([V(0, 0.3 - Math.abs(x) * 0.2, -0.6), V(x, -0.2, -0.4)], 0.04, M(0xc0394a, { bump: 0.3, fade: true }), 10); g.add(b); return b; });
     const path = (u) => V(-1.8 + u * 3.6, 0.5 * Math.sin(u * 9), 0.3 * Math.cos(u * 9));
-    S.lab('Mesenteric artery branch occluded', V(0, -0.2, -0.3), 0.24, 0.48, [44, 10]);
-    S.lab('Ischaemic segment', V(0, 0.2, 0.4), 0.26, 0.44, [44, -10]);
-    S.lab('Blind ends with a mesenteric gap', V(0, 0.2, 0.4), 0.46, 0.72, [44, -10]);
+    S.lab('Mesenteric artery branch occluded', V(0, 0.05, -0.5), 0.24, 0.48, [44, -30]);
+    S.lab('Ischaemic segment', V(0.02, -0.49, 0.12), 0.26, 0.44, [44, 20]);
+    S.lab('Blind ends with a mesenteric gap', V(0, -0.35, 0), 0.46, 0.72, [44, -10]);
     S.lab('Dilated proximal bowel', V(-1.3, 0.6, 0.5), 0.5, 1, [-44, -10]);
     let last = -1;
     return (t) => {
@@ -31,7 +31,7 @@ export default {
         Q.unshift(P[P.length - 1]); Q.push(R[0]);
         reTube(prox, P, 0.2 * (1 + 0.6 * dil), 80); reTube(dist, R, 0.2 * (1 - 0.35 * dil), 80); reTube(isc, Q, 0.2 * (1 - gone) + 0.001, 30);
       }
-      setOp(isM, occ * (1 - gone)); setOp(brs[2].material, 1 - occ); setOp(mesM, 0.4);
+      setOp(isM, occ * (1 - gone)); setOp(brs[2].material, 1 - occ); setOp(mesM, 1);
     };
   },
 };

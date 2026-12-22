@@ -1,6 +1,6 @@
 /* ---------- 39. Omphalocele and gastroschisis */
 import * as THREE from 'three';
-import { Blobs, M, V, keyCam, lerp, setOp, ss, win, reTube } from '../anim.js?v=e20';
+import { Blobs, M, V, keyCam, lerp, setOp, ss, win, reTube } from '../anim.js?v=e21';
 
 export default {
   id: 'abdwall', look: 'real', title: 'Physiological herniation, omphalocele and gastroschisis', ch: 'Clinical embryology', sys: 'Digestive system', dur: 48, poster: 0.78,
@@ -25,11 +25,11 @@ export default {
     const st = { ax: 0, bx: 0 };
     S.lab('Umbilical ring', () => V(st.ax, -0.3, 0.75), 0, 0.14, [36, -20]);
     S.lab('Midgut loop in the umbilical cord', () => V(st.ax + 0.1, -0.3, 1.5), 0.16, 0.32, [36, -30]);
-    S.lab('Umbilical cord', () => V(st.ax, -0.3, 2.2), 0.04, 0.48, [30, -20]);
+    S.lab('Umbilical cord', () => V(st.ax + 0.05, -0.84, 2.15), 0.04, 0.48, [30, -20]);
     S.lab('Omphalocele: sac of amnion', () => V(st.ax + 0.45, -0.1, 1.2), 0.5, 1, [36, -26]);
     S.lab('Cord inserts into the sac', () => V(st.ax, -0.3, 1.85), 0.54, 1, [-40, -20]);
     S.lab('Gastroschisis: no sac, right of the cord', () => V(st.bx - 0.45, -0.45, 1.0), 0.66, 1, [-40, 20]);
-    S.lab('Normal cord insertion', () => V(st.bx, -0.3, 1.6), 0.68, 1, [36, -20]);
+    S.lab('Normal cord insertion', () => V(st.bx, -0.3, 1.35), 0.68, 1, [36, -20]);
     let last = -1;
     return (t) => {
       const split = ss(t, 0.46, 0.52); st.ax = -1.9 * split; st.bx = 1.9 * split;
@@ -48,7 +48,7 @@ export default {
         const her = ss(t, 0.14, 0.26) * (1 - ss(t, 0.32, 0.42)) + ss(t, 0.48, 0.56);
         reTube(loopA, coil(V(st.ax, -0.3, 0.3), V(0, 0, 1), 0.3 + 1.0 * her, 0.2 + 0.16 * her, 3 + 2 * her), 0.1, 160);
         reTube(cordA, [V(st.ax, -0.3, 0.6), V(st.ax, -0.3, 1.4), V(st.ax + 0.05, -0.9, 2.2), V(st.ax + 0.1, -1.8, 2.6)], 0.11 + 0.1 * her, 30);
-        sac.position.set(st.ax, -0.3, 1.05); sac.scale.set(0.42, 0.42, 0.65); setOp(sacMat, 0.4 * ss(t, 0.5, 0.56));
+        sac.position.set(st.ax, -0.3, 1.05); sac.scale.set(0.42, 0.42, 0.65); setOp(sacMat, 1 * ss(t, 0.5, 0.56));
         if (loopB.visible) {
           const gs = ss(t, 0.64, 0.74);
           reTube(loopB, coil(V(st.bx - 0.42, -0.4, 0.4), V(-0.35, -0.5, 0.8).normalize(), 0.2 + 1.1 * gs, 0.24 + 0.14 * gs, 2 + 2 * gs), 0.11, 150);

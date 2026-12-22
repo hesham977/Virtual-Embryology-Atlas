@@ -1,6 +1,6 @@
 /* ---------- 219. Laryngeal web and atresia */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e20';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e21';
 
 export default {
   id: 'laryngweb', look: 'real', title: 'Laryngeal web and laryngeal atresia', ch: 'Clinical embryology', sys: 'Respiratory system', dur: 44, poster: 0.55,
@@ -28,7 +28,7 @@ export default {
     return (t) => {
       const s = t * D, op = ss(t, 0.0, 0.12) * (1 - ss(t, 0.24, 0.4)) + ss(t, 0.74, 0.82), atr = ss(t, 0.74, 0.84);
       plug.visible = op > 0.01; plug.scale.set(0.48 * op, 0.8 * op, 0.48 * op);
-      vf.forEach(m => m.visible = op < 0.6); setOp(wbM, 0.8 * win(t, 0.5, 0.76)); setOp(lxM, 0.45);
+      vf.forEach(m => m.visible = op < 0.6); setOp(wbM, 0.8 * win(t, 0.5, 0.76)); setOp(lxM, 1);
       lungs.forEach(m => m.scale.set(0.7, 0.9, 0.6).multiplyScalar(1 + 0.4 * atr));
       air.update(s, win(t, 0.3, 0.74) * (1 - 0.6 * win(t, 0.5, 0.76)));
     };

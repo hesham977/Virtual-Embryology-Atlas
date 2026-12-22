@@ -1,7 +1,7 @@
 /* ---------- 253. Interrupted inferior vena cava with azygos continuation */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat , kidneyE } from './_kit.js?v=e20';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat , kidneyE } from './_kit.js?v=e21';
 
 export default {
   id: 'ivcazygos', look: 'real', title: 'Interrupted inferior vena cava with azygos continuation', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.6,
@@ -14,7 +14,7 @@ export default {
   ],
   build(S) {
     const g = S.root, D = 44;
-    const ht = ellip(M(0x8e2830, { bump: 0.6 }), V(0.4, 1.9, 0.3), [0.75, 0.7, 0.6]); g.add(ht);
+    const ht = ellip(M(0x8e2830, { bump: 0.6, fade: true }), V(0.4, 1.9, 0.3), [0.75, 0.7, 0.6]); g.add(ht);
     const lv = ellip(M(0x7a2a20, { bump: 0.8, op: 0.55, fade: true }), V(0.1, 0.65, 0.3), [1.2, 0.45, 0.6]); g.add(lv);
     const vM = M(0x52304c, { bump: 0.4 });
     const svc = tube([V(-0.2, 3.2, 0.1), V(-0.25, 2.2, 0.15)], 0.14, vM, 10); g.add(svc);
@@ -34,7 +34,7 @@ export default {
     S.lab('Left isomerism and polysplenia', () => ht.position, 0.76, 1, [44, -10]);
     return (t) => {
       const s = t * D, br = ss(t, 0.26, 0.36), az2 = ss(t, 0.42, 0.56);
-      setOp(hepM, 1 - 0.92 * br); setOp(azM, 0.4 + 0.6 * az2); reTube; az.scale.set(1, 1, 1);
+      setOp(hepM, 1 - 0.92 * br); setOp(ht.material, 1 - 0.6 * win(t, 0.44, 0.78)); setOp(azM, 0.4 + 0.6 * az2); reTube; az.scale.set(1, 1, 1);
       F1.update(s, 1 - br); F2.update(s, az2);
       if (!az.userData.k || az.userData.k !== Math.round(az2 * 10)) { az.userData.k = Math.round(az2 * 10); reTube(az, [V(-0.3, -0.5, -0.2), V(-0.1, 0.4, -0.8), V(0.0, 2.2, -0.9), V(-0.1, 2.9, -0.5), V(-0.2, 2.7, 0.05)], 0.05 + 0.1 * az2, 40); }
     };

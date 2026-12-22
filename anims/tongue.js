@@ -1,6 +1,6 @@
 /* ---------- 29. Tongue */
 import * as THREE from 'three';
-import { Blobs, M, V, keyCam, lerp, setOp, ss, tube, reTube } from '../anim.js?v=e20';
+import { Blobs, M, V, keyCam, lerp, setOp, ss, tube, reTube } from '../anim.js?v=e21';
 
 export default {
   id: 'tongue', look: 'real', title: 'Development of the tongue', ch: 'Systemic embryology', dur: 46, poster: 0.7,

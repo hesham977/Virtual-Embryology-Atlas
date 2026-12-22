@@ -1,7 +1,7 @@
 /* ---------- 280. Duane retraction syndrome and the nerves of eye movement */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'duane', look: 'real', title: 'Duane retraction syndrome and the nerves of eye movement', ch: 'Clinical embryology', sys: 'Eye and ear', dur: 44, poster: 0.6,
@@ -25,9 +25,9 @@ export default {
     S.lab('Oculomotor branch miswires to the lateral rectus', () => E.clone().add(V(0.05, 0.02, -0.4)), 0.5, 0.74, [44, -10]);
     S.lab('Eye cannot abduct; retracts on adduction', () => E, 0.76, 1, [44, -10]);
     return (t) => {
-      const s = t * D; setOp(F.sk, 1 - 0.45 * win(t, 0.2, 0.74)); setOp(mM, win(t, 0.0, 0.76)); setOp(n6M, (1 - ss(t, 0.26, 0.34)) * win(t, 0.0, 0.76)); setOp(n3M, win(t, 0.0, 0.76)); n3b.visible = t > 0.5;
+      const s = t * D; setOp(F.sk, 1 - 0.45 * win(t, -0.08, 0.76)); setOp(mM, win(t, 0.0, 0.76)); setOp(n6M, (1 - ss(t, 0.26, 0.34)) * win(t, 0.0, 0.76)); setOp(n3M, win(t, 0.0, 0.76)); n3b.visible = t > 0.5;
       const look = t > 0.74 ? Math.sin(s * 1.2) : 0; F.eyes.forEach((e, i) => { const r = i ? Math.min(0.05, -0.25 * look) : -0.25 * look; e.children[1].position.x = r * 0.15; });
-      F.eyes[1].position.z = E.z - (t > 0.74 && look < 0 ? 0.03 * -look : 0);
+      F.eyes[1].position.z = E.z - (t > 0.74 && look < 0 ? 0.014 * -look : 0);
     };
   },
 };

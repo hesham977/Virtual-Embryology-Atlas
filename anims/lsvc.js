@@ -1,6 +1,6 @@
 /* ---------- 113. Venae cavae anomalies: persistent left SVC and interrupted IVC */
 import * as THREE from 'three';
-import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e20';
+import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e21';
 
 export default {
   id: 'lsvc', look: 'real', title: 'Anomalies of the venae cavae: persistent left superior vena cava and interrupted IVC', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.5,
@@ -14,7 +14,7 @@ export default {
   ],
   build(S) {
     const g = S.root, D = 44;
-    const ht = ellip(M(0x8a2a30, { bump: 0.6, coat: 0.9 }), V(0, 0, 0), [1.1, 1.0, 0.8]); g.add(ht);
+    const ht = ellip(M(0x8a2a30, { bump: 0.6, coat: 0.9, fade: true }), V(0, 0, 0), [1.1, 1.0, 0.8]); g.add(ht);
     const vM = M(0x5a4a8a, { bump: 0.4 });
     const rsvc = tube([V(-1.0, 2.8, 0.1), V(-0.9, 1.6, 0.1), V(-0.6, 0.6, 0.0)], 0.2, vM, 20); g.add(rsvc);
     const bcM = M(0x5a4a8a, { bump: 0.4, fade: true }), bc = tube([V(1.0, 2.4, 0.2), V(0, 2.2, 0.3), V(-0.9, 2.0, 0.15)], 0.15, bcM, 20); g.add(bc);
@@ -27,13 +27,13 @@ export default {
     const fa = new Flow(g, [V(-0.3, -3.2, -0.6), V(-0.25, -1.0, -1.0), V(-0.3, 1.2, -0.9), V(-0.8, 1.9, -0.3), V(-0.75, 1.0, 0.1)], 18, 0x52183c, 0.06, 0.45);
     S.lab('Superior vena cava', V(-1.0, 2.2, 0.3), 0.02, 1, [-44, -10]);
     S.lab('Left brachiocephalic vein', V(0.4, 2.3, 0.4), 0.22, 0.44, [44, -10]);
-    S.lab('Coronary sinus', V(0.3, -0.55, -0.85), 0.24, 0.64, [44, 10]);
+    S.lab('Coronary sinus', V(0.3, -0.52, -0.72), 0.24, 0.64, [44, 10]);
     S.lab('Persistent left SVC', V(1.1, 1.4, -0.3), 0.46, 0.64, [44, -10]);
     S.lab('Inferior vena cava', V(-0.5, -1.4, 0.1), 0.66, 0.84, [-44, 10]);
     S.lab('Azygos continuation', V(-0.25, -0.8, -1.0), 0.86, 1, [44, 10]);
     return (t) => {
       const s = t * D, lp = win(t, 0.44, 0.64), az1 = ss(t, 0.84, 0.88);
-      setOp(bcM, ss(t, 0.22, 0.28) * (1 - 0.6 * lp)); setOp(lsM, (1 - ss(t, 0.16, 0.22)) + lp); cs.scale.set(1, 1 + 0.8 * lp, 1 + 0.8 * lp);
+      setOp(ht.material, 1 - 0.62 * win(t, 0.22, 0.66) - 0.62 * ss(t, 0.84, 0.88)); setOp(bcM, ss(t, 0.22, 0.28) * (1 - 0.6 * lp)); setOp(lsM, (1 - ss(t, 0.16, 0.22)) + lp); cs.scale.set(1, 1 + 0.8 * lp, 1 + 0.8 * lp);
       setOp(ivcM, ss(t, 0.62, 0.68) * (1 - az1 * 0.85)); setOp(azM, az1); fl.update(s, lp); fa.update(s, az1);
     };
   },

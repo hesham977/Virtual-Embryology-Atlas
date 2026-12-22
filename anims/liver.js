@@ -1,6 +1,6 @@
 /* ---------- 141. Development of the liver */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, SPHs } from '../anim.js?v=e20';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, SPHs } from '../anim.js?v=e21';
 
 export default {
   id: 'liver', look: 'real', title: 'Development of the liver: hepatic bud, sinusoids and fetal blood formation', ch: 'Systemic embryology', sys: 'Digestive system', dur: 46, poster: 0.62,
@@ -31,7 +31,7 @@ export default {
     S.lab('Falciform ligament', V(1.4, 0.3, 0.8), 0.86, 1, [44, -10]);
     return (t) => {
       const gr = ss(t, 0.06, 0.6), sz = lerp(0.2, 1.0, gr); lv.scale.set(sz * 1.05, sz * 0.75, sz * 0.7);
-      setOp(stM, 0.35 * (1 - ss(t, 0.4, 0.5))); setOp(vM, win(t, 0.2, 0.46)); setOp(gbM, ss(t, 0.66, 0.72)); setOp(fl.material, ss(t, 0.84, 0.9));
+      setOp(stM, 1 * (1 - ss(t, 0.4, 0.5))); setOp(vM, win(t, 0.2, 0.46)); setOp(gbM, ss(t, 0.66, 0.72)); setOp(fl.material, ss(t, 0.84, 0.9));
       const hb = win(t, 0.44, 0.7); setOp(bc.material, hb);
       for (let i = 0; i < N; i++) { sc.setScalar(0.035); bc.setMatrixAt(i, m4.compose(V(0.9 + 0.8 * Math.sin(i * 2.3) * 0.8, 0.3 + 0.5 * Math.cos(i * 1.7) * 0.8, 0.55 + 0.1 * Math.sin(i)), q, sc)); } bc.instanceMatrix.needsUpdate = true;
     };

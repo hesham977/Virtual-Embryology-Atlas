@@ -1,6 +1,6 @@
 /* Small shared helpers for the later animation batches. */
 import * as THREE from 'three';
-import { SPHs, M, V, tube, ellip, crv, Blobs, reTube } from '../anim.js?v=e20';
+import { keep, SPH, SPHs, M, V, tube, ellip, crv, Blobs, reTube } from '../anim.js?v=e21';
 export const R = (i) => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
 // Reveal a tube (or any indexed geometry built along its length) from its start: f = 0..1.
 export function grow(mesh, f) { const g = mesh.geometry, n = g.index ? g.index.count : g.attributes.position.count, k = Math.min(1, Math.max(0, f)); g.setDrawRange(0, Math.floor(n * k / 6) * 6); mesh.visible = k > 0.002; }
@@ -35,6 +35,8 @@ function headPt(x, y, z, P) {
   const zy = 0.045 * (P.zyg ?? 1) * gs((ax - 0.62) ** 2 + (y - 0.08) ** 2 * 2, 0.012) * cl01(z * 2);
   const k = 1 + ch + so + br + nb + nt + ul + ml + ll + cn + zy; return V(X * k, Y * k, Z * k);
 }
+// Exact ellipsoids for small facial parts (the irregular organ surfaces of ellip() would hide the iris or the lips).
+const sph = (mat, p, r) => { const m = new THREE.Mesh(SPH, mat); m.position.copy(p); m.scale.set(r[0], r[1], r[2]); return m; };
 export function face(g, o = {}) {
   const G = new THREE.Group(); g.add(G);
   const P = { jawL: o.jawL ?? 1, jawR: o.jawR ?? 1, occiput: o.occiput ?? 0, eye: o.eyeGap ?? 0.3, bridge: o.bridge ?? 1, philtrum: o.philtrum ?? 1, zyg: o.zyg ?? 1 };
@@ -43,11 +45,11 @@ export function face(g, o = {}) {
   const surf = (d) => { const n = d.clone().normalize(); return headPt(n.x, n.y, n.z, P).add(head.position); };
   const reshape = () => { const p = geo.attributes.position.array; for (let i = 0; i < p.length; i += 3) { const q = headPt(base[i], base[i + 1], base[i + 2], P); p[i] = q.x; p[i + 1] = q.y; p[i + 2] = q.z; } geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); };
   reshape();
-  const eyes = [-1, 1].map(s => { const E = new THREE.Group(); const w = ellip(M(0xf6f2ec, { coat: 1, coatR: 0.05, rough: 0.2 }), V(), [0.075, 0.055, 0.05]); const ir = ellip(M(0x3a2618, { coat: 1, coatR: 0.05, rough: 0.2 }), V(0, 0, 0.038), [0.036, 0.036, 0.015]); const lid = new THREE.Mesh(new THREE.TorusGeometry(0.078, 0.016, 6, 20, Math.PI), sk); lid.position.z = 0.01; lid.scale.y = 0.8; const brow = tube([V(-0.09, 0.12, 0.0), V(0, 0.145, 0.02), V(0.09, 0.12, 0.0)], 0.013, M(0x7a5a46, {}), 8); const ul = new THREE.Mesh(new THREE.SphereGeometry(0.082, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.3), sk); ul.rotation.x = -0.15; ul.position.z = -0.005; const llid = new THREE.Mesh(new THREE.SphereGeometry(0.08, 24, 8, 0, Math.PI * 2, Math.PI * 0.72, Math.PI * 0.28), sk); llid.position.z = -0.006; const lash = new THREE.Mesh(new THREE.TorusGeometry(0.074, 0.006, 5, 24, Math.PI * 0.9), M(0x2a1a14, { flat: true })); lash.rotation.z = Math.PI * 0.05; lash.position.set(0, 0.03, 0.03); lash.rotation.x = -0.6; E.add(w, ir, lid, brow, ul, llid, lash); lid.visible = false; G.add(E); return E; });
-  const nose = new THREE.Group(); nose.add(ellip(sk, V(0, 0.0, -0.05), [0.035, 0.07, 0.035]), ellip(sk, V(0, -0.05, -0.01), [0.05, 0.04, 0.04]), ...[-1, 1].map(s => ellip(dk, V(s * 0.032, -0.085, 0.04), [0.017, 0.011, 0.02]))); G.add(nose);
-  const lipM = M(0xc98884, { bump: 0.05, coat: 0.2, rough: 0.45 }), mouth = new THREE.Group(); mouth.add(ellip(lipM, V(0, 0.022, -0.012), [0.12, 0.026, 0.03]), ellip(lipM, V(0, -0.028, -0.016), [0.1, 0.03, 0.03])); G.add(mouth);
+  const eyes = [-1, 1].map(s => { const E = new THREE.Group(); const w = sph(M(0xf6f2ec, { coat: 1, coatR: 0.05, rough: 0.2 }), V(), [0.075, 0.055, 0.05]); const ir = sph(M(0x3a2618, { coat: 1, coatR: 0.05, rough: 0.2 }), V(0, 0, 0.038), [0.036, 0.036, 0.015]); const lid = new THREE.Mesh(new THREE.TorusGeometry(0.078, 0.016, 6, 20, Math.PI), sk); lid.position.z = 0.01; lid.scale.y = 0.8; const brow = tube([V(-0.09, 0.12, 0.0), V(0, 0.145, 0.02), V(0.09, 0.12, 0.0)], 0.013, M(0x7a5a46, {}), 8); const ul = new THREE.Mesh(new THREE.SphereGeometry(0.082, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.3), sk); ul.rotation.x = -0.15; ul.position.z = -0.005; const llid = new THREE.Mesh(new THREE.SphereGeometry(0.08, 24, 8, 0, Math.PI * 2, Math.PI * 0.72, Math.PI * 0.28), sk); llid.position.z = -0.006; const lash = new THREE.Mesh(new THREE.TorusGeometry(0.074, 0.006, 5, 24, Math.PI * 0.9), M(0x2a1a14, { flat: true })); lash.rotation.z = Math.PI * 0.05; lash.position.set(0, 0.03, 0.03); lash.rotation.x = -0.6; E.add(w, ir, lid, brow, ul, llid, lash); lid.visible = false; G.add(E); return E; });
+  const nose = new THREE.Group(); nose.add(sph(sk, V(0, 0.0, -0.05), [0.035, 0.07, 0.035]), sph(sk, V(0, -0.05, -0.01), [0.05, 0.04, 0.04]), ...[-1, 1].map(s => sph(dk, V(s * 0.032, -0.085, 0.04), [0.017, 0.011, 0.02]))); G.add(nose);
+  const lipM = M(0xc98884, { bump: 0.05, coat: 0.2, rough: 0.45 }), mouth = new THREE.Group(); mouth.add(sph(lipM, V(0, 0.022, -0.012), [0.12, 0.026, 0.03]), sph(lipM, V(0, -0.028, -0.016), [0.1, 0.03, 0.03])); G.add(mouth);
   const lips = mouth.children;
-  const ears = [-1, 1].map(s => { const E = new THREE.Group(); const I = new THREE.Group(); I.rotation.y = s * 1.25; const hx = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.035, 8, 28, Math.PI * 1.55), sk); hx.rotation.z = -Math.PI * 0.35; hx.scale.set(0.8, 1.15, 1); const cc = ellip(dk, V(0, 0, -0.01), [0.08, 0.11, 0.03]); const lb = ellip(sk, V(0.02, -0.15, 0), [0.05, 0.06, 0.035]); I.add(hx, cc, lb); E.add(I); G.add(E); return E; });
+  const ears = [-1, 1].map(s => { const E = new THREE.Group(); const I = new THREE.Group(); I.rotation.y = s * 1.25; const hx = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.035, 8, 28, Math.PI * 1.55), sk); hx.rotation.z = -Math.PI * 0.35; hx.scale.set(0.8, 1.15, 1); const cc = sph(dk, V(0, 0, -0.01), [0.08, 0.11, 0.03]); const lb = sph(sk, V(0.02, -0.15, 0), [0.05, 0.06, 0.035]); I.add(hx, cc, lb); E.add(I); G.add(E); return E; });
   const chin = new THREE.Object3D(); G.add(chin);
   const cheeks = [-1, 1].map(() => { const o3 = new THREE.Object3D(); G.add(o3); return o3; });
   const jaw = cheeks;
@@ -84,7 +86,7 @@ export function torso(g, o = {}) {
 // A curled fetus modelled as one smooth surface (metaballs), facing +z, head near (0, 0.55, 0.05), about 2 units tall.
 // set({ head, girth, limbs, puffy }) rebuilds it when a value changes: microcephaly, macrosomia, growth restriction, hydrops.
 export function fetus(g, o = {}) {
-  const mat = skinMat({ c: 0xffffff, vc: true, bump: 0.08, sheen: 0.7, sheenC: 0xffd8c8, rough: 0.5 }), B = new Blobs(o.res ?? 84, mat, 1.25);
+  const mat = skinMat({ c: 0xffffff, vc: true, bump: 0.08, sheen: 0.7, sheenC: 0xffd8c8, rough: 0.5 }), B = new Blobs(o.res ?? 96, mat, 1.45);
   B.mc.position.set(0, -0.05, 0.15); g.add(B.mc);
   const P = { head: 1, girth: 1, limbs: 1, puffy: 0 }, key = () => [P.head, P.girth, P.limbs, P.puffy].map(v => v.toFixed(3)).join();
   const SK = o.c ?? 0xe6a68e, RD = 0xd8867a, d = V(0, -0.05, 0.15);
@@ -101,7 +103,7 @@ export function fetus(g, o = {}) {
     ball(V(0, -0.04, 0.06), [0.32 * gi * pf, 0.28, 0.29 * gi * pf]); ball(V(0, -0.34, 0.12), [0.31 * gi * gi * pf, 0.3, 0.31 * gi * gi * pf]);
     ball(V(0, -0.63, 0.03), [0.29 * gi * pf, 0.23, 0.26 * gi * pf]); ball(V(0, -0.28, -0.09), [0.28 * gi, 0.4, 0.22 * gi]);
     [-1, 1].forEach(sx => {
-      const ra = 0.07 * lb * pf, rl = 0.1 * lb * pf;
+      const ra = Math.max(0.058, 0.07 * lb) * pf, rl = Math.max(0.075, 0.1 * lb) * pf;
       cap(V(sx * 0.27, 0.06, 0.04), V(sx * 0.33, -0.2, 0.3), ra * 1.25, ra); cap(V(sx * 0.33, -0.2, 0.3), V(sx * 0.12, 0.18, 0.47), ra, ra * 0.85);
       ball(V(sx * 0.1, 0.22, 0.5), [0.07 * pf, 0.055 * pf, 0.06], 0xe4a088);
       cap(V(sx * 0.2, -0.62, 0.12), V(sx * 0.26, -0.24, 0.6), rl * 1.4, rl); cap(V(sx * 0.26, -0.24, 0.6), V(sx * 0.17, -0.74, 0.62), rl, rl * 0.75);
@@ -156,7 +158,7 @@ export function cellBody(g, o = {}) {
   G.userData.mats = [mem.material, gr.mesh.material].concat(nuc ? [nuc.material] : []);
   return { G, mem, nuc, setOp: (k) => G.userData.mats.forEach(m => setOpK(m, k)) };
 }
-const setOpK = (m, k) => { m.opacity = (m.userData.op ?? 1) * k; m.visible = k > 0.003; };
+const setOpK = (m, k) => { m.opacity = (m.userData.op ?? 1) * k; m.visible = k > 0.003; m.depthWrite = m.opacity > 0.985; };
 // A spermatozoon pointing along -y: acrosome cap, nucleus, midpiece and a beating flagellum; returns { G, beat(sec) }.
 export function sperm(g, o = {}) {
   const G = new THREE.Group(); g.add(G); const s = o.s ?? 1;
@@ -211,7 +213,7 @@ export function femur(g, mat, o = {}) {
 export function foot(g, o = {}) {
   const B = new Blobs(o.res ?? 72, skinMat({ c: 0xffffff, vc: true, bump: 0.08 }), 1.5); g.add(B.mc); const C = 0xd8957c, T = 0xd88a78;
   B.begin();
-  for (let i = 0; i <= 8; i++) { const u = i / 8; B.add(V(0, 0.9 - 0.9 * u, -0.05), [0.24 - 0.04 * u, 0.2, 0.24 - 0.04 * u], C); }
+  for (let i = 0; i <= 8; i++) { const u = i / 8; B.add(V(0, (o.ankle ?? 0.9) * (1 - u), -0.05), [0.24 - 0.04 * u, 0.2, 0.24 - 0.04 * u], C); }
   B.add(V(0, -0.1, -0.12), [0.27, 0.26, 0.3], C);
   for (let i = 0; i <= 10; i++) { const u = i / 10; B.add(V(-0.04 + 0.06 * u, -0.12 - 0.05 * u + 0.08 * Math.sin(u * 3), 0.05 + 0.85 * u), [0.26 + 0.06 * u, 0.17 - 0.03 * u, 0.2], C); }
   [-0.2, -0.08, 0.04, 0.15, 0.25].forEach((x, i) => { const z = 1.08 - Math.abs(i - 0.6) * 0.05 - (i ? 0.04 * i : 0); B.add(V(x * 1.05, -0.2, z), [i ? 0.055 : 0.08, 0.06, 0.1], T); B.add(V(x * 1.05, -0.2, z - 0.08), [i ? 0.06 : 0.085, 0.065, 0.08], C); });
@@ -278,9 +280,16 @@ function kidneyUnit(side) {
   if (KGEO[side]) return KGEO[side];
   const ge = new THREE.SphereGeometry(1, 48, 32), p = ge.attributes.position;
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), med = -x * side, dent = Math.max(0, med) * Math.exp(-(y * y) / 0.14) * 0.5; p.setXYZ(i, x * (1 - dent * 0.85) + side * 0.08 * (1 - y * y), y, z * (1 - 0.15 * dent)); }
-  ge.computeVertexNormals(); KGEO[side] = ge; return ge;
+  ge.computeVertexNormals(); KGEO[side] = keep(ge); return ge;
 }
 export function kidneyE(mat, pos, s, side) { const sd = side ?? (pos.x >= 0 ? 1 : -1), m = new THREE.Mesh(kidneyUnit(sd), mat); m.position.copy(pos); m.scale.set(s[0], s[1], s[2]); return m; }
 // Drop-in adrenal (crescent cap), same scale semantics as ellip().
 let AGEO = null;
-export function adrE(mat, pos, s) { if (!AGEO) { AGEO = new THREE.SphereGeometry(1, 32, 20); const p = AGEO.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setY(i, y > 0 ? y * (1 - 0.4 * Math.abs(x)) + 0.15 * (1 - x * x) : y * 0.4); } AGEO.computeVertexNormals(); } const m = new THREE.Mesh(AGEO, mat); m.position.copy(pos); m.scale.set(s[0], s[1], s[2]); return m; }
+export function adrE(mat, pos, s) { if (!AGEO) { AGEO = keep(new THREE.SphereGeometry(1, 32, 20)); const p = AGEO.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setY(i, y > 0 ? y * (1 - 0.4 * Math.abs(x)) + 0.15 * (1 - x * x) : y * 0.4); } AGEO.computeVertexNormals(); } const m = new THREE.Mesh(AGEO, mat); m.position.copy(pos); m.scale.set(s[0], s[1], s[2]); return m; }
+
+// Left-right mirror for a scene drawn the wrong way round: returns a stand-in for S whose root is flipped and whose labels follow.
+// Label points must be given in scene coordinates (vectors or functions returning scene coordinates).
+export function mirrored(S) {
+  const root = new THREE.Group(); root.scale.x = -1; S.root.add(root);
+  return { root, lab: (txt, at, a, b, off = [26, -24]) => S.lab(txt, () => { const p = typeof at === 'function' ? at() : at; if (!p) return p; const q = p.isObject3D ? p.position.clone() : p.clone(); q.x = -q.x; return q; }, a, b, [-off[0], off[1]]) };
+}

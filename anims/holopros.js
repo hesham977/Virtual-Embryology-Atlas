@@ -1,7 +1,7 @@
 /* ---------- 75. Holoprosencephaly */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e20';
-import { face, skinMat } from './_kit.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e21';
+import { face, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'holopros', look: 'real', title: 'Holoprosencephaly: when the forebrain fails to divide', ch: 'Clinical embryology', sys: 'Nervous system', dur: 44, poster: 0.5,
@@ -21,7 +21,7 @@ export default {
     const W = (o) => o.getWorldPosition(V());
     const cy = F.eyes[0].clone(true); F.G.add(cy); cy.scale.setScalar(1.35);
     const prM = skinMat({ fade: true }), prob = tube([V(0, 0.5, 0.86), V(0, 0.64, 1.0), V(0, 0.68, 1.12)], 0.07, prM, 10); F.G.add(prob);
-    const tM = M(0xf8f4ec, { rough: 0.2, fade: true }), tooth = ellip(tM, V(0, -0.36, 0.86), [0.05, 0.06, 0.025]); F.G.add(tooth);
+    const tM = M(0xf8f4ec, { rough: 0.2, fade: true }), tooth = ellip(tM, V(0, -0.36, 0.86), [0.028, 0.032, 0.015]); F.G.add(tooth);
     S.lab('Right and left hemispheres', () => hR.position.clone().add(V(0.3, 0.3, 0)), 0.02, 0.2, [44, -20]);
     S.lab('Interhemispheric fissure', V(0, 1.25, 0.1), 0.04, 0.2, [-44, -20]);
     S.lab('Single forebrain, one ventricle', V(0, 1.2, 0.2), 0.22, 0.4, [44, -20]);
@@ -39,7 +39,7 @@ export default {
       if (key !== lk) { lk = key; F.set({ eye: gap, bridge: cyc > 0.5 ? 0 : br }); }
       F.eyes.forEach(e => e.visible = cyc < 0.5 && face1 > 0.3); [F.nose, F.mouth, ...F.ears].forEach(o => o.visible = face1 > 0.3);
       F.nose.visible = face1 > 0.3 && cyc < 0.5; cy.visible = cyc > 0.5; cy.position.set(0, F.eyes[1].position.y, F.eyes[1].position.z + 0.12);
-      setOp(prM, cyc); setOp(tM, win(t, 0.62, 0.84));
+      tooth.position.copy(F.mouth.position).add(V(0, -0.004, 0.03)); setOp(prM, cyc); setOp(tM, win(t, 0.62, 0.84));
     };
   },
 };

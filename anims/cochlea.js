@@ -1,7 +1,7 @@
 /* ---------- 281. Development of the cochlea and the organ of Corti */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'cochlea', look: 'real', title: 'Development of the cochlea and the organ of Corti', ch: 'Systemic embryology', sys: 'Eye and ear', dur: 44, poster: 0.6,
@@ -26,6 +26,6 @@ export default {
     S.lab('Hair cells of the organ of Corti', () => P[60], 0.5, 0.74, [44, 10]);
     S.lab('Spiral ganglion', () => P[30].clone().multiplyScalar(0.55), 0.54, 0.74, [-44, 10]);
     S.lab('Cochlear implant stimulates the spiral ganglion', () => P[20].clone().multiplyScalar(0.55), 0.78, 1, [-44, 10]);
-    return (t) => { grow(cd, ss(t, 0.02, 0.22)); setOp(scM, 0.4 * ss(t, 0.26, 0.36)); hc.set(t); setOp(sgM, ss(t, 0.52, 0.6)); setOp(ov.material, 0.6 * (1 - ss(t, 0.1, 0.24))); };
+    return (t) => { grow(cd, ss(t, 0.02, 0.22)); setOp(scM, 1 * ss(t, 0.26, 0.36)); hc.set(t); setOp(sgM, ss(t, 0.52, 0.6)); setOp(ov.material, 0.6 * (1 - ss(t, 0.1, 0.24))); };
   },
 };

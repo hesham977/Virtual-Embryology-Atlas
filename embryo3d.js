@@ -4,7 +4,7 @@
    and stages 12-16 stretched 2.4x along the section axis to restore their proportions. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t } from './i18n.js?v=e20';
+import { t } from './i18n.js?v=e21';
 
 const $ = (s) => document.querySelector(s);
 const DIR = 'data-embryo/3d/', VER = 'e1';
@@ -15,7 +15,7 @@ export const STAGES = [
   { cs: 12, entry: '3DPX-016955', rot: [Math.PI / 2, 0], age: '≈ 26 days', len: '3–5 mm',
     t: 'Upper limb buds appear', d: 'The embryo is C-shaped with about 21–29 pairs of somites along the back. Three pharyngeal arches are visible, the heart forms a large bulge, the rostral neuropore has closed and the caudal neuropore is closing. The upper limb buds appear.' },
   { cs: 14, entry: '3DPX-016954', rot: [Math.PI / 2, 0], age: '≈ 32 days', len: '5–7 mm',
-    t: 'Lower limb buds and lens pits', d: 'The lower limb buds appear and the upper limb buds lengthen. The lens pit and optic cup form in the eye, the head grows quickly over the large heart prominence, and the somites are still clearly visible along the back.' },
+    t: 'Lens pits and growing limb buds', d: 'The lower limb buds, which begin at stage 13, are now distinct, and the upper limb buds lengthen. The lens pit and optic cup form in the eye, the head grows quickly over the large heart prominence, and the somites are still clearly visible along the back.' },
   { cs: 16, entry: '3DPX-016953', rot: [Math.PI / 2, 0], age: '≈ 37–39 days', len: '8–11 mm',
     t: 'Hand plates and foot plates', d: 'The hand plate is distinct and the foot plate forms. Retinal pigment becomes visible in the eye, and the auricular hillocks that will form the external ear appear around the first pharyngeal groove.' },
   { cs: 18, entry: '3DPX-016952', rot: [0, Math.PI / 2], age: '≈ 44 days', len: '13–17 mm',

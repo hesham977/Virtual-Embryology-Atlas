@@ -1,6 +1,6 @@
 /* ---------- 10. Kidneys: three successive systems and the ascent */
 import * as THREE from 'three';
-import { C, M, V, VarTube, ball, lerp, makeTree, rnd, setOp, splitDirs, ss } from '../anim.js?v=e20';
+import { C, M, V, VarTube, ball, lerp, makeTree, rnd, setOp, splitDirs, ss } from '../anim.js?v=e21';
 
 export default {
   id: 'kidney', look: 'real', title: 'Urinary system: pronephros, mesonephros and metanephros', ch: 'Systemic embryology', dur: 46, poster: 0.72,
@@ -61,7 +61,7 @@ export default {
     S.lab('Glomerulus', () => L.meso[9][1].getWorldPosition(V()), 0.26, 0.6, [-40, 0]);
     S.lab('Mesonephric (Wolffian) duct', () => L.dcurve.getPointAt(0.55), 0.24, 1, [40, 10]);
     S.lab('Cloaca', () => V(0.35, -2.3, 0.3), 0.2, 1, [30, 24]);
-    S.lab('Ureteric bud', () => L.tree.end(L.tree.br[0], 0.6), 0.4, 0.55, [36, 20]);
+    S.lab('Ureteric bud', () => L.tree.end(L.tree.br[0], 0.6).applyMatrix4(L.K.matrixWorld), 0.4, 0.55, [36, 20]);
     S.lab('Metanephric blastema', () => L.blast.getWorldPosition(V()).add(V(0.25, 0.15, 0)), 0.4, 0.66, [36, -24]);
     S.lab('Collecting ducts and calyces', () => L.tree.end(L.tree.br[5], 1).applyMatrix4(L.K.matrixWorld), 0.56, 1, [40, -20]);
     S.lab('Ureter', () => L.ureter.mesh.geometry.boundingSphere ? L.ureter.mesh.geometry.boundingSphere.center.clone() : V(), 0.6, 1, [36, 10]);

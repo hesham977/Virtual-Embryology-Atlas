@@ -1,10 +1,10 @@
 /* ---------- 60. Hypospadias */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e21';
 
 export default {
   id: 'hypospadias', look: 'real', title: 'Hypospadias: closure of the urethral folds', ch: 'Clinical embryology', sys: 'Genital system', dur: 42, poster: 0.5,
-  cam: [0.6, -3.4, 3.2, 0, 0, 0.4], view: keyCam([[0, 0.8, -3.6, 3.2, 0, 0, 0.4], [0.2, 1.6, -3.0, 2.4, 0, -0.2, 0.4], [0.4, 0.4, -3.6, 2.6, 0, 0.2, 0.4], [0.62, -1.4, -3.2, 2.4, 0, 0.0, 0.4], [0.82, 0.6, -2.6, 3.4, 0, 0.0, 0.4], [1, 0.8, -3.6, 3.2, 0, 0, 0.4]]),
+  cam: [0.6, -3.4, 3.2, 0, 0, 0.4], view: keyCam([[0, 0.8, -1.2, -7.2, 0, 0, 0.1], [0.2, 1.4, -0.8, -6.0, 0, 0, 0.1], [0.4, 0.4, -1.2, -6.4, 0, 0.2, 0.1], [0.62, -1.4, -1.0, -6.0, 0, 0.0, 0.1], [0.82, 5.0, -0.4, -5.2, 0, 0.0, 0.1], [1, 0.8, -1.2, -7.2, 0, 0, 0.1]]),
   steps: [
     [0, 'The urethral groove', 'In the male, the genital tubercle elongates to form the phallus. A urethral groove on its ventral surface is bounded by the urethral folds, and lined by endoderm of the urogenital sinus.'],
     [0.2, 'The folds close like a zip', 'Under the influence of dihydrotestosterone, the urethral folds fuse in the midline from the back towards the tip, closing the groove to form the penile urethra. The glandular part forms last, and the external meatus comes to lie at the tip of the glans by about week 12 to 14.'],
@@ -22,14 +22,14 @@ export default {
     const grM = M(0xb03a48, { bump: 0.6, coat: 1 }), groove = new THREE.Mesh(new THREE.BufferGeometry(), grM); g.add(groove);
     const meM = M(0x5a1020, { flat: true }), meatus = ellip(meM, V(), [0.07, 0.11, 0.05]); g.add(meatus);
     const chM = M(0xeadfcf, { fade: true, bump: 0.3 }), chord = tube([V(0, -1.5, -0.12), V(0, -0.4, -0.16), V(0, 0.6, -0.12)], 0.05, chM, 20); g.add(chord);
-    S.lab('Glans', V(0.3, 1.7, 0.4), 0, 1, [40, -10]);
-    S.lab('Urethral folds', V(0.25, -0.2, -0.2), 0.02, 0.3, [44, 0]);
+    S.lab('Glans', () => gl.position.clone().add(V(-0.25, 0.1, -0.2)), 0, 1, [40, -10]);
+    S.lab('Urethral folds', V(-0.17, -0.2, -0.32), 0.02, 0.3, [44, 0]);
     S.lab('Urethral groove', V(0, 0.2, -0.3), 0.02, 0.2, [-44, 0]);
     S.lab('Folds fuse towards the tip', V(0, -0.6, -0.3), 0.22, 0.4, [-44, 10]);
     S.lab('Meatus at the tip', V(0, 2.0, 0.2), 0.32, 0.4, [-44, -10]);
-    S.lab('Ectopic ventral meatus', V(0, 0.0, -0.3), 0.42, 1, [-44, 0]);
+    S.lab('Ectopic ventral meatus', () => meatus.position, 0.42, 1, [-44, 0]);
     S.lab('Chordee: ventral curvature', V(0, -0.4, -0.25), 0.64, 0.82, [44, 10]);
-    S.lab('Scrotum', V(0.8, -2.2, 0.3), 0, 1, [40, 10]);
+    S.lab('Scrotum', V(-0.7, -2.1, -0.3), 0, 1, [40, 10]);
     let last = -1;
     return (t) => {
       const key = Math.round(t * 300);

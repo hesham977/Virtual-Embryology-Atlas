@@ -1,6 +1,6 @@
 /* ---------- 121. Formation of the nephron */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e21';
 
 export default {
   id: 'nephron', look: 'real', title: 'Formation of the nephron: from cap mesenchyme to glomerulus', ch: 'Systemic embryology', sys: 'Urinary system', dur: 46, poster: 0.62,
@@ -23,17 +23,17 @@ export default {
     S.lab('Ureteric bud tip', V(0, 1.1, 0.4), 0.0, 0.2, [-44, -10]);
     S.lab('Cap mesenchyme', V(0.5, 1.2, 0.3), 0.02, 0.2, [44, -10]);
     S.lab('Renal vesicle', V(0.6, 0.6, 0.4), 0.2, 0.32, [44, 10]);
-    S.lab('S-shaped body joins the collecting tubule', V(0.8, 0.3, 0.4), 0.34, 0.6, [44, 0]);
-    S.lab('Glomerulus in Bowman capsule', V(1.3, -0.9, 0.4), 0.6, 1, [44, 10]);
-    S.lab('Proximal tubule, loop, distal tubule', V(0.9, -0.2, 0.4), 0.7, 1, [44, -10]);
-    let last = -1;
+    S.lab('S-shaped body joins the collecting tubule', () => mid, 0.34, 0.6, [44, 0]);
+    S.lab('Glomerulus in Bowman capsule', () => bc.position.clone().add(V(0.12, 0.1, 0.24)), 0.6, 1, [44, 10]);
+    S.lab('Proximal tubule, loop, distal tubule', () => mid2, 0.7, 1, [44, -10]);
+    let last = -1; const mid = V(0.8, 0.3, 0.4), mid2 = V(0.9, -0.2, 0.4);
     return (t) => {
       const key = Math.round(t * 300), vs = ss(t, 0.2, 0.28), sh = ss(t, 0.3, 0.42), el = ss(t, 0.42, 0.7), glo = ss(t, 0.56, 0.66);
       setOp(capM, 1 - 0.6 * vs); setOp(ves.material, vs * (1 - sh));
       const pEnd = V(lerp(0.75, 1.3, el), lerp(0.4, -1.0, el), 0.2);
       if (key !== last) {
         last = key; const pts = [V(0.22, 0.75, 0.0)]; for (let i = 1; i <= 24; i++) { const u = i / 24; pts.push(V(lerp(0.3, pEnd.x, u) + 0.35 * Math.sin(u * Math.PI * 2) * lerp(0.4, 1, el), lerp(0.7, pEnd.y, u), 0.2 + 0.1 * Math.cos(u * 6))); }
-        reTube(sb, pts, 0.07 * sh + 0.001, 80);
+        mid.copy(pts[14]); mid2.copy(pts[8]); reTube(sb, pts, 0.07 * sh + 0.001, 80);
       }
       setOp(sbM, sh); gl.position.copy(pEnd); bc.position.copy(pEnd); setOp(glM, glo); setOp(bcM, glo * 0.4 / 0.4);
     };

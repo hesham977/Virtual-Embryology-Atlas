@@ -1,6 +1,6 @@
 /* ---------- 122. The bladder and the trigone */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e21';
 
 export default {
   id: 'trigone', look: 'real', title: 'The urinary bladder: urogenital sinus and the trigone', ch: 'Systemic embryology', sys: 'Urinary system', dur: 44, poster: 0.62,
@@ -22,9 +22,9 @@ export default {
     const trM = M(0x7ab0d8, { em: 0x3a70a0, emI: 0.3, fade: true, side: THREE.DoubleSide }), tri = new THREE.Mesh(new THREE.BufferGeometry(), trM); g.add(tri);
     S.lab('Urogenital sinus: bladder', V(1.0, 0.6, 0.6), 0.0, 0.22, [44, -10]);
     S.lab('Urachus', V(0, 2.0, 0.4), 0.0, 0.22, [44, -10]);
-    S.lab('Mesonephric duct', V(-1.2, -0.4, -0.6), 0.02, 0.44, [-44, 10]);
-    S.lab('Ureter', V(-1.6, 0.4, -0.8), 0.24, 1, [-44, -10]);
-    S.lab('Ejaculatory duct into the urethra', V(0.2, -1.5, -0.2), 0.46, 0.64, [44, 10]);
+    S.lab('Mesonephric duct', V(-1.24, 0.25, -1.15), 0.02, 0.44, [-44, 10]);
+    S.lab('Ureter', V(-1.62, 0.85, -1.2), 0.24, 1, [-44, -10]);
+    S.lab('Ejaculatory duct into the urethra', V(0.14, -1.36, -0.18), 0.46, 0.64, [44, 10]);
     S.lab('Trigone', V(0, -0.5, -0.95), 0.66, 1, [44, 10]);
     let last = -1;
     return (t) => {

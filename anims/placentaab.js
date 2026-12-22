@@ -1,10 +1,10 @@
 /* ---------- 69. Placenta previa and placenta accreta */
 import * as THREE from 'three';
-import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e20';
+import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e21';
 
 export default {
   id: 'placentaab', look: 'real', title: 'Abnormal placentation: placenta previa and the accreta spectrum', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 46, poster: 0.62,
-  cam: [6.6, 0.4, 4.4, 0, 0, 0], view: keyCam([[0, 6.8, 0.8, 4.4, 0, 0.2, 0], [0.2, 6.4, -0.4, 4.2, 0, -0.6, 0], [0.4, 5.8, -1.4, 3.6, 0, -1.6, 0], [0.6, 5.6, 0.0, 4.0, 0, -0.6, 0.6], [0.8, 5.2, -0.4, 3.6, 0, -0.8, 0.6], [1, 6.8, 0.8, 4.4, 0, 0.2, 0]]),
+  cam: [6.6, 0.4, 4.4, 0, 0, 0], view: keyCam([[0, 6.8, 0.8, 4.4, 0, 0.2, 0], [0.18, 7.2, 0.6, 4.8, 0, 0.3, 0], [0.28, 6.4, -0.4, 4.2, 0, -0.6, 0], [0.4, 5.8, -1.4, 3.6, 0, -1.6, 0], [0.6, 5.6, 0.0, 4.0, 0, -0.6, 0.6], [0.8, 5.2, -0.4, 3.6, 0, -0.8, 0.6], [1, 6.8, 0.8, 4.4, 0, 0.2, 0]]),
   steps: [
     [0, 'Normal implantation', 'The blastocyst normally implants in the upper part of the uterus, on the posterior or anterior wall. The placenta develops there, and its villi are anchored in the decidua basalis, separated from the myometrium by a layer of fibrinoid that allows it to separate cleanly after birth.'],
     [0.2, 'Placenta previa', 'If the blastocyst implants low, near the internal os of the cervix, the placenta partly or completely covers the os. As the lower uterine segment stretches in late pregnancy, the placenta separates and bleeds.'],
@@ -28,7 +28,7 @@ export default {
     S.lab('Internal os', V(0, -1.85, 0.2), 0.1, 0.4, [44, 10]);
     S.lab('Placenta covers the os', V(0.6, -1.55, 0.3), 0.22, 0.4, [44, 0]);
     S.lab('Painless bleeding', V(0, -3.2, 0.1), 0.42, 0.58, [-44, 10]);
-    S.lab('Previous caesarean scar', V(0, -0.95, 1.5), 0.6, 1, [-44, 10]);
+    S.lab('Previous caesarean scar', V(0, -0.72, 1.38), 0.6, 1, [-44, 10]);
     S.lab('Villi invade the myometrium', V(0, -0.6, 1.4), 0.62, 0.8, [44, -10]);
     S.lab('Percreta reaches the bladder', V(0, -1.2, 1.7), 0.72, 0.8, [44, 10]);
     return (t) => {

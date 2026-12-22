@@ -1,7 +1,7 @@
 /* ---------- 234. Choroid plexus and the circulation of cerebrospinal fluid */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e20';
-import { R, dots } from './_kit.js?v=e20';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e21';
+import { R, dots } from './_kit.js?v=e21';
 
 export default {
   id: 'csf', look: 'real', title: 'Choroid plexus and the circulation of cerebrospinal fluid', ch: 'Systemic embryology', sys: 'Nervous system', dur: 46, poster: 0.55,
@@ -33,6 +33,6 @@ export default {
     S.lab('Choroid plexus secretes CSF', V(0.55, 1.25, 0.1), 0.26, 0.5, [44, -10]);
     S.lab('Out through the fourth ventricle apertures', V(0.4, -0.6, -1.0), 0.52, 0.74, [44, 10]);
     S.lab('Arachnoid granulations into the sagittal sinus', V(0, 2.05, 0.2), 0.76, 1, [44, -10]);
-    return (t) => { const s = t * D; setOp(brM, 0.18); setOp(vM, 0.7); cp.set(t); gran.set(t); F1.forEach(f => f.update(s, ss(t, 0.46, 0.52))); sss.visible = t > 0.7; };
+    return (t) => { const s = t * D; setOp(brM, 1); setOp(vM, 0.7); cp.set(t); gran.set(t); F1.forEach(f => f.update(s, ss(t, 0.46, 0.52))); sss.visible = t > 0.7; };
   },
 };

@@ -1,6 +1,6 @@
 /* ---------- 44. Esophageal atresia and tracheoesophageal fistula */
 import * as THREE from 'three';
-import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e20';
+import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e21';
 
 export default {
   id: 'tef', look: 'real', title: 'Esophageal atresia and tracheoesophageal fistula', ch: 'Clinical embryology', sys: 'Respiratory system', dur: 48, poster: 0.42,
@@ -60,7 +60,7 @@ export default {
       }
       const nOn = t < 0.22 ? 1 - ss(t, 0.2, 0.24) : win(t, 0.68, 0.84);
       const C = win(t, 0.22, 0.52) + win(t, 0.84, 1.01), A = win(t, 0.52, 0.68), H = win(t, 0.68, 0.84);
-      setOp(esN.material, Math.max(nOn, 0)); setOp(pouchM, Math.min(1, C + A)); setOp(lowM, C); setOp(stubM, A); setOp(hM, H);
+      setOp(esN.material, Math.max(nOn, 0) * (1 - 0.4 * H)); setOp(pouchM, Math.min(1, C + A) * (1 - 0.45 * ss(t, 0.28, 0.34))); setOp(lowM, C * (1 - 0.45 * ss(t, 0.3, 0.36))); setOp(stubM, A); setOp(hM, H);
       rings.forEach(r => setOp(r.material, ss(t, 0.1, 0.18))); setOp(brM, ss(t, 0.02, 0.1)); setOp(luM, ss(t, 0.05, 0.14));
       const inf = C * ss(t, 0.36, 0.46) * (t < 0.6 ? 1 : 0.6), sh = 1 + 0.35 * inf - 0.3 * A;
       st.scale.set(0.6 * sh, 0.45 * sh, 0.42 * sh);

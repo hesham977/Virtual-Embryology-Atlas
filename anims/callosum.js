@@ -1,6 +1,6 @@
 /* ---------- 108. Commissures and agenesis of the corpus callosum */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e21';
 
 export default {
   id: 'callosum', look: 'real', title: 'The commissures and agenesis of the corpus callosum', ch: 'Clinical embryology', sys: 'Nervous system', dur: 42, poster: 0.36,

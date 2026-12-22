@@ -1,7 +1,7 @@
 /* ---------- 257. Pulmonary agenesis, aplasia and hypoplasia */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'pulmagenesis', look: 'real', title: 'Pulmonary agenesis, aplasia and hypoplasia', ch: 'Clinical embryology', sys: 'Respiratory system', dur: 44, poster: 0.6,
@@ -16,7 +16,7 @@ export default {
     const g = S.root, D = 44;
     const trM = M(0xe8d0c0, { bump: 0.3 }), tr = tube([V(0, 2.4, 0), V(0, 1.2, 0)], 0.14, trM, 10); g.add(tr);
     const brL = tube([V(0, 1.2, 0), V(0.6, 0.6, 0), V(1.1, -0.2, 0)], 0.09, trM, 14); g.add(brL);
-    const stM = M(0xe8d0c0, { bump: 0.3, fade: true }), stump = tube([V(0, 1.2, 0), V(-0.35, 0.85, 0)], 0.09, stM, 8); g.add(stump);
+    const stM = M(0xe8d0c0, { bump: 0.3, fade: true }), stump = tube([V(0, 1.2, 0), V(-0.35, 0.85, 0)], 0.09, stM, 8); g.add(stump); const rbM = M(0xe8d0c0, { bump: 0.3, fade: true }), brR = tube([V(-0.3, 0.9, 0), V(-0.6, 0.6, 0), V(-1.1, -0.2, 0)], 0.085, rbM, 14); g.add(brR);
     const lgM = M(0xd8909a, { bump: 0.7 }), lL = ellip(lgM, V(1.3, -0.1, 0), [0.85, 1.6, 0.8]); g.add(lL);
     const rgM = M(0xd8909a, { bump: 0.7, fade: true }), lR = ellip(rgM, V(-1.3, -0.1, 0), [0.85, 1.6, 0.8]); g.add(lR);
     const ht = ellip(M(0x8e2830, { bump: 0.6 }), V(0.2, -0.8, 0.5), [0.6, 0.65, 0.5]); g.add(ht);
@@ -27,7 +27,7 @@ export default {
     S.lab('Heart shifts to the empty side', () => ht.position, 0.52, 1, [44, 10]);
     return (t) => {
       const a = ss(t, 0.26, 0.4), c = ss(t, 0.46, 0.62);
-      setOp(rgM, 1 - a); lR.scale.set(0.85 * (1 - 0.6 * a) + 0.01, 1.6 * (1 - 0.5 * a), 0.8); setOp(stM, a);
+      setOp(rgM, 1 - a); lR.scale.set(0.85 * (1 - 0.6 * a) + 0.01, 1.6 * (1 - 0.5 * a), 0.8); setOp(stM, 1); setOp(rbM, 1 - a);
       lL.scale.set(0.85 + 0.45 * c, 1.6 + 0.15 * c, 0.8 + 0.1 * c); lL.position.x = 1.3 - 0.55 * c; ht.position.x = 0.2 - 1.0 * c; cw.scale.x = 1 - 0.08 * c;
     };
   },

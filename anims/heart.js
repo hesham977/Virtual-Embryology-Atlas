@@ -1,6 +1,6 @@
 /* ---------- 6. Heart tube formation and looping */
 import * as THREE from 'three';
-import { C, M, V, VarTube, lerp, setOp, ss, tube } from '../anim.js?v=e20';
+import { C, M, V, VarTube, lerp, setOp, ss, tube } from '../anim.js?v=e21';
 
 export default {
   id: 'heart', look: 'real', title: 'Heart tube formation and cardiac looping', ch: 'Systemic embryology', dur: 40, poster: 0.8,
@@ -32,7 +32,7 @@ export default {
     const curve = new THREE.CatmullRomCurve3(STRu.map(v => v.clone()), false, 'centripetal');
     const st = { pts: curve.points };
     const atU = (u) => curve.getPointAt(u);
-    for (const s of SEG) S.lab(s[4], () => atU((s[0] + s[1]) / 2).add(V(0, 0, 0.05)), s[4] === 'Atrioventricular canal' ? 0.26 : 0.18, 1, s[4] === 'Primitive ventricle' || s[4] === 'Primitive atrium' ? [36, 0] : [-36, 0]);
+    for (const s of SEG) S.lab(s[4], () => (s[0] ? atU((s[0] + s[1]) / 2).add(V(0, 0, 0.05)) : atU(0).add(V(-0.4, 0, 0.1))), s[4] === 'Atrioventricular canal' ? 0.26 : 0.18, 1, s[4] === 'Primitive ventricle' || s[4] === 'Primitive atrium' ? [36, 0] : [-36, 0]);
     S.lab('Endocardial heart tubes', () => V(0.45, 0.6, 0), 0, 0.14, [30, -26]);
     S.lab('Pericardial cavity', V(1.3, 1.3, 0.6), 0.1, 1, [26, -24]);
     S.lab('Future right ventricle', () => atU(0.73).add(V(0, -0.1, 0.2)), 0.82, 1, [-30, 40]);

@@ -1,7 +1,7 @@
 /* ---------- 157. Congenital glaucoma */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, SPHs } from '../anim.js?v=e20';
-import { irisSkin } from './_kit.js?v=e20';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, SPHs } from '../anim.js?v=e21';
+import { irisSkin } from './_kit.js?v=e21';
 
 export default {
   id: 'glaucoma', look: 'real', title: 'Development of the drainage angle and congenital glaucoma', ch: 'Clinical embryology', sys: 'Eye and ear', dur: 42, poster: 0.62,
@@ -27,7 +27,7 @@ export default {
     S.lab('Enlarged, cloudy eye (buphthalmos)', V(0, 0.6, 1.1), 0.76, 1, [44, -10]);
     return (t) => {
       const s = t * D, blk = ss(t, 0.5, 0.58), bu = ss(t, 0.74, 0.86);
-      setOp(globeM, 0.5); setOp(corM, lerp(0.35, 0.75, bu)); corM.color.set(bu > 0.5 ? 0xe8eef2 : 0xd8ecff); setOp(lens.material, 0.7);
+      setOp(globeM, 1); setOp(corM, lerp(0.35, 0.75, bu)); corM.color.set(bu > 0.5 ? 0xe8eef2 : 0xd8ecff); setOp(lens.material, 0.7);
       g.scale.setScalar(1 + 0.3 * bu); tmM.color.set(blk > 0.5 ? 0xa06040 : 0xf0c040); setOp(tmM, ss(t, 0.24, 0.3));
       setOp(aq.material, ss(t, 0.24, 0.3));
       for (let i = 0; i < N; i++) { const u = ((i / N) + s * 0.15) % 1, a = i * 2.4, r = lerp(0.1, blk > 0.5 ? 0.45 : 0.52, u); sc.setScalar(0.03); aq.setMatrixAt(i, m4.compose(V(Math.cos(a) * r, Math.sin(a) * r, lerp(0.72, 0.88, Math.min(1, u * 2))), q, sc)); } aq.instanceMatrix.needsUpdate = true;

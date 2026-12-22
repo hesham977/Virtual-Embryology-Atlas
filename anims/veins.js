@@ -1,6 +1,6 @@
 /* ---------- 38. Venous system */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, mixC, setOp, ss, tube, reTube } from '../anim.js?v=e20';
+import { M, V, ellip, keyCam, lerp, mixC, setOp, ss, tube, reTube } from '../anim.js?v=e21';
 
 export default {
   id: 'veins', look: 'real', title: 'Venous system: vitelline, umbilical and cardinal veins', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 52, poster: 0.86,
@@ -83,7 +83,7 @@ export default {
         if (s.grow && key !== last) { const r = s.r * Math.max(0.05, k); if (Math.abs(r - (s.lastR || 0)) > 0.003) { reTube(s.m, s.pts, r, 40); s.lastR = r; } }
       }
       last = key;
-      setOp(liverMat, 0.35 * ss(t, 0.12, 0.2)); setOp(lsvcMat, ss(t, 0.86, 0.92)); lsvc.visible = t > 0.85;
+      setOp(liverMat, 1 * ss(t, 0.12, 0.2)); setOp(lsvcMat, ss(t, 0.86, 0.92)); lsvc.visible = t > 0.85;
       kid.forEach(m => setOp(m.material, 0.55 * ss(t, 0.6, 0.66)));
     };
   },

@@ -1,7 +1,7 @@
 /* ---------- 290. Congenital ichthyosis and the collodion baby */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'ichthyosis', look: 'real', title: 'Congenital ichthyosis and the collodion baby', ch: 'Clinical embryology', sys: 'Skin and integument', dur: 44, poster: 0.6,
@@ -50,10 +50,10 @@ export default {
       const s = t * D; lb.set(t); const shed = win(t, 0.24, 0.5);
       sc.forEach((m, i) => { const top = Math.floor(i / (NC * NZ)) === NR - 1, u = ((i / N) * 3 + s * 0.08) % 1; m.position.copy(m.userData.b); if (top && shed > 0.05) { m.position.y += 0.9 * u * shed; m.rotation.z = 0.8 * u * shed * (R(i) - 0.5); } else m.rotation.z = 0; });
       const bb = ss(t, 0.5, 0.56), cr = ss(t, 0.74, 0.86); SK.visible = t < 0.56;
-      setOp(clM, 0.55 * bb * (1 - 0.4 * cr)); cracks.forEach(m => { m.visible = cr > 0.01; m.scale.setScalar(1); }); setOp(crM, cr);
+      setOp(clM, 1 * bb * (1 - 0.4 * cr)); cracks.forEach(m => { m.visible = cr > 0.01; m.scale.setScalar(1); }); setOp(crM, cr);
       flakes.set(t); flakes.mesh.visible = cr > 0.01;
       ect.forEach(r => setOp(r.material, ss(t, 0.58, 0.64))); setOp(lipR.material, ss(t, 0.58, 0.64));
-      vap.set(t); heat.set(t); setOp(vapM, 0.7 * cr); setOp(heatM, 0.7 * cr); setOp(incM, 0.16 * ss(t, 0.82, 0.88));
+      vap.set(t); heat.set(t); setOp(vapM, 0.7 * cr); setOp(heatM, 0.7 * cr); setOp(incM, 1 * ss(t, 0.82, 0.88));
       fc.G.rotation.y = 0.15 * Math.sin(t * 30);
     };
   },

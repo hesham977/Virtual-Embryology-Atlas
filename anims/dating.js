@@ -1,7 +1,7 @@
 /* ---------- 292. Dating a pregnancy: gestational age and fetal size */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
-import { fetus, R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
+import { fetus, R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'dating', look: 'real', title: 'Dating a pregnancy: gestational age and fetal size', ch: 'General embryology', sys: 'Early development', dur: 44, poster: 0.6,
@@ -14,7 +14,7 @@ export default {
   ],
   build(S) {
     const g = S.root, D = 44;
-    const emb = (x, s, curl, hd = 1, lb = 1) => { const G = new THREE.Group(); G.position.x = x; G.scale.setScalar(s); g.add(G); fetus(G, { res: 72 }).set({ head: hd, limbs: lb }); return G; };
+    const emb = (x, s, curl, hd = 1, lb = 1) => { const G = new THREE.Group(); G.position.x = x; G.scale.setScalar(s); g.add(G); fetus(G, {}).set({ head: hd, limbs: lb }); return G; };
     const E1 = emb(-1.6, 0.55, 1, 1.25, 0.6), E2 = emb(0, 0.85, 1, 1.1, 0.85), E3 = emb(1.8, 1.2, 1.4, 0.95, 1.1);
     const crM = M(0xffe060, { em: 0xc0a020, emI: 0.7, fade: true }), cr = tube([V(-1.6, 0.55 * 0.85, 0.35), V(-1.6, -0.55 * 0.95, 0.35)], 0.015, crM, 4); g.add(cr);
     const bp = new THREE.Mesh(new THREE.TorusGeometry(0.47, 0.012, 6, 40), M(0x60c0ff, { em: 0x3080c0, emI: 0.7, fade: true })); bp.position.set(1.8, 0.66, 0.06); bp.scale.setScalar(1.0); g.add(bp);

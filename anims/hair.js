@@ -1,7 +1,7 @@
 /* ---------- 125. Hair, glands and nails */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e20';
-import { skinBlock } from './_kit.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e21';
+import { skinBlock } from './_kit.js?v=e21';
 
 export default {
   id: 'hair', look: 'real', title: 'Development of hair follicles, sebaceous and sweat glands and nails', ch: 'Systemic embryology', sys: 'Skin and integument', dur: 44, poster: 0.5,
@@ -27,7 +27,7 @@ export default {
     S.lab('Hair bud grows into the dermis', V(-0.5, -0.6, 0.3), 0.02, 0.22, [-44, 0]);
     S.lab('Dermal papilla', V(-0.5, -1.65, 0.3), 0.04, 0.42, [-44, 10]);
     S.lab('Hair shaft', V(-0.35, 1.0, 0.2), 0.24, 0.42, [-44, -10]);
-    S.lab('Sebaceous gland', V(-0.25, -0.35, 0.3), 0.44, 0.62, [44, -10]);
+    S.lab('Sebaceous gland', V(-0.2, -0.33, 0.12), 0.44, 0.62, [44, -10]);
     S.lab('Arrector pili muscle', V(0.2, -0.4, 0.2), 0.46, 0.62, [44, 10]);
     S.lab('Eccrine sweat gland', V(1.3, -1.0, 0.3), 0.64, 0.82, [44, 10]);
     S.lab('Nail plate', V(2.6, 0.75, 0.5), 0.84, 1, [44, -10]);

@@ -1,6 +1,6 @@
 /* ---------- 12. Outflow tract and ventricles */
 import * as THREE from 'three';
-import { M, V, VarTube, crv, ellip, keyCam, lerp, mixC, ribbonGeom, setOp, ss } from '../anim.js?v=e20';
+import { M, V, VarTube, crv, ellip, keyCam, lerp, mixC, ribbonGeom, setOp, ss } from '../anim.js?v=e21';
 
 export default {
   id: 'outflow', look: 'real', title: 'Heart: the spiral aorticopulmonary septum and the ventricular septum', ch: 'Systemic embryology', dur: 46, poster: 0.62,
@@ -31,10 +31,10 @@ export default {
     S.lab('Truncus arteriosus', () => axis(0.72).add(V(0.38, 0, 0)), 0, 0.34, [30, -20]);
     S.lab('Conus cordis', () => axis(0.12).add(V(0.38, 0, 0)), 0, 0.34, [30, 20]);
     S.lab('Primitive ventricle', V(0.9, -2.2, 0.5), 0, 0.2, [30, 20]);
-    S.lab('Truncal and conal swellings', () => axis(0.5).add(V(-Math.sin(Math.PI * 0.5), 0, Math.cos(Math.PI * 0.5)).multiplyScalar(0.36)), 0.15, 0.36, [-40, -20]);
-    S.lab('Aorticopulmonary septum', () => axis(0.3).add(V(-Math.sin(Math.PI * 0.3), 0, Math.cos(Math.PI * 0.3)).multiplyScalar(0.2)), 0.32, 0.5, [-40, 20]);
-    S.lab('Aorta', () => ca.getPointAt(0.85), 0.42, 1, [30, -24]);
-    S.lab('Pulmonary trunk', () => cp.getPointAt(0.85), 0.42, 1, [-30, -24]);
+    S.lab('Truncal and conal swellings', () => axis(0.5).add(V(-Math.sin(Math.PI * 0.5), 0, 0).multiplyScalar(0.36)), 0.15, 0.36, [-40, -20]);
+    S.lab('Aorticopulmonary septum', () => axis(0.3).add(V(Math.sin(Math.PI * 0.3), 0, Math.cos(Math.PI * 0.3)).multiplyScalar(0.2)), 0.32, 0.5, [-40, 20]);
+    S.lab('Aorta', () => ca.getPointAt(0.85), 0.42, 1, [-30, -24]);
+    S.lab('Pulmonary trunk', () => cp.getPointAt(0.85), 0.42, 1, [30, -24]);
     S.lab('Left ventricle', V(1.1, -1.9, 0.3), 0.5, 1, [30, 20]);
     S.lab('Right ventricle', V(-1.1, -1.9, 0.5), 0.5, 1, [-30, 20]);
     S.lab('Muscular interventricular septum', V(0, -2.0, 0.55), 0.54, 0.86, [30, 34]);
@@ -44,7 +44,7 @@ export default {
       const k = ss(t, 0.14, 0.36), d = ss(t, 0.36, 0.52); st.k = k; st.d = d;
       const r = lerp(0.4, 0.24, d), off = lerp(0, 0.25, d);
       for (let i = 0; i <= NA; i++) {
-        const u = i / NA, ph = Math.PI * u, o = V(Math.cos(ph), 0, Math.sin(ph)).multiplyScalar(off), a = axis(u);
+        const u = i / NA, ph = Math.PI * u, o = V(Math.cos(ph), 0, -Math.sin(ph)).multiplyScalar(off), a = axis(u);
         ca.points[i].copy(a).add(o); cp.points[i].copy(a).sub(o);
       }
       ca.updateArcLengths(); cp.updateArcLengths();
@@ -55,7 +55,7 @@ export default {
       sep.visible = k > 0.01 && d < 0.99;
       if (sep.visible) {
         const A = [], B = [], A2 = [], B2 = [], R = 0.39;
-        for (let i = 0; i <= 50; i++) { const u = i / 50, ph = Math.PI * u, a = axis(u), p = V(-Math.sin(ph), 0, Math.cos(ph)); A.push(a.clone().addScaledVector(p, R)); B.push(a.clone().addScaledVector(p, R * (1 - k))); A2.push(a.clone().addScaledVector(p, -R)); B2.push(a.clone().addScaledVector(p, -R * (1 - k))); }
+        for (let i = 0; i <= 50; i++) { const u = i / 50, ph = Math.PI * u, a = axis(u), p = V(Math.sin(ph), 0, Math.cos(ph)); A.push(a.clone().addScaledVector(p, R)); B.push(a.clone().addScaledVector(p, R * (1 - k))); A2.push(a.clone().addScaledVector(p, -R)); B2.push(a.clone().addScaledVector(p, -R * (1 - k))); }
         const g1 = ribbonGeom(A, B), g2 = ribbonGeom(A2, B2), pos = new Float32Array(g1.attributes.position.count * 6);
         pos.set(g1.attributes.position.array); pos.set(g2.attributes.position.array, g1.attributes.position.array.length);
         sep.geometry.dispose(); const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(pos, 3)); G.computeVertexNormals(); sep.geometry = G; g1.dispose(); g2.dispose();

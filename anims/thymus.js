@@ -1,7 +1,7 @@
 /* ---------- 248. Development of the thymus */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e20';
-import { R, dots } from './_kit.js?v=e20';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e21';
+import { R, dots } from './_kit.js?v=e21';
 
 export default {
   id: 'thymus', look: 'real', title: 'Development of the thymus', ch: 'Systemic embryology', sys: 'Head and neck', dur: 46, poster: 0.62,
@@ -32,7 +32,7 @@ export default {
       const d = ss(t, 0.24, 0.46);
       th.forEach((m, i) => { const s = i ? 1 : -1; m.position.set(s * lerp(0.8, 0.24, d), lerp(1.4, -0.5, d), lerp(0, 0.1, d)); m.scale.set(0.2 + 0.15 * d, 0.35 + 0.35 * d, 0.18 + 0.05 * d); });
       ipt.forEach((m, i) => { const s = i ? 1 : -1; m.position.set(s * lerp(0.85, 0.7, d), lerp(1.6, 0.85, d), -0.25); });
-      setOp(pchM, 1 - ss(t, 0.2, 0.3)); setOp(phM, 0.6); ly.set(t); setOp(etM, ss(t, 0.78, 0.84));
+      setOp(pchM, 1 - ss(t, 0.2, 0.3)); setOp(phM, 1); ly.set(t); setOp(etM, ss(t, 0.78, 0.84));
     };
   },
 };

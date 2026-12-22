@@ -1,7 +1,7 @@
 /* ---------- 170. Poland syndrome */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e20';
-import { skinMat, torso } from './_kit.js?v=e20';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e21';
+import { skinMat, torso } from './_kit.js?v=e21';
 
 export default {
   id: 'poland', look: 'real', title: 'Poland syndrome: absent pectoralis major and hand anomalies', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 42, poster: 0.55,
@@ -27,7 +27,7 @@ export default {
     S.lab('Short, webbed fingers', V(-1.57, -1.95, 0.3), 0.76, 1, [-44, 10]);
     return (t) => {
       setOp(sk, 0.55); const ab = ss(t, 0.26, 0.36), hd = ss(t, 0.74, 0.84);
-      setOp(pM[1], 1 - ab); nip[1].scale.setScalar(1 - 0.5 * ab); setOp(scl.material, win(t, 0.48, 0.76)); scl.material.color.set(t > 0.56 ? 0x8a3040 : 0xc0302e);
+      setOp(pM[1], 1 - ab); nip[1].scale.set(0.05, 0.05, 0.03).multiplyScalar(1 - 0.5 * ab); setOp(scl.material, win(t, 0.48, 0.76)); scl.material.color.set(t > 0.56 ? 0x8a3040 : 0xc0302e);
       fing.forEach((m, i) => { m.scale.y = 1 - 0.5 * hd; m.position.y = -1.95 + 0.06 * hd; m.position.x = -1.65 + i * lerp(0.08, 0.06, hd); });
     };
   },

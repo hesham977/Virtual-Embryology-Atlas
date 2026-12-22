@@ -1,6 +1,6 @@
 /* ---------- 85. Resegmentation of sclerotomes, hemivertebra and Klippel-Feil */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e21';
 
 export default {
   id: 'vertebrae', look: 'real', title: 'Development of the vertebrae: resegmentation, hemivertebra and congenital scoliosis', ch: 'Systemic embryology', sys: 'Musculoskeletal system', dur: 46, poster: 0.62,
@@ -28,24 +28,24 @@ export default {
     S.lab('Cranial half (loose)', V(0.55, 2.7, 0.3), 0.02, 0.2, [44, -10]);
     S.lab('Caudal half (dense)', V(0.55, 2.1, 0.3), 0.02, 0.2, [44, 10]);
     S.lab('Spinal nerve', V(1.3, 1.1, -0.2), 0.02, 0.4, [44, 0]);
-    S.lab('New vertebral body', V(0.55, 1.2, 0.3), 0.24, 0.4, [44, 10]);
+    S.lab('New vertebral body', V(0.45, 0.6, 0.25), 0.24, 0.4, [44, 10]);
     S.lab('Myotome bridges the disc', V(-0.95, 1.2, 0.3), 0.26, 0.4, [-44, 0]);
     S.lab('Nucleus pulposus', V(0, 0.0, 0.2), 0.42, 0.6, [44, -10]);
     S.lab('Annulus fibrosus', V(0.45, 0.0, 0.1), 0.44, 0.6, [44, 10]);
-    S.lab('Hemivertebra tilts the spine', V(0.4, 0.0, 0.4), 0.62, 0.8, [44, 0]);
-    S.lab('Fused vertebrae', V(0.55, 2.0, 0.4), 0.82, 1, [44, -10]);
+    S.lab('Hemivertebra tilts the spine', V(0.5, 0.6, 0.25), 0.62, 0.8, [44, 0]);
+    S.lab('Fused vertebrae', V(0.5, 1.2, 0.25), 0.82, 1, [44, -10]);
     return (t) => {
       const rs = ss(t, 0.2, 0.34), disc = ss(t, 0.4, 0.48), hemi = win(t, 0.6, 0.8), fuse = ss(t, 0.8, 0.86);
       halves.forEach(([c, d], i) => {
         c.position.y = c.userData.y + 0.14 * rs; d.position.y = d.userData.y - 0.14 * rs;
-        const tilt = (i === 2 ? 0.35 : i === 1 || i === 3 ? 0.12 : 0) * hemi;
-        [c, d].forEach(m => { m.rotation.z = tilt; m.position.x = (i === 2 ? 0.12 : 0) * hemi; });
+        const hv = [i === 2, i === 1];   // the hemivertebra is one body: caudal half of segment 1 with cranial half of segment 2
+        [c, d].forEach((m, k) => { m.rotation.z = (hv[k] ? 0.3 : (i === 1 || i === 0) && !hv[k] ? 0.12 : i > 1 ? -0.06 : 0) * hemi; m.position.x = (hv[k] ? 0.24 : 0) * hemi; });
         c.material = rs > 0.5 ? dense : loose;
-        const sh = (i === 2 && hemi > 0.5) ? 0.5 : 1; c.scale.set(0.55 * sh, H * 0.45 + 0.1 * rs, 0.55); d.scale.set(0.55 * sh, H * 0.45 + 0.1 * rs, 0.55);
-        if (fuse > 0.5 && i < 2) { c.scale.y = d.scale.y = H * 0.6; }
+        const sh = (k) => (hv[k] && hemi > 0.5 ? 0.55 : 1); c.scale.set(0.55 * sh(0), H * 0.45 + 0.1 * rs, 0.55); d.scale.set(0.55 * sh(1), H * 0.45 + 0.1 * rs, 0.55);
+        if (fuse > 0.5 && i === 1) { c.scale.y = d.scale.y = H * 0.85; }
       });
       setOp(noM, 1 - disc); setOp(npM, disc); setOp(afM, disc * (1 - 0.0 * fuse)); afs[0].visible = nps[0].visible = fuse < 0.5;
-      mus.forEach((m, i) => { m.position.y = 2.4 - i * 1.2 - 0.6 * rs; }); setOp(muM, ss(t, 0.22, 0.3) * (1 - ss(t, 0.56, 0.6)));
+      mus.forEach((m, i) => { m.position.y = 2.4 - i * 1.2; }); setOp(muM, ss(t, 0.22, 0.3) * (1 - ss(t, 0.56, 0.6)));
     };
   },
 };

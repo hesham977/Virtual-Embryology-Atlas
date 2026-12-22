@@ -1,6 +1,6 @@
 /* ---------- 183. Trabeculation, compaction and left ventricular noncompaction */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e20';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e21';
 
 export default {
   id: 'lvnc', look: 'real', title: 'Trabeculation and compaction of the ventricular wall', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.55,

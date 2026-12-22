@@ -1,7 +1,7 @@
 /* ---------- 294. Maternal diabetes and the fetus */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
-import { fetus, R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
+import { fetus, R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'diabetes', look: 'real', title: 'Maternal diabetes and the fetus', ch: 'Clinical embryology', sys: 'Early development', dur: 44, poster: 0.6,
@@ -30,6 +30,6 @@ export default {
     S.lab('Organogenesis: heart, neural tube, sacral defects', () => fe.position.clone().add(V(0, -0.5, 0.3)), 0.26, 0.5, [-44, 10]);
     S.lab('Fetal hyperinsulinism: macrosomia', () => fe.position.clone().add(V(0.3, 0, 0.4)), 0.52, 0.74, [44, 10]);
     S.lab('Neonatal hypoglycaemia after the cord is cut', () => fe.position, 0.76, 1, [-44, -10]);
-    return (t) => { gl.set(t); ins.set(t); setOp(blk.material, win(t, 0.02, 0.24)); const mc = ss(t, 0.52, 0.66); fe.scale.set(1 + 0.25 * mc, 1 + 0.12 * mc, 1 + 0.25 * mc); FT.set({ girth: 1 + 0.2 * mc }); setOp(utM, 0.32); setOp(afM, 0.22 * (1 + 0.5 * mc)); };
+    return (t) => { gl.set(t); ins.set(t); setOp(blk.material, win(t, 0.02, 0.24)); const mc = ss(t, 0.52, 0.66); fe.scale.set(1 + 0.25 * mc, 1 + 0.12 * mc, 1 + 0.25 * mc); FT.set({ girth: 1 + 0.2 * mc }); setOp(utM, 1); setOp(afM, 1 * (1 + 0.5 * mc)); };
   },
 };

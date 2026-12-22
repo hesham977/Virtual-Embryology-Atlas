@@ -1,6 +1,6 @@
 /* ---------- 64. Cleft lip and cleft palate */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win } from '../anim.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win } from '../anim.js?v=e21';
 
 export default {
   id: 'cleft', look: 'real', title: 'Cleft lip and cleft palate', ch: 'Clinical embryology', sys: 'Head and neck', dur: 46, poster: 0.36,
@@ -39,7 +39,7 @@ export default {
     S.lab('Palatine shelves', O.clone().add(V(0.6, -0.1, -0.2)), 0.54, 0.7, [44, 10]);
     S.lab('Incisive foramen', O.clone().add(V(0, -0.15, 0.62)), 0.56, 1, [-44, -10]);
     S.lab('Cleft of the secondary palate', O.clone().add(V(0, -0.15, -0.4)), 0.72, 1, [-44, 10]);
-    S.lab('Tongue', O.clone().add(V(0, 0.3, -0.6)), 0.52, 0.7, [44, 20]);
+    S.lab('Tongue', () => tongue.position.clone().add(V(0.1, -0.25, -0.5)), 0.52, 0.6, [44, 20]);
     return (t) => {
       const uni = win(t, 0.18, 0.5), bi = win(t, 0.34, 0.5);
       const gapL = 0.18 * uni, gapR = 0.18 * bi;

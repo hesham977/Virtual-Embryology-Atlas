@@ -1,6 +1,6 @@
 /* ---------- 112. Aortic arch anomalies: vascular rings */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e21';
 
 export default {
   id: 'vascring', look: 'real', title: 'Aortic arch anomalies: double aortic arch, right arch and aberrant subclavian artery', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 46, poster: 0.42,
@@ -25,7 +25,7 @@ export default {
     const brM = M(0xd8a89a, { bump: 0.4, fade: true }), rsub = tube([V(-0.15, 1.1, 0.7), V(-0.8, 1.6, 0.5), V(-1.6, 1.8, 0.3)], 0.1, brM, 16), lsub = tube([V(0.5, 1.15, 0.0), V(1.1, 1.6, 0.0), V(1.7, 1.8, 0.0)], 0.1, aM, 16); g.add(rsub, lsub);
     const abM = M(0xd8a89a, { bump: 0.4, fade: true }), ab = tube([V(0.45, 0.7, -0.5), V(0, 0.9, -0.55), V(-0.6, 1.3, -0.3), V(-1.6, 1.8, 0.2)], 0.1, abM, 24); g.add(ab);
     S.lab('Trachea', V(0, 2.2, 0.55), 0.0, 1, [-44, -10]);
-    S.lab('Oesophagus', V(0, -1.4, -0.4), 0.0, 1, [-44, 10]);
+    S.lab('Oesophagus', V(0.1, 2.45, -0.36), 0.0, 1, [-44, 10]);
     S.lab('Left aortic arch', V(0.65, 1.2, 0.2), 0.02, 0.22, [44, -10]);
     S.lab('Complete ring around trachea and oesophagus', V(-0.6, 1.2, 0.2), 0.24, 0.42, [-44, -10]);
     S.lab('Arch to the right', V(-0.65, 1.2, 0.2), 0.44, 0.62, [-44, -10]);

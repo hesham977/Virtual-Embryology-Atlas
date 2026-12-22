@@ -1,7 +1,7 @@
 /* ---------- 128. Developmental dysplasia of the hip */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e20';
-import { femur } from './_kit.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e21';
+import { femur } from './_kit.js?v=e21';
 
 export default {
   id: 'ddh', look: 'real', title: 'Joint development and developmental dysplasia of the hip', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 44, poster: 0.62,
@@ -30,7 +30,7 @@ export default {
     return (t) => {
       const dys = ss(t, 0.44, 0.56) * (1 - ss(t, 0.86, 0.96)), dep = 1 - 0.55 * dys;
       ac.position.set(-0.45, 0.2, 0); ac.scale.set(1 * dep, 1, 1);
-      const hp = V(lerp(-0.25, 0.25, dys), lerp(0.2, 0.75, dys), 0); neck.position.copy(hp); cap.position.copy(hp.clone().add(V(-0.15, 0, 0))); cap.scale.setScalar(1 + 0.25 * dys);
+      const hp = V(lerp(-0.25, 0.25, dys), lerp(0.2, 0.75, dys), 0); neck.position.copy(hp); cap.position.copy(hp.clone().add(V(-0.15, 0, 0))); cap.scale.set(0.75, 0.65, 0.6).multiplyScalar(1 + 0.25 * dys);
       neck.rotation.z = 0.35 * ss(t, 0.88, 0.96);
     };
   },

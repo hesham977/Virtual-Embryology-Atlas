@@ -1,11 +1,11 @@
 /* ---------- 59. Descent of the testis, cryptorchidism, hydrocele and indirect hernia */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube, crv } from '../anim.js?v=e20';
-import { kidneyE } from './_kit.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube, crv } from '../anim.js?v=e21';
+import { kidneyE } from './_kit.js?v=e21';
 
 export default {
   id: 'testdesc', look: 'real', title: 'Descent of the testis: cryptorchidism, hydrocele and indirect inguinal hernia', ch: 'Clinical embryology', sys: 'Genital system', dur: 48, poster: 0.3,
-  cam: [4.6, 0.4, 4.6, 0.4, 0, 0], view: keyCam([[0, 4.8, 1.0, 4.8, 0.5, 0.8, 0], [0.16, 5.2, 0.4, 4.2, 0.5, 0.0, 0], [0.3, 4.6, -0.6, 3.6, 0.5, -1.2, 0.2], [0.46, 5.0, 0.2, 4.6, 0.5, -0.4, 0], [0.64, 4.0, -1.2, 3.4, 0.5, -1.8, 0.4], [0.82, 4.2, -1.0, 3.6, 0.5, -1.6, 0.4], [1, 4.8, 0.6, 4.8, 0.5, 0.0, 0]]),
+  cam: [4.6, 0.4, 4.6, 0.4, 0, 0], view: keyCam([[0, 4.8, 1.0, 4.8, 0.5, 0.8, 0], [0.16, 5.2, 0.4, 4.2, 0.5, 0.0, 0], [0.3, 4.6, -0.6, 3.6, 0.5, -1.2, 0.2], [0.42, 5.0, -1.2, 4.6, 0.5, -1.9, 0.3], [0.5, 5.4, -0.2, 5.0, 0.5, -1.3, 0], [0.64, 4.0, -1.2, 3.4, 0.5, -1.8, 0.4], [0.82, 4.2, -1.0, 3.6, 0.5, -1.6, 0.4], [1, 5.6, 0.2, 5.6, 0.5, -1.2, 0]]),
   steps: [
     [0, 'The testis starts high', 'The testis develops on the posterior abdominal wall near the mesonephros. A ligament, the gubernaculum, runs from its lower pole to the labioscrotal swellings.'],
     [0.16, 'Transabdominal descent', 'Between about weeks 8 and 15 the gubernaculum anchors the testis near the future deep inguinal ring while the body grows, so the testis comes to lie low in the abdomen. A peritoneal pouch, the processus vaginalis, pushes ahead into the scrotum, carrying layers of the abdominal wall that form the inguinal canal.'],
@@ -28,12 +28,12 @@ export default {
     const hyM = M(0xcfe4f0, { op: 0.55, fade: true, rough: 0.1, coat: 1 }), hy = ellip(hyM, V(0.45, -2.85, 0.75), [0.48, 0.62, 0.44]); g.add(hy);
     const bwM = M(0xd88a7a, { bump: 0.5, fade: true }), bw = new THREE.Mesh(new THREE.BufferGeometry(), bwM); g.add(bw);
     S.lab('Kidney', V(0.75, 2.9, -0.6), 0, 0.3, [40, -10]);
-    S.lab('Testis', V(0.6, 2.0, -0.4), 0.0, 0.14, [40, 0]);
-    S.lab('Gubernaculum', V(0.7, 0.0, -0.3), 0.02, 0.3, [44, 0]);
+    S.lab('Testis', () => tes.position, 0.0, 0.46, [40, 0]);
+    S.lab('Gubernaculum', () => tes.position.clone().lerp(V(0.55, -2.4, 0.7), 0.5), 0.02, 0.3, [44, 0]);
     S.lab('Processus vaginalis', V(0.6, -1.9, 0.75), 0.18, 0.3, [44, 0]);
     S.lab('Inguinal canal', V(0.75, -1.3, 0.45), 0.2, 0.46, [-44, 0]);
     S.lab('Tunica vaginalis', V(0.8, -3.0, 0.9), 0.36, 0.46, [44, 10]);
-    S.lab('Undescended testis', V(0.75, -1.2, 0.2), 0.48, 0.64, [44, -10]);
+    S.lab('Undescended testis', () => tes.position, 0.48, 0.64, [44, -10]);
     S.lab('Empty scrotum', V(0.45, -3.2, 1.2), 0.5, 0.64, [44, 10]);
     S.lab('Hydrocele: fluid around the testis', V(0.9, -2.7, 0.95), 0.66, 0.82, [44, -10]);
     S.lab('Bowel in a patent processus', V(0.7, -1.9, 0.75), 0.84, 1, [44, 0]);

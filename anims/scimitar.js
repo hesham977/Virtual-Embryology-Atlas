@@ -1,17 +1,19 @@
 /* ---------- 188. Partial anomalous pulmonary venous return and scimitar syndrome */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e20';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e21';
+import { mirrored } from './_kit.js?v=e21';
 
 export default {
   id: 'scimitar', look: 'real', title: 'Partial anomalous pulmonary venous return and scimitar syndrome', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.62,
-  cam: [0.4, 0.4, -6.4, 0, 0, 0], view: keyCam([[0, 0.4, 0.4, -6.4, 0, 0, 0], [0.24, -1.6, 0.4, -5.0, -0.6, 0, 0], [0.5, -2.2, -0.2, -4.6, -1.0, -0.6, 0], [0.74, 0.4, 0.4, -6.4, 0, 0, 0], [1, 0.4, 0.4, -6.4, 0, 0, 0]]),
+  cam: [-0.4, 0.4, -6.4, 0, 0, 0], view: keyCam([[0, -0.4, 0.4, -6.4, 0, 0, 0], [0.24, 1.6, 0.4, -5.0, 0.6, 0, 0], [0.5, 2.2, -0.2, -4.6, 1.0, -0.6, 0], [0.74, -0.4, 0.4, -6.4, 0, 0, 0], [1, -0.4, 0.4, -6.4, 0, 0, 0]]),
   steps: [
     [0, 'Normal pulmonary veins', 'Normally all four pulmonary veins drain oxygenated blood into the left atrium, after the common pulmonary vein has been absorbed into its wall.'],
     [0.24, 'Partial anomalous return', 'In partial anomalous pulmonary venous return, one or more pulmonary veins drain instead into the right side of the circulation: the superior vena cava, right atrium or inferior vena cava. This happens when early connections between the lung venous plexus and the systemic veins persist. It is often associated with a sinus venosus atrial septal defect.'],
     [0.5, 'Scimitar syndrome', 'In scimitar syndrome, the right lower pulmonary vein curves down to join the inferior vena cava. On chest X-ray it forms a curved shadow like a Turkish sword, the scimitar. The right lung is often small, the heart shifted to the right, and part of the lung may receive arterial blood from the aorta.'],
     [0.74, 'Effects and treatment', 'Oxygenated blood recirculating to the right heart causes a left-to-right shunt that enlarges the right atrium and ventricle. Small shunts need no treatment; large ones are corrected by redirecting the anomalous vein into the left atrium.'],
   ],
-  build(S) {
+  build(S0) {
+    const S = mirrored(S0);
     const g = S.root, D = 44;
     const la = ellip(M(0xa8424a, { bump: 0.5 }), V(0, 0.2, 0), [0.6, 0.45, 0.45]); g.add(la);
     const ra = ellip(M(0x8e3c52, { bump: 0.5 }), V(-0.9, 0.1, 0.3), [0.5, 0.5, 0.45]); g.add(ra);
@@ -25,7 +27,7 @@ export default {
     S.lab('Vein drains into the IVC', V(-1.3, -1.4, -0.3), 0.28, 1, [-44, 10]);
     S.lab('Small right lung', V(-1.8, 0.6, -1.1), 0.52, 0.74, [-44, -10]);
     return (t) => {
-      const an = ss(t, 0.24, 0.36); setOp(nM, 1 - an); setOp(scM, an); setOp(lungM, 0.5); rl.scale.set(0.7 * (1 - 0.25 * ss(t, 0.5, 0.6)), 1.3 * (1 - 0.2 * ss(t, 0.5, 0.6)), 0.6);
+      const an = ss(t, 0.24, 0.36); setOp(nM, 1 - an); setOp(scM, an); setOp(lungM, 1); rl.scale.set(0.7 * (1 - 0.25 * ss(t, 0.5, 0.6)), 1.3 * (1 - 0.2 * ss(t, 0.5, 0.6)), 0.6);
       const k = 1 + 0.25 * ss(t, 0.74, 0.84); ra.scale.set(0.5 * k, 0.5 * k, 0.45 * k);
     };
   },

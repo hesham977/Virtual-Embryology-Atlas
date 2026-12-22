@@ -1,6 +1,6 @@
 /* ---------- 18. Eye */
 import * as THREE from 'three';
-import { $, C, M, V, ball, cl, ellip, keyCam, lerp, mixC, reTube, setOp, ss, win } from '../anim.js?v=e20';
+import { $, C, M, V, ball, cl, ellip, keyCam, lerp, mixC, reTube, setOp, ss, win } from '../anim.js?v=e21';
 
 export default {
   id: 'eye', look: 'real', title: 'Eye development: optic cup and lens', ch: 'Systemic embryology', dur: 48, poster: 0.62,
@@ -26,7 +26,7 @@ export default {
     const hyaMat = M(C.blood, { fade: true }), hya = new THREE.Mesh(new THREE.BufferGeometry(), hyaMat); g.add(hya);
     const rimMat = M(0x4a2e22, { fade: true }), rim = new THREE.Mesh(new THREE.TorusGeometry(1, 0.06, 10, 48), rimMat); rim.rotation.y = Math.PI / 2; g.add(rim);
     const corMat = M(0xbfe8ff, { op: 0.6, fade: true }), cornea = ellip(corMat, V(ECX + 0.06, 0, 0), [0.07, 0.62, 0.62]); g.add(cornea);
-    const lidMat = M(0xf1c2ae, { fade: true }), lids = [-1, 1].map(s => { const m = ellip(lidMat, V(), [0.12, 0.42, 0.72]); g.add(m); return { m, s }; });
+    const lidMat = M(0xf1c2ae, { fade: true }), lids = [-1, 1].map(s => { const m = ellip(lidMat, V(), [0.12, 0.54, 0.78]); g.add(m); return { m, s }; });
     const st = { c: 1, rimY: 0, rimR: 0.5 };
     const prof = (k, stalk) => {
       const c = stalk + R * Math.cos(Math.asin(STALK_R / R)), out = [], inn = [];
@@ -61,7 +61,7 @@ export default {
     S.lab('Lens fibres', () => lens.position, 0.72, 0.86, [30, -30]);
     S.lab('Iris and ciliary body (rim of cup)', () => V(BASE + st.rimY, st.rimR, 0), 0.72, 0.9, [30, -26]);
     S.lab('Optic nerve', () => V(BASE + 0.25, 0.2, 0.1), 0.74, 0.9, [-36, -30]);
-    S.lab('Cornea', V(ECX + 0.1, 0.3, 0.45), 0.86, 1, [30, -20]);
+    S.lab('Cornea', V(ECX + 0.1, 0.3, 0.45), 0.85, 0.92, [30, -20]);
     S.lab('Eyelids (fused)', V(ECX + 0.3, 0.05, 0.6), 0.9, 1, [30, 20]);
     let lastKey = '';
     return (t) => {
@@ -84,7 +84,7 @@ export default {
       setOp(hyaMat, win(t, 0.5, 0.86));
       rim.position.set(BASE + st.rimY, 0, 0); rim.scale.set(st.rimR, st.rimR, st.rimR); setOp(rimMat, ss(t, 0.72, 0.8));
       setOp(ecMat, lerp(0.55, 0.25, ss(t, 0.7, 0.8))); setOp(corMat, ss(t, 0.84, 0.9));
-      const lf = ss(t, 0.86, 0.96); lids.forEach(({ m, s }) => { m.position.set(ECX + 0.16, s * lerp(1.0, 0.36, lf), 0); setOp(m.material, ss(t, 0.84, 0.88)); });
+      const lf = ss(t, 0.88, 0.95); lids.forEach(({ m, s }) => { m.position.set(ECX + 0.16, s * lerp(1.0, 0.3, lf), 0); setOp(m.material, ss(t, 0.84, 0.88)); });
       outMat.color.set(mixC(0xb898c8, 0x6b4a3a, ss(t, 0.36, 0.5)));
     };
   },

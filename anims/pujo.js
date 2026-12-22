@@ -1,7 +1,7 @@
 /* ---------- 167. Pelviureteric junction obstruction */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e20';
-import { kidneyE } from './_kit.js?v=e20';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e21';
+import { kidneyE } from './_kit.js?v=e21';
 
 export default {
   id: 'pujo', look: 'real', title: 'Pelviureteric junction obstruction and congenital hydronephrosis', ch: 'Clinical embryology', sys: 'Urinary system', dur: 42, poster: 0.62,
@@ -28,7 +28,7 @@ export default {
     S.lab('Pyeloplasty', V(-0.45, 0.45, 0.15), 0.76, 1, [44, 10]);
     return (t) => {
       const hn = ss(t, 0.48, 0.62) * (1 - ss(t, 0.8, 0.92)), fix = ss(t, 0.76, 0.84);
-      setOp(kM, 0.55); pel.scale.set(0.25 * (1 + 1.4 * hn), 0.3 * (1 + 1.2 * hn), 0.2 * (1 + 1.0 * hn)); cal.forEach(m => m.scale.setScalar(0.11 * (1 + 1.2 * hn)));
+      setOp(kM, 1); pel.scale.set(0.25 * (1 + 1.4 * hn), 0.3 * (1 + 1.2 * hn), 0.2 * (1 + 1.0 * hn)); cal.forEach(m => m.scale.setScalar(0.11 * (1 + 1.2 * hn)));
       setOp(nM, ss(t, 0.26, 0.32) * (1 - fix)); setOp(vs.material, win(t, 0.34, 0.5));
     };
   },

@@ -1,6 +1,6 @@
 /* ---------- 15. Pharyngeal apparatus */
 import * as THREE from 'three';
-import { Blobs, C, M, V, ball, ellip, keyCam, lerp, reTube, setOp, ss, tube, win } from '../anim.js?v=e20';
+import { Blobs, C, M, V, ball, ellip, keyCam, lerp, reTube, setOp, ss, tube, win } from '../anim.js?v=e21';
 
 export default {
   id: 'pharyngeal', look: 'real', title: 'Pharyngeal arches, pouches and clefts', ch: 'Systemic embryology', dur: 52, poster: 0.2,
@@ -45,7 +45,7 @@ export default {
     S.lab('Inferior parathyroid (pouch 3)', () => D[1].ipt.position, 0.68, 1, [44, 20]);
     S.lab('Superior parathyroid (pouch 4)', () => D[1].spt.position, 0.68, 1, [44, -10]);
     S.lab('Ultimobranchial body (C cells)', () => D[0].ub.position, 0.68, 0.86, [-44, 10]);
-    S.lab('Foramen cecum', V(0, 1.6, 0.42), 0.78, 1, [-30, -26]);
+    S.lab('Foramen cecum', V(0, 0.88, 0.5), 0.78, 1, [-30, -26]);
     S.lab('Thyroglossal duct', V(0, 0.2, 0.5), 0.8, 0.92, [-36, 0]);
     S.lab('Thyroid gland', () => D[0].lobe.position, 0.86, 1, [-40, 20]);
     let last = -1;
@@ -82,9 +82,9 @@ export default {
         d.ub.position.copy(V(s * 0.5, PY[3] - 0.05, 0.25).lerp(V(s * 0.3, -1.65, 0.5), ss(t, 0.7, 0.88))); setOp(d.ub.material, ss(t, 0.66, 0.69) * (1 - ss(t, 0.88, 0.92)));
         const dn = ss(t, 0.8, 0.88); d.lobe.position.set(s * lerp(0.05, 0.3, dn), lerp(-0.2, -1.65, dn), 0.5); d.lobe.scale.set(lerp(0.08, 0.22, dn), lerp(0.08, 0.36, dn), 0.16); setOp(d.lobe.material, ss(t, 0.82, 0.86));
       }
-      const tdk = ss(t, 0.78, 0.88), tipY = lerp(1.55, -1.55, tdk);
+      const tdk = ss(t, 0.78, 0.88), tipY = lerp(0.86, -1.55, tdk);
       thyStem.position.set(0, tipY, 0.5); setOp(thyStem.material, win(t, 0.78, 0.9));
-      td.visible = t > 0.79 && t < 0.93; if (td.visible) reTube(td, [V(0, 1.6, 0.45), V(0, (1.6 + tipY) / 2, 0.52), V(0, tipY, 0.5)], 0.03, 20);
+      td.visible = t > 0.79 && t < 0.93; if (td.visible) reTube(td, [V(0, 0.88, 0.45), V(0, (0.88 + tipY) / 2, 0.52), V(0, tipY, 0.5)], 0.03, 20);
       setOp(tdMat, win(t, 0.79, 0.93));
     };
   },

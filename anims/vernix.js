@@ -1,7 +1,7 @@
 /* ---------- 288. Fetal skin: periderm, lanugo and vernix caseosa */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'vernix', look: 'real', title: 'Fetal skin: periderm, lanugo and vernix caseosa', ch: 'Systemic embryology', sys: 'Skin and integument', dur: 44, poster: 0.6,

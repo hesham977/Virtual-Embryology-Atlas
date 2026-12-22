@@ -1,7 +1,7 @@
 /* ---------- 47. Renal agenesis and the Potter sequence */
 import * as THREE from 'three';
-import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e20';
-import { kidneyE , skinMat } from './_kit.js?v=e20';
+import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e21';
+import { kidneyE , skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'potter', look: 'real', title: 'Renal agenesis and the Potter sequence', ch: 'Clinical embryology', sys: 'Urinary system', dur: 46, poster: 0.72,

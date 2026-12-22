@@ -1,6 +1,6 @@
 /* ---------- 21. Limb development */
 import * as THREE from 'three';
-import { Blobs, M, V, ellip, keyCam, lerp, mixC, setOp, ss, win, tube, reTube } from '../anim.js?v=e20';
+import { Blobs, M, V, ellip, keyCam, lerp, mixC, setOp, ss, win, tube, reTube } from '../anim.js?v=e21';
 
 export default {
   id: 'limb', look: 'real', title: 'Limb development: bud, AER, digits and rotation', ch: 'Systemic embryology', dur: 50, poster: 0.62,
@@ -66,7 +66,7 @@ export default {
         last = key; B.begin();
         for (let i = 0; i < 7; i++) B.add(V(-0.35, 2.4 - i * 0.8, 0), [0.62, 0.62, 0.7], SK);
         const U = limb(0, V(-0.05, 1.05, 0.05), len, plate, rays, web, bend, rotU, 1);
-        const Lw = limb(1, V(-0.05, -1.35, 0.05), lenL, plateL, raysL, webL, bend * 0.9, rotL, -1);
+        const Lw = limb(1, V(-0.05, -1.35, 0.05), lenL, plateL, raysL, webL, bend * 0.7, rotL, 1);
         B.end();
         // AER as a green rim at the distal edge, ZPA on the posterior border
         [U, Lw].forEach((l, i) => {

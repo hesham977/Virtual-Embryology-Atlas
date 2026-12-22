@@ -1,7 +1,7 @@
 /* ---------- 68. Limb defects */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e20';
-import { skinMat } from './_kit.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e21';
+import { skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'limbdef', look: 'real', title: 'Limb defects: syndactyly, polydactyly, meromelia and cleft hand', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 46, poster: 0.36,
@@ -22,10 +22,10 @@ export default {
     const webM = skinMat({ c: 0xdc9e86, fade: true, op: 0.9 }), webs = [0, 1, 2, 3].map(() => { const w = ellip(webM, V(), [0.16, 0.5, 0.08]); g.add(w); return w; });
     const synM = skinMat({ c: 0xd89880, fade: true }), syn = ellip(synM, V(), [0.14, 0.55, 0.09]); g.add(syn);
     const trM = skinMat({ c: 0xd89880, fade: true }), trunk = ellip(trM, V(-2.2, -0.5, 0), [0.9, 2.2, 0.7]); g.add(trunk);
-    S.lab('Digital rays', V(0.3, 2.0, 0.2), 0.0, 0.18, [44, -10]);
-    S.lab('Interdigital cell death', V(-0.25, 1.4, 0.2), 0.02, 0.18, [-44, 0]);
+    S.lab('Digital rays', V(0.3, 1.6, 0.14), 0.0, 0.18, [44, -10]);
+    S.lab('Interdigital cell death', V(-0.15, 1.15, 0.05), 0.02, 0.18, [-44, 0]);
     S.lab('Cutaneous syndactyly', V(0.32, 1.6, 0.2), 0.2, 0.36, [44, -10]);
-    S.lab('Postaxial extra digit', V(1.05, 1.0, 0.2), 0.38, 0.54, [44, 0]);
+    S.lab('Postaxial extra digit', V(0.82, 0.65, 0.1), 0.38, 0.54, [44, 0]);
     S.lab('Hand attached near the shoulder', V(-1.0, 0.6, 0.3), 0.58, 0.74, [44, -10]);
     S.lab('Missing central ray', V(0, 1.6, 0.2), 0.76, 1, [44, -20]);
     let last = -1;
@@ -40,7 +40,7 @@ export default {
         reTube(arm, [shoulder, elbow], ph > 0.5 ? 0.001 : 0.3, 12); reTube(fore, [elbow, wrist, hb.clone().add(V(0, -0.4, 0))], ph > 0.5 ? 0.001 : 0.25, 16);
         const xs = [-0.6, -0.3, 0, 0.3, 0.58, 0.95], ls = [0.75, 1.15, 1.25, 1.15, 0.9, 0.7];
         fingers.forEach((f, i) => {
-          const sx = xs[i] * lerp(1.0, 1.0, sep), base = hb.clone().add(V(sx * (i === 5 ? 1 : 1), 0.55, 0)); let len = ls[i], r = 0.11;
+          const sx = xs[i] * lerp(1.0, 1.0, sep), base = hb.clone().add(V(sx * (i === 5 ? 0.76 : 1), i === 5 ? 0.16 : i === 4 ? 0.36 : 0.55, 0)); let len = ls[i], r = 0.11;
           if (i === 0) { reTube(f, [hb.clone().add(V(-0.6, 0.1, 0)), hb.clone().add(V(-0.95, 0.45, 0.05)), hb.clone().add(V(-1.15, 0.8, 0.05))], 0.12, 16); return; }
           if (i === 5) { len = 0.75 * pd; r = 0.1 * Math.min(1, pd * 3); }
           if (i === 2 && cl > 0.5) { len = 0.001; r = 0.001; }

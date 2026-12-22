@@ -1,7 +1,7 @@
 /* ---------- 223. Conjoined twins */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'conjoined', look: 'real', title: 'Conjoined twins: incomplete splitting of one embryo', ch: 'Clinical embryology', sys: 'Placenta and twins', dur: 46, poster: 0.62,
@@ -48,7 +48,7 @@ export default {
       nodes.forEach(n => { const k = ss(t, 0.2, 0.26) + 0.001; n.scale.set(0.12 * k, 0.08 * k, 0.12 * k); });
       const nt = ss(t, 0.26, 0.38); notos.forEach(m => m.geometry.setDrawRange(0, Math.floor(m.geometry.index.count * nt / 3) * 3));
       heads.forEach(h => { h.scale.set(0.32 * ss(t, 0.32, 0.44) + 0.001, 0.1, 0.28); });
-      setOp(shared.material, 0.6 * win(t, 0.3, 0.48)); setOp(amM, 0.18);
+      setOp(shared.material, 0.6 * win(t, 0.3, 0.48)); setOp(amM, 1);
       T.visible = t > 0.46;
       const om = ss(t, 0.62, 0.68); sc.y = lerp(0.95, -0.05, om);
       br.position.y = sc.y; glow.position.y = sc.y; cut.position.y = sc.y; br.scale.set(0.75, lerp(0.62, 0.5, om), 0.52);

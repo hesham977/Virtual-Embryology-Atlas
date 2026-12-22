@@ -1,7 +1,7 @@
 /* ---------- 298. Mosaicism: two cell lines in one person */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'mosaic', look: 'real', title: 'Mosaicism: two cell lines in one person', ch: 'General embryology', sys: 'Early development', dur: 44, poster: 0.6,
@@ -18,7 +18,7 @@ export default {
     const lines = []; const link = (a, b) => { const m = tube([a, b], 0.012, M(0xf0e6d6, { fade: true }), 2); m.userData.lvl = 0; g.add(m); lines.push([m, b]); };
     const build = (p, lvl, bad) => { add(p, lvl, bad); if (lvl >= 4) return; const w = 1.6 / Math.pow(2, lvl); [-1, 1].forEach((s, k) => { const q = V(p.x + s * w, p.y - 0.65, 0); link(p, q); lines[lines.length - 1][0].userData.lvl = lvl + 1; build(q, lvl + 1, bad || (lvl === 1 && s === 1 && p.x < 0)); }); };
     build(V(0, 1.8, 0), 0, false);
-    const tg = ellip(M(0xff8060, { em: 0xff4020, emI: 0.6, fade: true }), V(-0.8, 1.15, 0.15), [0.18, 0.18, 0.05]); g.add(tg);
+    const tg = ellip(M(0xff8060, { em: 0xff4020, emI: 0.6, fade: true }), V(-1.2, 0.825, 0.02), [0.09, 0.09, 0.06]); g.add(tg);
     S.lab('Zygote', V(0, 1.8, 0), 0.02, 0.24, [44, -10]);
     S.lab('Error in one early division', () => tg.position, 0.2, 0.5, [-44, -10]);
     S.lab('Its descendants form an abnormal cell line', V(-0.6, -0.8, 0.1), 0.3, 0.74, [-44, 10]);

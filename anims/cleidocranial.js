@@ -1,7 +1,7 @@
 /* ---------- 206. Cleidocranial dysplasia */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e20';
-import { skinMat, torso } from './_kit.js?v=e20';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e21';
+import { skinMat, torso } from './_kit.js?v=e21';
 
 export default {
   id: 'cleidocranial', look: 'real', title: 'Cleidocranial dysplasia: a defect of membrane bone', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 42, poster: 0.62,
@@ -21,12 +21,12 @@ export default {
     const sh = [-1, 1].map(sd => { const m = ellip(skinMat({ c: 0xdc9e86 }), V(sd * 0.95, 0.5, 0), [0.22, 0.2, 0.22]); g.add(m); return m; });
     const tM = M(0xf4f0e4, { coat: 1, fade: true }), extra = [...Array(6)].map((_, i) => { const m = ellip(tM, V(-0.25 + i * 0.1, 1.0, 0.42), [0.035, 0.05, 0.03]); g.add(m); return m; });
     S.lab('Clavicles', V(0.5, 0.55, 0.4), 0.02, 0.26, [44, -10]);
-    S.lab('Absent clavicles: shoulders meet', V(0.5, 0.5, 0.4), 0.28, 0.5, [44, -10]);
+    S.lab('Absent clavicles: shoulders meet', () => sh[1].position.clone().add(V(0.05, 0.08, 0.19)), 0.28, 0.5, [44, -10]);
     S.lab('Large, late-closing fontanelle', V(0, 1.9, 0.2), 0.52, 0.74, [44, -10]);
     S.lab('Unerupted and extra teeth', V(0.1, 1.0, 0.5), 0.76, 1, [44, 10]);
     return (t) => {
-      setOp(sk, 1); const ab = ss(t, 0.26, 0.36); setOp(clM, 1 - ab); const fw = win(t, 0.3, 0.5) * (0.5 + 0.5 * Math.sin(t * D * 2));
-      sh.forEach((m, i) => { const sd = i ? 1 : -1; m.position.set(sd * lerp(0.95, 0.4, fw), 0.5, lerp(0, 0.4, fw)); });
+      setOp(sk, 1); const ab = ss(t, 0.26, 0.36); setOp(clM, 1 - ab); const fw = win(t, 0.3, 0.5) * (0.72 + 0.28 * Math.sin(t * D * 2));
+      sh.forEach((m, i) => { const sd = i ? 1 : -1; m.position.set(sd * lerp(0.95, 0.2, fw), 0.5, lerp(0, 0.5, fw)); });
       setOp(fM, ss(t, 0.5, 0.56)); font.scale.set(0.12 * (1 + 1.2 * ss(t, 0.5, 0.6)), 0.03, 0.15 * (1 + 1.0 * ss(t, 0.5, 0.6))); setOp(tM, ss(t, 0.74, 0.8));
     };
   },

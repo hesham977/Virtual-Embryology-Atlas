@@ -1,7 +1,7 @@
 /* ---------- 277. Polymicrogyria and schizencephaly */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'polymicro', look: 'real', title: 'Polymicrogyria and schizencephaly', ch: 'Clinical embryology', sys: 'Nervous system', dur: 44, poster: 0.6,
@@ -29,7 +29,7 @@ export default {
     S.lab('Seizures, motor and speech problems', V(0, 1.0, 0.4), 0.76, 1, [44, -10]);
     return (t) => {
       const gy = 0.3 + 0.7 * ss(t, 0.02, 0.2), pm = ss(t, 0.26, 0.4), cl = ss(t, 0.5, 0.62), key = [gy, pm, cl].map(x => Math.round(x * 12)).join();
-      if (key !== last) { last = key; shape(gy, pm, cl); } setOp(vM, 0.6 * ss(t, 0.5, 0.6));
+      if (key !== last) { last = key; shape(gy, pm, cl); } setOp(vM, 1 * ss(t, 0.5, 0.6));
     };
   },
 };

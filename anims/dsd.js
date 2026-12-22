@@ -1,6 +1,6 @@
 /* ---------- 83. Disorders of sex development: CAH and androgen insensitivity */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e21';
 
 export default {
   id: 'dsd', look: 'real', title: 'Disorders of sex development: congenital adrenal hyperplasia and androgen insensitivity', ch: 'Clinical embryology', sys: 'Genital system', dur: 48, poster: 0.3,
@@ -22,7 +22,7 @@ export default {
     const vgM = M(0xd8a090, { bump: 0.4 }), vg = new THREE.Mesh(new THREE.BufferGeometry(), vgM); g.add(vg);
     const skM = M(0xe3a88e, { bump: 0.4 }), tub = ellip(skM, V(0, -1.9, 0.6), [0.14, 0.2, 0.14]); g.add(tub);
     const foldM = M(0xd89a84, { bump: 0.7 }), fL = ellip(foldM, V(), [0.3, 0.6, 0.25]), fR = ellip(foldM, V(), [0.3, 0.6, 0.25]); g.add(fL, fR);
-    S.lab('Gonad', V(-1.3, 1.8, 0.2), 0.0, 1, [-44, -10]);
+    S.lab('Gonad', () => gL.position, 0.0, 1, [-44, -10]);
     S.lab('Mesonephric duct', V(0.8, 0.6, 0.15), 0.02, 0.2, [44, 0]);
     S.lab('Paramesonephric duct', V(-1.0, 1.1, 0.25), 0.02, 0.2, [-44, 0]);
     S.lab('Adrenal glands overproduce androgens', V(1.3, 2.4, 0.0), 0.22, 0.4, [44, -10]);

@@ -1,6 +1,6 @@
 /* ---------- 11. Atrial septation */
 import * as THREE from 'three';
-import { $, Flow, M, V, ellip, keyCam, lerp, orgGeo, setOp, sheetGeom, ss, tube, win } from '../anim.js?v=e20';
+import { $, Flow, M, V, ellip, keyCam, lerp, orgGeo, setOp, sheetGeom, ss, tube, win } from '../anim.js?v=e21';
 
 export default {
   id: 'atrial', look: 'real', title: 'Heart: atrial septation and the foramen ovale', ch: 'Systemic embryology', dur: 46, poster: 0.7,
@@ -37,10 +37,10 @@ export default {
     S.lab('Ostium secundum', V(-0.05, 0.72, 0.0), 0.32, 0.6, [-40, -30]);
     S.lab('Septum secundum', () => V(-0.25, lerp(RY, st.y2, 0.3), -0.5), 0.48, 0.84, [-40, -26]);
     S.lab('Foramen ovale', V(-0.25, -0.45, 0.0), 0.6, 0.84, [-44, 26]);
-    S.lab('Septum primum (valve of the foramen ovale)', V(-0.05, 0.05, -0.55), 0.64, 0.84, [36, 20]);
+    S.lab('Septum primum (valve of the foramen ovale)', V(-0.05, -0.55, 0.35), 0.64, 0.84, [36, 20]);
     S.lab('Blood from the inferior vena cava', V(-0.5, -1.5, 0.35), 0.64, 0.84, [-30, 30]);
     S.lab('Right atrium (opened)', V(-0.9, 0.5, 0.75), 0.12, 1, [-30, -20]);
-    S.lab('Left atrium', V(1.2, 0.35, 0.5), 0.12, 1, [30, -20]);
+    S.lab('Left atrium', V(0.75, 0.45, 0.85), 0.12, 1, [30, -20]);
     S.lab('Fossa ovalis', V(-0.27, -0.42, 0.0), 0.88, 1, [-40, 26]);
     return (t) => {
       const s = t * D, yb = lerp(RY, CU - 0.02, ss(t, 0.05, 0.3)); st.yb = yb;

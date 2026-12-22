@@ -1,7 +1,7 @@
 /* ---------- 134. Coronary arteries and ALCAPA */
 import * as THREE from 'three';
-import { Flow, V, M, keyCam, ss, win, setOp, tube } from '../anim.js?v=e20';
-import { heart4, stdFlows, rbcOpts, REAL } from './_heart4.js?v=e20';
+import { Flow, V, M, keyCam, ss, win, setOp, tube } from '../anim.js?v=e21';
+import { heart4, stdFlows, rbcOpts, REAL } from './_heart4.js?v=e21';
 
 export default {
   id: 'alcapa', look: 'real', title: 'Development of the coronary arteries and anomalous left coronary artery', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 46, poster: 0.5,
@@ -28,7 +28,7 @@ export default {
     S.lab('Reimplanted into the aorta', V(0.45, 0.6, 0.75), 0.88, 1, [44, -10]);
     return (t) => {
       const s = t * D, an = win(t, 0.44, 0.86);
-      setOp(epM, 0.4 * (1 - ss(t, 0.16, 0.24))); setOp(cM, ss(t, 0.16, 0.24)); lcaN.visible = an < 0.5; setOp(aM, an);
+      setOp(epM, 1 * (1 - ss(t, 0.16, 0.24))); setOp(cM, ss(t, 0.16, 0.24)); lcaN.visible = an < 0.5; setOp(aM, an);
       F.sv.update(s, 1); F.iv.update(s, 1); F.ar.update(s, 1); steal.update(s, ss(t, 0.66, 0.72) * an);
     };
   },

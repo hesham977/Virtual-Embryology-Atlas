@@ -1,6 +1,6 @@
 /* ---------- 87. Endochondral ossification and achondroplasia */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, SPHs } from '../anim.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, SPHs } from '../anim.js?v=e21';
 
 export default {
   id: 'achondro', look: 'real', title: 'The growth plate and achondroplasia', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 44, poster: 0.5,
@@ -19,12 +19,12 @@ export default {
     const gpM = M(0xa8c8e0, { rough: 0.2, coat: 1, op: 0.85, fade: true }), gpT = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 1, 32), gpM), gpB = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 1, 32), gpM); g.add(gpT, gpB);
     const chM = M(0xd8e8f4, { coat: 1, rough: 0.2, fade: true }), N = 40, ch = new THREE.InstancedMesh(SPHs, chM, N); g.add(ch);
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = V();
-    S.lab('Growth plate', V(0.65, 1.4, 0.3), 0.0, 0.42, [44, -10]);
-    S.lab('Secondary ossification centre', V(0.6, 1.9, 0.4), 0.02, 0.22, [44, -20]);
+    S.lab('Growth plate', () => gpT.position.clone().add(V(0.5, 0, 0.36)), 0.0, 0.42, [44, -10]);
+    S.lab('Secondary ossification centre', () => epT.position.clone().add(V(0.45, 0.2, 0.4)), 0.02, 0.22, [44, -20]);
     S.lab('Shaft (diaphysis)', V(0.5, 0.0, 0.3), 0.02, 0.42, [44, 0]);
-    S.lab('Columns of chondrocytes', V(0.3, 1.45, 0.65), 0.24, 0.42, [-44, -10]);
-    S.lab('Short columns: little growth', V(0.3, 1.2, 0.65), 0.44, 0.82, [-44, -10]);
-    S.lab('FGFR3 gain of function', V(0.65, 1.2, 0.3), 0.46, 0.62, [44, -10]);
+    S.lab('Columns of chondrocytes', () => gpT.position.clone().add(V(-0.18, 0.05, 0.6)), 0.24, 0.42, [-44, -10]);
+    S.lab('Short columns: little growth', () => gpT.position.clone().add(V(-0.18, 0, 0.6)), 0.44, 0.82, [-44, -10]);
+    S.lab('FGFR3 gain of function', () => gpT.position.clone().add(V(0.5, 0, 0.36)), 0.46, 0.62, [44, -10]);
     return (t) => {
       const ach = ss(t, 0.42, 0.52), grow = ss(t, 0.02, 0.4);
       const L = lerp(1.2, 2.4, grow) * (1 - 0.35 * ach); shaft.scale.set(1, L, 1);
@@ -32,7 +32,7 @@ export default {
       gpT.position.y = L / 2 + gh / 2; gpB.position.y = -L / 2 - gh / 2; gpT.scale.y = gpB.scale.y = gh;
       epT.position.y = L / 2 + gh + 0.3; epB.position.y = -L / 2 - gh - 0.3;
       setOp(gpM, 1); setOp(chM, ss(t, 0.22, 0.28) * (1 - ss(t, 0.82, 0.86)));
-      for (let i = 0; i < N; i++) { const col = i % 5, row = Math.floor(i / 5), rows = ach > 0.5 ? 3 : 8; const on = row < rows; const x = (col - 2) * 0.22, y = gpT.position.y + gh / 2 - 0.03 - row * (gh / rows) * 0.98, r = 0.035 + 0.04 * (row / rows); sc.setScalar(on ? r : 0); ch.setMatrixAt(i, m4.compose(V(x, y, 0.64), q, sc)); }
+      for (let i = 0; i < N; i++) { const col = i % 5, row = Math.floor(i / 5), rows = ach > 0.5 ? 3 : 8; const on = row < rows; const y = gpT.position.y + gh / 2 - 0.03 - row * (gh / rows) * 0.98, r = 0.035 + 0.04 * (row / rows); sc.setScalar(on ? r : 0); ch.setMatrixAt(i, m4.compose(V(Math.sin((col - 2) * 0.32) * 0.62, y, Math.cos((col - 2) * 0.32) * 0.62), q, sc)); }
       ch.instanceMatrix.needsUpdate = true;
     };
   },

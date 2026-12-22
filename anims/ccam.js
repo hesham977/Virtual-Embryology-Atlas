@@ -1,7 +1,7 @@
 /* ---------- 216. Congenital pulmonary airway malformation */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e20';
-import { R, dots } from './_kit.js?v=e20';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e21';
+import { R, dots } from './_kit.js?v=e21';
 
 export default {
   id: 'ccam', look: 'real', title: 'Congenital pulmonary airway malformation', ch: 'Clinical embryology', sys: 'Respiratory system', dur: 44, poster: 0.55,
@@ -27,7 +27,7 @@ export default {
     S.lab('Treated by lobectomy', V(-1.35, -0.7, 0.4), 0.78, 1, [-44, -10]);
     return (t) => {
       const sh = ss(t, 0.5, 0.62) * (1 - ss(t, 0.8, 0.95)); ht.position.set(0.2 + 0.6 * sh, -0.8, 0.5); lR.scale.set(0.85 - 0.25 * sh, 1.6 - 0.2 * sh, 0.8); lR.position.x = 1.3 + 0.2 * sh;
-      setOp(lgM, 0.6); setOp(cyM, 0.75 * ss(t, 0.24, 0.3) * (1 - ss(t, 0.86, 0.96))); cy.set(t);
+      setOp(lgM, 1); setOp(cyM, 0.75 * ss(t, 0.24, 0.3) * (1 - ss(t, 0.86, 0.96))); cy.set(t);
     };
   },
 };

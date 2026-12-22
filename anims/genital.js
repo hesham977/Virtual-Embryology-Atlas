@@ -1,6 +1,6 @@
 /* ---------- 20. Genital system */
 import * as THREE from 'three';
-import { $, C, Flow, M, V, ball, ellip, keyCam, lerp, mixC, reTube, setOp, ss, tube, tubeG, win } from '../anim.js?v=e20';
+import { $, C, Flow, M, V, ball, ellip, keyCam, lerp, mixC, reTube, setOp, ss, tube, tubeG, win } from '../anim.js?v=e21';
 
 export default {
   id: 'genital', look: 'real', title: 'Genital system: indifferent gonad to testis or ovary', ch: 'Systemic embryology', dur: 54, poster: 0.7,

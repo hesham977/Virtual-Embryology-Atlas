@@ -1,6 +1,6 @@
 /* ---------- 114. Lymphatic development and cystic hygroma */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, SPHs } from '../anim.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, SPHs } from '../anim.js?v=e21';
 
 export default {
   id: 'hygroma', look: 'real', title: 'The lymphatic system and cystic hygroma', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 42, poster: 0.62,
@@ -19,7 +19,7 @@ export default {
     const tdM = M(0xf0e0a0, { fade: true }), td = tube([V(0, -0.2, -0.45), V(0.1, 0.4, -0.35), V(0.35, 0.15, -0.05)], 0.04, tdM, 20); g.add(td);
     const N = 12, hy = new THREE.InstancedMesh(SPHs, M(0xf4ead0, { op: 0.7, fade: true, rough: 0.1, coat: 1 }), N); g.add(hy);
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = V();
-    S.lab('Jugular lymph sacs', V(0.5, 0.9, 0.1), 0.02, 0.48, [44, -10]);
+    S.lab('Jugular lymph sacs', V(0.58, 0.86, 0.0), 0.02, 0.48, [44, -10]);
     S.lab('Cisterna chyli', V(0, -0.2, -0.5), 0.04, 0.24, [-44, 10]);
     S.lab('Thoracic duct to the left venous angle', V(0.2, 0.3, -0.4), 0.26, 0.48, [44, 10]);
     S.lab('Multilocular cyst in the neck', V(0, 1.1, -1.2), 0.5, 1, [44, -10]);

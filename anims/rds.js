@@ -1,7 +1,7 @@
 /* ---------- 218. Surfactant and respiratory distress syndrome */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e20';
-import { R, dots } from './_kit.js?v=e20';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e21';
+import { R, dots } from './_kit.js?v=e21';
 
 export default {
   id: 'rds', look: 'real', title: 'Surfactant and neonatal respiratory distress syndrome', ch: 'Clinical embryology', sys: 'Respiratory system', dur: 46, poster: 0.3,
@@ -25,13 +25,13 @@ export default {
     S.lab('Alveolus lined by fluid', () => al[1].position, 0.02, 0.24, [44, -20]);
     S.lab('Type II pneumocyte', () => t2.position, 0.24, 0.5, [-44, -20]);
     S.lab('Surfactant film', () => al[0].position, 0.3, 0.5, [-44, 10]);
-    S.lab('Small alveoli collapse', () => al[4].position, 0.52, 0.74, [-44, 10]);
+    S.lab('Small alveoli collapse', () => al[6].position, 0.52, 0.74, [-44, 10]);
     S.lab('Hyaline membrane', () => hm.position, 0.56, 0.74, [44, -10]);
     S.lab('Surfactant given into the trachea', V(0, 1.6, 0), 0.78, 1, [44, -10]);
     return (t) => {
       const s = t * D, br_ = 0.5 + 0.5 * Math.sin(s * 1.6), noS = ss(t, 0.5, 0.56) * (1 - ss(t, 0.8, 0.88));
       al.forEach((m, i) => { const small = rad[i] < 0.4, col = noS * (small ? 0.75 : 0.35) * (1 - br_); const r = rad[i] * (0.85 + 0.15 * br_) * (1 - col); m.scale.setScalar(Math.max(0.04, r)); });
-      setOp(aM, 0.75); sf.set(t); setOp(hmM, 0.6 * noS); hm.scale.setScalar(al[1].scale.x * 0.95);
+      setOp(aM, 0.75); sf.set(t); setOp(hmM, 1 * noS); hm.scale.setScalar(al[1].scale.x * 0.95);
     };
   },
 };

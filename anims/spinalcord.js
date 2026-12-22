@@ -1,6 +1,6 @@
 /* ---------- 28. Spinal cord */
 import * as THREE from 'three';
-import { M, RoundedBox, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e20';
+import { M, RoundedBox, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e21';
 
 export default {
   id: 'spinalcord', look: 'real', title: 'Spinal cord: plates, horns and its ascent', ch: 'Systemic embryology', dur: 52, poster: 0.36,
@@ -36,10 +36,10 @@ export default {
     const sacMat = M(0xbfe0f2, { op: 0.6, fade: true }), sac = ellip(sacMat, V(), [0.35, 0.4, 0.4]); COL.add(sac);
     const st = { end: V(), y: [] };
     S.lab('Ventricular (neuroepithelial) layer', V(0.25, 0.1, 0.7), 0.02, 0.34, [36, -30]);
-    S.lab('Mantle layer (grey matter)', V(0.62, 0.0, 0.6), 0.03, 0.16, [36, 10]);
+    S.lab('Mantle layer (grey matter)', V(0.4, -0.05, 0.6), 0.03, 0.16, [36, 10]);
     S.lab('Marginal layer (white matter)', V(-1.0, 0.0, 0.55), 0.04, 0.5, [-40, 10]);
-    S.lab('Alar plate (sensory)', V(-0.55, 0.45, 0.65), 0.16, 0.66, [-40, -24]);
-    S.lab('Basal plate (motor)', V(-0.55, -0.45, 0.65), 0.17, 0.66, [-40, 24]);
+    S.lab('Alar plate (sensory)', () => V(-0.32 - 0.18 * ss(S.t, 0.34, 0.5), 0.3 + 0.15 * ss(S.t, 0.34, 0.5), 0.65), 0.16, 0.66, [-40, -24]);
+    S.lab('Basal plate (motor)', () => V(-0.32 - 0.18 * ss(S.t, 0.34, 0.5), -0.3 - 0.15 * ss(S.t, 0.34, 0.5), 0.65), 0.17, 0.66, [-40, 24]);
     S.lab('Sulcus limitans', V(0.16, 0.0, 0.7), 0.2, 0.34, [36, 20]);
     S.lab('Roof plate', V(0, 0.95, 0.6), 0.22, 0.34, [30, -24]);
     S.lab('Floor plate', V(0, -0.95, 0.6), 0.23, 0.34, [30, 24]);
@@ -64,7 +64,7 @@ export default {
       if (key !== last && SEC.visible) {
         last = key;
         const lum = (a) => { const c = Math.cos(a), s = Math.sin(a); const diamond = 0.22 * lerp(1, 0.55, pl) / (Math.abs(c) * 0.8 + Math.abs(s) * 0.45 + 0.2); return lerp(diamond, 0.07, hn) * lerp(1, 1.0, 0); };
-        const mant = (a) => { const c = Math.cos(a), s = Math.sin(a); const base = lerp(0.5, 0.56, pl); const horn = hn * (0.38 * Math.exp(-(((Math.abs(a % Math.PI) - 0.75) / 0.25) ** 2)) * (s > 0 ? 1 : 0) + 0.42 * Math.exp(-(((Math.abs(a % Math.PI) - 0.85) / 0.35) ** 2)) * (s < 0 ? 1 : 0)) + 0.12 * hn * Math.exp(-((Math.abs(s) / 0.15) ** 2)); const waist = hn * 0.22 * Math.exp(-((Math.abs(c) / 0.35) ** 2)); return base + horn - waist; };
+        const mant = (a) => { const c = Math.cos(a), s = Math.sin(a); const h = Math.atan2(Math.abs(s), Math.abs(c)), base = lerp(0.5, 0.56, pl); const horn = hn * (0.38 * Math.exp(-(((h - 0.75) / 0.25) ** 2)) * (s > 0 ? 1 : 0) + 0.42 * Math.exp(-(((h - 0.85) / 0.35) ** 2)) * (s < 0 ? 1 : 0)) + 0.12 * hn * Math.exp(-((Math.abs(s) / 0.15) ** 2)); const waist = hn * 0.22 * Math.exp(-((Math.abs(c) / 0.35) ** 2)); return base + horn - waist; };
         const outer = (a) => { const c = Math.cos(a), s = Math.sin(a); return lerp(0.75, 1.0, pl) * (1 + 0.15 * c * c) * (1 - 0.06 * s * s); };
         const sm = shape(outer); sm.holes.push(hole((a) => mant(a) * 0.999)); marg.geometry.dispose(); marg.geometry = ext(sm, 1.0);
         const half = (up) => { const s = new THREE.Shape(), N = 64; for (let i = 0; i <= N; i++) { const a = (up ? 0 : Math.PI) + i / N * Math.PI, r = mant(a); const x = Math.cos(a) * r, y = Math.sin(a) * r * 1; i ? s.lineTo(x, y) : s.moveTo(x, y); } for (let i = N; i >= 0; i--) { const a = (up ? 0 : Math.PI) + i / N * Math.PI, r = lum(a) + 0.12 * (1 - hn) + 0.02; s.lineTo(Math.cos(a) * r, Math.sin(a) * r); } return s; };

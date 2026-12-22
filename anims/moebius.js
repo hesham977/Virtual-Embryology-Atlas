@@ -1,7 +1,7 @@
 /* ---------- 160. Möbius syndrome */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e20';
-import { face, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e21';
+import { face, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'moebius', look: 'real', title: 'Möbius syndrome: facial and abducent nerve palsy', ch: 'Clinical embryology', sys: 'Nervous system', dur: 42, poster: 0.62,

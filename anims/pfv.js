@@ -1,7 +1,7 @@
 /* ---------- 282. Persistent fetal vasculature (hyaloid system) */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'pfv', look: 'real', title: 'Persistent fetal vasculature (hyaloid system)', ch: 'Clinical embryology', sys: 'Eye and ear', dur: 44, poster: 0.6,
@@ -29,7 +29,7 @@ export default {
     S.lab('Persistent fibrovascular stalk', V(0, 0.02, -0.3), 0.52, 0.74, [44, -10]);
     S.lab('Retrolental plaque: leukocoria', () => plaque.position, 0.6, 1, [44, 10]);
     return (t) => {
-      const rg = ss(t, 0.26, 0.42) * (1 - ss(t, 0.48, 0.54)); setOp(haM, 1 - rg); setOp(ccM, 0.2 * win(t, 0.3, 0.5)); setOp(stM, ss(t, 0.5, 0.6)); setOp(plM, ss(t, 0.56, 0.64)); setOp(glM, 0.35); setOp(lensM, 0.75);
+      const rg = ss(t, 0.26, 0.42) * (1 - ss(t, 0.48, 0.54)); setOp(haM, 1 - rg); setOp(ccM, 1 * win(t, 0.3, 0.5)); setOp(stM, ss(t, 0.5, 0.6)); setOp(plM, ss(t, 0.56, 0.64)); setOp(glM, 1); setOp(lensM, 0.75);
       lensM.color.set(t > 0.6 ? 0xf4f4f0 : 0xe8f0ff);
     };
   },

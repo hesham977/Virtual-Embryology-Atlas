@@ -1,6 +1,6 @@
 /* ---------- 54. Hirschsprung disease */
 import * as THREE from 'three';
-import { Flow, M, V, keyCam, lerp, setOp, ss, win, tube, reTube, SPHs, crv } from '../anim.js?v=e20';
+import { Flow, M, V, keyCam, lerp, setOp, ss, win, tube, reTube, SPHs, crv } from '../anim.js?v=e21';
 
 export default {
   id: 'hirsch', look: 'real', title: 'Hirschsprung disease (congenital aganglionic megacolon)', ch: 'Clinical embryology', sys: 'Digestive system', dur: 44, poster: 0.62,
@@ -24,8 +24,8 @@ export default {
     S.lab('Neural crest cells', V(-1.8, 0.6, 0.6), 0.02, 0.22, [-44, -10]);
     S.lab('Caecum', V(-1.7, -1.6, 0.6), 0, 0.2, [-40, 10]);
     S.lab('Rectum', V(0.0, -3.4, 0.3), 0, 1, [40, 10]);
-    S.lab('Aganglionic segment (rectum and sigmoid)', V(0.5, -2.3, 0.6), 0.24, 0.6, [44, 0]);
-    S.lab('Stays contracted: functional obstruction', V(0.05, -2.9, 0.3), 0.42, 0.6, [44, 10]);
+    S.lab('Aganglionic segment (rectum and sigmoid)', () => C.getPointAt(0.84).add(V(0, 0, 0.15)), 0.24, 0.6, [44, 0]);
+    S.lab('Stays contracted: functional obstruction', () => C.getPointAt(0.92).add(V(0, 0, 0.12)), 0.42, 0.6, [44, 10]);
     S.lab('Dilated proximal colon: megacolon', V(1.9, 0.4, 0.6), 0.44, 0.8, [44, -10]);
     S.lab('Rectal suction biopsy', V(0.3, -3.9, 0.3), 0.82, 1, [-44, 10]);
     let last = -1;

@@ -1,7 +1,7 @@
 /* ---------- 106. First arch syndromes: Treacher Collins and Pierre Robin */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e20';
-import { face } from './_kit.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e21';
+import { face } from './_kit.js?v=e21';
 
 export default {
   id: 'treacher', look: 'real', title: 'First arch syndromes: Treacher Collins syndrome and Robin sequence', ch: 'Clinical embryology', sys: 'Head and neck', dur: 44, poster: 0.5,
@@ -28,7 +28,7 @@ export default {
     let lk = '';
     return (t) => {
       const tc = ss(t, 0.22, 0.32), rb = ss(t, 0.66, 0.76);
-      setOp(archM, 0.45 * (1 - ss(t, 0.16, 0.22)));
+      setOp(archM, 1 * (1 - ss(t, 0.16, 0.22)));
       const jw = 1 - 0.18 * tc - 0.17 * rb, zg = 1 - 1.1 * tc, key = jw.toFixed(2) + zg.toFixed(2);
       if (key !== lk) { lk = key; F.set({ jawL: jw, jawR: jw, zyg: zg }); }
       F.eyes.forEach((e, i) => { e.rotation.z = (i ? -1 : 1) * 0.28 * tc; });

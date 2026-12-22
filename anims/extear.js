@@ -1,6 +1,6 @@
 /* ---------- 102. External ear: auricular hillocks, preauricular sinus and microtia */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e21';
 
 export default {
   id: 'extear', look: 'real', title: 'The auricle: auricular hillocks, preauricular pits and microtia', ch: 'Clinical embryology', sys: 'Eye and ear', dur: 42, poster: 0.5,
@@ -19,7 +19,7 @@ export default {
     const lob = ellip(pinM, V(), [0.14, 0.2, 0.09]); g.add(lob);
     const meat = ellip(M(0x3a1418, { flat: true }), V(), [0.1, 0.12, 0.05]); g.add(meat);
     const tagM = M(0xd8957c, { bump: 0.5, fade: true }), tag = ellip(tagM, V(), [0.08, 0.08, 0.08]), pitM = M(0x3a1418, { flat: true, fade: true }), pit = ellip(pitM, V(), [0.04, 0.04, 0.02]); g.add(tag, pit);
-    S.lab('Auricular hillocks', V(0.8, -1.3, 0.3), 0.02, 0.24, [44, 10]);
+    S.lab('Auricular hillocks', () => hill[5].position, 0.02, 0.24, [44, 10]);
     S.lab('Auricle rises with mandible growth', V(0.8, 0.0, 0.3), 0.26, 0.48, [44, -10]);
     S.lab('Preauricular tag and pit', V(0.8, 0.1, 0.65), 0.5, 0.72, [44, -10]);
     S.lab('Microtia', V(0.8, 0.0, 0.3), 0.74, 1, [44, -10]);
@@ -27,7 +27,7 @@ export default {
       const fu = ss(t, 0.1, 0.22), up = ss(t, 0.26, 0.42), mic = ss(t, 0.74, 0.82);
       const c = V(0.8, lerp(-1.3, 0.0, up), 0.1);
       hill.forEach(h => { h.position.copy(c.clone().add(V(0, Math.sin(h.userData.a) * 0.4 * (1 - 0.4 * fu), Math.cos(h.userData.a) * 0.4 * (1 - 0.4 * fu)))); h.visible = fu < 0.95; });
-      setOp(pinM, fu); pinna.position.copy(c); const ps = lerp(0.5, 1.0, fu) * (1 - 0.55 * mic); pinna.scale.setScalar(ps); lob.position.copy(c.clone().add(V(0, -0.5 * ps, 0.05))); lob.scale.setScalar(ps);
+      setOp(pinM, fu); pinna.position.copy(c); const ps = lerp(0.5, 1.0, fu) * (1 - 0.55 * mic); pinna.scale.setScalar(ps); lob.position.copy(c.clone().add(V(0, -0.5 * ps, 0.05))); lob.scale.set(0.09 * ps, 0.2 * ps, 0.14 * ps);
       meat.position.copy(c.clone().add(V(0.12, 0, 0))); meat.visible = mic < 0.5;
       tag.position.copy(c.clone().add(V(0.12, 0.05, 0.55))); pit.position.copy(c.clone().add(V(0.14, 0.25, 0.48))); setOp(tagM, win(t, 0.5, 0.72)); setOp(pitM, win(t, 0.5, 0.72));
     };

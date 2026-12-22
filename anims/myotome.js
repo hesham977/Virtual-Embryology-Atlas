@@ -1,6 +1,6 @@
 /* ---------- 130. Somites, myotomes and the origin of skeletal muscle */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e21';
 
 export default {
   id: 'myotome', look: 'real', title: 'Somites and myotomes: epaxial and hypaxial muscles', ch: 'Systemic embryology', sys: 'Musculoskeletal system', dur: 44, poster: 0.62,
@@ -24,8 +24,8 @@ export default {
     const nrM = M(0xf4e8a0, { bump: 0.2, fade: true }), dr = [-1, 1].map(sd => { const m = tube([V(sd * 0.4, 0.4, 0), V(sd * 0.7, 0.9, 0.1)], 0.04, nrM, 8); g.add(m); return m; }), vr = [-1, 1].map(sd => { const m = tube([V(sd * 0.4, 0.3, 0), V(sd * 1.2, -0.4, 0.1), V(sd * 2.0, -1.4, 0.1)], 0.04, nrM, 12); g.add(m); return m; });
     S.lab('Sclerotome', V(0.45, -0.2, 0.5), 0.02, 0.22, [44, 10]);
     S.lab('Dermomyotome', V(0.9, 0.5, 0.5), 0.02, 0.22, [44, -10]);
-    S.lab('Epaxial: deep back muscles', V(0.7, 1.0, 0.5), 0.24, 0.84, [44, -10]);
-    S.lab('Hypaxial: body wall and limbs', V(1.8, -1.0, 0.5), 0.26, 0.84, [44, 10]);
+    S.lab('Epaxial: deep back muscles', () => R.epi.position.clone().add(V(0.1, 0.05, 0.4)), 0.24, 0.84, [44, -10]);
+    S.lab('Hypaxial: body wall and limbs', () => R.hyp.position.clone().add(V(0.05, 0.05, 0.4)), 0.26, 0.84, [44, 10]);
     S.lab('Dorsal and ventral rami', V(-1.2, -0.4, 0.3), 0.3, 0.64, [-44, 10]);
     return (t) => {
       const sp = ss(t, 0.22, 0.34), hy = ss(t, 0.62, 0.76);

@@ -1,6 +1,6 @@
 /* ---------- 65. Branchial (lateral cervical) cysts, sinuses and fistulas */
 import * as THREE from 'three';
-import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e20';
+import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e21';
 
 export default {
   id: 'branchial', look: 'real', title: 'Branchial cysts, sinuses and fistulas', ch: 'Clinical embryology', sys: 'Head and neck', dur: 44, poster: 0.62,
@@ -25,7 +25,7 @@ export default {
     const fiM = M(0xd8a898, { bump: 0.3, fade: true }), fis = tube([V(0.55, -0.6, 1.1), V(0.8, 0.2, 0.75), V(0.68, 0.9, 0.42), V(0.55, 1.4, 0.35), V(0.32, 1.8, 0.4)], 0.05, fiM, 30); g.add(fis);
     const mucus = new Flow(g, [V(0.85, 0.5, 0.6), V(0.7, -0.2, 0.95), V(0.55, -0.6, 1.1), V(0.4, -0.9, 1.6)], 10, 0xeee8d0, 0.04, 0.3);
     const arch2M = M(0xe8b8a0, { op: 0.5, fade: true }), arch2 = ellip(arch2M, V(0.95, 0.9, 0.85), [0.5, 0.5, 0.3]); g.add(arch2);
-    S.lab('Second arch grows down', V(1.2, 1.1, 1.0), 0.02, 0.18, [44, -10]);
+    S.lab('Second arch grows down', () => arch2.position.clone().add(V(0.3, 0.1, 0.22)), 0.02, 0.18, [44, -10]);
     S.lab('Cervical sinus', V(0.95, 0.4, 0.85), 0.02, 0.18, [44, 10]);
     S.lab('Sternocleidomastoid', V(0.5, -1.0, 0.85), 0.1, 1, [-44, 10]);
     S.lab('Lateral cervical cyst', V(1.1, 0.95, 1.0), 0.22, 0.4, [44, -10]);

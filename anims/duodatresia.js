@@ -1,10 +1,10 @@
 /* ---------- 49. Duodenal atresia and recanalization */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube, SPHs } from '../anim.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube, SPHs } from '../anim.js?v=e21';
 
 export default {
   id: 'duodatresia', look: 'real', title: 'Duodenal atresia and recanalization of the gut', ch: 'Clinical embryology', sys: 'Digestive system', dur: 46, poster: 0.62,
-  cam: [0.8, 1.2, 6.4, 0, 0, 0], view: keyCam([[0, 1.0, 1.6, 6.6, 0, 0, 0], [0.18, -1.4, 1.2, 5.6, 0, 0, 0], [0.36, 1.6, 1.0, 6.0, 0.5, 0, 0], [0.5, 0.4, 0.6, 7.4, 0, -2.2, 0], [0.56, 0.4, -3.2, 7.6, 0, -4.6, 0], [0.74, -1.6, -3.6, 7.0, 0, -4.7, 0], [0.88, 1.6, -3.4, 7.2, 0, -4.6, 0], [1, 0.4, -3.2, 7.8, 0, -4.6, 0]]),
+  cam: [0.8, 1.2, 6.4, 0, 0, 0], view: keyCam([[0, 1.0, 1.6, 6.6, 0, 0, 0], [0.18, -1.4, 1.2, 5.6, 0, 0, 0], [0.36, 1.6, 1.0, 6.0, 0.5, 0, 0], [0.5, 1.0, 0.9, 6.0, 0.5, 0, 0], [0.56, 0.4, -3.2, 7.6, 0, -4.6, 0], [0.74, -1.6, -3.6, 7.0, 0, -4.7, 0], [0.88, 1.6, -3.4, 7.2, 0, -4.6, 0], [1, 0.4, -3.2, 7.8, 0, -4.6, 0]]),
   steps: [
     [0, 'The solid stage', 'During weeks 5 and 6 the epithelium of the duodenum proliferates so fast that it fills and blocks the lumen. Other parts of the gut pass through a similar solid stage.'],
     [0.18, 'Recanalization', 'Vacuoles then appear among the epithelial cells, enlarge and merge, and by the end of the embryonic period, about week 8, the lumen is open again.'],
@@ -47,7 +47,7 @@ export default {
     S.lab('Collapsed bowel beyond', O.clone().add(V(0.6, -1.5, 0.3)), 0.74, 1, [40, 20]);
     return (t) => {
       const fill = ss(t, 0.02, 0.14), rec = ss(t, 0.2, 0.34), lower = ss(t, 0.5, 0.56);
-      core.scale.set(1, lerp(0.35, 1, fill), lerp(0.35, 1, fill)); setOp(mucM, (1 - ss(t, 0.3, 0.36)) * (1 - lower));
+      core.scale.set(1, lerp(0.35, 1, fill), lerp(0.35, 1, fill)); setOp(mucM, (1 - 0.6 * ss(t, 0.18, 0.22)) * (1 - ss(t, 0.3, 0.36)) * (1 - lower));
       setOp(linM, ss(t, 0.3, 0.36) * (1 - lower)); setOp(plugM, ss(t, 0.36, 0.4) * (1 - lower)); setOp(wallM, 1 - lower);
       vp.forEach((v, i) => { const k = ss(t, 0.18 + v.d, 0.3 + v.d) * (1 - ss(t, 0.3, 0.36)); const r = 0.05 + 0.25 * k; sc.setScalar(k > 0.01 ? r : 0); vac.setMatrixAt(i, m4.compose(v.p, q, sc)); });
       vac.instanceMatrix.needsUpdate = true; setOp(vacM, (1 - lower) * win(t, 0.18, 0.36));

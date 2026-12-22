@@ -1,10 +1,10 @@
 /* ---------- 97. Umbilical cord anomalies */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e21';
 
 export default {
   id: 'cord', look: 'real', title: 'The umbilical cord and its anomalies', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 46, poster: 0.62,
-  cam: [0.4, 1.6, 6.4, 0, 0, 0], view: keyCam([[0, 0.6, 1.2, 6.4, 0, 0.2, 0], [0.2, 1.4, 0.4, 3.6, 0, 0.6, 0], [0.4, 0.4, 3.4, 4.6, 0, 1.0, 0], [0.6, 0.6, 3.6, 3.8, 0, 1.2, 0], [0.8, 1.2, 0.6, 5.0, 0, -0.2, 0], [1, 0.6, 1.2, 6.4, 0, 0.2, 0]]),
+  cam: [0.4, 1.6, 6.4, 0, 0, 0], view: keyCam([[0, 0.6, 1.2, 6.4, 0, 0.2, 0], [0.2, 1.4, 0.4, 3.6, 0, 0.6, 0], [0.4, 0.4, 3.4, 4.6, 0, 1.0, 0], [0.6, 0.4, 4.4, 5.6, -0.2, 1.2, 1.0], [0.77, 0.6, 4.6, 5.4, 0, 1.2, 1.2], [0.86, 1.2, 0.6, 5.0, 0, -0.2, 0], [1, 0.6, 1.2, 6.4, 0, 0.2, 0]]),
   steps: [
     [0, 'The normal cord', 'The umbilical cord forms from the connecting stalk and the yolk sac stalk, covered by amnion. It is usually 30 to 90 centimetres long and contains two umbilical arteries and one umbilical vein, embedded in Wharton jelly, and attaches near the centre of the placenta.'],
     [0.2, 'Single umbilical artery', 'In about 1 percent of cords there is only one artery. It is associated with fetal anomalies, particularly of the kidneys, heart and gut, and with growth restriction, so a detailed ultrasound examination is advised.'],
@@ -21,9 +21,9 @@ export default {
     const aM = M(0xc8303a, { bump: 0.3 }), vM = M(0x5a3a8a, { bump: 0.3 }), a1 = new THREE.Mesh(new THREE.BufferGeometry(), aM), a2 = new THREE.Mesh(new THREE.BufferGeometry(), aM), vn = new THREE.Mesh(new THREE.BufferGeometry(), vM); g.add(a1, a2, vn);
     const fetus = ellip(M(0xe3a88e, { bump: 0.4 }), V(0, -2.0, 0.4), [0.8, 0.6, 0.6]); g.add(fetus);
     const knM = M(0xe8e0d0, { fade: true, rough: 0.2, coat: 1 }), knot = new THREE.Mesh(new THREE.TorusKnotGeometry(0.28, 0.09, 64, 10), knM); knot.position.set(0, -0.6, 0.4); g.add(knot);
-    S.lab('Two arteries and one vein', V(0.3, -0.4, 0.6), 0.02, 0.2, [44, 0]);
-    S.lab('Wharton jelly', V(-0.3, -0.2, 0.6), 0.04, 0.2, [-44, 0]);
-    S.lab('Single umbilical artery', V(0.3, -0.4, 0.6), 0.22, 0.4, [44, 0]);
+    S.lab('Two arteries and one vein', V(0.14, -0.4, 0.2), 0.02, 0.2, [44, 0]);
+    S.lab('Wharton jelly', V(-0.3, -0.2, 0.05), 0.04, 0.2, [-44, 0]);
+    S.lab('Single umbilical artery', V(0.14, -0.4, 0.2), 0.22, 0.4, [44, 0]);
     S.lab('Cord inserts into the membranes', V(-1.2, 1.45, 1.8), 0.42, 0.6, [-44, -10]);
     S.lab('Vessels cross the internal os', V(0.6, 1.45, 2.3), 0.62, 0.8, [44, 10]);
     S.lab('True knot', V(0.4, -0.6, 0.6), 0.82, 1, [44, 0]);

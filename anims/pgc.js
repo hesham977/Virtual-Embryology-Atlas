@@ -1,7 +1,7 @@
 /* ---------- 225. Primordial germ cells: origin and migration */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'pgc', look: 'real', title: 'Primordial germ cells: from the yolk sac to the gonads', ch: 'Systemic embryology', sys: 'Urogenital system', dur: 46, poster: 0.42,
@@ -48,7 +48,7 @@ export default {
       pg.set(t); st.set(t);
       const sw = ss(t, 0.5, 0.62); gr.forEach(m => m.scale.set(1.0 + 0.15 * sw, 0.2 + 0.08 * sw, 0.16 + 0.06 * sw));
       cords.flat().forEach(m => setOp(m.material, ss(t, 0.54, 0.64))); setOp(grM, 1 - 0.5 * ss(t, 0.44, 0.52));
-      setOp(mesM, 0.3 * (1 - 0.5 * ss(t, 0.6, 0.7)));
+      setOp(mesM, 1 * (1 - 0.5 * ss(t, 0.6, 0.7)));
       const tg = ss(t, 0.86, 0.98); tum.forEach(m => { m.scale.setScalar(0.3 * tg + 0.001); }); setOp(tuM, tg);
       setOp(wallM, 0.9 * (1 - 0.5 * ss(t, 0.66, 0.72)));
     };

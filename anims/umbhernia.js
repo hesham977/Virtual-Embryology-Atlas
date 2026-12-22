@@ -1,7 +1,7 @@
 /* ---------- 240. Umbilical hernia */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e20';
-import { skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e21';
+import { skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'umbhernia', look: 'real', title: 'Umbilical hernia in infants', ch: 'Clinical embryology', sys: 'Digestive system', dur: 44, poster: 0.55,
@@ -33,7 +33,7 @@ export default {
       setOp(cdM, 1 - ss(t, 0.18, 0.26)); const r = 0.35 * (1 - 0.35 * ss(t, 0.18, 0.28) * (1 - ss(t, 0.3, 0.4))) * (1 - 0.9 * ss(t, 0.84, 0.94)) + 0.02;
       ring.scale.setScalar(r); rim.scale.setScalar(r); rim.geometry.parameters; const bul = ss(t, 0.48, 0.58) * (1 - ss(t, 0.8, 0.92));
       setOp(dmM, 0.75 * bul); dome.scale.set(0.42, 0.42, 0.5 * bul + 0.01); dome.visible = bul > 0.02; bw.position.z = -0.45 + 0.45 * bul; bw.visible = bul > 0.02;
-      setOp(skM, 0.45); setOp(fsM, 0.5);
+      setOp(skM, 0.45); setOp(fsM, 1);
     };
   },
 };

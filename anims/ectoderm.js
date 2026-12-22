@@ -1,7 +1,7 @@
 /* ---------- 208. Ectodermal dysplasia */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e20';
-import { R, face, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e21';
+import { R, face, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'ectoderm', look: 'real', title: 'Ectodermal dysplasia: hair, teeth, nails and sweat glands', ch: 'Clinical embryology', sys: 'Skin and integument', dur: 44, poster: 0.62,
@@ -31,7 +31,7 @@ export default {
     return (t) => {
       const sp = ss(t, 0.24, 0.34); hair.forEach((m, i) => { m.visible = (i % 4 === 0) || sp < 0.5; m.scale.setScalar(1); });
       const tt = ss(t, 0.5, 0.58); teeth.forEach((m, i) => { m.visible = !(tt > 0.5 && [0, 2, 3, 5, 7].includes(i)); m.scale.set(1, 1 + 0.3 * tt, 1); });
-      setOp(dmM, 0.55); setOp(fM, 1 - 0.6 * sp); setOp(swM, 1 - ss(t, 0.76, 0.84));
+      setOp(dmM, 1); setOp(fM, 1 - 0.6 * sp); setOp(swM, 1 - ss(t, 0.76, 0.84));
     };
   },
 };

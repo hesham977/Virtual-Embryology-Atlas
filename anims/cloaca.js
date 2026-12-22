@@ -1,6 +1,6 @@
 /* ---------- 26. Cloaca, bladder and urethra */
 import * as THREE from 'three';
-import { Blobs, M, V, keyCam, lerp, mixC, setOp, ss, win, tube, reTube } from '../anim.js?v=e20';
+import { Blobs, M, V, keyCam, lerp, mixC, setOp, ss, win, tube, reTube } from '../anim.js?v=e21';
 
 export default {
   id: 'cloaca', look: 'real', title: 'Partition of the cloaca: bladder, urethra and rectum', ch: 'Systemic embryology', dur: 50, poster: 0.6,
@@ -33,10 +33,10 @@ export default {
     S.lab('Perineal body', V(0, -1.35, 0.3), 0.4, 1, [30, 30]);
     S.lab('Urinary bladder', () => st.bl, 0.52, 1, [36, -10]);
     S.lab('Urachus → median umbilical ligament', V(0.95, 1.6, 0.2), 0.52, 1, [36, -20]);
-    S.lab('Ureter opens into the bladder', V(0.15, -0.05, 0.55), 0.66, 0.9, [-40, -20]);
+    S.lab('Ureter opens into the bladder', V(0.55, -0.15, 0.4), 0.66, 0.9, [-40, -20]);
     S.lab('Urethra', V(0.4, -1.25, 0.4), 0.56, 1, [36, 20]);
     S.lab('Trigone', V(0.25, -0.25, 0.5), 0.7, 0.9, [36, 20]);
-    S.lab('Rectum', V(-0.85, -0.3, 0.45), 0.6, 1, [-40, -10]);
+    S.lab('Rectum', V(-0.75, 0.6, 0.3), 0.6, 1, [-40, -10]);
     let last = -1;
     return (t) => {
       const sp = ss(t, 0.16, 0.36), bl = ss(t, 0.48, 0.62), ur = ss(t, 0.64, 0.8);

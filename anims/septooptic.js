@@ -1,6 +1,6 @@
 /* ---------- 193. Septo-optic dysplasia */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e20';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e21';
 
 export default {
   id: 'septooptic', look: 'real', title: 'Septo-optic dysplasia: optic nerve hypoplasia and pituitary deficiency', ch: 'Clinical embryology', sys: 'Nervous system', dur: 44, poster: 0.55,
@@ -29,7 +29,7 @@ export default {
     return (t) => {
       const hy = ss(t, 0.26, 0.38), key = Math.round(hy * 10); if (key !== last) { last = key; on.forEach(m => { m.scale.set(1 - 0.55 * hy, 1 - 0.55 * hy, 1); }); }
       pitM.color.set(win(t, 0.5, 0.74) > 0.5 ? 0x806080 : 0xd0b0e0); pit.scale.set(0.15 * (1 - 0.35 * ss(t, 0.5, 0.6)), 0.12 * (1 - 0.35 * ss(t, 0.5, 0.6)), 0.12);
-      setOp(lvM, 0.5 * ss(t, 0.7, 0.76)); setOp(spM, ss(t, 0.7, 0.74) * (1 - ss(t, 0.8, 0.88)));
+      setOp(lvM, 1 * ss(t, 0.7, 0.76)); setOp(spM, ss(t, 0.7, 0.74) * (1 - ss(t, 0.8, 0.88)));
     };
   },
 };

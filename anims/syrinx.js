@@ -1,6 +1,6 @@
 /* ---------- 233. Syringomyelia */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e20';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e21';
 
 export default {
   id: 'syrinx', look: 'real', title: 'Syringomyelia', ch: 'Clinical embryology', sys: 'Nervous system', dur: 44, poster: 0.55,
@@ -29,7 +29,7 @@ export default {
       const s = t * D, ch = ss(t, 0.24, 0.34), sx = ss(t, 0.46, 0.7);
       tn.forEach((m, i) => m.position.set((i ? 1 : -1) * 0.25, 2.8 - 0.4 * ch, 0.1)); csf.update(s * (1 - 0.6 * ch), 1 - 0.5 * ch);
       sy.visible = sx > 0.01; sy.scale.set(0.05 + 0.3 * sx, 1.4, 0.05 + 0.3 * sx); setOp(syM, 0.75);
-      fb.forEach((m, i) => setOp(m.material, ss(t, 0.74, 0.8))); fbM.color.set(t > 0.84 ? 0xa06030 : 0xf0c040); setOp(cdM, 0.45);
+      fb.forEach((m, i) => setOp(m.material, ss(t, 0.74, 0.8))); fbM.color.set(t > 0.84 ? 0xa06030 : 0xf0c040); setOp(cdM, 1);
     };
   },
 };

@@ -1,6 +1,6 @@
 /* ---------- 247. Pancreas divisum */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e20';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e21';
 
 export default {
   id: 'pdivisum', look: 'real', title: 'Pancreas divisum', ch: 'Clinical embryology', sys: 'Digestive system', dur: 44, poster: 0.62,
@@ -30,7 +30,7 @@ export default {
     S.lab('Accessory duct to the minor papilla', () => pap[0].position, 0.3, 0.5, [-44, -10]);
     S.lab('Ducts never join: most drains via the minor papilla', () => pap[0].position, 0.52, 1, [-44, -10]);
     return (t) => {
-      const s = t * D, div = ss(t, 0.5, 0.58); setOp(jM, ss(t, 0.18, 0.26) * (1 - div)); setOp(dM, 1); setOp(duM, 0.75); setOp(pnM, 0.55);
+      const s = t * D, div = ss(t, 0.5, 0.58); setOp(jM, ss(t, 0.18, 0.26) * (1 - div)); setOp(dM, 1); setOp(duM, 0.75); setOp(pnM, 1);
       fl.update(s, win(t, 0.26, 0.5)); fl2.update(s, ss(t, 0.54, 0.6)); pap[0].scale.setScalar(1 + 0.3 * ss(t, 0.76, 0.84) * Math.sin(s * 3) ** 2);
     };
   },

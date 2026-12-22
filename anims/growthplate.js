@@ -1,7 +1,7 @@
 /* ---------- 287. The growth plate: how long bones lengthen */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'growthplate', look: 'real', title: 'The growth plate: how long bones lengthen', ch: 'Systemic embryology', sys: 'Musculoskeletal system', dur: 44, poster: 0.6,

@@ -1,7 +1,7 @@
 /* ---------- 226. Ureterocele */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e20';
-import { kidneyE } from './_kit.js?v=e20';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e21';
+import { kidneyE } from './_kit.js?v=e21';
 
 export default {
   id: 'ureterocele', look: 'real', title: 'Ureterocele', ch: 'Clinical embryology', sys: 'Urinary system', dur: 44, poster: 0.55,
@@ -30,7 +30,7 @@ export default {
     S.lab('Can block the bladder outlet', V(0, -1.75, 0.2), 0.76, 1, [-44, 10]);
     return (t) => {
       const s = t * D, b = ss(t, 0.26, 0.42) * (1 - 0.6 * ss(t, 0.84, 0.94)), r = 0.1 + 0.35 * b + 0.1 * ss(t, 0.74, 0.82) * (1 - ss(t, 0.84, 0.94));
-      uc.scale.set(r, r * 0.9, r); uc.position.set(0.25 - 0.15 * ss(t, 0.74, 0.82), -1.4 - 0.1 * ss(t, 0.74, 0.82), 0.05); setOp(ucM, 0.8 * ss(t, 0.2, 0.3)); setOp(blM, 0.45);
+      uc.scale.set(r, r * 0.9, r); uc.position.set(0.25 - 0.15 * ss(t, 0.74, 0.82), -1.4 - 0.1 * ss(t, 0.74, 0.82), 0.05); setOp(ucM, 0.8 * ss(t, 0.2, 0.3)); setOp(blM, 1);
       kRu.scale.set(0.33, 0.38, 0.3).multiplyScalar(1 + 0.3 * ss(t, 0.5, 0.62) * (1 - ss(t, 0.86, 0.96))); uRu.scale.set(1, 1, 1);
       fl.update(s, ss(t, 0.3, 0.36));
     };

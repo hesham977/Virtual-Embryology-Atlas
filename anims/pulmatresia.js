@@ -1,7 +1,7 @@
 /* ---------- 214. Pulmonary atresia with intact ventricular septum */
 import * as THREE from 'three';
-import { Flow, V, M, keyCam, ss, win, setOp } from '../anim.js?v=e20';
-import { heart4, stdFlows, rbcOpts, REAL } from './_heart4.js?v=e20';
+import { Flow, V, M, keyCam, ss, win, setOp } from '../anim.js?v=e21';
+import { heart4, stdFlows, rbcOpts, REAL } from './_heart4.js?v=e21';
 
 export default {
   id: 'pulmatresia', look: 'real', title: 'Pulmonary atresia with intact ventricular septum', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.55,
@@ -15,6 +15,7 @@ export default {
   build(S) {
     const g = S.root, D = 44, H = heart4(g, { real: true }), P = H.P; H.update({ ps: 1, rvh: 1, triAtresia: 0.35, pda: 1, asd: 0.7 });
     const F = stdFlows(g, P, { real: true });
+    const sv2 = new Flow(g, [P.svc, V(-0.76, 1.0, -0.1), P.ra, P.tric, P.rv], 30, 0, 0.055, 0.45, rbcOpts(REAL.ven)); F.sv.update(0, 0);   // nothing passes the sealed valve
     const plM = M(0xf0e6d0, { em: 0x605040, emI: 0.2, fade: true }), plug = new THREE.Mesh(new THREE.CircleGeometry(0.12, 24), plM); g.add(plug);
     const fo = new Flow(g, [P.ra, P.asd, P.la], 12, 0, 0.055, 0.45, rbcOpts(REAL.ven));
     const pda = new Flow(g, [H.aoCurve.getPointAt(0.86), V(0.6, 1.45, 0.1), P.ptBif], 16, 0, 0.05, 0.45, rbcOpts(REAL.mix));
@@ -27,7 +28,7 @@ export default {
     S.lab('RV-to-coronary sinusoids', V(-0.4, -0.65, 0.5), 0.76, 1, [-44, 10]);
     return (t) => {
       const s = t * D; plug.position.copy(P.ptRoot).add(V(0, 0.08, 0.05)); plug.lookAt(P.ptUp); setOp(plM, 1);
-      F.sv.update(s, 1); F.iv.update(s, 1); F.ar.update(s, 1); fo.update(s, ss(t, 0.48, 0.54)); pda.update(s, ss(t, 0.5, 0.56)); tr.update(s, win(t, 0.02, 0.3));
+      sv2.update(s, 1); F.iv.update(s, 1); F.ar.update(s, 1); fo.update(s, ss(t, 0.48, 0.54)); pda.update(s, ss(t, 0.5, 0.56)); tr.update(s, win(t, 0.02, 0.3));
       setOp(sM, ss(t, 0.76, 0.84)); sins.forEach((m, i) => m.scale.setScalar(1 + 0.2 * Math.sin(s * 3 + i)));
     };
   },

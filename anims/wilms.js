@@ -1,7 +1,7 @@
 /* ---------- 229. Nephroblastoma (Wilms tumour) */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e20';
-import { R, dots , kidneyE } from './_kit.js?v=e20';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e21';
+import { R, dots , kidneyE } from './_kit.js?v=e21';
 
 export default {
   id: 'wilms', look: 'real', title: 'Nephroblastoma (Wilms tumour) and nephrogenic rests', ch: 'Clinical embryology', sys: 'Urinary system', dur: 44, poster: 0.6,
@@ -27,7 +27,7 @@ export default {
     return (t) => {
       bl.set(t); rests.set(t); const gr = ss(t, 0.48, 0.7); const r = lerp(0.1, 0.85, gr);
       tu.visible = gr > 0.01; tu.scale.set(r, r * 1.1, r * 0.9); tu.position.set(0.7 - 0.25 * gr, 0.75 + 0.1 * gr, 0.45 + 0.2 * gr);
-      cp.visible = gr > 0.01; cp.scale.set(r * 1.06, r * 1.16, r * 0.96); cp.position.copy(tu.position); setOp(cpM, 0.35 * gr); setOp(kM, 0.85);
+      cp.visible = gr > 0.01; cp.scale.set(r * 1.06, r * 1.16, r * 0.96); cp.position.copy(tu.position); setOp(cpM, 1 * gr); setOp(kM, 0.85);
     };
   },
 };

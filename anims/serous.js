@@ -1,6 +1,6 @@
 /* ---------- 138. Body cavities and serous membranes */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e20';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e21';
 
 export default {
   id: 'serous', look: 'real', title: 'Dividing the body cavity: pericardial, pleural and peritoneal cavities', ch: 'General embryology', sys: 'Early development', dur: 46, poster: 0.7,
@@ -32,10 +32,10 @@ export default {
     return (t) => {
       const lg = ss(t, 0.44, 0.62), pf = ss(t, 0.46, 0.6), pmc = ss(t, 0.66, 0.78);
       lung.forEach(m => m.scale.set(lerp(0.08, 0.32, lg), lerp(0.15, 0.8, lg), lerp(0.1, 0.4, lg)));
-      pl.forEach(m => m.scale.set(lerp(0.3, 0.4, lg), lerp(0.6, 0.9, lg), 0.45)); setOp(plM, 0.45);
+      pl.forEach(m => m.scale.set(lerp(0.3, 0.4, lg), lerp(0.6, 0.9, lg), 0.45)); setOp(plM, 1);
       setOp(ppM, ss(t, 0.44, 0.5)); pp.forEach((m, i) => { m.position.x = (i ? 1 : -1) * lerp(0.75, 0.55, pf); });
       setOp(pmM, ss(t, 0.66, 0.7)); pm.forEach((m, i) => { m.scale.x = lerp(0.3, 1, pmc); m.visible = t > 0.65 && !(i === 0 && win(t, 0.84, 1) > 0.5); });
-      setOp(pcM, 0.45); setOp(peM, 0.4); stM.opacity = 1;
+      setOp(pcM, 1); setOp(peM, 1); stM.opacity = 1;
     };
   },
 };

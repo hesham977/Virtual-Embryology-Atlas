@@ -1,7 +1,7 @@
 /* ---------- 56. Cystic kidney diseases */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, setOp, ss, win, SPHs } from '../anim.js?v=e20';
-import { kidneyE } from './_kit.js?v=e20';
+import { M, V, ellip, keyCam, setOp, ss, win, SPHs } from '../anim.js?v=e21';
+import { kidneyE } from './_kit.js?v=e21';
 
 export default {
   id: 'pkd', look: 'real', title: 'Cystic kidneys: polycystic and multicystic dysplastic kidney', ch: 'Clinical embryology', sys: 'Urinary system', dur: 44, poster: 0.5,
@@ -15,13 +15,13 @@ export default {
   ],
   build(S) {
     const g = S.root, D = 44;
-    const kM = M(0x8e3236, { bump: 0.5, coat: 0.9, fade: true }), kL = kidneyE(kM, V(-1.15, 0, 0), [0.62, 1.05, 0.45]), kR = kidneyE(kM, V(1.15, 0, 0), [0.62, 1.05, 0.45]); g.add(kL, kR);
+    const kM = M(0x8e3236, { bump: 0.5, coat: 0.9 }), kL = kidneyE(kM, V(-1.15, 0, 0), [0.62, 1.05, 0.45]), kR = kidneyE(kM, V(1.15, 0, 0), [0.62, 1.05, 0.45]); g.add(kL, kR);
     const cyM = M(0xe8d4b6, { rough: 0.15, coat: 1, op: 0.78, fade: true }), N = 140, cy = new THREE.InstancedMesh(SPHs, cyM, N); g.add(cy);
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = V();
     const rnd = (i, k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
-    const pts = Array.from({ length: N }, (_, i) => { const side = i % 2 ? 1 : -1, th = rnd(i, 1) * Math.PI * 2, ph = Math.acos(2 * rnd(i, 2) - 1), r = 0.55 + 0.45 * rnd(i, 3); return { side, d: V(Math.sin(ph) * Math.cos(th), Math.cos(ph), Math.sin(ph) * Math.sin(th)), r, s: rnd(i, 4) }; });
+    const pts = Array.from({ length: N }, (_, i) => { const side = i % 2 ? 1 : -1, th = rnd(i, 1) * Math.PI * 2, ph = Math.acos(2 * rnd(i, 2) - 1), r = 0.82 + 0.18 * rnd(i, 3); return { side, d: V(Math.sin(ph) * Math.cos(th), Math.cos(ph), Math.sin(ph) * Math.sin(th)), r, s: rnd(i, 4) }; });
     const ureM = M(0xe0bf9c, { bump: 0.3, fade: true }), ure = ellip(ureM, V(1.05, -1.0, 0.1), [0.06, 0.4, 0.06]); g.add(ure);
-    S.lab('Kidney', V(-1.6, 0.8, 0.3), 0, 0.2, [-40, -10]);
+    S.lab('Kidney', V(-1.4, 0.6, 0.35), 0, 0.2, [-40, -10]);
     S.lab('Small radial cysts from collecting ducts', V(1.6, 0.6, 0.4), 0.22, 0.4, [40, -10]);
     S.lab('Both kidneys enlarged at birth', V(-1.7, 0.9, 0.4), 0.22, 0.4, [-44, -20]);
     S.lab('Large cysts of varied size', V(1.6, 0.5, 0.5), 0.42, 0.62, [40, -10]);
@@ -31,7 +31,7 @@ export default {
       const AR = win(t, 0.2, 0.4), AD = win(t, 0.4, 0.62), MC = win(t, 0.62, 0.82);
       const sz = 1 + 0.4 * AR + 0.55 * AD;
       kL.scale.set(0.62 * sz * (1 + 0.15 * MC), 1.05 * sz * (1 + 0.15 * MC), 0.45 * sz); kR.scale.set(0.62 * sz, 1.05 * sz, 0.45 * sz);
-      kR.visible = MC < 0.5; setOp(kM, 1);
+      kR.visible = MC < 0.5; 
       pts.forEach((p, i) => {
         const k = p.side < 0 ? kL : kR; let r = 0;
         if (AR > 0.01) r = 0.07 * AR * (0.7 + 0.6 * p.s);

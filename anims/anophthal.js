@@ -1,7 +1,7 @@
 /* ---------- 156. Anophthalmia and microphthalmia */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e20';
-import { face, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e21';
+import { face, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'anophthal', look: 'real', title: 'Anophthalmia, microphthalmia and cyclopia', ch: 'Clinical embryology', sys: 'Eye and ear', dur: 42, poster: 0.5,
@@ -25,10 +25,10 @@ export default {
     S.lab('No eye: anophthalmia', () => W(F.eyes[0]), 0.52, 0.74, [-44, -10]);
     S.lab('Single median eye', () => W(cy), 0.76, 1, [44, 10]);
     S.lab('Proboscis', () => F.G.localToWorld(V(0, 0.66, 1.12)), 0.78, 1, [44, -10]);
-    const this_b = { v: '1' };
+    const ez = F.eyes[1].position.z; const this_b = { v: '1' };
     return (t) => {
       const mi = ss(t, 0.24, 0.34), an = ss(t, 0.5, 0.58), c = ss(t, 0.74, 0.82);
-      F.eyes[1].scale.setScalar(1 - 0.45 * mi); F.eyes[1].visible = c < 0.5;
+      F.eyes[1].scale.setScalar(1 - 0.45 * mi); F.eyes[1].position.z = ez + 0.024 * mi; F.eyes[1].visible = c < 0.5;
       F.eyes[0].children.slice(0, 2).forEach(o => o.scale.multiplyScalar(1)); F.eyes[0].children[1].visible = an < 0.5; F.eyes[0].children[0].scale.set(0.075 * (1 - 0.8 * an) + 0.001, 0.055 * (1 - 0.8 * an) + 0.001, 0.05);
       setOp(lidM, an); F.eyes[0].visible = c < 0.5;
       cy.position.set(0, F.eyes[1].position.y - 0.02, F.eyes[1].position.z + 0.12); cy.scale.setScalar(1.35); cy.visible = c > 0.02; cyMats.forEach(m => { m.opacity = c; });

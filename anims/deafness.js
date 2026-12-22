@@ -1,6 +1,6 @@
 /* ---------- 110. Inner ear development and congenital deafness */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e21';
 
 export default {
   id: 'deafness', look: 'real', title: 'Inner ear development and congenital hearing loss', ch: 'Clinical embryology', sys: 'Eye and ear', dur: 44, poster: 0.5,
@@ -19,15 +19,18 @@ export default {
     const coM = M(0xe8d0c0, { bump: 0.4, fade: true }), pts = []; for (let i = 0; i <= 80; i++) { const u = i / 80, a = u * Math.PI * 5, r = lerp(0.6, 0.12, u); pts.push(V(Math.cos(a) * r, -0.6 - u * 0.5, Math.sin(a) * r)); }
     const coch = tube(pts, 0.08, coM, 160); g.add(coch);
     const hcM = M(0xffd24a, { em: 0xffaa00, emI: 0.5, fade: true }), hc = tube(pts.map(p => p.clone().add(V(0, 0.07, 0))), 0.025, hcM, 160); g.add(hc);
+    const utr = ellip(scM, V(0, 0.52, 0), [0.32, 0.24, 0.26]), sacc = ellip(scM, V(0.04, 0.06, 0), [0.22, 0.24, 0.22]), reu = tube([V(0, 0.45, 0), V(0.05, 0.05, 0), V(0.3, -0.35, 0), V(0.6, -0.6, 0)], 0.06, scM, 20); g.add(utr, sacc, reu);
+    S.lab('Utricle', V(-0.25, 0.55, 0.12), 0.26, 1, [-44, -10]);
+    S.lab('Saccule', V(-0.15, 0.05, 0.12), 0.26, 1, [-44, 6]);
     S.lab('Otic vesicle', V(0.6, 0.4, 0.3), 0.0, 0.22, [44, -10]);
-    S.lab('Semicircular ducts', V(0.5, 1.4, 0.2), 0.24, 1, [44, -10]);
-    S.lab('Cochlear duct: two and a half turns', V(0.6, -0.8, 0.3), 0.46, 1, [44, 10]);
-    S.lab('Organ of Corti hair cells', V(0.3, -0.5, 0.4), 0.5, 0.64, [-44, -10]);
-    S.lab('Hair cells damaged', V(0.3, -0.5, 0.4), 0.66, 0.84, [-44, -10]);
+    S.lab('Semicircular ducts', V(0.318, 1.318, 0), 0.24, 1, [44, -10]);
+    S.lab('Cochlear duct: two and a half turns', V(0.62, -0.6, 0), 0.46, 1, [44, 10]);
+    S.lab('Organ of Corti hair cells', () => pts[7].clone().add(V(0, 0.08, 0)), 0.5, 0.64, [-44, -10]);
+    S.lab('Hair cells damaged', () => pts[7].clone().add(V(0, 0.08, 0)), 0.66, 0.84, [-44, -10]);
     return (t) => {
       const dv = ss(t, 0.2, 0.32), co = ss(t, 0.4, 0.54), dmg = ss(t, 0.66, 0.74) * (1 - ss(t, 0.86, 0.92));
       setOp(ovM, 1 - dv); setOp(scM, dv); scs.forEach(r => r.scale.setScalar(dv + 0.001));
-      setOp(coM, Math.max(dv, 0) * (0.3 + 0.7 * co)); coch.scale.set(lerp(0.3, 1, co), 1, lerp(0.3, 1, co)); setOp(hcM, co); hcM.color.set(dmg > 0.5 ? 0x605040 : 0xffd24a);
+      setOp(coM, Math.max(dv, 0) * (0.3 + 0.25 * co)); coch.scale.set(lerp(0.3, 1, co), 1, lerp(0.3, 1, co)); setOp(hcM, co); hcM.color.set(dmg > 0.5 ? 0x605040 : 0xffd24a);
     };
   },
 };

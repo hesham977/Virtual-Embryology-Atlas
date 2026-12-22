@@ -1,6 +1,6 @@
 /* ---------- 79. Pituitary gland: Rathke pouch and craniopharyngioma */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e21';
 
 export default {
   id: 'pituitary', look: 'real', title: 'Development of the pituitary gland and craniopharyngioma', ch: 'Systemic embryology', sys: 'Head and neck', dur: 44, poster: 0.5,
@@ -24,12 +24,12 @@ export default {
     const cpM = M(0xe8d4a8, { rough: 0.3, coat: 1, op: 0.85, fade: true }), cp = ellip(cpM, V(0, 1.05, 0.45), [0.5, 0.45, 0.45]); g.add(cp);
     const chM = M(0xf0e0c8, { bump: 0.3, fade: true }), ch = tube([V(-0.9, 1.25, 1.0), V(0, 1.2, 0.85), V(0.9, 1.25, 1.0)], 0.09, chM, 20); g.add(ch);
     S.lab('Diencephalon', V(0, 2.3, 0.4), 0.0, 0.42, [44, -10]);
-    S.lab('Infundibulum', V(0, 0.9, -0.1), 0.02, 0.42, [-44, -10]);
-    S.lab('Rathke pouch', V(0, 0.0, 0.5), 0.02, 0.42, [44, 10]);
+    S.lab('Infundibulum', V(0.08, 0.85, -0.21), 0.02, 0.42, [-44, -10]);
+    S.lab('Rathke pouch', () => rp.position.clone().add(V(0.2, 0, 0.1)), 0.02, 0.42, [-44, 10]);
     S.lab('Roof of the stomodeum', V(0, -1.25, 0.9), 0.02, 0.22, [44, 10]);
     S.lab('Sphenoid', V(0, -0.35, 0.6), 0.26, 0.62, [44, 20]);
-    S.lab('Anterior lobe (adenohypophysis)', V(0, 0.25, 0.4), 0.44, 0.62, [44, 0]);
-    S.lab('Posterior lobe (neurohypophysis)', V(0, 0.25, -0.35), 0.44, 0.62, [-44, 0]);
+    S.lab('Anterior lobe (adenohypophysis)', () => rp.position.clone().add(V(0.25, 0, 0.1)), 0.44, 0.62, [-44, 10]);
+    S.lab('Posterior lobe (neurohypophysis)', () => post.position.clone().add(V(0.2, 0, 0)), 0.44, 0.62, [44, 0]);
     S.lab('Pouch remnants', V(0, -0.55, 0.3), 0.64, 0.82, [44, 10]);
     S.lab('Craniopharyngioma', V(0.3, 1.1, 0.8), 0.84, 1, [44, -10]);
     S.lab('Optic chiasm compressed', V(0.6, 1.25, 1.0), 0.86, 1, [44, 20]);

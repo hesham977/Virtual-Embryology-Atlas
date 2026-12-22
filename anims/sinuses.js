@@ -1,6 +1,6 @@
 /* ---------- 148. Paranasal sinuses and the nasolacrimal duct */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e20';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e21';
 
 export default {
   id: 'sinuses', look: 'real', title: 'Paranasal sinuses and the nasolacrimal duct', ch: 'Systemic embryology', sys: 'Head and neck', dur: 42, poster: 0.62,
@@ -30,7 +30,7 @@ export default {
     return (t) => {
       setOp(face.material, 0.22); const b = ss(t, 0.02, 0.2), gr = ss(t, 0.5, 0.7);
       max.forEach(m => m.scale.set(lerp(0.05, 0.3, b * 0.4 + 0.6 * gr), lerp(0.05, 0.32, b * 0.4 + 0.6 * gr), lerp(0.05, 0.3, b * 0.4 + 0.6 * gr)));
-      eth.forEach(m => m.scale.setScalar(lerp(0.03, 0.2, b * 0.5 + 0.5 * gr)));
+      eth.forEach(m => m.scale.set(0.1, 0.2, 0.3).multiplyScalar(lerp(0.15, 1, b * 0.5 + 0.5 * gr)));
       fr.forEach(m => { m.scale.set(0.22 * gr + 0.005, 0.2 * gr + 0.005, 0.12 * gr + 0.005); }); sph.scale.set(0.28 * gr + 0.005, 0.2 * gr + 0.005, 0.22 * gr + 0.005);
       setOp(nlM, ss(t, 0.74, 0.8)); face.scale.set(1.2, lerp(1.4, 1.6, gr), 1.1);
     };

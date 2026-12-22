@@ -1,7 +1,7 @@
 /* ---------- 249. Cervical rib */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow, crv } from '../anim.js?v=e20';
-import { grow } from './_kit.js?v=e20';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow, crv } from '../anim.js?v=e21';
+import { grow } from './_kit.js?v=e21';
 
 export default {
   id: 'cervrib', look: 'real', title: 'Cervical rib and thoracic outlet syndrome', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 44, poster: 0.62,
@@ -27,11 +27,11 @@ export default {
     S.lab('First thoracic rib', V(1.5, vt[3] - 0.1, 0.1), 0.02, 0.24, [44, 10]);
     S.lab('C7 costal element (transverse process)', V(0.5, vt[2], -0.2), 0.02, 0.3, [-44, -10]);
     S.lab('Cervical rib from C7', V(1.6, vt[2] - 0.1, 0.1), 0.5, 0.74, [44, -10]);
-    S.lab('Lower trunk of brachial plexus (C8, T1)', V(1.9, 0.9, 0.5), 0.52, 1, [44, -10]);
-    S.lab('Subclavian artery compressed', V(1.95, 0.85, 0.7), 0.76, 1, [44, 10]);
+    S.lab('Lower trunk of brachial plexus (C8, T1)', () => V(1.9, 0.9 + nv.position.y, 0.55), 0.52, 1, [44, -10]);
+    S.lab('Subclavian artery compressed', () => V(1.4, 1.08 + sa.position.y, 0.52), 0.76, 1, [44, 10]);
     return (t) => {
       const s = t * D, k = ss(t, 0.46, 0.62), lift = ss(t, 0.6, 0.74);
-      grow(cr, 0.12 + 0.88 * k); setOp(ghM, 0.18 * win(t, 0.3, 0.62)); crM.emissiveIntensity = 0.15 + 0.5 * win(t, 0.44, 0.66); const tc = crv([V(0.45, vt[2], -0.2), V(1.2, vt[2] + 0.05, -0.1), V(1.9, vt[2] - 0.3, 0.4), V(2.0, vt[2] - 0.8, 1.0)]).getPointAt(Math.min(0.999, 0.12 + 0.88 * k)); tp.position.copy(tc); setOp(tpM, win(t, 0.44, 0.64)); nv.position.y = 0.35 * lift; sa.position.y = 0.3 * lift; hl.mesh.position.y = 0.3 * lift; hl.update(s, 1 - 0.6 * ss(t, 0.76, 0.84));
+      grow(cr, 0.12 + 0.88 * k); setOp(ghM, 1 * win(t, 0.3, 0.62)); crM.emissiveIntensity = 0.15 + 0.5 * win(t, 0.44, 0.66); const tc = crv([V(0.45, vt[2], -0.2), V(1.2, vt[2] + 0.05, -0.1), V(1.9, vt[2] - 0.3, 0.4), V(2.0, vt[2] - 0.8, 1.0)]).getPointAt(Math.min(0.999, 0.12 + 0.88 * k)); tp.position.copy(tc); setOp(tpM, win(t, 0.44, 0.64)); nv.position.y = 0.35 * lift; sa.position.y = 0.3 * lift; hl.mesh.position.y = 0.3 * lift; hl.update(s, 1 - 0.6 * ss(t, 0.76, 0.84));
       nvM.emissiveIntensity = 0.3 + 0.6 * ss(t, 0.76, 0.82) * (0.5 + 0.5 * Math.sin(s * 4));
     };
   },

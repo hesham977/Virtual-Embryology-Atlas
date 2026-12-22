@@ -12,8 +12,8 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
-import { t as tr } from './i18n.js?v=e20';
-import { STAGES, loadStage } from './embryo3d.js?v=e20';
+import { t as tr } from './i18n.js?v=e21';
+import { STAGES, loadStage } from './embryo3d.js?v=e21';
 
 const $ = (s) => document.querySelector(s);
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -64,7 +64,7 @@ function M(color, o = {}) {
   const m = new THREE.MeshPhysicalMaterial({
     color, roughness: o.rough ?? 0.5, metalness: 0, clearcoat: o.coat ?? 0.25, clearcoatRoughness: o.coatR ?? 0.45,
     sheen: o.sheen ?? 0.45, sheenColor: o.sheenC ?? 0xffffff, sheenRoughness: o.sheenR ?? 0.6,
-    transparent: op < 1 || !!o.fade, opacity: op, depthWrite: op >= 1 && !o.fade,
+    transparent: op < 1 || !!o.fade, opacity: op, depthWrite: op >= 1,
     side: o.side ?? THREE.FrontSide, vertexColors: !!o.vc, emissive: o.em ?? 0x000000, emissiveIntensity: o.emI ?? 0,
   });
   if (TISSUE && !o.flat && !o.em) { m.normalMap = TISSUE; const k = o.bump ?? 0.3; m.normalScale.set(k, k); if (!o.op || o.op >= 1) m.roughnessMap = TISSUE.userData.rough; }
@@ -72,7 +72,7 @@ function M(color, o = {}) {
   if (o.clip) m.clippingPlanes = o.clip;
   return m;
 }
-const setOp = (mat, k) => { mat.opacity = (mat.userData.op ?? 1) * k; mat.visible = k > 0.003; };
+const setOp = (mat, k) => { mat.opacity = (mat.userData.op ?? 1) * k; mat.visible = k > 0.003; mat.depthWrite = mat.opacity > 0.985; };   // a solid part must hide what lies behind it
 const SPH = new THREE.SphereGeometry(1, 40, 28), SPHs = new THREE.SphereGeometry(1, 16, 12);
 // Slightly irregular spheres so cells and organ buds look like living tissue, not billiard balls.
 const ORG = [11, 23, 37, 51, 67].map((seed) => {
@@ -85,6 +85,9 @@ const ORG = [11, 23, 37, 51, 67].map((seed) => {
   }
   g.computeVertexNormals(); return g;
 });
+// Shapes shared by all animations are never freed: freeing one while another animation used it made translucent parts disappear on phones.
+const keep = (g) => { g.dispose = () => {}; return g; };
+ORG.forEach(keep); keep(SPH); keep(SPHs);
 let orgI = 0; const orgGeo = () => ORG[orgI++ % ORG.length];
 // Red blood cell: a biconcave disc, for the realistic look.
 const RBC = (() => { const p = []; for (let i = 0; i <= 16; i++) { const r = i / 16, h = 0.18 + 0.42 * r * r - 0.42 * r ** 4; p.push(new THREE.Vector2(r, h)); } for (let i = 16; i >= 0; i--) { const r = i / 16, h = 0.18 + 0.42 * r * r - 0.42 * r ** 4; p.push(new THREE.Vector2(r, -h)); } const g = new THREE.LatheGeometry(p, 28); g.computeVertexNormals(); return g; })();
@@ -226,7 +229,7 @@ const keyCam = (K) => (t) => { let i = 0; while (i < K.length - 2 && t > K[i + 1
 const crv = (pts) => new THREE.CatmullRomCurve3(pts, false, 'centripetal');
 function tubeG(pts, r, seg = 48, rs = 12) { return new THREE.TubeGeometry(crv(pts), seg, r, rs, false); }
 function tube(pts, r, mat, seg) { return new THREE.Mesh(tubeG(pts, r, seg), mat); }
-function reTube(mesh, pts, r, seg) { mesh.geometry.dispose(); mesh.geometry = tubeG(pts, Math.max(0.0005, r), seg); }
+function reTube(mesh, pts, r, seg) { mesh.geometry.dispose(); mesh.geometry = tubeG(pts, Math.max(0.0005, r), seg); if (r < 0.003) mesh.geometry.setDrawRange(0, 0); }
 const ellip = (mat, p, s) => { const m = new THREE.Mesh(orgGeo(), mat); m.position.copy(p); m.scale.set(s[0], s[1], s[2]); return m; };
 // Particles streaming along a curve (blood, migrating cells). sec = animation clock in seconds, so seeking stays exact.
 class Flow {
@@ -312,7 +315,7 @@ function RoundedBox(w, h, d, r = 0.12) {
 
 /* ================================================================ the animations
    Each animation lives in anims/<id>.js and is loaded only when opened; anims/index.json lists them for the gallery. */
-export const ANIMS = await fetch('anims/index.json?v=e20').then(r => r.json()).catch(() => []);
+export const ANIMS = await fetch('anims/index.json?v=e21').then(r => r.json()).catch(() => []);
 const FULL = {};
 
 /* ================================================================ player */
@@ -350,6 +353,9 @@ function init() {
         const bgT = scene.background; scene.background = null; base(...a); scene.background = bgT; for (const o of hid) o.visible = true;
       };
       composer.addPass(gtao);
+      // one invalid (NaN) pixel would be spread over the whole picture by the glow pass and turn it black, so clean them first
+      composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+        fragmentShader: 'uniform sampler2D tDiffuse; varying vec2 vUv; bool ok(vec4 c){ return c.r >= 0.0 && c.g >= 0.0 && c.b >= 0.0 && c.r < 6e4 && c.g < 6e4 && c.b < 6e4; } void main(){ vec4 c = texture2D(tDiffuse, vUv); if (!ok(c)) { vec2 d = 1.5 / vec2(textureSize(tDiffuse, 0)); vec4 s = vec4(0.0); float n = 0.0; for (int i = 0; i < 4; i++) { vec4 q = texture2D(tDiffuse, vUv + d * vec2(i < 2 ? -1.0 : 1.0, (i == 0 || i == 2) ? -1.0 : 1.0)); if (ok(q)) { s += q; n += 1.0; } } c = n > 0.0 ? s / n : vec4(0.0, 0.0, 0.0, 1.0); } gl_FragColor = c; }' }));
       bloom = new UnrealBloomPass(new THREE.Vector2(800, 600), 0.22, 0.45, 0.9); bloom.enabled = false; composer.addPass(bloom);
       bokeh = new BokehPass(scene, cam, { focus: 6, aperture: 0.0012, maxblur: 0.006 }); bokeh.enabled = false; composer.addPass(bokeh);
       composer.addPass(new OutputPass());
@@ -424,12 +430,12 @@ let lastStep = -1;
 /* narration: one recorded clip per step; the timeline waits at the end of a step until its clip has finished */
 const VO = { on: true, man: null, a: null, k: -1, done: true };
 try { VO.on = localStorage.getItem('embryo.voice') !== '0'; } catch { /* storage blocked */ }
-fetch('data-embryo/voice/index.json?v=e20').then(r => r.ok ? r.json() : null).then(m => { VO.man = m; }).catch(() => {});
+fetch('data-embryo/voice/index.json?v=e21').then(r => r.ok ? r.json() : null).then(m => { VO.man = m; }).catch(() => {});
 function voStop() { if (VO.a) { VO.a.pause(); VO.a = null; } VO.k = -1; VO.done = true; }
 function voPlay(k) {
   voStop();
   if (!VO.on || !VO.man || !VO.man[cur.id] || !VO.man[cur.id][k]) return;   // 0 = step without a recorded clip
-  const a = new Audio(`data-embryo/voice/${cur.id}-${k}.mp3?v=e20`); a.playbackRate = speed;
+  const a = new Audio(`data-embryo/voice/${cur.id}-${k}.mp3?v=e21`); a.playbackRate = speed;
   VO.a = a; VO.k = k; VO.done = false;
   a.onended = () => { if (VO.a === a) { VO.done = true; kick(); } };
   a.play().catch(() => { VO.done = true; });
@@ -455,7 +461,7 @@ function toggle() { if (!playing && T >= 1) T = 0; play(!playing); }
 export async function openAnim(id, opts = {}) {
   init();
   const meta = ANIMS.find(x => x.id === id) || ANIMS[0]; id = meta.id;
-  if (!FULL[id]) FULL[id] = (await import(`./anims/${id}.js?v=e20`)).default;
+  if (!FULL[id]) FULL[id] = (await import(`./anims/${id}.js?v=e21`)).default;
   const a = FULL[id];
   if (root) { scene.remove(root); root.traverse(o => { if (o.geometry && o.geometry !== SPH && o.geometry !== SPHs && o.geometry !== CYL) o.geometry.dispose(); }); }
   root = new THREE.Group(); scene.add(root);
@@ -506,4 +512,4 @@ export function stopAnim() { play(false); voStop(); }
 export function animLang() { lastStep = -1; if (cur) { $('#aSpeed').textContent = `${speed}×`; kick(); } }
 if (typeof window !== 'undefined') window.__anim = { open: openAnim, seek: (x) => { T = x; render(); }, list: () => ANIMS.map(a => a.id), poster: (id) => (ANIMS.find(a => a.id === id) || {}).poster, labels: (on) => { showLabels = on; }, root: () => root };
 
-export { $, Blobs, C, CYL, Flow, Labels, M, MarchingCubes, ORG, RoundedBox, SPH, SPHs, STAGES, Slab, TISSUE, UP, V, VarTube, ball, cl, crv, ellip, fib, keyCam, lerp, loadStage, makeTree, mixC, orgGeo, reTube, recolor, ribbonGeom, rnd, setOp, sheetGeom, slabGeom, splitDirs, ss, stripLoop, tube, tubeG, win, RBC, tissue };
+export { $, Blobs, C, CYL, keep, Flow, Labels, M, MarchingCubes, ORG, RoundedBox, SPH, SPHs, STAGES, Slab, TISSUE, UP, V, VarTube, ball, cl, crv, ellip, fib, keyCam, lerp, loadStage, makeTree, mixC, orgGeo, reTube, recolor, ribbonGeom, rnd, setOp, sheetGeom, slabGeom, splitDirs, ss, stripLoop, tube, tubeG, win, RBC, tissue };

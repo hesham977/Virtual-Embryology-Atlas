@@ -1,7 +1,7 @@
 /* ---------- 184. Lymph nodes, tonsils and the thymus */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, SPHs } from '../anim.js?v=e20';
-import { R, dots, face, torso, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, SPHs } from '../anim.js?v=e21';
+import { R, dots, face, torso, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'lymphnodes', look: 'real', title: 'Development of lymph nodes, tonsils and the thymus', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.62,
@@ -17,7 +17,7 @@ export default {
     const T = torso(g, { mat: skinMat({ op: 0.3, fade: true, c: 0xf0c8b0 }) });
     const HG = new THREE.Group(); HG.position.y = 2.75; HG.scale.setScalar(0.62); g.add(HG); const F = face(HG, { mat: skinMat({ op: 0.3, fade: true, c: 0xf0c8b0 }) });
     const lv = M(0xe8e090, { op: 0.9, fade: true, em: 0x605010, emI: 0.25 });
-    const paths = [[V(-0.25, 2.2, 0.15), V(-0.4, 1.55, 0.25), V(-0.85, 1.4, 0.2), V(-0.6, 0.4, 0.3), V(-0.55, -1.0, 0.3)], [V(0.25, 2.2, 0.15), V(0.4, 1.55, 0.25), V(0.85, 1.4, 0.2), V(0.6, 0.4, 0.3), V(0.55, -1.0, 0.3)], [V(0.05, -0.8, 0.0), V(0.05, 0.4, -0.1), V(0.1, 1.3, -0.05), V(-0.2, 1.62, 0.05)]];
+    const paths = [[V(-0.25, 2.2, 0.15), V(-0.4, 1.55, 0.25), V(-0.85, 1.4, 0.2), V(-0.6, 0.4, 0.3), V(-0.55, -1.0, 0.3)], [V(0.25, 2.2, 0.15), V(0.4, 1.55, 0.25), V(0.85, 1.4, 0.2), V(0.6, 0.4, 0.3), V(0.55, -1.0, 0.3)], [V(-0.05, -0.8, 0.0), V(-0.05, 0.4, -0.1), V(0.04, 1.3, -0.05), V(0.28, 1.64, 0.05)]];
     const lvs = paths.map(p => { const m = tube(p, 0.028, lv, 30); g.add(m); return m; });
     const lnM = M(0xb898c8, { bump: 0.8, fade: true }), spots = [[-0.4, 1.9, 0.2], [0.4, 1.9, 0.2], [-0.85, 1.35, 0.25], [0.85, 1.35, 0.25], [-0.55, -0.95, 0.35], [0.55, -0.95, 0.35], [0.05, 0.2, -0.05], [-0.3, 2.1, 0.15], [0.3, 2.1, 0.15]];
     const lns = spots.map(([x, y, z]) => { const m = ellip(lnM, V(x, y, z), [0.09, 0.065, 0.065]); g.add(m); return m; });
@@ -26,7 +26,7 @@ export default {
     const thM = M(0xe8d0b8, { bump: 0.8, fade: true }), thy = [-1, 1].map(sd => { const m = ellip(thM, V(sd * 0.13, 1.2, 0.25), [0.13, 0.28, 0.08]); g.add(m); return m; });
     const ht = ellip(M(0x8e2830, { bump: 0.5, fade: true }), V(0.1, 0.75, 0.05), [0.35, 0.38, 0.3]); g.add(ht);
     S.lab('Lymph sacs and vessels bud from veins', V(-0.6, 0.4, 0.35), 0.02, 0.24, [-44, -10]);
-    S.lab('Thoracic duct', V(0.05, 0.4, -0.1), 0.06, 0.24, [44, 10]);
+    S.lab('Thoracic duct', V(-0.05, 0.2, -0.08), 0.06, 0.24, [44, 10]);
     S.lab('Lymph nodes: mesenchyme invades the sacs', () => lns[3].position, 0.24, 0.5, [44, 10]);
     S.lab('Palatine tonsils (pouch 2)', () => ton[1].position, 0.5, 0.74, [44, -10]);
     S.lab('Thymus descends (pouch 3)', () => thy[1].position, 0.74, 1, [44, 0]);

@@ -1,7 +1,7 @@
 /* ---------- 61. Descent of the thyroid and thyroglossal duct cyst */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube, crv } from '../anim.js?v=e20';
-import { dots, R } from './_kit.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube, crv } from '../anim.js?v=e21';
+import { dots, R } from './_kit.js?v=e21';
 
 export default {
   id: 'thyroid', look: 'real', title: 'Descent of the thyroid gland and thyroglossal duct cyst', ch: 'Clinical embryology', sys: 'Head and neck', dur: 44, poster: 0.62,
@@ -30,7 +30,7 @@ export default {
     S.lab('Tongue', V(0.6, 2.5, 0.9), 0, 1, [40, -20]);
     S.lab('Foramen caecum', V(0, 2.66, -0.2), 0.0, 0.18, [-44, -20]);
     S.lab('Thyroid diverticulum', V(0, 2.4, 0.0), 0.02, 0.18, [-44, 10]);
-    S.lab('Hyoid bone', V(0.8, 1.42, 0.0), 0.18, 1, [40, -10]);
+    S.lab('Hyoid bone', () => V(0.45, 1.44 + hy.position.y, 0.34), 0.18, 1, [40, -10]);
     S.lab('Thyroglossal duct', V(0, 1.6, 0.62), 0.2, 0.38, [-44, -10]);
     S.lab('Thyroid in front of the trachea', V(0.35, -0.4, 0.4), 0.3, 0.58, [40, 10]);
     S.lab('Pyramidal lobe', V(0.1, 0.4, 0.55), 0.42, 0.58, [-44, 0]);

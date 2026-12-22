@@ -1,7 +1,7 @@
 /* ---------- 295. Fetal growth restriction */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
-import { fetus, R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
+import { fetus, R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'fgr', look: 'real', title: 'Fetal growth restriction', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 44, poster: 0.6,
@@ -29,6 +29,6 @@ export default {
     S.lab('Brain sparing: head preserved, abdomen small', () => fe.position.clone().add(V(0.4, 0.55, 0.3)), 0.52, 0.74, [44, -10]);
     S.lab('Less amniotic fluid', V(-1.2, -0.8, 0.5), 0.56, 0.74, [-44, 10]);
     S.lab('Umbilical artery Doppler', V(0.6, 0.2, 0.6), 0.76, 1, [44, 10]);
-    return (t) => { const s = t * D, r = ss(t, 0.28, 0.5); ox.set(t); br.set(t); FT.set({ girth: 1 - 0.3 * r }); FT.set({ limbs: 1 - 0.2 * r }); setOp(afM, 0.22 * (1 - 0.6 * ss(t, 0.54, 0.66))); af.scale.set(1 - 0.2 * ss(t, 0.54, 0.66), 1.12 - 0.2 * ss(t, 0.54, 0.66), 0.88); ua.update(s * (t > 0.76 ? (0.5 + 0.5 * Math.sin(s * 3)) : 1), 1); setOp(utM, 0.32); plM.color.set(t > 0.26 ? 0x6a2a3a : 0x8a2a3a); };
+    return (t) => { const s = t * D, r = ss(t, 0.28, 0.5); ox.set(t); br.set(t); FT.set({ girth: 1 - 0.3 * r }); FT.set({ limbs: 1 - 0.2 * r }); setOp(afM, 1 * (1 - 0.6 * ss(t, 0.54, 0.66))); af.scale.set(1 - 0.2 * ss(t, 0.54, 0.66), 1.12 - 0.2 * ss(t, 0.54, 0.66), 0.88); ua.update(s * (t > 0.76 ? (0.5 + 0.5 * Math.sin(s * 3)) : 1), 1); setOp(utM, 1); plM.color.set(t > 0.26 ? 0x6a2a3a : 0x8a2a3a); };
   },
 };

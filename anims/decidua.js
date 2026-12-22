@@ -1,7 +1,7 @@
 /* ---------- 271. The decidua: basalis, capsularis and parietalis */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'decidua', look: 'real', title: 'The decidua: basalis, capsularis and parietalis', ch: 'General embryology', sys: 'Placenta and membranes', dur: 44, poster: 0.6,
@@ -21,13 +21,13 @@ export default {
     const csM = M(0xf0c0b0, { bump: 0.6, op: 0.5, fade: true }), cap = ellip(csM, V(), [1, 1, 1]); ch.add(cap);
     const cvM = M(0xc07080, { bump: 1.0 }), cv = ellip(cvM, V(), [1, 1, 1]); ch.add(cv);
     const em = ellip(skinMat({ c: 0xf0c8b0 }), V(), [0.2, 0.3, 0.2]); ch.add(em);
-    S.lab('Decidua basalis: maternal placenta', V(0, 2.1, 0.3), 0.24, 0.74, [44, -10]);
-    S.lab('Decidua capsularis', () => ch.position.clone().add(V(0, -ch.scale.y, 0.3)), 0.26, 0.74, [44, 10]);
+    S.lab('Decidua basalis: maternal placenta', V(0.3, 2.08, 0.55), 0.24, 0.74, [44, -10]);
+    S.lab('Decidua capsularis', () => ch.position.clone().add(V(0.5 * ch.scale.y, -0.8 * ch.scale.y, 0.25 * ch.scale.y)), 0.26, 0.74, [44, 10]);
     S.lab('Decidua parietalis', V(-1.7, -0.6, 0.6), 0.28, 0.74, [-44, 10]);
     S.lab('Uterine cavity obliterated', V(0, -1.6, 0.3), 0.6, 1, [-44, 10]);
     return (t) => {
       const gr = lerp(0.35, 1.75, ss(t, 0.1, 0.66)); ch.position.set(0, 2.05 - gr * 1.0, 0); ch.scale.setScalar(gr); cap.scale.set(1, 1, 0.75); cv.scale.set(0.8, 0.8, 0.6); cv.position.z = -0.1; em.position.y = 0.2;
-      setOp(myM, 0.5); setOp(dpM, 0.75); setOp(csM, 0.5 * (1 - 0.3 * ss(t, 0.5, 0.66)));
+      setOp(myM, 1); setOp(dpM, 0.75); setOp(csM, 1 * (1 - 0.3 * ss(t, 0.5, 0.66)));
     };
   },
 };

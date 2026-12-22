@@ -1,7 +1,7 @@
 /* ---------- 291. Prenatal diagnosis: screening, NIPT, CVS and amniocentesis */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
-import { fetus, R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
+import { fetus, R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'prenatal', look: 'real', title: 'Prenatal diagnosis: screening, NIPT, CVS and amniocentesis', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 44, poster: 0.6,
@@ -51,7 +51,7 @@ export default {
     S.lab('Anomaly scan around 20 weeks', () => fe.position.clone().add(V(0, 0.55, 0.4)), 0.76, 1, [-44, -10]);
     const stab = (n, k, d) => { n.G.position.copy(n.from).addScaledVector(n.dir, -1.6 * (1 - k)); n.fill.scale.y = Math.max(0.01, d); n.plunger.position.y = -0.85 - 0.45 * d; };
     return (t) => {
-      cf.set(t); setOp(utM, 0.32); setOp(afM, 0.22); setOp(wallM, 0.18); vs.visible = false;
+      cf.set(t); setOp(utM, 1); setOp(afM, 1); setOp(wallM, 1); vs.visible = false;
       const cvs = win(t, 0.26, 0.5, 0.03), am = win(t, 0.52, 0.74, 0.03), us = Math.max(win(t, 0.0, 0.24, 0.03), win(t, 0.76, 1, 0.03));
       [[ndC, cvs, (t - 0.26) / 0.24], [ndA, am, (t - 0.52) / 0.22]].forEach(([n, o, u]) => {
         setOp(n.bM, 0.55 * o); n.G.visible = o > 0.01; u = Math.min(1, Math.max(0, u));

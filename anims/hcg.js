@@ -1,6 +1,6 @@
 /* ---------- 172. Hormones of the placenta */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, SPHs } from '../anim.js?v=e20';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, SPHs } from '../anim.js?v=e21';
 
 export default {
   id: 'hcg', look: 'real', title: 'The placenta as an endocrine organ: hCG, progesterone and oestrogens', ch: 'General embryology', sys: 'Placenta and membranes', dur: 44, poster: 0.5,
@@ -19,7 +19,7 @@ export default {
     const uw = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.15, 1.6), M(0xc87068, { bump: 0.6 })); uw.position.set(0.2, -0.65, 0); g.add(uw);
     const N = 40, hcg = new THREE.InstancedMesh(SPHs, M(0x80c0ff, { em: 0x4090d0, emI: 0.6, fade: true }), N), pr = new THREE.InstancedMesh(SPHs, M(0xff90c0, { em: 0xd04080, emI: 0.6, fade: true }), N); g.add(hcg, pr);
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = V();
-    S.lab('Placenta (syncytiotrophoblast)', V(0.4, -0.2, 0.8), 0.02, 1, [44, 10]);
+    S.lab('Placenta (syncytiotrophoblast)', V(0.9, 0.42, 0.4), 0.02, 1, [44, 10]);
     S.lab('hCG', V(-0.6, 0.4, 0.3), 0.24, 0.5, [44, -10]);
     S.lab('Corpus luteum in the ovary', V(-1.6, 0.9, 0.3), 0.24, 0.6, [-44, -10]);
     S.lab('Placental progesterone', V(0.6, 0.7, 0.3), 0.5, 0.74, [44, -10]);

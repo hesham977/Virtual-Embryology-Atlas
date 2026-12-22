@@ -1,6 +1,6 @@
 /* ---------- 8. Lungs: from lung bud to bronchial tree */
 import * as THREE from 'three';
-import { M, V, ball, lerp, makeTree, rnd, setOp, splitDirs, ss } from '../anim.js?v=e20';
+import { M, V, ball, lerp, makeTree, rnd, setOp, splitDirs, ss } from '../anim.js?v=e21';
 
 export default {
   id: 'lungs', look: 'real', title: 'Respiratory system: lung bud to bronchial tree', ch: 'Systemic embryology', dur: 42, poster: 0.9,
@@ -60,7 +60,7 @@ export default {
     return (t) => {
       tree.update(t);
       const sk = ss(t, 0.12, 0.26); sep.visible = t > 0.12; setOp(sepMat, 1 - ss(t, 0.36, 0.42)); sep.scale.set(1, Math.max(0.01, sk * 1.1), 1); sep.position.set(0, 1.1 - 0.55 * sk, -0.15);
-      const k = ss(t, 0.36, 0.95); lungs.forEach((m, i) => { m.scale.set(lerp(0.35, 1.05, k), lerp(0.45, 1.35, k), lerp(0.35, 0.85, k)); m.position.set((i ? 1 : -1) * lerp(0.5, 1.1, k), lerp(-0.15, -0.8, k), 0); });
+      const k = ss(t, 0.36, 0.95); lungs.forEach((m, i) => { const sz = i ? 0.9 : 1.06; m.scale.set(lerp(0.35, 1.05, k) * sz, lerp(0.45, 1.35, k) * (i ? 0.97 : 1), lerp(0.35, 0.85, k) * sz); m.position.set((i ? 1 : -1) * lerp(0.5, 1.1, k), lerp(-0.15, -0.8, k), 0); });
       setOp(mesMat, ss(t, 0.3, 0.45));
     };
   },

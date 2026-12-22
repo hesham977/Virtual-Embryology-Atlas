@@ -1,6 +1,6 @@
 /* ---------- 164. The notochord and its remnants */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e20';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e21';
 
 export default {
   id: 'notochord', look: 'real', title: 'The notochord: nucleus pulposus, disc herniation and chordoma', ch: 'General embryology', sys: 'Early development', dur: 44, poster: 0.62,
@@ -24,12 +24,12 @@ export default {
     S.lab('Neural tube', V(0, 1.8, -0.6), 0.02, 0.24, [-44, -10]);
     S.lab('Vertebral bodies', V(0.5, 1.5, 0), 0.26, 0.74, [44, -10]);
     S.lab('Nucleus pulposus', V(0.25, 1.0, 0.2), 0.5, 0.74, [44, -10]);
-    S.lab('Annulus fibrosus', V(0.45, 0.0, 0.2), 0.52, 0.74, [44, 10]);
+    S.lab('Annulus fibrosus', V(0.36, 0.0, 0.3), 0.52, 0.74, [44, 10]);
     S.lab('Herniated disc on a nerve root', V(0.4, 0.0, -0.4), 0.76, 1, [44, -10]);
     S.lab('Chordoma', V(0.3, -2.0, 0.4), 0.84, 1, [44, 10]);
     return (t) => {
       const vb1 = ss(t, 0.24, 0.36), np1 = ss(t, 0.46, 0.56), hr = ss(t, 0.74, 0.82);
-      setOp(vbM, vb1); setOp(anM, ss(t, 0.5, 0.56)); setOp(npM, np1); noM.opacity = 1; no.visible = np1 < 0.5;
+      const cut = win(t, 0.46, 0.8); setOp(vbM, vb1 * (1 - 0.6 * cut)); setOp(anM, ss(t, 0.5, 0.56) * (1 - 0.4 * cut)); setOp(npM, np1); noM.opacity = 1; no.visible = np1 < 0.5;
       np[1].position.z = -0.35 * hr; np[1].scale.set(0.25, 0.1, 0.25 + 0.15 * hr); setOp(rootM, ss(t, 0.74, 0.78)); setOp(chM, ss(t, 0.84, 0.9));
     };
   },

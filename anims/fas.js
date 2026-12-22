@@ -1,7 +1,7 @@
 /* ---------- 82. Fetal alcohol spectrum disorder */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e20';
-import { face } from './_kit.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e21';
+import { face } from './_kit.js?v=e21';
 
 export default {
   id: 'fas', look: 'real', title: 'Fetal alcohol syndrome', ch: 'Clinical embryology', sys: 'Head and neck', dur: 42, poster: 0.5,
@@ -21,7 +21,7 @@ export default {
     S.lab('Low nasal bridge', () => F.G.localToWorld(F.surf(V(0, 0.2, 1)).add(V(0, 0, 0.02))), 0.26, 0.42, [-44, -20]);
     S.lab('Smooth, long philtrum', () => F.G.localToWorld(F.surf(V(0, -0.27, 1))), 0.44, 0.62, [44, 0]);
     S.lab('Thin upper lip', () => W(F.lips[0]).add(V(0.12, 0, 0.02)), 0.46, 0.62, [44, 20]);
-    S.lab('Microcephaly', () => F.G.localToWorld(V(0.5, 1.15, 0)), 0.64, 0.82, [44, -10]);
+    S.lab('Microcephaly', () => F.G.localToWorld(F.surf(V(0.4, 0.8, 0.5)).multiplyScalar(F.head.scale.x)), 0.64, 0.82, [44, -10]);
     let lastK = '';
     return (t) => {
       const pf = lerp(1, 0.72, ss(t, 0.22, 0.32)), br = lerp(1, 0.25, ss(t, 0.24, 0.34)), ph = 1 - ss(t, 0.44, 0.52), lp = lerp(1, 0.5, ss(t, 0.46, 0.54));

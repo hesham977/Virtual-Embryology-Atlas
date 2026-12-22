@@ -1,7 +1,7 @@
 /* ---------- 232. Microcephaly */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e20';
-import { R, dots } from './_kit.js?v=e20';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e21';
+import { R, dots } from './_kit.js?v=e21';
 
 export default {
   id: 'microceph', look: 'real', title: 'Microcephaly: too few neurons', ch: 'Clinical embryology', sys: 'Nervous system', dur: 44, poster: 0.62,
@@ -27,7 +27,7 @@ export default {
     return (t) => {
       A.set(t); B.set(t); zk.set(t); const br = ss(t, 0.4, 0.5); setOp(brM, br); A.mesh.visible = B.mesh.visible = br < 0.99;
       bA.scale.setScalar(0.85 * br + 0.01); bB.scale.setScalar(0.85 * br * 0.6 + 0.01);
-      const sh = ss(t, 0.4, 0.5); hB.scale.set(1.0 - 0.4 * sh, 1.1 - 0.45 * sh, 1.0 - 0.4 * sh); hB.position.y = 0.3 - 0.1 * sh; setOp(hdM, 0.35);
+      const sh = ss(t, 0.4, 0.5); hB.scale.set(1.0 - 0.4 * sh, 1.1 - 0.45 * sh, 1.0 - 0.4 * sh); hB.position.y = 0.3 - 0.1 * sh; setOp(hdM, 1);
     };
   },
 };

@@ -1,10 +1,11 @@
 /* ---------- 51. Infantile hypertrophic pyloric stenosis */
 import * as THREE from 'three';
-import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e20';
+import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e21';
+import { mirrored } from './_kit.js?v=e21';
 
 export default {
   id: 'pyloric', look: 'real', title: 'Infantile hypertrophic pyloric stenosis', ch: 'Clinical embryology', sys: 'Digestive system', dur: 42, poster: 0.5,
-  cam: [0.6, 0.8, 7.4, 0.2, 0, 0], view: keyCam([[0, 0.4, 1.0, 7.8, 0, 0.1, 0], [0.2, 2.2, 0.6, 5.0, 0.7, -0.1, 0], [0.4, 0.4, 1.4, 6.8, -0.2, 0.2, 0], [0.6, 2.6, 0.4, 4.4, 0.7, -0.1, 0], [0.8, 1.6, 1.8, 4.6, 0.7, 0.0, 0], [1, 0.4, 0.8, 7.6, 0.1, 0, 0]]),
+  cam: [-0.6, 0.8, 7.4, -0.2, 0, 0], view: keyCam([[0, -0.4, 1.0, 7.8, 0, 0.1, 0], [0.2, -2.2, 0.6, 5.0, -0.7, -0.1, 0], [0.4, -0.4, 1.4, 6.8, 0.2, 0.2, 0], [0.6, -2.6, 0.4, 4.4, -0.7, -0.1, 0], [0.8, -1.6, 1.8, 4.6, -0.7, 0.0, 0], [1, -0.4, 0.8, 7.6, -0.1, 0, 0]]),
   steps: [
     [0, 'The normal pylorus', 'The pylorus is the outlet of the stomach. A ring of circular smooth muscle, the pyloric sphincter, controls the passage of food into the duodenum.'],
     [0.2, 'Hypertrophy of the muscle', 'In pyloric stenosis the circular and, to a lesser degree, the longitudinal muscle thicken markedly, narrowing and lengthening the pyloric canal. The thickened pylorus can be felt as a firm, olive-shaped mass in the upper abdomen.'],
@@ -12,7 +13,8 @@ export default {
     [0.6, 'Who is affected', 'It affects about 1 in 150 boys and 1 in 750 girls, and is often familial. Repeated vomiting causes dehydration and a hypochloraemic, hypokalaemic metabolic alkalosis. Ultrasound confirms a thick, long pyloric muscle.'],
     [0.8, 'Pyloromyotomy', 'After the fluids and salts are corrected, the thickened muscle is split lengthwise down to the mucosa, leaving the mucosa intact, so that it bulges and the canal opens. Babies usually feed normally within a day.'],
   ],
-  build(S) {
+  build(S0) {
+    const S = mirrored(S0);
     const g = S.root, D = 42;
     const stM = M(0xd48474, { bump: 0.5, op: 0.6, fade: true }), st = ellip(stM, V(-1.2, 0.3, 0), [1.5, 1.0, 0.85]); st.rotation.z = -0.35; g.add(st);
     const es = tube([V(-1.8, 2.6, 0), V(-1.7, 1.6, 0), V(-1.6, 1.1, 0)], 0.18, M(0xd58a7c, { bump: 0.4 }), 20); g.add(es);

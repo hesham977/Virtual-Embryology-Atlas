@@ -1,7 +1,7 @@
 /* ---------- 103. Lens development, congenital cataract and glaucoma */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e20';
-import { irisSkin } from './_kit.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e21';
+import { irisSkin } from './_kit.js?v=e21';
 
 export default {
   id: 'cataract', look: 'real', title: 'Lens development, congenital cataract and congenital glaucoma', ch: 'Clinical embryology', sys: 'Eye and ear', dur: 44, poster: 0.62,
@@ -28,11 +28,11 @@ export default {
     S.lab('Large, cloudy cornea', V(0.5, 0.6, 1.1), 0.84, 1, [44, -10]);
     return (t) => {
       const inv = ss(t, 0.04, 0.18), fr = ss(t, 0.4, 0.46), cat = ss(t, 0.44, 0.52) * (1 - ss(t, 0.8, 0.84)), gl = ss(t, 0.84, 0.92);
-      setOp(ect.material, 1 - fr); setOp(cupM, 1 - fr);
+      setOp(ect.material, 1 - fr); setOp(cupM, (1 - fr) * 0.55);
       lens.position.set(lerp(1.35, 0.55, inv), 0, 0); lens.scale.set(lerp(0.08, 0.32, inv), lerp(0.5, 0.42, inv), lerp(0.5, 0.42, inv)); setOp(lensM, 1 - fr);
       [eyeM, irisM, pupM, cornM].forEach(m => setOp(m, fr * (m === cornM ? 0.3 + 0.5 * gl : 1)));
       pupM.color.set(cat > 0.5 ? 0xe8e8e4 : 0x050505); eye.scale.setScalar(1.2 * (1 + 0.18 * gl)); corn.scale.set(0.9 * (1 + 0.3 * gl), 0.9 * (1 + 0.3 * gl), 0.35); corn.position.z = 0.95 + 0.2 * gl;
-      cornM.color.set(gl > 0.5 ? 0xc8d4e0 : 0xdfe8f4); iris.position.z = 1.16 + 0.2 * gl; pup.position.z = 1.17 + 0.2 * gl;
+      cornM.color.set(gl > 0.5 ? 0xc8d4e0 : 0xdfe8f4); iris.position.z = 1.16 + 0.27 * gl; pup.position.z = 1.17 + 0.275 * gl;
     };
   },
 };

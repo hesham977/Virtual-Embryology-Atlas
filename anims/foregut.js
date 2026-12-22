@@ -1,6 +1,6 @@
 /* ---------- 19. Foregut: stomach, liver and pancreas */
 import * as THREE from 'three';
-import { C, M, V, VarTube, cl, crv, ellip, keyCam, lerp, mixC, reTube, ribbonGeom, setOp, ss } from '../anim.js?v=e20';
+import { C, M, V, VarTube, cl, crv, ellip, keyCam, lerp, mixC, reTube, ribbonGeom, setOp, ss } from '../anim.js?v=e21';
 
 export default {
   id: 'foregut', look: 'real', title: 'Foregut: stomach rotation, liver and pancreas', ch: 'Systemic embryology', dur: 52, poster: 0.74,
@@ -36,11 +36,11 @@ export default {
     const omMat = M(0xf3d58a, { op: 0.5, side: THREE.DoubleSide, fade: true }), om = new THREE.Mesh(new THREE.BufferGeometry(), omMat); g.add(om);
     const st_ = ellip(M(0xe9b3a4, { op: 0.25, fade: true }), V(0, 2.05, 0.6), [1.2, 0.22, 0.6]); g.add(st_);
     const liver = ellip(M(0x8c3b33, { fade: true, bump: 1.0, coat: 0.8 }), V(), [1, 1, 1]); g.add(liver);
-    const gb = ellip(M(0x5aa05a, { fade: true }), V(-0.35, 0.55, 0.85), [0.12, 0.2, 0.12]); g.add(gb);
+    const gb = ellip(M(0x5aa05a, { fade: true }), V(-1.05, 1.02, 0.75), [0.12, 0.2, 0.12]); g.add(gb);
     const bd = new THREE.Mesh(new THREE.BufferGeometry(), M(0x6bb06b, { fade: true })); g.add(bd);
     const dPan = ellip(M(0xf0d0a0, { fade: true, bump: 1.4 }), V(), [1, 1, 1]); g.add(dPan);
     const vPan = ellip(M(0xe8c48a, { fade: true, bump: 1.4 }), V(), [0.2, 0.17, 0.17]); g.add(vPan);
-    const spleen = ellip(M(0x8e3b5a, { fade: true }), V(1.25, 0.75, -0.55), [0.22, 0.4, 0.16]); g.add(spleen);
+    const spleen = ellip(M(0x8e3b5a, { fade: true }), V(0.66, 0.72, -0.45), [0.22, 0.4, 0.16]); g.add(spleen);
     const Dm = DC.getPointAt(0.45), Dh = DC.getPointAt(0.35);
     const st = { gc: V(), lc: V(), pyl: V() };
     const nrmAt = (u, t) => { const v = V(0, 0, -1).applyAxisAngle(V(0, 1, 0), -(Math.PI / 2) * ss(t, 0.14, 0.3) * ss(u, 0.2, 0.3)); return v; };
@@ -48,8 +48,8 @@ export default {
     S.lab('Stomach', () => pt(0.44, S.t), 0, 0.14, [36, -20]);
     S.lab('Greater curvature', () => st.gc, 0.06, 0.6, [36, 10]);
     S.lab('Lesser curvature', () => st.lc, 0.18, 0.5, [-36, 0]);
-    S.lab('Dorsal mesogastrium', () => pt(0.5, S.t).lerp(V(0, pt(0.5, S.t).y, -1.25), 0.6), 0.04, 0.5, [36, 26]);
-    S.lab('Ventral mesogastrium', () => pt(0.38, S.t).add(V(0, 0.25, 0.55)), 0.04, 0.3, [-36, -24]);
+    S.lab('Dorsal mesogastrium', () => pt(0.3, S.t).addScaledVector(nrmAt(0.3, S.t), radius(0.3, S.t)).lerp(V(0, 1.3, -1.3), 0.35), 0.04, 0.5, [36, 26]);
+    S.lab('Ventral mesogastrium', () => st.lc.clone().lerp(V(-0.6, 1.25, 0.6), 0.35), 0.04, 0.3, [-36, -24]);
     S.lab('Septum transversum', V(0.6, 2.15, 0.7), 0.02, 0.42, [30, -24]);
     S.lab('Lesser sac (omental bursa)', () => pt(0.45, S.t).add(V(-0.1, 0, -0.6)), 0.34, 0.52, [-40, 24]);
     S.lab('Pylorus', () => pt(0.6, S.t), 0.32, 0.6, [-30, -26]);
@@ -83,7 +83,7 @@ export default {
       vm.geometry.dispose(); vm.geometry = ribbonGeom(C2, D2); setOp(vmMat, ss(t, 0.0, 0.06));
       om.visible = t > 0.78; if (om.visible) { om.geometry.dispose(); om.geometry = ribbonGeom(O1, O2); } setOp(omMat, ss(t, 0.78, 0.82));
       // liver and gallbladder
-      const lg = ss(t, 0.02, 0.56), lp = V(0, 0.75, 0.55).lerp(V(-0.95, 1.5, 0.45), ss(t, 0.3, 0.56));
+      const lg = ss(t, 0.02, 0.56), lp = V(0, 0.75, 0.55).lerp(V(-0.75, 1.2, 0.5), ss(t, 0.14, 0.3)).lerp(V(-0.95, 1.5, 0.45), ss(t, 0.3, 0.56));
       liver.position.copy(lp); liver.scale.set(lerp(0.15, 0.85, lg), lerp(0.12, 0.42, lg), lerp(0.15, 0.5, lg)); setOp(liver.material, ss(t, 0.0, 0.04) * lerp(1, 0.75, ss(t, 0.6, 0.7)));
       setOp(st_.material, 1 - ss(t, 0.3, 0.46));
       const gbk = ss(t, 0.48, 0.56); gb.scale.set(0.12 * gbk + 0.001, 0.2 * gbk + 0.001, 0.12 * gbk + 0.001); setOp(gb.material, gbk);

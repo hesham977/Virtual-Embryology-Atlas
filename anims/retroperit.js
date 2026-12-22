@@ -1,6 +1,6 @@
 /* ---------- 147. Mesenteries and retroperitoneal organs */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e20';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e21';
 
 export default {
   id: 'retroperit', look: 'real', title: 'Mesenteries and secondarily retroperitoneal organs', ch: 'Systemic embryology', sys: 'Digestive system', dur: 44, poster: 0.62,
@@ -20,14 +20,14 @@ export default {
     const colM = M(0xd8a088, { bump: 0.5 }), colL = tube([V(0, 1.2, 0), V(0, -1.2, 0)], 0.25, colM, 10), colR = tube([V(0, 1.2, 0), V(0, -1.2, 0)], 0.25, colM, 10); g.add(colL, colR);
     const ileum = tube([V(-0.3, 0.4, 0.2), V(0.3, 0.2, 0.4), V(-0.2, -0.1, 0.5), V(0.3, -0.4, 0.4), V(-0.1, -0.7, 0.2)], 0.12, M(0xd8a088, { bump: 0.4 }), 40); g.add(ileum);
     const iMes = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 1.4), mesM); iMes.position.set(0, -0.15, -0.5); iMes.rotation.y = Math.PI / 2; iMes.scale.x = 14; g.add(iMes);
-    S.lab('Dorsal mesentery', V(-0.8, 0.8, -0.5), 0.02, 0.5, [-44, -10]);
+    S.lab('Dorsal mesentery', V(-1.1, -1.05, -0.55), 0.02, 0.5, [-44, -10]);
     S.lab('Small intestine stays intraperitoneal', V(0.3, 0.2, 0.5), 0.24, 1, [44, -10]);
     S.lab('Colon fuses to the back wall', V(1.1, -0.6, -0.8), 0.52, 1, [44, 10]);
     S.lab('Bloodless fusion plane', V(-1.1, 0.4, -0.95), 0.76, 1, [-44, -10]);
     return (t) => {
       const f = ss(t, 0.5, 0.68);
       [[colL, mesL, -1], [colR, mesR, 1]].forEach(([c, m, sd]) => { const z = lerp(0.0, -0.95, f); c.position.set(sd * 1.1, 0, z); m.position.set(sd * 1.1, 0, lerp(-0.7, -1.2, f)); m.rotation.x = Math.PI / 2; m.scale.y = 1; m.scale.x = lerp(1, 0.05, f); m.rotation.set(0, 0, 0); m.position.z = (z - 1.3) / 2; m.scale.set(0.3, 1, 1); m.rotation.y = Math.PI / 2; m.scale.x = Math.max(0.02, (1.3 + z) / 0.8); });
-      setOp(mesM, 0.55);
+      setOp(mesM, 1);
     };
   },
 };

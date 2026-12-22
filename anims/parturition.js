@@ -1,7 +1,7 @@
 /* ---------- 173. Parturition */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e20';
-import { fetus as fetusKit } from './_kit.js?v=e20';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e21';
+import { fetus as fetusKit } from './_kit.js?v=e21';
 
 export default {
   id: 'parturition', look: 'real', title: 'Parturition: the onset and stages of labour', ch: 'General embryology', sys: 'Placenta and membranes', dur: 46, poster: 0.5,
@@ -23,15 +23,15 @@ export default {
     const afM = M(0x9ac8f0, { op: 0.25, fade: true }), af = ellip(afM, V(0, 0.4, 0), [1.08, 1.48, 1.0]); g.add(af);
     S.lab('Uterus', V(1.1, 0.0, 0.5), 0.02, 0.44, [44, 10]);
     S.lab('Placenta', V(1.05, 1.2, 0.3), 0.02, 0.22, [44, -10]);
-    S.lab('Cervix', V(0.2, -1.4, 0.2), 0.02, 0.66, [44, 10]);
+    S.lab('Cervix', V(0.2, -1.4, 0.2), 0.02, 0.48, [44, 10]);
     S.lab('Oxytocin and prostaglandins: contractions', V(1.1, 0.8, 0.4), 0.24, 0.44, [44, -10]);
-    S.lab('Cervix dilates', V(0.3, -1.4, 0.2), 0.46, 0.66, [44, 10]);
-    S.lab('Placenta separates', V(1.0, 1.2, 0.3), 0.86, 1, [44, -10]);
+    S.lab('Cervix dilates', V(0.62, -1.42, 0.2), 0.5, 0.66, [44, 10]);
+    S.lab('Placenta separates', () => pl.position, 0.86, 1, [44, -10]);
     return (t) => {
       const s = t * D, con = ss(t, 0.22, 0.3) * (0.5 + 0.5 * Math.sin(s * 2.5)), dil = ss(t, 0.44, 0.62), exp = ss(t, 0.66, 0.82), sep = ss(t, 0.84, 0.92);
-      ut.scale.set(1.2 * (1 - 0.06 * con), 1.6 * (1 - 0.05 * con) * (1 - 0.35 * exp), 1.1 * (1 - 0.06 * con)); ut.position.y = 0.4 - 0.2 * exp; setOp(utM, 0.45);
-      cx.scale.set(1 + 2.2 * dil, 1 - 0.6 * dil, 1 + 2.2 * dil);
-      fetus.position.y = lerp(0, -0.4, dil) - 2.4 * exp; setOp(afM, 0.25 * (1 - ss(t, 0.5, 0.58)));
+      ut.scale.set(1.2 * (1 - 0.06 * con), 1.6 * (1 - 0.05 * con) * (1 - 0.35 * exp), 1.1 * (1 - 0.06 * con)); ut.position.y = 0.4 - 0.2 * exp; setOp(utM, 1);
+      cx.position.y = -1.425 * 0.6 * dil; cx.scale.set(1 + 2.2 * dil, 1 - 0.6 * dil, 1 + 2.2 * dil);
+      fetus.position.y = lerp(0, -0.4, dil) - 2.4 * exp; setOp(afM, 1 * (1 - ss(t, 0.5, 0.58)));
       pl.position.set(lerp(0.95, 0.4, sep), lerp(1.2, -1.2, ss(t, 0.9, 0.98)), 0); setOp(plM, 1);
     };
   },

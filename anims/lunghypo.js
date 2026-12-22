@@ -1,6 +1,6 @@
 /* ---------- 139. Pulmonary agenesis, hypoplasia and bronchogenic cyst */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e20';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e21';
 
 export default {
   id: 'lunghypo', look: 'real', title: 'Pulmonary agenesis, pulmonary hypoplasia and bronchogenic cysts', ch: 'Clinical embryology', sys: 'Respiratory system', dur: 44, poster: 0.5,
@@ -19,15 +19,15 @@ export default {
     const heart = ellip(M(0x8e2430, { bump: 0.5, coat: 1 }), V(0.2, -0.5, 0.5), [0.55, 0.6, 0.45]); g.add(heart);
     const cyM = M(0xf0e2c8, { coat: 1, rough: 0.15, op: 0.9, fade: true }), cy = ellip(cyM, V(0.3, 1.05, -0.2), [0.25, 0.25, 0.25]); g.add(cy);
     S.lab('Right and left bronchi', V(0.45, 0.65, 0.2), 0.02, 0.24, [44, -10]);
-    S.lab('Left lung absent', V(-1.0, 0.0, 0.3), 0.26, 0.5, [-44, 0]);
-    S.lab('Heart shifted to the empty side', V(-0.4, -0.5, 0.6), 0.3, 0.5, [-44, 20]);
+    S.lab('Left lung absent', V(1.0, 0.5, 0.2), 0.26, 0.5, [44, 0]);
+    S.lab('Heart shifted to the empty side', V(0.85, -0.5, 0.9), 0.3, 0.5, [44, 20]);
     S.lab('Small, hypoplastic lungs', V(1.0, 0.0, 0.5), 0.52, 0.74, [44, 0]);
     S.lab('Bronchogenic cyst', V(0.3, 1.05, 0.1), 0.76, 1, [44, -10]);
     return (t) => {
       const ag = win(t, 0.24, 0.5), hy = win(t, 0.5, 0.74);
-      setOp(lL.material, 0.9 * (1 - ag)); bL.visible = ag < 0.5;
-      const sR = 1 + 0.25 * ag - 0.4 * hy, sL = 1 - 0.4 * hy; lR.scale.set(0.8 * sR, 1.35 * sR, 0.62 * sR); lL.scale.set(0.75 * sL, 1.3 * sL, 0.6 * sL);
-      heart.position.x = lerp(0.2, -0.7, ag); setOp(cyM, ss(t, 0.74, 0.8) * 0.9);
+      setOp(lR.material, 0.9 * (1 - ag)); setOp(lL.material, 0.9); bR.visible = ag < 0.5;
+      const sR = 1 + 0.25 * ag - 0.4 * hy, sL = 1 - 0.4 * hy; lL.scale.set(0.8 * sR, 1.35 * sR, 0.62 * sR); lR.scale.set(0.75 * sL, 1.3 * sL, 0.6 * sL);
+      heart.position.x = lerp(0.2, 0.75, ag); setOp(cyM, ss(t, 0.74, 0.8) * 0.9);
     };
   },
 };

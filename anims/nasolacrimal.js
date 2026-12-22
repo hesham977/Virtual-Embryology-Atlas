@@ -1,7 +1,7 @@
 /* ---------- 273. The nasolacrimal duct and its obstruction */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'nasolacrimal', look: 'real', title: 'The nasolacrimal duct and its obstruction', ch: 'Systemic embryology', sys: 'Head and neck', dur: 44, poster: 0.6,
@@ -14,7 +14,7 @@ export default {
   ],
   build(S) {
     const g = S.root, D = 44, F = face(g, { neck: false, mat: skinMat({ fade: true }) });
-    const E = F.eyes[1].position.clone(), N = F.nose.position.clone(), c0 = E.clone().add(V(-0.09, -0.03, -0.04)), c1 = c0.clone().lerp(N, 0.5).add(V(0.03, -0.08, -0.08)), c2 = N.clone().add(V(0.05, -0.13, -0.12)), g0 = c0.clone().add(V(0.02, 0, 0.05)), g1 = c1.clone().add(V(0, 0, 0.1)), g2 = c2.clone().add(V(0, 0, 0.1));
+    const E = F.eyes[1].position.clone(), N = F.nose.position.clone(), c0 = E.clone().add(V(-0.09, -0.03, -0.04)), c1 = c0.clone().lerp(N, 0.5).add(V(0.03, -0.08, -0.08)), c2 = N.clone().add(V(0.05, -0.13, -0.12)), g0 = c0.clone().add(V(0.02, 0, 0.05)), g1 = c1.clone().add(V(0.02, 0.01, 0.17)), g2 = c2.clone().add(V(0.02, 0, 0.13));
     const sacM = M(0x80c0f0, { em: 0x3070b0, emI: 0.4, fade: true }), duct = tube([c0, c1, c2], 0.022, sacM, 16); g.add(duct);
     const sac = ellip(sacM, c0, [0.03, 0.05, 0.03]); g.add(sac);
     const grM = M(0xb05050, { fade: true }), gr = tube([g0, g1, g2], 0.012, grM, 12); g.add(gr);
@@ -27,7 +27,7 @@ export default {
     S.lab('Persistent membrane (valve of Hasner)', () => mb.position, 0.5, 0.74, [44, 10]);
     S.lab('Tears overflow onto the cheek', E.clone().add(V(0.02, -0.2, 0.06)), 0.6, 0.9, [-44, 10]);
     return (t) => {
-      const s = t * D; setOp(F.sk, 1 - 0.42 * win(t, 0.24, 0.56)); setOp(grM, 1 - ss(t, 0.22, 0.32)); setOp(sacM, ss(t, 0.24, 0.34)); setOp(mbM, win(t, 0.5, 0.86)); tear.update(s, ss(t, 0.3, 0.36) * (1 - 0.8 * win(t, 0.5, 0.86))); ov.set(t);
+      const s = t * D; setOp(F.sk, 1 - 0.42 * ss(t, 0.22, 0.3)); setOp(grM, 1 - ss(t, 0.22, 0.32)); setOp(sacM, ss(t, 0.24, 0.34)); setOp(mbM, win(t, 0.5, 0.86)); tear.update(s, ss(t, 0.3, 0.36) * (1 - 0.8 * win(t, 0.5, 0.86))); ov.set(t);
     };
   },
 };

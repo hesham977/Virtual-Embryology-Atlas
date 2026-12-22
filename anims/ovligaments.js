@@ -1,7 +1,7 @@
 /* ---------- 269. Descent of the ovary: the ovarian and round ligaments */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'ovligaments', look: 'real', title: 'Descent of the ovary: the ovarian and round ligaments', ch: 'Systemic embryology', sys: 'Genital system', dur: 44, poster: 0.6,
@@ -30,7 +30,7 @@ export default {
     S.lab('Canal of Nuck hydrocele', () => nk.position, 0.76, 1, [44, 10]);
     return (t) => {
       const d = ss(t, 0.22, 0.42); ov.forEach((m, i) => m.position.set((i ? 1 : -1) * lerp(1.5, 1.5, d), lerp(2.2, -0.05, d), -0.1));
-      gb.forEach(m => setOp(m.material, 1 - ss(t, 0.48, 0.56))); [olM, rlM].forEach(m => setOp(m, ss(t, 0.48, 0.56))); setOp(nkM, 0.6 * ss(t, 0.76, 0.84));
+      gb.forEach(m => setOp(m.material, 1 - ss(t, 0.48, 0.56))); [olM, rlM].forEach(m => setOp(m, ss(t, 0.48, 0.56))); setOp(nkM, 1 * ss(t, 0.76, 0.84));
     };
   },
 };

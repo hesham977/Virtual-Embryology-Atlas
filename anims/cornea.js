@@ -1,7 +1,7 @@
 /* ---------- 279. Development of the cornea and anterior chamber */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'cornea', look: 'real', title: 'Development of the cornea and anterior chamber', ch: 'Systemic embryology', sys: 'Eye and ear', dur: 44, poster: 0.6,
@@ -26,6 +26,6 @@ export default {
     S.lab('Neural crest waves: endothelium, stroma, iris', V(0.9, 0.6, 0.5), 0.24, 0.5, [44, -10]);
     S.lab('Trabecular meshwork and Schlemm canal', V(0.76, 0, 0.66), 0.5, 0.74, [44, 10]);
     S.lab('Peters anomaly: central corneal opacity', () => op.position, 0.76, 1, [44, -10]);
-    return (t) => { crest.set(t); setOp(seM, 0.9 * (1 - ss(t, 0.3, 0.46))); setOp(coM, 0.4 * ss(t, 0.36, 0.5)); setOp(irM, ss(t, 0.4, 0.5)); setOp(scM, ss(t, 0.5, 0.56)); setOp(opM, 0.9 * ss(t, 0.76, 0.84)); };
+    return (t) => { crest.set(t); setOp(seM, 0.9 * (1 - ss(t, 0.3, 0.46))); setOp(coM, 1 * ss(t, 0.36, 0.5)); setOp(irM, ss(t, 0.4, 0.5)); setOp(scM, ss(t, 0.5, 0.56)); setOp(opM, 0.9 * ss(t, 0.76, 0.84)); };
   },
 };

@@ -1,7 +1,7 @@
 /* ---------- 231. Neuronal migration and lissencephaly */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e20';
-import { R, dots } from './_kit.js?v=e20';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e21';
+import { R, dots } from './_kit.js?v=e21';
 
 export default {
   id: 'lissen', look: 'real', title: 'Neuronal migration and lissencephaly', ch: 'Clinical embryology', sys: 'Nervous system', dur: 46, poster: 0.6,
@@ -30,6 +30,6 @@ export default {
     S.lab('Neurons stall in the deep layers', V(0, -0.2, 0), 0.52, 0.74, [44, 10]);
     S.lab('Normal gyri', () => br.position.clone().add(V(0, 0.9, 0)), 0.74, 0.82, [44, -10]);
     S.lab('Smooth brain (agyria)', () => br.position.clone().add(V(0, 0.9, 0)), 0.84, 1, [44, -10]);
-    return (t) => { nr.set(t); setOp(pM, 0.5); const sm = ss(t, 0.8, 0.88); gyr.forEach(m => { m.visible = sm < 0.98; m.scale.setScalar(1 - 0.02 * sm); }); br.visible = t > 0.6; gyr.forEach(m => m.visible = m.visible && t > 0.6); };
+    return (t) => { nr.set(t); setOp(pM, 1); const sm = ss(t, 0.8, 0.88); gyr.forEach(m => { m.visible = sm < 0.98; m.scale.setScalar(1 - 0.02 * sm); }); br.visible = t > 0.6; gyr.forEach(m => m.visible = m.visible && t > 0.6); };
   },
 };

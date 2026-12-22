@@ -1,7 +1,7 @@
 /* ---------- 239. Spiral artery remodelling and pre-eclampsia */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e20';
-import { R, dots } from './_kit.js?v=e20';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e21';
+import { R, dots } from './_kit.js?v=e21';
 
 export default {
   id: 'spiral', look: 'real', title: 'Spiral artery remodelling and pre-eclampsia', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 46, poster: 0.42,
@@ -18,19 +18,20 @@ export default {
     const myM = M(0xb05a58, { bump: 0.6, op: 0.35, fade: true }), my = new THREE.Mesh(new THREE.BoxGeometry(3.0, 1.4, 2.0), myM); my.position.y = -0.7; g.add(my);
     const ivM = M(0x8a2a3a, { bump: 0.8, op: 0.75, fade: true }), iv = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.4, 2.0), ivM); iv.position.y = 1.4; g.add(iv);
     const pts = (k) => Array.from({ length: 30 }, (_, i) => { const u = i / 29, a = u * 12, amp = 0.18 * (1 - k); return V(amp * Math.cos(a), -1.4 + 2.6 * u, amp * Math.sin(a)); });
-    const aM = M(0xb83040, { bump: 0.3, op: 0.8, fade: true }), art = tube(pts(0), 0.06, aM, 60); g.add(art);
+    const aM = M(0xb83040, { bump: 0.3, op: 0.55, fade: true }), art = tube(pts(0), 0.075, aM, 90); g.add(art);
     const trM = M(0xc080f0, { em: 0x6030a0, emI: 0.4 }), tr = dots(g, 30, trM, (i, t) => { const k = ss(t, 0.24 + 0.004 * i, 0.46 + 0.004 * i), depth = t > 0.74 ? lerp(1, 0.5, ss(t, 0.74, 0.8)) : 1; const y = lerp(1.2, 1.2 - 2.2 * depth * R(i), k), a = R(i + 5) * 6.28; return [V(0.12 * Math.cos(a) + 0.05, y, 0.12 * Math.sin(a)), 0.045 * ss(t, 0.22, 0.28)]; });
-    const fl = new Flow(g, [V(0, -1.4, 0), V(0, 0, 0), V(0, 1.2, 0), V(0, 1.5, 0)], 18, 0xd01a2a, 0.05, 0.6);
+    const wide = (t) => ss(t, 0.4, 0.62) * (1 - ss(t, 0.76, 0.86));
+    const fl = dots(g, 18, M(0xd01a2a, { em: 0x801018, emI: 0.4 }), (i, t) => { const k = wide(t), u = (i / 18 + t * D * (0.05 + 0.05 * k)) % 1, v = Math.min(1, u * 1.12), a = v * 12, amp = 0.18 * (1 - k), w = u > 0.89 ? (u - 0.89) / 0.11 : 0; return [V(amp * Math.cos(a) + 0.5 * w * Math.sin(i * 2.3), -1.4 + 2.6 * v + 0.25 * w, amp * Math.sin(a) + 0.4 * w * Math.cos(i * 2.3)), 0.045 + 0.035 * k]; });
     let last = -1;
-    S.lab('Narrow, muscular spiral artery', V(0.2, -0.2, 0), 0.02, 0.24, [44, 10]);
+    S.lab('Narrow, muscular spiral artery', () => pts(wide(0))[14].clone().add(V(0, 0, 0.05)), 0.02, 0.24, [44, 10]);
     S.lab('Extravillous trophoblast invades', V(0.1, 0.8, 0), 0.24, 0.5, [-44, -10]);
-    S.lab('Wide, low-resistance channel', V(0.3, 0.0, 0), 0.52, 0.74, [44, 10]);
-    S.lab('Shallow invasion: narrow artery, placental ischaemia', V(0.2, -0.6, 0), 0.76, 1, [44, 10]);
+    S.lab('Wide, low-resistance channel', V(0.15, 0.0, 0.18), 0.52, 0.74, [44, 10]);
+    S.lab('Shallow invasion: narrow artery, placental ischaemia', () => pts(0)[9].clone().add(V(0, 0, 0.05)), 0.76, 1, [44, 10]);
     S.lab('Intervillous space', () => iv.position.clone().add(V(-1.2, 0, 1)), 0.02, 0.5, [-44, -10]);
     return (t) => {
-      const s = t * D, k = ss(t, 0.4, 0.62) * (1 - ss(t, 0.76, 0.86)), key = Math.round(k * 30);
-      if (key !== last) { last = key; reTube(art, pts(k), 0.06 + 0.18 * k, 60); }
-      tr.set(t); fl.update(s * (0.6 + 0.4 * k), 0.6 + 0.6 * k); setOp(deM, 0.4); setOp(myM, 0.35); setOp(ivM, 0.75); setOp(aM, 0.8);
+      const s = t * D, k = wide(t), key = Math.round(k * 30);
+      if (key !== last) { last = key; reTube(art, pts(k), 0.075 + 0.165 * k, 90); }
+      tr.set(t); fl.set(t); setOp(deM, 1); setOp(myM, 1); setOp(ivM, 0.75); setOp(aM, 1);
     };
   },
 };

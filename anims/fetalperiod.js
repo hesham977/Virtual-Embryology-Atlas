@@ -1,7 +1,7 @@
 /* ---------- 100. The fetal period: growth, dating and viability */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e20';
-import { fetus } from './_kit.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e21';
+import { fetus } from './_kit.js?v=e21';
 
 export default {
   id: 'fetalperiod', look: 'real', title: 'The fetal period: growth, dating and viability', ch: 'General embryology', sys: 'Early development', dur: 46, poster: 0.6,
@@ -17,11 +17,11 @@ export default {
     const g = S.root, D = 46;
     const FG = new THREE.Group(); g.add(FG); const FT = fetus(FG);
     const bar = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1, 0.06), M(0xffd24a, { em: 0xffb000, emI: 0.5 })); g.add(bar);
-    S.lab('Head about half the length', V(0, 0.9, 0.6), 0.02, 0.4, [44, -10]);
-    S.lab('Crown-rump length', V(1.2, 0, 0), 0.2, 0.4, [44, 0]);
-    S.lab('Limbs reach proportions', V(0.6, -1.2, 0.5), 0.42, 0.6, [44, 10]);
-    S.lab('Limit of viability', V(0.8, 0.6, 0.6), 0.62, 0.8, [44, -10]);
-    S.lab('Fat laid down', V(0.8, -0.2, 0.7), 0.82, 1, [44, 0]);
+    S.lab('Head about half the length', () => V(0.2, 0.62, 0.32).multiplyScalar(FG.scale.x), 0.02, 0.4, [44, -10]);
+    S.lab('Crown-rump length', () => bar.position, 0.2, 0.4, [44, 0]);
+    S.lab('Limbs reach proportions', () => V(0.2, -0.45, 0.3).multiplyScalar(FG.scale.x), 0.42, 0.6, [44, 10]);
+    S.lab('Limit of viability', () => V(0.24, 0.05, 0.25).multiplyScalar(FG.scale.x), 0.62, 0.8, [44, -10]);
+    S.lab('Fat laid down', () => V(0.22, -0.2, 0.3).multiplyScalar(FG.scale.x), 0.82, 1, [44, 0]);
     return (t) => {
       const gr = ss(t, 0.0, 0.95), fat = ss(t, 0.82, 0.95), q = (v) => Math.round(v * 20) / 20;
       FT.set({ head: q(lerp(1.3, 0.95, gr)), limbs: q(lerp(0.55, 1.15, ss(t, 0.1, 0.6))), girth: q(lerp(0.85, 1.0, gr) + 0.12 * fat), puffy: 0 });

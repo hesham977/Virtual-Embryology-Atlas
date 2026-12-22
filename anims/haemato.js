@@ -1,6 +1,6 @@
 /* ---------- 116. Sites of haematopoiesis */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, SPHs } from '../anim.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, SPHs } from '../anim.js?v=e21';
 
 export default {
   id: 'haemato', look: 'real', title: 'Where blood is made: yolk sac, liver, spleen and bone marrow', ch: 'General embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.42,
@@ -32,7 +32,7 @@ export default {
       const y = 1 - ss(t, 0.18, 0.26), lvA = win(t, 0.36, 0.7), mr = ss(t, 0.6, 0.68);
       setOp(ys.material, y); for (let i = 0; i < 10; i++) { sc.setScalar(0.09 * y); bi.setMatrixAt(i, m4.compose(V(-1.6 + 0.6 * Math.cos(i), -1.0 + 0.6 * Math.sin(i * 1.3), 0.55 * Math.sin(i)), q, sc)); } bi.instanceMatrix.needsUpdate = true;
       setOp(sk, 1 - y); setOp(lvM, (1 - y)); lv.scale.set(0.9 * (1 + 0.3 * lvA), 0.55 * (1 + 0.3 * lvA), 0.55); lvM.emissive.set(0x501008); lvM.emissiveIntensity = 0.5 * lvA;
-      setOp(spM, 1 - y); setOp(bM, 1 - y); setOp(marM, mr); setOp(ao.material, win(t, 0.2, 0.44));
+      setOp(spM, 1 - y); setOp(bM, (1 - y) * (1 - 0.55 * mr)); setOp(marM, mr); setOp(ao.material, win(t, 0.2, 0.44));
     };
   },
 };

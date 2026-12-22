@@ -1,7 +1,7 @@
 /* ---------- 201. Vesicoureteric reflux */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, Flow } from '../anim.js?v=e20';
-import { kidneyE } from './_kit.js?v=e20';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, Flow } from '../anim.js?v=e21';
+import { kidneyE } from './_kit.js?v=e21';
 
 export default {
   id: 'vur', look: 'real', title: 'Vesicoureteric reflux: the valve at the ureteric orifice', ch: 'Clinical embryology', sys: 'Urinary system', dur: 44, poster: 0.62,
@@ -25,7 +25,7 @@ export default {
     S.lab('Urine refluxes to the kidney', V(1.0, 0.8, -0.2), 0.52, 0.74, [44, -10]);
     S.lab('Renal scarring', V(1.25, 2.4, -0.1), 0.76, 1, [44, -10]);
     return (t) => {
-      const s = t * D, sh = ss(t, 0.24, 0.34); setOp(tun.material, 1); tun.scale.x = 1 - 0.5 * sh; setOp(blM, 0.55); reflux.update(s, ss(t, 0.5, 0.56)); setOp(scM, ss(t, 0.76, 0.82));
+      const s = t * D, sh = ss(t, 0.24, 0.34); setOp(tun.material, 1); tun.scale.x = 1 - 0.5 * sh; setOp(blM, 1); reflux.update(s, ss(t, 0.5, 0.56)); setOp(scM, ss(t, 0.76, 0.82));
     };
   },
 };

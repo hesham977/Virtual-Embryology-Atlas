@@ -1,11 +1,11 @@
 /* ---------- 176. Signalling molecules and morphogen gradients */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e20';
-import { dots, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e21';
+import { dots, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'morphogens', look: 'real', title: 'Morphogen gradients: sonic hedgehog in the limb and neural tube', ch: 'General embryology', sys: 'Early development', dur: 44, poster: 0.62,
-  cam: [1.0, 3.2, 4.4, 0.4, 0, 0], view: keyCam([[0, 1.0, 3.2, 4.4, 0.4, 0, 0], [0.26, 1.2, 3.0, 3.2, 0.5, 0, -0.3], [0.5, 1.0, 3.4, 3.4, 0.6, 0, 0], [0.74, -2.9, 0.6, 3.8, -2.9, 0, 0.2], [1, -1.0, 2.6, 6.0, -1.0, 0, 0]]),
+  cam: [1.0, 3.2, 4.4, 0.4, 0, 0], view: keyCam([[0, 1.0, 3.2, 4.4, 0.4, 0, 0], [0.26, 1.2, 3.0, 3.2, 0.5, 0, -0.3], [0.5, 1.0, 3.4, 3.4, 0.6, 0, 0], [0.71, 1.0, 3.4, 3.6, 0.6, 0, 0], [0.79, -2.9, 0.6, 3.8, -2.9, 0, 0.2], [1, -1.0, 2.6, 6.0, -1.0, 0, 0]]),
   steps: [
     [0, 'Signals between cells', 'Embryonic tissues instruct each other through a small set of signalling pathways used again and again: sonic hedgehog, Wnt, fibroblast growth factors, bone morphogenetic proteins, retinoic acid and Notch.'],
     [0.24, 'A morphogen gradient', 'A morphogen is a signal released from a local source that spreads to form a concentration gradient. Cells read their distance from the source by the dose they receive and switch on different genes at different thresholds.'],

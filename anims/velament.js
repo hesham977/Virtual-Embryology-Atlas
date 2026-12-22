@@ -1,6 +1,6 @@
 /* ---------- 237. Cord insertion and vasa praevia */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow, RBC } from '../anim.js?v=e20';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow, RBC } from '../anim.js?v=e21';
 
 export default {
   id: 'velament', look: 'real', title: 'Velamentous cord insertion and vasa praevia', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 44, poster: 0.62,
@@ -30,7 +30,7 @@ export default {
       const s = t * D, k = ss(t, 0.24, 0.5), key = Math.round(k * 40);
       const ins = V(lerp(0.9, -1.6, k), 0, lerp(0, 0.75, k));
       if (key !== lastK) { lastK = key; mk(ins); }
-      cord.position.set(ins.x - 0, 0, ins.z); setOp(cord.material, 0.8); setOp(mbM, 0.5);
+      cord.position.set(ins.x - 0, 0, ins.z); setOp(cord.material, 0.8); setOp(mbM, 1);
       bl.update(s, ss(t, 0.78, 0.84));
     };
   },

@@ -1,7 +1,7 @@
 /* ---------- 129. Congenital talipes equinovarus (clubfoot) */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e20';
-import { skinMat, foot as footKit } from './_kit.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e21';
+import { skinMat, foot as footKit } from './_kit.js?v=e21';
 
 export default {
   id: 'clubfoot', look: 'real', title: 'Clubfoot: congenital talipes equinovarus', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 42, poster: 0.42,
@@ -16,12 +16,12 @@ export default {
     const g = S.root, D = 42;
     const sk = skinMat({ c: 0xd8957c });
     const leg = new THREE.Mesh(new THREE.LatheGeometry([[0.001, 1.9], [0.36, 1.85], [0.4, 1.3], [0.34, 0.6], [0.26, 0.0], [0.24, -0.55]].map(([r, y]) => new THREE.Vector2(r, y)), 40), sk); leg.scale.z = 0.9; g.add(leg);
-    const foot = new THREE.Group(); foot.position.set(0, -0.7, 0); g.add(foot); const fm = footKit(foot); fm.position.y -= 0.0;
-    const crM = M(0xb06a5a, { flat: true, fade: true }), cr = ellip(crM, V(0, -0.45, 0.35), [0.3, 0.01, 0.03]); foot.add(cr);
+    const foot = new THREE.Group(); foot.position.set(0, -0.7, 0); g.add(foot); const fm = footKit(foot, { ankle: 0.12 }); fm.position.y -= 0.0;
+    const ank = ellip(sk, V(0, -0.62, -0.02), [0.255, 0.3, 0.25]); g.add(ank); const crM = M(0xb06a5a, { flat: true, fade: true }), cr = ellip(crM, V(0, -0.45, 0.35), [0.3, 0.01, 0.03]); foot.add(cr);
     const castM = M(0xf4f2ee, { rough: 0.9, op: 0.85, fade: true }), cast = tube([V(0, 0.8, 0), V(0, -0.5, 0.0), V(0, -0.9, 0.6), V(0, -0.9, 1.1)], 0.42, castM, 30); g.add(cast);
-    S.lab('Plantar flexion (equinus)', V(0.4, -0.9, 0.3), 0.26, 0.72, [44, 10]);
-    S.lab('Inverted heel (varus)', V(-0.4, -0.9, -0.1), 0.3, 0.72, [-44, 10]);
-    S.lab('Adducted, supinated forefoot', V(-0.3, -1.0, 1.0), 0.34, 0.72, [-44, -10]);
+    S.lab('Plantar flexion (equinus)', () => foot.localToWorld(V(0.15, -0.05, 0.45)), 0.26, 0.72, [44, 10]);
+    S.lab('Inverted heel (varus)', () => foot.localToWorld(V(-0.2, -0.1, -0.15)), 0.3, 0.72, [-44, 10]);
+    S.lab('Adducted, supinated forefoot', () => foot.localToWorld(V(-0.15, -0.1, 0.95)), 0.34, 0.72, [-44, -10]);
     S.lab('Serial casts correct the deformity', V(0.5, -0.6, 0.5), 0.74, 1, [44, -10]);
     return (t) => {
       const cf = ss(t, 0.24, 0.36) * (1 - ss(t, 0.76, 0.96));

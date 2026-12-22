@@ -1,6 +1,6 @@
 /* ---------- 5. Embryonic folding */
 import * as THREE from 'three';
-import { C, M, RoundedBox, Slab, V, ball, cl, lerp, setOp, ss, stripLoop, tube } from '../anim.js?v=e20';
+import { C, M, RoundedBox, Slab, V, ball, cl, lerp, setOp, ss, stripLoop, tube } from '../anim.js?v=e21';
 
 export default {
   id: 'folding', look: 'real', title: 'Week 4: folding of the embryo', ch: 'General embryology', dur: 46, poster: 0.42,
@@ -81,9 +81,9 @@ export default {
     S.lab('Neural tube', () => nt.getWorldPosition(V()).add(V(0.25, 0.1, 0.6)), 0.6, 1, [30, -26]);
     S.lab('Somite', () => somB[1].getWorldPosition(V()).add(V(0.25, 0, 0.6)), 0.6, 1, [34, -6]);
     S.lab('Dorsal aorta', () => ao[1].getWorldPosition(V()).add(V(0, 0, 0.6)), 0.6, 1, [44, 14]);
-    S.lab('Somatic mesoderm', () => V(-1.3 + 0.6 * ss(S.t, 0.66, 0.9), -0.4, 0.6), 0.58, 1, [-30, -20]);
-    S.lab('Splanchnic mesoderm', () => V(-0.55, -0.45 - 0.1 * ss(S.t, 0.66, 0.9), 0.6), 0.6, 1, [-26, 40]);
-    S.lab('Intraembryonic coelom', () => V(0.75 - 0.2 * ss(S.t, 0.66, 0.9), -0.6, 0.6), 0.6, 1, [30, 30]);
+    S.lab('Somatic mesoderm', () => V(-1.3 + 0.6 * ss(S.t, 0.66, 0.9), -0.4, 0.6), 0.7, 1, [-30, -20]);
+    S.lab('Splanchnic mesoderm', () => V(-0.55, -0.45 - 0.1 * ss(S.t, 0.66, 0.9), 0.6), 0.7, 1, [-26, 40]);
+    S.lab('Intraembryonic coelom', () => V(0.75 - 0.2 * ss(S.t, 0.66, 0.9), -0.6, 0.6), 0.72, 1, [30, 30]);
     S.lab('Gut tube', () => V(0, -0.45 - 0.33 * ss(S.t, 0.66, 0.88), 0.6), 0.78, 1, [30, 40]);
     S.lab('Dorsal mesentery', () => V(0, -0.15, 0.6), 0.82, 1, [36, 6]);
     S.lab('Amnion', () => V(-1.1, 1.1, 0.6), 0.6, 1, [-26, -24]);

@@ -1,7 +1,7 @@
 /* ---------- 278. Germinal matrix and intraventricular haemorrhage in preterm babies */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e20';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e20';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e21';
 
 export default {
   id: 'ivh', look: 'real', title: 'Germinal matrix and intraventricular haemorrhage in preterm babies', ch: 'Clinical embryology', sys: 'Nervous system', dur: 44, poster: 0.6,
@@ -27,7 +27,7 @@ export default {
     S.lab('Venous infarction of white matter', () => inf.position, 0.62, 0.8, [44, 10]);
     S.lab('Post-haemorrhagic hydrocephalus', () => lv[0].position.clone().add(V(-0.6, 1.2, 0.2)), 0.78, 1, [-44, -10]);
     return (t) => {
-      vs.set(t); setOp(brM, 0.16); setOp(vM, 0.65); setOp(gmM, 1 - 0.5 * ss(t, 0.8, 0.9)); const b = ss(t, 0.46, 0.56); setOp(bM, b); bl.scale.setScalar(0.1 + 1.6 * b * 0.1);
+      vs.set(t); setOp(brM, 1); setOp(vM, 0.65); setOp(gmM, 1 - 0.5 * ss(t, 0.8, 0.9)); const b = ss(t, 0.46, 0.56); setOp(bM, b); bl.scale.setScalar(0.1 + 1.6 * b * 0.1);
       setOp(ivM, 0.85 * ss(t, 0.52, 0.62)); setOp(ifM, ss(t, 0.62, 0.7)); const h = ss(t, 0.78, 0.9); lv.forEach((m, i) => m.scale.set(1 + 0.6 * h, 1 + 0.6 * h, 1)); iv.scale.set(1 + 0.6 * h, 1 + 0.6 * h, 1);
     };
   },

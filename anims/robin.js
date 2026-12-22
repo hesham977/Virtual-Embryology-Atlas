@@ -1,6 +1,6 @@
 /* ---------- 149. Pierre Robin sequence */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e20';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e21';
 
 export default {
   id: 'robin', look: 'real', title: 'Pierre Robin sequence: small jaw, displaced tongue and cleft palate', ch: 'Clinical embryology', sys: 'Head and neck', dur: 42, poster: 0.5,
@@ -15,12 +15,12 @@ export default {
     const g = S.root, D = 42;
     const head = ellip(M(0xe3a88e, { bump: 0.4, op: 0.3, fade: true }), V(0, 0.4, 0), [1.1, 1.3, 1.2]); g.add(head);
     const maxM = M(0xeadfcf, { rough: 0.5 }), max = ellip(maxM, V(0, -0.15, 0.6), [0.55, 0.15, 0.55]); g.add(max);
-    const mM = M(0xeadfcf, { rough: 0.5 }), mand = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.1, 10, 30, Math.PI), mM); mand.rotation.x = Math.PI / 2; mand.rotation.z = Math.PI; g.add(mand);
+    const mM = M(0xeadfcf, { rough: 0.5 }), mand = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.1, 10, 30, Math.PI), mM); mand.rotation.x = Math.PI / 2; g.add(mand);
     const tg = ellip(M(0xd07878, { bump: 0.7 }), V(), [0.3, 0.22, 0.48]); g.add(tg);
     const sh = [-1, 1].map(sd => { const m = ellip(M(0xd89a8a, { bump: 0.4 }), V(sd * 0.3, -0.3, 0.5), [0.2, 0.06, 0.45]); g.add(m); return m; });
     const aw = tube([V(0, -0.3, -0.5), V(0, -1.4, -0.45)], 0.12, M(0x80b0e0, { em: 0x4070a0, emI: 0.4, op: 0.8, fade: true }), 10); g.add(aw);
-    S.lab('Mandible (first arch)', V(0, -0.9, 0.9), 0.02, 0.5, [44, 10]);
-    S.lab('Small, retruded mandible', V(0, -0.9, 0.6), 0.28, 0.5, [44, 10]);
+    S.lab('Mandible (first arch)', () => V(0.1, -0.85, mand.position.z + 0.55 * mand.scale.x), 0.02, 0.26, [44, 10]);
+    S.lab('Small, retruded mandible', () => V(0.1, -0.85, mand.position.z + 0.55 * mand.scale.x), 0.28, 0.5, [44, 10]);
     S.lab('Tongue blocks the palatal shelves', V(0, -0.3, 0.3), 0.5, 0.74, [44, -10]);
     S.lab('U-shaped cleft palate', V(0.3, -0.3, 0.7), 0.52, 0.74, [-44, -10]);
     S.lab('Tongue falls back: airway blocked', V(0, -0.6, -0.4), 0.76, 1, [44, 0]);

@@ -1,6 +1,6 @@
 /* ---------- 50. Malrotation of the midgut and volvulus */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e21';
 
 export default {
   id: 'malrot', look: 'real', title: 'Malrotation of the midgut and volvulus', ch: 'Clinical embryology', sys: 'Digestive system', dur: 48, poster: 0.66,
@@ -50,7 +50,8 @@ export default {
     S.lab('Colon on the left', V(1.6, 0.0, 0.5), 0.3, 0.42, [44, 0]);
     S.lab('Narrow mesenteric pedicle', V(0, 0.3, 0.2), 0.44, 0.58, [44, -10]);
     S.lab('Twist around the SMA', V(0.05, 0.4, 0.5), 0.6, 0.9, [44, -20]);
-    S.lab('Ischaemic bowel', V(-0.9, -1.0, 1.0), 0.66, 0.9, [-44, 20]);
+    const isP = V();
+    S.lab('Ischaemic bowel', () => isP, 0.66, 0.9, [-44, 20]);
     let last = -1;
     return (t) => {
       const key = Math.round(t * 300);
@@ -64,7 +65,7 @@ export default {
         for (let i = 1; i <= 70; i++) { const u = i / 71, a = i * 0.62, r = 0.62 + 0.28 * Math.sin(i * 0.31); pts.push(sbC.clone().add(V(r * Math.cos(a) + 0.25 * Math.sin(i * 0.23), 0.95 - u * 1.9 + 0.28 * Math.sin(a * 1.37), 0.5 * r * Math.sin(a) + 0.15 * Math.cos(i * 0.41)))); }
         pts.push(caeP.clone().add(V(0.25, 0.1, 0)));
         const tw = pts.map((p, i) => (i === 0 ? p : twist(p, ang * Math.min(1, i / 10))));
-        reTube(sb, tw, 0.115, 700);
+        reTube(sb, tw, 0.115, 700); isP.copy(tw[38]);
         const caeT = twist(caeP, ang); cae.position.copy(caeT);
         reTube(colon, [caeT, ...LA(N.col, R.col, k).map((p, i) => (i < 2 ? twist(p, ang * (1 - i * 0.5)) : p))], 0.17, 120);
         const r0 = L(N.root[0], R.root[0], k), r1 = L(N.root[1], R.root[1], k);

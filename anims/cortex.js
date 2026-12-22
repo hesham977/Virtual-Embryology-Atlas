@@ -1,6 +1,6 @@
 /* ---------- 101. Cerebral cortex: neuronal migration, lissencephaly and microcephaly */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, SPHs } from '../anim.js?v=e20';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, SPHs } from '../anim.js?v=e21';
 
 export default {
   id: 'cortex', look: 'real', title: 'Building the cerebral cortex: neuronal migration, lissencephaly and microcephaly', ch: 'Clinical embryology', sys: 'Nervous system', dur: 46, poster: 0.36,
@@ -23,7 +23,7 @@ export default {
     const base = brain.geometry.attributes.position.array.slice();
     S.lab('Ventricular zone', V(1.8, -1.3, 0.6), 0.0, 0.42, [44, 10]);
     S.lab('Radial glial fibres', V(-1.2, 0.2, 0.2), 0.02, 0.42, [-44, -10]);
-    S.lab('Deep layers form first', V(1.4, 0.7, 0.6), 0.22, 0.42, [44, -10]);
+    S.lab('Deep layers form first', V(1.88, -0.4, 0.12), 0.22, 0.42, [44, -10]);
     S.lab('Gyri and sulci', V(1.0, 1.2, 0.8), 0.46, 0.66, [44, -10]);
     S.lab('Smooth brain: lissencephaly', V(1.0, 1.2, 0.8), 0.68, 0.84, [44, -10]);
     S.lab('Small brain: microcephaly', V(0.8, 0.9, 0.8), 0.86, 1, [44, -10]);

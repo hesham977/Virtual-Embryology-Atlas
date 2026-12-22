@@ -1,6 +1,6 @@
 /* ---------- 198. The meninges and arachnoid cysts */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e20';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e21';
 
 export default {
   id: 'arachnoid', look: 'real', title: 'Development of the meninges and arachnoid cysts', ch: 'Clinical embryology', sys: 'Nervous system', dur: 42, poster: 0.62,
@@ -16,9 +16,9 @@ export default {
     const brain = ellip(M(0xe8c0b0, { bump: 1.0 }), V(0, 0.4, 0), [0.95, 0.8, 1.1]); g.add(brain);
     const pia = ellip(M(0xf0b0b0, { op: 0.35, fade: true }), V(0, 0.4, 0), [0.98, 0.83, 1.13]), ara = ellip(M(0xf4f0f0, { op: 0.3, fade: true }), V(0, 0.4, 0), [1.08, 0.93, 1.23]), dura = ellip(M(0xd8c8b0, { op: 0.4, fade: true, side: THREE.DoubleSide }), V(0, 0.4, 0), [1.13, 0.98, 1.28]); g.add(pia, ara, dura);
     const cyM = M(0x9ac8f0, { op: 0.75, fade: true, coat: 1 }), cy = ellip(cyM, V(0.85, 0.1, 0.45), [0.2, 0.2, 0.25]); g.add(cy);
-    S.lab('Dura mater (mesoderm)', V(1.0, 0.9, 0.4), 0.02, 0.26, [44, -10]);
-    S.lab('Arachnoid and pia (neural crest)', V(1.0, 0.6, 0.5), 0.04, 0.5, [44, 0]);
-    S.lab('Subarachnoid space with CSF', V(0.9, 0.4, 0.6), 0.28, 0.5, [44, 10]);
+    S.lab('Dura mater (mesoderm)', V(0.8, 1.0, 0.46), 0.02, 0.26, [44, -10]);
+    S.lab('Arachnoid and pia (neural crest)', V(0.9, 0.62, 0.66), 0.04, 0.5, [44, 0]);
+    S.lab('Subarachnoid space with CSF', V(0.88, 0.25, 0.64), 0.28, 0.5, [44, 10]);
     S.lab('Arachnoid cyst in the middle cranial fossa', V(0.85, 0.1, 0.65), 0.52, 1, [44, 10]);
     return (t) => {
       setOp(pia.material, 0.35 * ss(t, 0.02, 0.1)); setOp(ara.material, 0.3 * ss(t, 0.04, 0.12)); setOp(dura.material, 0.4 * ss(t, 0.02, 0.1)); ara.scale.set(1.08 + 0.05 * ss(t, 0.26, 0.4), 0.93 + 0.05 * ss(t, 0.26, 0.4), 1.23 + 0.05 * ss(t, 0.26, 0.4));
