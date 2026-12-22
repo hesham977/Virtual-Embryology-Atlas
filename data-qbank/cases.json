@@ -729,7 +729,7 @@
       "Goitre"
      ],
      "answer": 1,
-     "explanation": "Remnant of the cervical sinus.",
+     "explanation": "It is a remnant of the cervical sinus and lies lateral, at the front border of the sternocleidomastoid.",
      "links": [],
      "id": "C15a"
     },
@@ -984,7 +984,7 @@
       "Ebstein anomaly"
      ],
      "answer": 1,
-     "explanation": "Two parallel circulations.",
+     "explanation": "The aorta leaves the right ventricle and the pulmonary artery the left, so two separate circulations run in parallel.",
      "links": [],
      "id": "C20a"
     },
@@ -1165,7 +1165,7 @@
       "47,XXX"
      ],
      "answer": 1,
-     "explanation": "Turner syndrome.",
+     "explanation": "Turner syndrome (45,X): short stature and webbed neck with coarctation of the aorta.",
      "links": [],
      "id": "C23c"
     }
@@ -1392,7 +1392,7 @@
       "Polyp"
      ],
      "answer": 1,
-     "explanation": "Rule of twos.",
+     "explanation": "It is the commonest cause of painless, heavy rectal bleeding in a toddler; remember the rule of twos.",
      "links": [],
      "id": "C28a"
     },
@@ -1749,7 +1749,7 @@
       "Cryptorchidism"
      ],
      "answer": 1,
-     "explanation": "Ventral opening.",
+     "explanation": "In hypospadias the opening is on the ventral surface; in epispadias it is on the dorsum.",
      "links": [],
      "id": "C35a"
     },
@@ -2004,7 +2004,7 @@
       "Herpes"
      ],
      "answer": 1,
-     "explanation": "Classic triad.",
+     "explanation": "Cataract, deafness and patent ductus arteriosus form the classic triad of congenital rubella.",
      "links": [],
      "id": "C40a"
     },
