@@ -1,6 +1,6 @@
 /* ---------- 110. Inner ear development and congenital deafness */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e21';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e22';
 
 export default {
   id: 'deafness', look: 'real', title: 'Inner ear development and congenital hearing loss', ch: 'Clinical embryology', sys: 'Eye and ear', dur: 44, poster: 0.5,

@@ -1,7 +1,7 @@
 /* ---------- 212. The proepicardium and epicardium */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e21';
-import { R, dots } from './_kit.js?v=e21';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e22';
+import { R, dots } from './_kit.js?v=e22';
 
 export default {
   id: 'proepicard', look: 'real', title: 'The proepicardium and the epicardium', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.42,

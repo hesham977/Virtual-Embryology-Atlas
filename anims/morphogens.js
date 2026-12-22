@@ -1,7 +1,7 @@
 /* ---------- 176. Signalling molecules and morphogen gradients */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e21';
-import { dots, skinMat } from './_kit.js?v=e21';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e22';
+import { dots, skinMat } from './_kit.js?v=e22';
 
 export default {
   id: 'morphogens', look: 'real', title: 'Morphogen gradients: sonic hedgehog in the limb and neural tube', ch: 'General embryology', sys: 'Early development', dur: 44, poster: 0.62,

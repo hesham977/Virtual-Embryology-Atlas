@@ -1,7 +1,7 @@
 /* ---------- 132. Pulmonary valve stenosis */
 import * as THREE from 'three';
-import { Flow, V, M, ellip, keyCam, ss, win, setOp } from '../anim.js?v=e21';
-import { heart4, stdFlows, rbcOpts, REAL } from './_heart4.js?v=e21';
+import { Flow, V, M, ellip, keyCam, ss, win, setOp } from '../anim.js?v=e22';
+import { heart4, stdFlows, rbcOpts, REAL } from './_heart4.js?v=e22';
 
 export default {
   id: 'pulmsten', look: 'real', title: 'Pulmonary valve stenosis and pulmonary atresia', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.5,

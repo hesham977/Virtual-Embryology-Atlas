@@ -1,6 +1,6 @@
 /* ---------- 70. Hydatidiform mole */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, SPHs } from '../anim.js?v=e21';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, SPHs } from '../anim.js?v=e22';
 
 export default {
   id: 'mole', look: 'real', title: 'Hydatidiform mole: complete and partial', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 46, poster: 0.5,

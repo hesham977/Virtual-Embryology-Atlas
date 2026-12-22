@@ -1,7 +1,7 @@
 /* ---------- 238. Placenta praevia */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e21';
-import { fetus as fetusKit } from './_kit.js?v=e21';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e22';
+import { fetus as fetusKit } from './_kit.js?v=e22';
 
 export default {
   id: 'previa', look: 'real', title: 'Placenta praevia', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 44, poster: 0.55,

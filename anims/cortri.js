@@ -1,6 +1,6 @@
 /* ---------- 140. The common pulmonary vein and cor triatriatum */
 import * as THREE from 'three';
-import { Flow, V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e21';
+import { Flow, V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e22';
 
 export default {
   id: 'cortri', look: 'real', title: 'Incorporation of the pulmonary veins and cor triatriatum', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.6,

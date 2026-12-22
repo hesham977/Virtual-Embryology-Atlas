@@ -1,6 +1,6 @@
 /* ---------- 81. Teratogens and critical periods */
 import * as THREE from 'three';
-import { M, V, keyCam, lerp, setOp, ss, win } from '../anim.js?v=e21';
+import { M, V, keyCam, lerp, setOp, ss, win } from '../anim.js?v=e22';
 
 export default {
   id: 'teratogens', look: 'real', title: 'Teratogens and critical periods of development', ch: 'Clinical embryology', sys: 'Early development', dur: 48, poster: 0.5,

@@ -1,6 +1,6 @@
 /* ---------- 90. Dandy-Walker malformation */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e21';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e22';
 
 export default {
   id: 'dandywalker', look: 'real', title: 'Dandy-Walker malformation of the cerebellum', ch: 'Clinical embryology', sys: 'Nervous system', dur: 42, poster: 0.62,

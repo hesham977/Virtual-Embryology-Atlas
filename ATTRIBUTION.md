@@ -248,7 +248,7 @@ The 3D animations are original work drawn in code for this atlas (MIT licence). 
 - Placenta at term (scheme with histology) — Silini AR, Di Pietro R, Lang-Olip I, Alviano F, Banerjee A, Basile M, Borutinskaite V, Eissner G, Gellhaus A, Giebel B,  — [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — [source](https://commons.wikimedia.org/wiki/File:Schematic_representation_of_a_human_placenta_at_term.jpg)
 - Placenta in the first trimester (scheme with histology) — Silini AR, Di Pietro R, Lang-Olip I, Alviano F, Banerjee A, Basile M, Borutinskaite V, Eissner G, Gellhaus A, Giebel B,  — [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — [source](https://commons.wikimedia.org/wiki/File:Schematic_representation_of_a_human_placenta_during_the_first_trimester_of_pregnancy.jpg)
 - Placental circulation (Gray) — Henry Vandyke Carter — Public domain — [source](https://commons.wikimedia.org/wiki/File:Gray39.png)
-- Secondary chorionic villi (diagram, Spanish labels) — Henry Vandyke Carter — Public domain — [source](https://commons.wikimedia.org/wiki/File:Gray37.svg)
+- Chorionic villi with fetal vessels (diagram, Spanish labels) — Henry Vandyke Carter — Public domain — [source](https://commons.wikimedia.org/wiki/File:Gray37.svg)
 - Sagittal section of a 2 mm human embryo (Graf Spee) — Henry Vandyke Carter — Public domain — [source](https://commons.wikimedia.org/wiki/File:Gray21.png)
 - Gravid uterus in the third to fourth month (Gray) — Henry Vandyke Carter — Public domain — [source](https://commons.wikimedia.org/wiki/File:Gray34.png)
 - Subchorionic fibrin deposition on ultrasound — Mme Mim — [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) — [source](https://commons.wikimedia.org/wiki/File:Subchorionic_fibrin_deposition.jpg)

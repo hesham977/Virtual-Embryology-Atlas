@@ -1,7 +1,7 @@
 /* ---------- 273. The nasolacrimal duct and its obstruction */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e21';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e22';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e22';
 
 export default {
   id: 'nasolacrimal', look: 'real', title: 'The nasolacrimal duct and its obstruction', ch: 'Systemic embryology', sys: 'Head and neck', dur: 44, poster: 0.6,

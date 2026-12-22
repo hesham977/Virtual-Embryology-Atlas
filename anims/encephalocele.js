@@ -1,6 +1,6 @@
 /* ---------- 107. Encephalocele and cranial meningocele */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win } from '../anim.js?v=e21';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win } from '../anim.js?v=e22';
 
 export default {
   id: 'encephalocele', look: 'real', title: 'Cranium bifidum: meningocele and encephalocele', ch: 'Clinical embryology', sys: 'Nervous system', dur: 40, poster: 0.62,

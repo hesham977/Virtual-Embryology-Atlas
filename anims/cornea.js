@@ -1,7 +1,7 @@
 /* ---------- 279. Development of the cornea and anterior chamber */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e21';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e21';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e22';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e22';
 
 export default {
   id: 'cornea', look: 'real', title: 'Development of the cornea and anterior chamber', ch: 'Systemic embryology', sys: 'Eye and ear', dur: 44, poster: 0.6,

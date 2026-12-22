@@ -1,7 +1,7 @@
 /* ---------- 228. Primary megaureter */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, crv } from '../anim.js?v=e21';
-import { kidneyE } from './_kit.js?v=e21';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, crv } from '../anim.js?v=e22';
+import { kidneyE } from './_kit.js?v=e22';
 
 export default {
   id: 'megaureter', look: 'real', title: 'Primary obstructive megaureter', ch: 'Clinical embryology', sys: 'Urinary system', dur: 44, poster: 0.55,

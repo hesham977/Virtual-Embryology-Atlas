@@ -1,6 +1,6 @@
 /* ---------- 147. Mesenteries and retroperitoneal organs */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e21';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e22';
 
 export default {
   id: 'retroperit', look: 'real', title: 'Mesenteries and secondarily retroperitoneal organs', ch: 'Systemic embryology', sys: 'Digestive system', dur: 44, poster: 0.62,

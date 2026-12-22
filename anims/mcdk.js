@@ -1,7 +1,7 @@
 /* ---------- 227. Multicystic dysplastic kidney */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e21';
-import { R, dots , kidneyE } from './_kit.js?v=e21';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e22';
+import { R, dots , kidneyE } from './_kit.js?v=e22';
 
 export default {
   id: 'mcdk', look: 'real', title: 'Multicystic dysplastic kidney', ch: 'Clinical embryology', sys: 'Urinary system', dur: 44, poster: 0.55,

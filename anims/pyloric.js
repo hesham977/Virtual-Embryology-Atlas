@@ -1,7 +1,7 @@
 /* ---------- 51. Infantile hypertrophic pyloric stenosis */
 import * as THREE from 'three';
-import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e21';
-import { mirrored } from './_kit.js?v=e21';
+import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e22';
+import { mirrored } from './_kit.js?v=e22';
 
 export default {
   id: 'pyloric', look: 'real', title: 'Infantile hypertrophic pyloric stenosis', ch: 'Clinical embryology', sys: 'Digestive system', dur: 42, poster: 0.5,

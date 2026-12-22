@@ -1,6 +1,6 @@
 /* ---------- 6. Heart tube formation and looping */
 import * as THREE from 'three';
-import { C, M, V, VarTube, lerp, setOp, ss, tube } from '../anim.js?v=e21';
+import { C, M, V, VarTube, lerp, setOp, ss, tube } from '../anim.js?v=e22';
 
 export default {
   id: 'heart', look: 'real', title: 'Heart tube formation and cardiac looping', ch: 'Systemic embryology', dur: 40, poster: 0.8,
