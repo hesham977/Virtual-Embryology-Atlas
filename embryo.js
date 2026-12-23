@@ -1,8 +1,8 @@
 /* Embryology atlas: openly licensed images by chapter (Wikimedia Commons; each image keeps its own author and licence),
    plus real 3D embryos (embryo3d.js). Website-only material (data-embryo/): not part of the offline app. */
-import { t } from './i18n.js?v=e22';
-import { show3d, lang3d } from './embryo3d.js?v=e22';
-import { ANIMS, openAnim, stopAnim, animLang } from './anim.js?v=e22';
+import { t } from './i18n.js?v=e23';
+import { show3d, lang3d } from './embryo3d.js?v=e23';
+import { ANIMS, openAnim, stopAnim, animLang } from './anim.js?v=e23';
 
 const $ = (s) => document.querySelector(s);
 const DIR = 'data-embryo/', VER = 'e22';

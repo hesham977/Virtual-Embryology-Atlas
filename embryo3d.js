@@ -4,7 +4,7 @@
    and stages 12-16 stretched 2.4x along the section axis to restore their proportions. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t } from './i18n.js?v=e22';
+import { t } from './i18n.js?v=e23';
 
 const $ = (s) => document.querySelector(s);
 const DIR = 'data-embryo/3d/', VER = 'e1';
