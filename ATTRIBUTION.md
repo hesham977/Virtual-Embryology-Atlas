@@ -12,7 +12,7 @@ Six human embryos of the Carnegie Collection (Carnegie stages 12, 14, 16, 18, 20
 
 ## Animations and code
 
-The 3D animations are original work drawn in code for this atlas (MIT licence). They are simplified teaching schematics and not to scale. Rendering uses [three.js](https://threejs.org) (MIT).
+The 3D animations are original work drawn in code for this atlas (all rights reserved, see LICENSE). They are simplified teaching schematics and not to scale. Rendering uses [three.js](https://threejs.org) (MIT).
 
 ## Image list
 

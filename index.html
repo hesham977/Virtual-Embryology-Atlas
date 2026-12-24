@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-5wA3Z8E0Y0OTGN2sJH6JJETuF5CYTp6eGDxFbK0Gl1s=' 'sha256-y+AzcWoezivxPvmF5UxkTAwZ/QKKiT0Rylkb2d655Xo=' https://www.gstatic.com/firebasejs/11.0.2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self' https://firestore.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Virtual Embryology Atlas</title>
 <meta name="description" content="Free virtual embryology atlas: general and systemic (special) embryology with openly licensed images, real 3D human embryos (Carnegie stages 12–23) and step-by-step 3D animations, in 10 languages.">
@@ -12,6 +14,12 @@
 { "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
 </script>
 <script>try{var th=localStorage.getItem('atlas.theme');if(th)document.documentElement.dataset.theme=th}catch(e){}</script>
+<meta name="author" content="Prof. Hesham N. Mustafa">
+<meta name="copyright" content="© 2026 Prof. Hesham N. Mustafa. Original scientific content: all rights reserved.">
+<meta name="tdm-reservation" content="1">
+<link rel="license" href="LICENSE">
+<link rel="stylesheet" href="protect.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Virtual Embryology Atlas", "url": "https://hesham977.github.io/Virtual-Embryology-Atlas/", "author": {"@type": "Person", "name": "Prof. Hesham N. Mustafa", "identifier": "https://orcid.org/0000-0003-1188-2187"}, "copyrightHolder": {"@type": "Person", "name": "Prof. Hesham N. Mustafa"}, "copyrightYear": 2026, "license": "https://hesham977.github.io/Virtual-Embryology-Atlas/LICENSE", "isAccessibleForFree": true}</script>
 </head>
 <body class="rad histoSite embryoSite">
 <header id="top">
@@ -65,7 +73,8 @@
   <div id="stats" hidden></div>
   <footer>
     <p>&copy; 2026 Prof. Hesham N. Mustafa. Interface, software and the original 3D animations. Underlying images and 3D embryo models remain the property of their owners under the licences below.</p>
-    <p>Images: Wikimedia Commons, each under its own open licence (public domain, CC0, CC BY or CC BY-SA), with author, licence and source shown on every image; see <a href="ATTRIBUTION.md">ATTRIBUTION</a>. 3D embryos: kbrowne, <a href="https://3d.nih.gov" target="_blank" rel="noopener">NIH 3D</a>, Virtual Human Embryo project (Carnegie Collection), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, adapted. Animations and code: original, MIT. Narration: original script, synthetic voice (Kokoro-82M, Apache 2.0). Part of a set with the <a href="https://hesham977.github.io/Anatomy-Atlas/">3D Anatomy Atlas</a> and the <a href="https://hesham977.github.io/Virtual-Histology-Atlas/">Virtual Histology Atlas</a>. Question bank and clinical cases: original material written for this atlas. Free, non-commercial educational use; not a diagnostic tool.</p>
+    <p>Images: Wikimedia Commons, each under its own open licence (public domain, CC0, CC BY or CC BY-SA), with author, licence and source shown on every image; see <a href="ATTRIBUTION.md">ATTRIBUTION</a>. 3D embryos: kbrowne, <a href="https://3d.nih.gov" target="_blank" rel="noopener">NIH 3D</a>, Virtual Human Embryo project (Carnegie Collection), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, adapted. Animations: original, all rights reserved; program code: MIT. Narration: original script, synthetic voice (Kokoro-82M, Apache 2.0). Part of a set with the <a href="https://hesham977.github.io/Anatomy-Atlas/">3D Anatomy Atlas</a> and the <a href="https://hesham977.github.io/Virtual-Histology-Atlas/">Virtual Histology Atlas</a>. Question bank and clinical cases: original material written for this atlas. Free, non-commercial educational use; not a diagnostic tool.</p>
+    <p><b>Original scientific content: all rights reserved.</b> Free to use on this website for personal study. Any copying, re-hosting, modification, sale or AI training use needs prior written permission: <a href="mailto:hmustafa@kau.edu.sa">hmustafa@kau.edu.sa</a>. The program code is MIT and third-party material keeps its own licence. See <a href="LICENSE">LICENSE</a>.</p>
   </footer>
 </aside>
 
