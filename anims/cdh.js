@@ -1,6 +1,6 @@
 /* ---------- 66. Congenital diaphragmatic hernia */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e22';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e25';
 
 export default {
   id: 'cdh', look: 'real', title: 'Congenital diaphragmatic hernia', ch: 'Clinical embryology', sys: 'Respiratory system', dur: 44, poster: 0.5,

@@ -8,8 +8,8 @@
 <title>Virtual Embryology Atlas</title>
 <meta name="description" content="Free virtual embryology atlas: general and systemic (special) embryology with openly licensed images, real 3D human embryos (Carnegie stages 12–23) and step-by-step 3D animations, in 10 languages.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161719'/%3E%3Cpath d='M9 23 23 9' stroke='%23e7c98f' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='21' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='11' cy='24' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='21' cy='8' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='24' cy='11' r='2.6' fill='%23e7c98f'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=e23">
-<link rel="stylesheet" href="site.css?v=e23">
+<link rel="stylesheet" href="style.css?v=e25">
+<link rel="stylesheet" href="site.css?v=e25">
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
 </script>
@@ -34,8 +34,9 @@
     <a class="tab on" href="./" data-i18n="embryo">Embryology</a>
     <a class="tab" href="https://hesham977.github.io/Virtual-Radiology-Atlas/" data-i18n="rad_nav">Radiology</a>
   </nav>
-  <div class="top3d five">
+  <div class="top3d six">
     <button id="goHome" class="b3d go"><svg viewBox="0 0 24 24"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v4H4zM14 15h6v4h-6z"/></svg><span data-i18n="h_home">Atlas overview</span><i></i></button>
+    <button id="lesOpen" class="b3d emr"><svg viewBox="0 0 24 24"><path d="M4 5.500c3-1.300 5.500-1 8 .7 2.500-1.700 5-2 8-.7V18c-3-1.200-5.500-1-8 .7-2.500-1.700-5-1.900-8-.7zM12 6.200v12.500"/></svg><span data-i18n="lectures">Lectures</span><i></i></button>
     <button id="go3d" class="b3d go sap"><svg viewBox="0 0 24 24"><path d="M12 3 20.500 7.500v9L12 21l-8.500-4.500v-9zM12 12v9M3.500 7.500 12 12l8.500-4.500"/></svg><span data-i18n="e_3d">3D embryos</span><i></i></button>
     <button id="goAn" class="b3d go ame"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.500v7l6-3.500z"/></svg><span data-i18n="e_anims">Animations</span><i></i></button>
     <button id="goQb" class="b3d tea"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.2 2.6c-.9.5-1.4 1-1.4 2M12 17.2v.1"/></svg><span data-i18n="mode_mcq">Question bank</span><i>300</i></button>
@@ -73,7 +74,7 @@
   <div id="stats" hidden></div>
   <footer>
     <p>&copy; 2026 Prof. Hesham N. Mustafa. Interface, software and the original 3D animations. Underlying images and 3D embryo models remain the property of their owners under the licences below.</p>
-    <p>Images: Wikimedia Commons, each under its own open licence (public domain, CC0, CC BY or CC BY-SA), with author, licence and source shown on every image; see <a href="ATTRIBUTION.md">ATTRIBUTION</a>. 3D embryos: kbrowne, <a href="https://3d.nih.gov" target="_blank" rel="noopener">NIH 3D</a>, Virtual Human Embryo project (Carnegie Collection), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, adapted. Animations: original, all rights reserved; program code: MIT. Narration: original script, synthetic voice (Kokoro-82M, Apache 2.0). Part of a set with the <a href="https://hesham977.github.io/Anatomy-Atlas/">3D Anatomy Atlas</a> and the <a href="https://hesham977.github.io/Virtual-Histology-Atlas/">Virtual Histology Atlas</a>. Question bank and clinical cases: original material written for this atlas. Free, non-commercial educational use; not a diagnostic tool.</p>
+    <p>Images: Wikimedia Commons, each under its own open licence (public domain, CC0, CC BY or CC BY-SA), with author, licence and source shown on every image; see <a href="ATTRIBUTION.md">ATTRIBUTION</a>. Lecture pictures from the companion atlases: Digital Histology (VCU) and University of Michigan, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; 3D Anatomy Atlas models, CC BY-SA 4.0. 3D embryos: kbrowne, <a href="https://3d.nih.gov" target="_blank" rel="noopener">NIH 3D</a>, Virtual Human Embryo project (Carnegie Collection), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, adapted. Animations: original, all rights reserved; program code: MIT. Narration: original script, synthetic voice (Kokoro-82M, Apache 2.0). Part of a set with the <a href="https://hesham977.github.io/Anatomy-Atlas/">3D Anatomy Atlas</a> and the <a href="https://hesham977.github.io/Virtual-Histology-Atlas/">Virtual Histology Atlas</a>. Question bank and clinical cases: original material written for this atlas. Free, non-commercial educational use; not a diagnostic tool.</p>
     <p><b>Original scientific content: all rights reserved.</b> Free to use on this website for personal study. Any copying, re-hosting, modification, sale or AI training use needs prior written permission: <a href="mailto:hesham9770@gmail.com">hesham9770@gmail.com</a>. The program code is MIT and third-party material keeps its own licence. See <a href="LICENSE">LICENSE</a>.</p>
   </footer>
 </aside>
@@ -133,8 +134,15 @@
   </div>
 </section>
 
-<script type="module" src="site.js?v=e23"></script>
-<script type="module" src="qbank.js?v=e23"></script>
-<script type="module" src="stats.js?v=e23"></script>
+<section id="lesView" hidden>
+  <div id="lesBar"><button id="lesPick" class="pk"></button><button id="lesPrev" class="ar" aria-label="Previous topic">‹</button><select id="lesTopic" aria-label="Topic"></select><button id="lesNext" class="ar" aria-label="Next topic">›</button><button id="lesPlay" class="p3" data-i18n-title="a_play" aria-label="Play"></button><button id="lesVoice" class="p3" data-i18n-title="a_voice" aria-label="Voice"></button><div id="lesZ"><button id="lesZin" aria-label="Zoom in">+</button><button id="lesZout" aria-label="Zoom out">&minus;</button></div><button id="lesNames">Names</button><button id="lesFacts">Notes</button><button id="lesX" class="x" aria-label="Close">×</button></div>
+  <aside id="lesCard"></aside>
+  <div id="lesMain"><div id="lesStage"><canvas id="lesCv" aria-label="Embryology picture"></canvas><svg id="lesLn"></svg><div id="lesNm"></div><div id="lesBusy" hidden><div class="spin"></div></div></div><div id="lesStrip"></div></div>
+</section>
+<div id="lesMenu" hidden></div>
+
+<script type="module" src="site.js?v=e25"></script>
+<script type="module" src="qbank.js?v=e25"></script>
+<script type="module" src="stats.js?v=e25"></script>
 </body>
 </html>

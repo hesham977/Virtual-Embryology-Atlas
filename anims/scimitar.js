@@ -1,7 +1,7 @@
 /* ---------- 188. Partial anomalous pulmonary venous return and scimitar syndrome */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e22';
-import { mirrored } from './_kit.js?v=e22';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e25';
+import { mirrored } from './_kit.js?v=e25';
 
 export default {
   id: 'scimitar', look: 'real', title: 'Partial anomalous pulmonary venous return and scimitar syndrome', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.62,

@@ -1,7 +1,7 @@
 /* ---------- 35. Atrioventricular septal defect */
 import * as THREE from 'three';
-import { Flow, V, keyCam, lerp, ss, win } from '../anim.js?v=e22';
-import { heart4, stdFlows, RED, BLUE, MIX, rbcOpts, REAL } from './_heart4.js?v=e22';
+import { Flow, V, keyCam, lerp, ss, win } from '../anim.js?v=e25';
+import { heart4, stdFlows, RED, BLUE, MIX, rbcOpts, REAL } from './_heart4.js?v=e25';
 
 export default {
   id: 'avsd', look: 'real', title: 'Atrioventricular septal defect (endocardial cushion defect)', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 46, poster: 0.5,

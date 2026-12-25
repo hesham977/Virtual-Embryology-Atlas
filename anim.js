@@ -12,8 +12,8 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
-import { t as tr } from './i18n.js?v=e23';
-import { STAGES, loadStage } from './embryo3d.js?v=e23';
+import { t as tr } from './i18n.js?v=e25';
+import { STAGES, loadStage } from './embryo3d.js?v=e25';
 
 const $ = (s) => document.querySelector(s);
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -193,6 +193,7 @@ function splitDirs(dir, a, spin) {
 }
 
 /* ---------------------------------------------------------------- labels */
+const LCOL = ['#ffd23f', '#4cc9f0', '#ff6b6b', '#7ae582', '#f78bd0', '#ff9f43', '#a78bfa', '#2ee6c5', '#f4f1de', '#c5e063', '#ff5da2', '#6ea8ff', '#e0a96d', '#b8f2e6'];
 class Labels {
   constructor(box) { this.box = box; this.L = []; this.svg = null; }
   clear() { this.box.innerHTML = '<svg class="aLines"></svg>'; this.svg = this.box.firstChild; this.L = []; }
@@ -203,7 +204,33 @@ class Labels {
     this.svg.appendChild(ln); this.box.append(dot, d);
     this.L.push({ d, dot, ln, at, a, b, off });
   }
+  // lecture mode: the names stand in two columns beside the model, each joined to its part by a line of its own colour
+  sides(cam, t, on, W, H) {
+    const p = V(), cw = Math.min(176, W * 0.27), A = [];
+    this.L.forEach((L, n) => {
+      const f = playing ? undefined : les.f?.[n]; let ok = on && (f !== undefined || win(t, L.a, L.b, 0.02) > 0.3); if (f && L.d.textContent !== f) { L.t0 ??= L.d.textContent; L.d.textContent = f; } else if (!f && L.t0) { L.d.textContent = L.t0; L.t0 = undefined; }
+      if (ok) { const at = typeof L.at === 'function' ? L.at() : L.at; if (!at) ok = false; else { p.copy(at.isObject3D ? at.getWorldPosition(V()) : at).project(cam); if (p.z > 1 || Math.abs(p.x) > 0.99 || Math.abs(p.y) > 0.99) ok = false; } }
+      L.d.style.opacity = L.dot.style.opacity = L.ln.style.opacity = ok ? 1 : 0;
+      if (!ok) { L.sd = undefined; return; }
+      const c = LCOL[n % LCOL.length]; L.d.style.setProperty('--c', c); L.dot.style.background = c; L.ln.style.stroke = c; L.d.style.maxWidth = `${cw - 10}px`;
+      L.x = (p.x * 0.5 + 0.5) * W; L.y = (-p.y * 0.5 + 0.5) * H; A.push(L);
+    });
+    const G = [A.filter(L => L.sd === 0), A.filter(L => L.sd === 1)], N = A.filter(L => L.sd === undefined).sort((a, b) => Math.abs(b.x - W / 2) - Math.abs(a.x - W / 2));
+    for (const L of N) { let k = L.x < W / 2 ? 0 : 1; if (G[k].length > G[1 - k].length + 1 && Math.abs(L.x - W / 2) < W * 0.2) k = 1 - k; L.sd = k; G[k].push(L); }
+    G.forEach((K, e) => {
+      K.sort((a, b) => a.y - b.y); const hh = K.map(L => L.d.offsetHeight + 5), tot = hh.reduce((a, b) => a + b, 0); let y = 6;
+      K.forEach((L, j) => { L.t = Math.max(y, L.y - hh[j] / 2); y = L.t + hh[j]; });
+      let m = H - 6; if (y > m) for (let j = K.length - 1; j >= 0; j--) { K[j].t = Math.min(K[j].t, m - hh[j]); m = K[j].t; }
+      if (tot > H - 12) K.forEach((L, j) => { L.t = 4 + j * (H - 8) / K.length; });
+      K.forEach((L, j) => {
+        L.yy = playing && L.yy !== undefined && L.sd === L.s0 ? L.yy + (L.t - L.yy) * 0.25 : L.t; L.s0 = L.sd;
+        const ex = e ? W - cw : cw; L.d.style.transform = e ? `translate(${ex}px,${L.yy}px)` : `translate(calc(${ex}px - 100%),${L.yy}px)`; L.dot.style.transform = `translate(${L.x - 4}px,${L.y - 4}px)`;
+        L.ln.setAttribute('x1', L.x); L.ln.setAttribute('y1', L.y); L.ln.setAttribute('x2', ex); L.ln.setAttribute('y2', L.yy + (hh[j] - 5) / 2);
+      });
+    });
+  }
   update(cam, t, on, W, H) {
+    this.box.classList.toggle('sd', !!les); if (les) return this.sides(cam, t, on, W, H);
     const p = V();
     for (const L of this.L) {
       const k = on ? win(t, L.a, L.b, 0.02) : 0;
@@ -315,11 +342,11 @@ function RoundedBox(w, h, d, r = 0.12) {
 
 /* ================================================================ the animations
    Each animation lives in anims/<id>.js and is loaded only when opened; anims/index.json lists them for the gallery. */
-export const ANIMS = await fetch('anims/index.json?v=e23').then(r => r.json()).catch(() => []);
+export const ANIMS = await fetch('anims/index.json?v=e25').then(r => r.json()).catch(() => []);
 const FULL = {};
 
 /* ================================================================ player */
-let vign = null, composer = null, gtao = null, bloom = null, bokeh = null, LIGHTS = null, bgStd = null, bgReal = null, look = '', ren, scene, cam, ctl, labels, cur = null, upd = null, T = 0, playing = false, speed = 1, raf = 0, last = 0, autoCam = true, showLabels = true, root = null, inited = false;
+let les = null, vign = null, composer = null, gtao = null, bloom = null, bokeh = null, LIGHTS = null, bgStd = null, bgReal = null, look = '', ren, scene, cam, ctl, labels, cur = null, upd = null, T = 0, playing = false, speed = 1, raf = 0, last = 0, autoCam = true, showLabels = true, root = null, inited = false;
 const S = { t: 0, dur: 40, kick: () => kick() };
 
 function init() {
@@ -397,7 +424,7 @@ function init() {
 }
 function size() {
   const cv = $('#aCv'), r = cv.getBoundingClientRect(); if (!r.width) return;
-  ren.setSize(r.width, r.height, false); if (composer) composer.setSize(r.width, r.height); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); kick();
+  ren.setSize(r.width, r.height, false); if (composer) composer.setSize(r.width, r.height); cam.aspect = r.width / r.height; cam.zoom = les ? 0.9 * Math.min(1, Math.max(0.5, cam.aspect / 1.5)) : 1; cam.updateProjectionMatrix(); kick();
 }
 function kick() { if (!raf) raf = requestAnimationFrame(frame); }
 function frame(now) {
@@ -411,7 +438,7 @@ function frame(now) {
     if (vd && VO.a && VO.k === vk && !VO.done) nt = Math.max(T, s0 + (s1 - s0) * Math.min(0.995, VO.a.currentTime / vd));   // follow the narration
     else if (VO.on && vd === 0 && VO.man && VO.man[cur.id]) nt = T + dt * speed * (s1 - s0) / Math.max((s1 - s0) * cur.dur, cur.steps[vk][2].length / 15);   // no clip: allow reading time
     else nt = T + dt * speed / cur.dur;
-    T = nt; if (T >= 1) { T = 1; play(false); }
+    T = nt; if (les && T >= les.b) { T = les.b; if (!VO.a || VO.done) play(false); } else if (T >= 1) { T = 1; play(false); }
   }
   render();
   if (playing || ctl.update()) kick(); else last = 0;
@@ -430,17 +457,17 @@ let lastStep = -1;
 /* narration: one recorded clip per step; the timeline waits at the end of a step until its clip has finished */
 const VO = { on: true, man: null, a: null, k: -1, done: true };
 try { VO.on = localStorage.getItem('embryo.voice') !== '0'; } catch { /* storage blocked */ }
-fetch('data-embryo/voice/index.json?v=e23').then(r => r.ok ? r.json() : null).then(m => { VO.man = m; }).catch(() => {});
+fetch('data-embryo/voice/index.json?v=e25').then(r => r.ok ? r.json() : null).then(m => { VO.man = m; }).catch(() => {});
 function voStop() { if (VO.a) { VO.a.pause(); VO.a = null; } VO.k = -1; VO.done = true; }
 function voPlay(k) {
   voStop();
   if (!VO.on || !VO.man || !VO.man[cur.id] || !VO.man[cur.id][k]) return;   // 0 = step without a recorded clip
-  const a = new Audio(`data-embryo/voice/${cur.id}-${k}.mp3?v=e23`); a.playbackRate = speed;
+  const a = new Audio(`data-embryo/voice/${cur.id}-${k}.mp3?v=e25`); a.playbackRate = speed;
   VO.a = a; VO.k = k; VO.done = false;
   a.onended = () => { if (VO.a === a) { VO.done = true; kick(); } };
   a.play().catch(() => { VO.done = true; });
 }
-function voButton() { const b = $('#aVoice'); if (!b) return; b.classList.toggle('on', VO.on); b.innerHTML = VO.on ? '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6"/></svg>'; }
+function voButton() { const b = $('#aVoice'), v = $('#lesVoice'); if (!b) return; b.classList.toggle('on', VO.on); v.classList.toggle('on', VO.on); v.innerHTML = b.innerHTML = VO.on ? '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6"/></svg>'; }
 function ui() {
   $('#aSeek').value = Math.round(T * 1000);
   const k = stepIndex(); if (k !== lastStep) {
@@ -455,14 +482,26 @@ function ui() {
 const stepIndex = () => { let k = 0; cur.steps.forEach((s, i) => { if (T >= s[0] - 1e-6) k = i; }); return k; };
 function stepJump(d) { const k = cl(stepIndex() + d, 0, cur.steps.length - 1); seek(cur.steps[k][0] + 0.0005); }
 function seek(x) { T = cl(x); voStop(); lastStep = -1; kick(); }
-function play(on) { playing = on; if (VO.a) { if (on && !VO.done) VO.a.play().catch(() => {}); else if (!on) VO.a.pause(); } if (on && !VO.a && cur) { lastStep = -1; } $('#aPlay').classList.toggle('on', on); $('#aPlay').innerHTML = on ? '<svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg>'; last = 0; if (on) kick(); }
+function play(on) { playing = on; if (VO.a) { if (on && !VO.done) VO.a.play().catch(() => {}); else if (!on) VO.a.pause(); } if (on && !VO.a && cur) { lastStep = -1; } $('#lesPlay').classList.toggle('on', on); $('#aPlay').classList.toggle('on', on); $('#aPlay').innerHTML = $('#lesPlay').innerHTML = on ? '<svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg>'; last = 0; if (on) kick(); }
 function toggle() { if (!playing && T >= 1) T = 0; play(!playing); }
 
+/* lecture mode: one step of an animation, standing at its clearest moment; the play key runs only this step */
+export function lesOff() { if (les) { les = null; for (const L of labels.L) { L.d.style.maxWidth = ''; L.dot.style.background = ''; L.ln.style.stroke = ''; } } if (inited) play(false); }
+export const lesLabels = (on) => { showLabels = on; $('#aLabels').classList.toggle('on', on); kick(); };
+export function lesZoom(f) { autoCam = false; cam.position.sub(ctl.target).multiplyScalar(1 / f); const d = cam.position.length(); cam.position.multiplyScalar(cl(d, 1, 16) / d).add(ctl.target); kick(); }
+export function lesPlay() { if (!les) return; if (playing) { play(false); return; } if (T >= les.b - 0.001 || T <= les.a || Math.abs(T - les.u) < 1e-6) { autoCam = true; seek(les.a); } play(true); }
+export const lesVoice = () => $('#aVoice').click();
 export async function openAnim(id, opts = {}) {
   init();
   const meta = ANIMS.find(x => x.id === id) || ANIMS[0]; id = meta.id;
-  if (!FULL[id]) FULL[id] = (await import(`./anims/${id}.js?v=e23`)).default;
+  if (!FULL[id]) FULL[id] = (await import(`./anims/${id}.js?v=e25`)).default;
   const a = FULL[id];
+  les = null;
+  if (opts.les) {                                                          // [id, step, moment in the step 0-1]
+    if (!opts.on()) return null;
+    const k = opts.les[1], s0 = a.steps[k][0], d = (a.steps[k + 1] ? a.steps[k + 1][0] : 1) - s0; les = { a: s0 + 0.0005, b: s0 + d * 0.95, u: s0 + d * (opts.les[2] ?? 0.7), f: opts.les[3] }; opts.t = les.u; opts.play = false;
+    if (cur === a && root) { voStop(); play(false); lastStep = -1; autoCam = true; T = les.u; size(); render(); return a.steps[k]; }
+  }
   if (root) { scene.remove(root); root.traverse(o => { if (o.geometry && o.geometry !== SPH && o.geometry !== SPHs && o.geometry !== CYL) o.geometry.dispose(); }); }
   root = new THREE.Group(); scene.add(root);
   labels.clear(); cur = a; S.dur = a.dur; S.root = root; S.lab = (...x) => labels.add(...x);
@@ -477,6 +516,7 @@ export async function openAnim(id, opts = {}) {
   a.steps.forEach((s, i) => { const b = document.createElement('button'); b.textContent = i + 1; b.title = s[1]; b.onclick = () => seek(s[0] + 0.0005); bar.appendChild(b); });
   lastStep = -1; T = opts.t ?? 0; size(); render();
   play(opts.play ?? true);
+  return opts.les ? a.steps[opts.les[1]] : null;
 }
 // 'real': cinematic medical look (warm backlight for subsurface glow, bloom on wet highlights, shallow depth of field)
 function wetify(r) {

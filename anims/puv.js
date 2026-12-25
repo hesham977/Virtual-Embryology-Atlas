@@ -1,7 +1,7 @@
 /* ---------- 166. Posterior urethral valves */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, reTube } from '../anim.js?v=e22';
-import { kidneyE } from './_kit.js?v=e22';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, reTube } from '../anim.js?v=e25';
+import { kidneyE } from './_kit.js?v=e25';
 
 export default {
   id: 'puv', look: 'real', title: 'Posterior urethral valves: lower urinary tract obstruction', ch: 'Clinical embryology', sys: 'Urinary system', dur: 44, poster: 0.62,

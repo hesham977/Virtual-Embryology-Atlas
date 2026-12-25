@@ -1,6 +1,6 @@
 /* ---------- 137. Development of the larynx */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e22';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e25';
 
 export default {
   id: 'larynx', look: 'real', title: 'Development of the larynx: laryngomalacia, webs and atresia', ch: 'Systemic embryology', sys: 'Respiratory system', dur: 44, poster: 0.55,
@@ -23,7 +23,7 @@ export default {
     const vf = [-1, 1].map(sd => { const m = ellip(M(0xf0e0d8, { coat: 1 }), V(sd * 0.12, 0.75, 0.3), [0.1, 0.03, 0.25]); g.add(m); return m; });
     const webM = M(0xf0c8c0, { op: 0.8, fade: true, side: THREE.DoubleSide }), web = new THREE.Mesh(new THREE.CircleGeometry(0.26, 28), webM); web.rotation.x = -Math.PI / 2; web.position.set(0, 0.75, 0.3); g.add(web);
     const nM = M(0xf4e8a0, { fade: true }), sln = tube([V(-0.8, 1.8, -0.2), V(-0.6, 1.0, 0.2), V(-0.3, 0.6, 0.5)], 0.025, nM, 16), rln = tube([V(-0.6, -2.0, 0.0), V(-0.45, -0.8, 0.2), V(-0.25, 0.5, 0.25)], 0.025, nM, 16); g.add(sln, rln);
-    S.lab('Laryngotracheal tube', V(0, -1.2, 0.7), 0.02, 0.2, [44, 10]);
+    S.lab('Laryngotracheal tube', V(0, -0.45, 0.4), 0.02, 0.2, [44, 10]);
     S.lab('Arytenoid swellings', V(0.14, 0.95, 0.3), 0.2, 0.42, [44, -10]);
     S.lab('Vocal folds', V(0.12, 0.75, 0.45), 0.3, 0.62, [44, 10]);
     S.lab('Superior laryngeal nerve (arch 4)', V(-0.6, 1.0, 0.2), 0.44, 0.62, [-44, -10]);

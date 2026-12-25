@@ -1,6 +1,6 @@
 /* ---------- 185. Infantile haemangioma */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e22';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e25';
 
 export default {
   id: 'hemangioma', look: 'real', title: 'Infantile haemangioma: growth and involution', ch: 'Clinical embryology', sys: 'Skin and integument', dur: 42, poster: 0.5,

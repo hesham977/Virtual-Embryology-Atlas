@@ -1,6 +1,6 @@
 /* ---------- 193. Septo-optic dysplasia */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e22';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e25';
 
 export default {
   id: 'septooptic', look: 'real', title: 'Septo-optic dysplasia: optic nerve hypoplasia and pituitary deficiency', ch: 'Clinical embryology', sys: 'Nervous system', dur: 44, poster: 0.55,

@@ -1,7 +1,7 @@
 /* ---------- 255. Laryngotracheo-oesophageal cleft */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e22';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e22';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e25';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e25';
 
 export default {
   id: 'larcleft', look: 'real', title: 'Laryngotracheo-oesophageal cleft', ch: 'Clinical embryology', sys: 'Respiratory system', dur: 44, poster: 0.6,

@@ -1,6 +1,6 @@
 /* ---------- 27. Ear */
 import * as THREE from 'three';
-import { Blobs, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e22';
+import { Blobs, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e25';
 
 export default {
   id: 'ear', look: 'real', title: 'Ear development: inner, middle and external ear', ch: 'Systemic embryology', dur: 54, poster: 0.5,

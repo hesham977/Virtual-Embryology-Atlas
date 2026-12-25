@@ -1,6 +1,6 @@
 /* ---------- 180. Stem cells and potency */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, SPHs } from '../anim.js?v=e22';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, SPHs } from '../anim.js?v=e25';
 
 export default {
   id: 'stemcells', look: 'real', title: 'Stem cells: totipotent, pluripotent and adult stem cells', ch: 'General embryology', sys: 'Early development', dur: 44, poster: 0.5,

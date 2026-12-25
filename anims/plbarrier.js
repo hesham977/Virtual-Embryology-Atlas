@@ -1,6 +1,6 @@
 /* ---------- 96. The placental barrier and placental transfer */
 import * as THREE from 'three';
-import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e22';
+import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e25';
 
 export default {
   id: 'plbarrier', look: 'real', title: 'The placental membrane and placental transfer', ch: 'General embryology', sys: 'Placenta and membranes', dur: 46, poster: 0.5,

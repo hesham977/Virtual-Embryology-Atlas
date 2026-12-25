@@ -1,6 +1,6 @@
 /* ---------- 30. Neural crest */
 import * as THREE from 'three';
-import { Blobs, Flow, M, V, ellip, keyCam, lerp, setOp, ss, win } from '../anim.js?v=e22';
+import { Blobs, Flow, M, V, ellip, keyCam, lerp, setOp, ss, win } from '../anim.js?v=e25';
 
 export default {
   id: 'neuralcrest', look: 'real', title: 'Neural crest: migration and derivatives', ch: 'General embryology', dur: 50, poster: 0.6,

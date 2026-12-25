@@ -1,7 +1,7 @@
 /* ---------- 118. Development of the spleen: accessory spleens and asplenia */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, SPHs } from '../anim.js?v=e22';
-import { mirrored, stomachGeo, kidneyGeo, spleenGeo } from './_kit.js?v=e22';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, SPHs } from '../anim.js?v=e25';
+import { mirrored, stomachGeo, kidneyGeo, spleenGeo } from './_kit.js?v=e25';
 
 export default {
   id: 'spleen', look: 'real', title: 'Development of the spleen: accessory spleens and asplenia', ch: 'Clinical embryology', sys: 'Digestive system', dur: 40, poster: 0.62,

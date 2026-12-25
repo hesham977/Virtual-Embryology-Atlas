@@ -1,6 +1,7 @@
 /* Virtual Embryology Atlas: page shell (language, theme, panel). The atlas itself is embryo.js, embryo3d.js and anim.js. */
-import { LANGS, t, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=e23';
-import { openEmbryo, embryoLang } from './embryo.js?v=e23';
+import { LANGS, t, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=e25';
+import { openEmbryo, embryoLang } from './embryo.js?v=e25';
+import { init as lecInit, lecLang } from './lectures.js?v=e25';
 
 const $ = (s) => document.querySelector(s);
 const FLAGS = {
@@ -22,7 +23,7 @@ function buildLangMenu() {
     if (L.id === 'la') continue;   // Latin only names structures in the 3D atlas
     const li = document.createElement('li'); li.dir = L.rtl ? 'rtl' : 'ltr'; li.className = L.id === lang() ? 'on' : '';
     li.innerHTML = `<span class="flag">${FLAGS[L.id]}</span><span></span>`; li.lastChild.textContent = L.name;
-    li.onclick = () => { ul.hidden = true; setLangCode(L.id); applyStatic(); buildLangMenu(); embryoLang(); document.title = t('brand_embryo'); };
+    li.onclick = () => { ul.hidden = true; setLangCode(L.id); applyStatic(); buildLangMenu(); embryoLang(); lecLang(); document.title = t('brand_embryo'); };
     ul.appendChild(li);
   }
   $('#langFlag').innerHTML = FLAGS[lang()];
@@ -40,3 +41,4 @@ if (innerWidth < 760) $('#side').classList.add('closed');
 let l0 = initialLang(); if (l0 === 'la') l0 = 'en';
 setLangCode(l0); applyStatic(); buildLangMenu(); document.title = t('brand_embryo');
 openEmbryo().catch((e) => { console.error(e); });
+lecInit();

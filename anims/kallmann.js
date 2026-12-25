@@ -1,6 +1,6 @@
 /* ---------- 159. Olfactory system and Kallmann syndrome */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, SPHs } from '../anim.js?v=e22';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, SPHs } from '../anim.js?v=e25';
 
 export default {
   id: 'kallmann', look: 'real', title: 'The olfactory placode, GnRH neurons and Kallmann syndrome', ch: 'Clinical embryology', sys: 'Nervous system', dur: 44, poster: 0.6,

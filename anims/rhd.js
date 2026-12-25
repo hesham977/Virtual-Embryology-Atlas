@@ -1,6 +1,6 @@
 /* ---------- 99. Haemolytic disease of the fetus and newborn */
 import * as THREE from 'three';
-import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, RBC } from '../anim.js?v=e22';
+import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, RBC } from '../anim.js?v=e25';
 
 export default {
   id: 'rhd', look: 'real', title: 'Rhesus disease: haemolytic disease of the fetus and newborn', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 46, poster: 0.62,

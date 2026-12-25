@@ -1,7 +1,7 @@
 /* ---------- 82. Fetal alcohol spectrum disorder */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e22';
-import { face } from './_kit.js?v=e22';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e25';
+import { face } from './_kit.js?v=e25';
 
 export default {
   id: 'fas', look: 'real', title: 'Fetal alcohol syndrome', ch: 'Clinical embryology', sys: 'Head and neck', dur: 42, poster: 0.5,
