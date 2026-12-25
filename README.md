@@ -19,7 +19,7 @@ Companion sites: [3D Anatomy Atlas](https://hesham977.github.io/Anatomy-Atlas/) 
 - Images (`data-embryo/img`, `data-embryo/thumb`): Wikimedia Commons, each under its own open licence
   (public domain, CC0, CC BY or CC BY-SA) — listed image by image in [ATTRIBUTION.md](ATTRIBUTION.md).
 - 3D embryos (`data-embryo/3d`): kbrowne, NIH 3D, Virtual Human Embryo project (Carnegie Collection), CC BY 4.0, adapted.
-- Animations, narration, questions and clinical cases: all rights reserved, use by written permission. Program code: MIT. See [LICENSE](LICENSE). three.js: MIT.
+- Animations, narration, questions and clinical cases: all rights reserved, use by written permission. Program code: GNU AGPL 3.0. See [LICENSE](LICENSE). three.js: MIT.
 
 ## Files
 `index.html`, `site.js` (page shell), `embryo.js` (image chapters), `embryo3d.js` (3D embryos), `anim.js`
