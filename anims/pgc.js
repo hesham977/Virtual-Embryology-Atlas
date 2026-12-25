@@ -1,7 +1,7 @@
 /* ---------- 225. Primordial germ cells: origin and migration */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e25';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e25';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e26';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e26';
 
 export default {
   id: 'pgc', look: 'real', title: 'Primordial germ cells: from the yolk sac to the gonads', ch: 'Systemic embryology', sys: 'Urogenital system', dur: 46, poster: 0.42,

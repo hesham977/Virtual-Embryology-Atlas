@@ -1,7 +1,7 @@
 /* ---------- 269. Descent of the ovary: the ovarian and round ligaments */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e25';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e25';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e26';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e26';
 
 export default {
   id: 'ovligaments', look: 'real', title: 'Descent of the ovary: the ovarian and round ligaments', ch: 'Systemic embryology', sys: 'Genital system', dur: 44, poster: 0.6,

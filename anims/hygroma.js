@@ -1,6 +1,6 @@
 /* ---------- 114. Lymphatic development and cystic hygroma */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, SPHs } from '../anim.js?v=e25';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, SPHs } from '../anim.js?v=e26';
 
 export default {
   id: 'hygroma', look: 'real', title: 'The lymphatic system and cystic hygroma', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 42, poster: 0.62,

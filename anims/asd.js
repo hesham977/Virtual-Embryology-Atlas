@@ -1,7 +1,7 @@
 /* ---------- 31. Atrial septal defects */
 import * as THREE from 'three';
-import { Flow, M, V, keyCam, lerp, ss, win } from '../anim.js?v=e25';
-import { heart4, stdFlows, rbcOpts, REAL, RED, BLUE, MIX } from './_heart4.js?v=e25';
+import { Flow, M, V, keyCam, lerp, ss, win } from '../anim.js?v=e26';
+import { heart4, stdFlows, rbcOpts, REAL, RED, BLUE, MIX } from './_heart4.js?v=e26';
 
 export default {
   id: 'asd', look: 'real', title: 'Atrial septal defects (ASD)', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 46, poster: 0.42,

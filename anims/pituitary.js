@@ -1,6 +1,6 @@
 /* ---------- 79. Pituitary gland: Rathke pouch and craniopharyngioma */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e25';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e26';
 
 export default {
   id: 'pituitary', look: 'real', title: 'Development of the pituitary gland and craniopharyngioma', ch: 'Systemic embryology', sys: 'Head and neck', dur: 44, poster: 0.5,

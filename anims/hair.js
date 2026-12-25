@@ -1,7 +1,7 @@
 /* ---------- 125. Hair, glands and nails */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e25';
-import { skinBlock } from './_kit.js?v=e25';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e26';
+import { skinBlock } from './_kit.js?v=e26';
 
 export default {
   id: 'hair', look: 'real', title: 'Development of hair follicles, sebaceous and sweat glands and nails', ch: 'Systemic embryology', sys: 'Skin and integument', dur: 44, poster: 0.5,

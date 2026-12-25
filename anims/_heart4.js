@@ -2,7 +2,7 @@
    A coronal "opened" heart built from blobs (chambers carved open toward the viewer), great arteries as
    variable-radius tubes, and named points for blood-flow paths and labels. Patient's right is the viewer's left. */
 import * as THREE from 'three';
-import { Blobs, Flow, M, RBC, V, VarTube, crv, lerp, mixC, tissue, tube, reTube } from '../anim.js?v=e25';
+import { Blobs, Flow, M, RBC, V, VarTube, crv, lerp, mixC, tissue, tube, reTube } from '../anim.js?v=e26';
 
 export const RED = 0xd8434f, BLUE = 0x4f7fd8, MIX = 0x9a5fc0, MYO = 0xc4505c;
 

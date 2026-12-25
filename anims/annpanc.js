@@ -1,6 +1,6 @@
 /* ---------- 52. Pancreas: annular pancreas and pancreas divisum */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e25';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e26';
 
 export default {
   id: 'annpanc', look: 'real', title: 'Pancreas development: annular pancreas and pancreas divisum', ch: 'Clinical embryology', sys: 'Digestive system', dur: 44, poster: 0.62,

@@ -1,7 +1,7 @@
 /* ---------- 289. Fingerprints: development of the epidermal ridges */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e25';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e25';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e26';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e26';
 
 export default {
   id: 'dermatoglyphics', look: 'real', title: 'Fingerprints: development of the epidermal ridges', ch: 'Systemic embryology', sys: 'Skin and integument', dur: 44, poster: 0.6,

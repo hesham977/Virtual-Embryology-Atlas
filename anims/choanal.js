@@ -1,13 +1,13 @@
 /* ---------- 109. Nasal cavities and choanal atresia */
 import * as THREE from 'three';
-import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e25';
+import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e26';
 
 export default {
   id: 'choanal', look: 'real', title: 'Development of the nasal cavities and choanal atresia', ch: 'Clinical embryology', sys: 'Head and neck', dur: 42, poster: 0.62,
   cam: [4.2, 0.4, 2.4, 0, 0, 0], view: keyCam([[0, 4.4, 0.6, 2.2, 0, 0, 0], [0.24, 4.6, 0.2, 1.8, 0, 0, -0.2], [0.48, 4.2, 0.4, 2.0, 0, 0, -0.6], [0.72, 4.4, 0.6, 2.6, 0, 0, -0.4], [1, 4.4, 0.6, 2.2, 0, 0, 0]]),
   steps: [
     [0, 'Nasal pits deepen', 'In week 5 the nasal placodes sink into nasal pits surrounded by the medial and lateral nasal prominences. The pits deepen backward into the mesenchyme as the nasal sacs.'],
-    [0.24, 'The oronasal membrane', 'Each nasal sac is separated from the oral cavity by a thin oronasal membrane. This membrane ruptures around week 7, opening the primitive choana so that the nasal cavity communicates with the pharynx.'],
+    [0.24, 'The oronasal membrane', 'Each nasal sac is separated from the oral cavity by a thin oronasal membrane. This membrane ruptures at the end of week 6, opening the primitive choana so that the nasal cavity communicates with the pharynx.'],
     [0.48, 'Choanal atresia', 'If the membrane persists, or bone forms across the posterior nasal aperture, the choana is blocked. It may be bony or membranous, and unilateral or bilateral; it is part of the CHARGE association.'],
     [0.72, 'Newborns breathe through the nose', 'Because newborns breathe mainly through the nose, bilateral atresia causes cyanosis that improves when the baby cries and worsens when feeding. An oral airway is placed at once, and the obstruction is opened surgically; a catheter cannot be passed through the nose.'],
   ],

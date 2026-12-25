@@ -1,6 +1,6 @@
 /* ---------- 115. Lung malformations: CPAM and pulmonary sequestration */
 import * as THREE from 'three';
-import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, SPHs } from '../anim.js?v=e25';
+import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, SPHs } from '../anim.js?v=e26';
 
 export default {
   id: 'sequestration', look: 'real', title: 'Congenital lung malformations: CPAM and bronchopulmonary sequestration', ch: 'Clinical embryology', sys: 'Respiratory system', dur: 44, poster: 0.62,

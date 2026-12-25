@@ -1,7 +1,7 @@
 /* ---------- 248. Development of the thymus */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e25';
-import { R, dots } from './_kit.js?v=e25';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e26';
+import { R, dots } from './_kit.js?v=e26';
 
 export default {
   id: 'thymus', look: 'real', title: 'Development of the thymus', ch: 'Systemic embryology', sys: 'Head and neck', dur: 46, poster: 0.62,

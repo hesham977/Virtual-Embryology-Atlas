@@ -1,7 +1,7 @@
 /* ---------- 135. The cardiac conduction system */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, crv } from '../anim.js?v=e25';
-import { heart4, REAL } from './_heart4.js?v=e25';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, crv } from '../anim.js?v=e26';
+import { heart4, REAL } from './_heart4.js?v=e26';
 
 export default {
   id: 'conduction', look: 'real', title: 'Development of the conduction system and congenital heart block', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.5,

@@ -1,6 +1,6 @@
 /* ---------- 119. The anal canal and the pectinate line */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e25';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e26';
 
 export default {
   id: 'analcanal', look: 'real', title: 'The anal canal: two origins and the pectinate line', ch: 'Systemic embryology', sys: 'Digestive system', dur: 44, poster: 0.42,

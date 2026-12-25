@@ -1,6 +1,6 @@
 /* ---------- 5. Embryonic folding */
 import * as THREE from 'three';
-import { C, M, RoundedBox, Slab, V, ball, cl, lerp, setOp, ss, stripLoop, tube } from '../anim.js?v=e25';
+import { C, M, RoundedBox, Slab, V, ball, cl, lerp, setOp, ss, stripLoop, tube } from '../anim.js?v=e26';
 
 export default {
   id: 'folding', look: 'real', title: 'Week 4: folding of the embryo', ch: 'General embryology', dur: 46, poster: 0.42,
