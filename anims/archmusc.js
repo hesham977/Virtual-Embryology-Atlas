@@ -1,6 +1,6 @@
 /* ---------- 307. Nerves and muscles of the pharyngeal arches (left side, face toward the viewer's left) */
-import { V, M, tube, keyCam, ss, setOp, lerp, tissue, Blobs, ellip } from '../anim.js?v=e36';
-import { grow, dots, R, varTubeGeo } from './_kit.js?v=e36';
+import { V, M, tube, keyCam, ss, setOp, lerp, tissue, Blobs, ellip } from '../anim.js?v=e35';
+import { grow, dots, R, varTubeGeo } from './_kit.js?v=e35';
 import * as THREE from 'three';
 const NC = 0xf8e070, A = [0xd85048, 0xe08a3a, 0x3aa878, 0x5a80d8, 0x9060c8];
 

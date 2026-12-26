@@ -1,7 +1,7 @@
 /* ---------- 174. Programmed cell death in development */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, SPHs } from '../anim.js?v=e36';
-import { handPlate } from './_kit.js?v=e36';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, SPHs } from '../anim.js?v=e35';
+import { handPlate } from './_kit.js?v=e35';
 
 export default {
   id: 'apoptosis', look: 'real', title: 'Programmed cell death: sculpting the digits and other structures', ch: 'General embryology', sys: 'Early development', dur: 42, poster: 0.62,

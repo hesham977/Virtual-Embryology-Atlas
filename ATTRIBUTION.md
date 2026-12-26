@@ -771,6 +771,3 @@ Twelve original animations were added (311-322) for the lecture topics that had 
 
 ## Heart lectures (e35)
 Ten original animations were added (323-332) for the two lectures on the heart: heart fields, fusion of the heart tubes, the head fold, layers of the heart wall, looping, the inside of the right atrium, the atrioventricular canal, the muscular and the membranous interventricular septum, and the cardiac neural crest. Drawings, code and narration text were made for this atlas.
-
-## Vascular lecture (e36)
-Ten original animations were added (333-342) for the lecture on the vascular system: order of the aortic arches, the third, fourth and sixth arch, the recurrent laryngeal nerves, branches of the dorsal aorta, the superior and the inferior vena cava, variations of the inferior vena cava, and the ductus venosus. Drawings, code and narration text were made for this atlas.
