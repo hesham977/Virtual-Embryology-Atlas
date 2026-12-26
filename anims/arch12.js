@@ -1,8 +1,8 @@
 /* ---------- 333. The aortic arches: how they appear, and the fate of the first and second */
-import { V, ss, lerp, tissue, win, tube, ellip } from '../anim.js?v=e37';
-import { holdCam, matte } from './_repro.js?v=e37';
-import { dots, R } from './_kit.js?v=e37';
-import { Vess, archDefs, INI, RED, PNK } from './_vess.js?v=e37';
+import { V, ss, lerp, tissue, win, tube, ellip } from '../anim.js?v=e38';
+import { holdCam, matte } from './_repro.js?v=e38';
+import { dots, R } from './_kit.js?v=e38';
+import { Vess, archDefs, INI, RED, PNK } from './_vess.js?v=e38';
 
 export default {
   id: 'arch12', look: 'real', title: 'The aortic arches: order of appearance, and arches 1 and 2', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 78, poster: 0.5,

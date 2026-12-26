@@ -1,8 +1,8 @@
 /* ---------- 314. Seminiferous tubule: cells, Sertoli cells, hormones and timing */
 import * as THREE from 'three';
-import { V, M, ellip, tube, ball, ss, setOp, lerp, tissue, win } from '../anim.js?v=e37';
-import { R, dots, sperm } from './_kit.js?v=e37';
-import { vtube, holdCam, matte, slab, oval, ring } from './_repro.js?v=e37';
+import { V, M, ellip, tube, ball, ss, setOp, lerp, tissue, win } from '../anim.js?v=e38';
+import { R, dots, sperm } from './_kit.js?v=e38';
+import { vtube, holdCam, matte, slab, oval, ring } from './_repro.js?v=e38';
 const RO = 1.75, pol = (r, a, z = 0) => V(r * Math.cos(a), r * Math.sin(a), z);
 
 export default {

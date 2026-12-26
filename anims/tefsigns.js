@@ -1,8 +1,8 @@
 /* ---------- 351. Oesophageal atresia: the signs before and after birth (seen from in front) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e37';
-import { dots, R, grow, fetus } from './_kit.js?v=e37';
-import { vtube, matte, holdCam } from './_repro.js?v=e37';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e38';
+import { dots, R, grow, fetus } from './_kit.js?v=e38';
+import { vtube, matte, holdCam } from './_repro.js?v=e38';
 
 export default {
   id: 'tefsigns', look: 'real', title: 'Oesophageal atresia: how the signs explain themselves', ch: 'Clinical embryology', sys: 'Respiratory system', dur: 82, poster: 0.5,

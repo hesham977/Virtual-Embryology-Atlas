@@ -1,6 +1,6 @@
 /* ---------- 83. Disorders of sex development: CAH and androgen insensitivity */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e37';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e38';
 
 export default {
   id: 'dsd', look: 'real', title: 'Disorders of sex development: congenital adrenal hyperplasia and androgen insensitivity', ch: 'Clinical embryology', sys: 'Genital system', dur: 48, poster: 0.3,

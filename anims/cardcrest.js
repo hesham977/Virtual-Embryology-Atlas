@@ -1,8 +1,8 @@
 /* ---------- 332. The cardiac neural crest */
 import * as THREE from 'three';
-import { V, M, ellip, tube, ss, setOp, lerp, tissue, win, VarTube, crv } from '../anim.js?v=e37';
-import { R, dots, grow } from './_kit.js?v=e37';
-import { matte, holdCam } from './_repro.js?v=e37';
+import { V, M, ellip, tube, ss, setOp, lerp, tissue, win, VarTube, crv } from '../anim.js?v=e38';
+import { R, dots, grow } from './_kit.js?v=e38';
+import { matte, holdCam } from './_repro.js?v=e38';
 const CR = 0x40d088;
 
 export default {

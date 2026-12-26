@@ -1,9 +1,9 @@
 /* ---------- 337. Why the recurrent laryngeal nerves differ */
 import * as THREE from 'three';
-import { V, ss, lerp, tissue, tube, ellip, crv } from '../anim.js?v=e37';
-import { holdCam, matte } from './_repro.js?v=e37';
-import { grow } from './_kit.js?v=e37';
-import { Vess, archDefs, INI } from './_vess.js?v=e37';
+import { V, ss, lerp, tissue, tube, ellip, crv } from '../anim.js?v=e38';
+import { holdCam, matte } from './_repro.js?v=e38';
+import { grow } from './_kit.js?v=e38';
+import { Vess, archDefs, INI } from './_vess.js?v=e38';
 
 export default {
   id: 'rlnerve', look: 'real', title: 'Why the right and left recurrent laryngeal nerves differ', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 80, poster: 0.66,

@@ -1,7 +1,7 @@
 /* Shared parts for the lecture animations 311-322: mirrored slabs, rods, chromatids, dividing cells and the uterus in coronal section. */
 import * as THREE from 'three';
-import { V, M, Slab, keyCam, tissue, tube, ellip, ribbonGeom, crv } from '../anim.js?v=e37';
-import { varTubeGeo } from './_kit.js?v=e37';
+import { V, M, Slab, keyCam, tissue, tube, ellip, ribbonGeom, crv } from '../anim.js?v=e38';
+import { varTubeGeo } from './_kit.js?v=e38';
 // The left half is a mirror image: the outline is flipped and re-ordered so that its surfaces still face outward.
 export class MSlab extends Slab { constructor(m, s = 1) { super(m); this.s = s; } set(loop, a, b) { super.set(this.s > 0 ? loop : loop.map(p => [-p[0], p[1]]).reverse(), a, b); } }
 // Camera keys that stay still while a step is explained and move only at its start.
@@ -45,3 +45,7 @@ export function uterusFront(g) {
 }
 // varTubeGeo with its surface facing outward (the triangles of the original face inward).
 export const vtube = (P, r, o) => { const g = varTubeGeo(P, r, o), I = g.index.array; for (let i = 0; i < I.length; i += 3) { const k = I[i + 1]; I[i + 1] = I[i + 2]; I[i + 2] = k; } g.computeVertexNormals(); return g; };
+// A thin sheet (mesentery, omentum) from a function of two coordinates 0-1.
+export const sheet = (f, n = 30, m = 16) => { const P = [], I = []; for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) { const p = f(i / n, j / m); P.push(p.x, p.y, p.z); } for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const a = i * (m + 1) + j, b = a + m + 1; I.push(a, b, a + 1, b, b + 1, a + 1); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); return g; };
+// Outline of one cell: a rounded box.
+export const cellBox = (cx, cy, w, h, n = 40) => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); return [cx + w * Math.sign(c) * Math.abs(c) ** 0.45, cy + h * Math.sign(s) * Math.abs(s) ** 0.45]; });

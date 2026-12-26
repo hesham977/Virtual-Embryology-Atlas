@@ -1,7 +1,7 @@
 /* ---------- 335. The fourth aortic arch */
-import { V, ss, lerp, tissue, tube, win } from '../anim.js?v=e37';
-import { holdCam } from './_repro.js?v=e37';
-import { Vess, archDefs, INI } from './_vess.js?v=e37';
+import { V, ss, lerp, tissue, tube, win } from '../anim.js?v=e38';
+import { holdCam } from './_repro.js?v=e38';
+import { Vess, archDefs, INI } from './_vess.js?v=e38';
 
 export default {
   id: 'arch4', look: 'real', title: 'The fourth aortic arch: arch of the aorta and right subclavian artery', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 80, poster: 0.62,

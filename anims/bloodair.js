@@ -1,8 +1,8 @@
 /* ---------- 349. The blood-air barrier (section through the wall of an air sac: air above, blood below) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, Flow, RBC, RoundedBox, ellip, setOp } from '../anim.js?v=e37';
-import { dots, R } from './_kit.js?v=e37';
-import { matte, holdCam, MSlab, slab, oval } from './_repro.js?v=e37';
+import { V, M, ss, lerp, tissue, win, Flow, RBC, RoundedBox, ellip, setOp } from '../anim.js?v=e38';
+import { dots, R } from './_kit.js?v=e38';
+import { matte, holdCam, MSlab, slab, oval } from './_repro.js?v=e38';
 
 export default {
   id: 'bloodair', look: 'real', title: 'The blood-air barrier: type I and type II cells', ch: 'Systemic embryology', sys: 'Respiratory system', dur: 80, poster: 0.42,

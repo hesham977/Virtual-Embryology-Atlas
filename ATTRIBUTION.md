@@ -777,3 +777,6 @@ Ten original animations were added (333-342) for the lecture on the vascular sys
 
 ## Respiratory lecture (e37)
 Ten original animations were added (343-352) for the lecture on the respiratory system: the lung bud, the tracheo-oesophageal septum, the larynx from above, the bronchial tree, branching of the airway, the pleura, the blood-air barrier, surfactant, the signs of oesophageal atresia, and hernias of the diaphragm. Drawings, code and narration text were made for this atlas. The frequency of a double inferior vena cava was corrected (fewer than one in a hundred, about 0.7 %), with a new voice recording. The tubes in seven earlier animations (nerves and muscles of the arches, basal nuclei, contraception, male genital system, middle ear, seminiferous tubule, sperm) are now drawn with their outer surface.
+
+## Foregut lecture (e38)
+Ten original animations were added (353-362) for the first lecture on the digestive system: the wall of the gut, the foregut and its derivatives, the omental bursa in cross-section, the greater omentum, the lesser omentum and falciform ligament, the turn and fixation of the duodenum, the liver bud, the fetal liver, the gallbladder and bile duct, and the islets of the pancreas. Drawings, code and narration text were made for this atlas.

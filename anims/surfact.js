@@ -1,8 +1,8 @@
 /* ---------- 350. Surfactant and surface tension */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, tube, ellip, setOp } from '../anim.js?v=e37';
-import { dots, R } from './_kit.js?v=e37';
-import { vtube, matte, holdCam } from './_repro.js?v=e37';
+import { V, M, ss, lerp, tissue, win, tube, ellip, setOp } from '../anim.js?v=e38';
+import { dots, R } from './_kit.js?v=e38';
+import { vtube, matte, holdCam } from './_repro.js?v=e38';
 
 export default {
   id: 'surfact', look: 'real', title: 'Surfactant: why small alveoli do not collapse', ch: 'Systemic embryology', sys: 'Respiratory system', dur: 78, poster: 0.56,
