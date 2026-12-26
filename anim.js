@@ -12,8 +12,8 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
-import { t as tr } from './i18n.js?v=e36';
-import { STAGES, loadStage } from './embryo3d.js?v=e36';
+import { t as tr } from './i18n.js?v=e37';
+import { STAGES, loadStage } from './embryo3d.js?v=e37';
 
 const $ = (s) => document.querySelector(s);
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -350,7 +350,7 @@ function RoundedBox(w, h, d, r = 0.12) {
 
 /* ================================================================ the animations
    Each animation lives in anims/<id>.js and is loaded only when opened; anims/index.json lists them for the gallery. */
-export const ANIMS = await fetch('anims/index.json?v=e36').then(r => r.json()).catch(() => []);
+export const ANIMS = await fetch('anims/index.json?v=e37').then(r => r.json()).catch(() => []);
 const FULL = {};
 
 /* ================================================================ player */
@@ -432,7 +432,7 @@ function init() {
 }
 function size() {
   const cv = $('#aCv'), r = cv.getBoundingClientRect(); if (!r.width) return;
-  ren.setSize(r.width, r.height, false); if (composer) composer.setSize(r.width, r.height); cam.aspect = r.width / r.height; cam.zoom = les ? 0.9 * Math.min(1, Math.max(0.5, cam.aspect / 1.5)) : 1; cam.updateProjectionMatrix(); kick();
+  ren.setSize(r.width, r.height, false); if (composer) composer.setSize(r.width, r.height); cam.aspect = r.width / r.height; cam.zoom = les ? 0.9 * Math.min(1, Math.max(0.5, cam.aspect / 1.5)) : Math.min(1, Math.max(0.45, cam.aspect / 1.35)); cam.updateProjectionMatrix(); kick();
 }
 function kick() { if (!raf) raf = requestAnimationFrame(frame); }
 function frame(now) {
@@ -465,12 +465,12 @@ let lastStep = -1;
 /* narration: one recorded clip per step; the timeline waits at the end of a step until its clip has finished */
 const VO = { on: true, man: null, a: null, k: -1, done: true };
 try { VO.on = localStorage.getItem('embryo.voice') !== '0'; } catch { /* storage blocked */ }
-fetch('data-embryo/voice/index.json?v=e36').then(r => r.ok ? r.json() : null).then(m => { VO.man = m; }).catch(() => {});
+fetch('data-embryo/voice/index.json?v=e37').then(r => r.ok ? r.json() : null).then(m => { VO.man = m; }).catch(() => {});
 function voStop() { if (VO.a) { VO.a.pause(); VO.a = null; } VO.k = -1; VO.done = true; }
 function voPlay(k) {
   voStop();
   if (!VO.on || !VO.man || !VO.man[cur.id] || !VO.man[cur.id][k]) return;   // 0 = step without a recorded clip
-  const a = new Audio(`data-embryo/voice/${cur.id}-${k}.mp3?v=e36`); a.playbackRate = speed;
+  const a = new Audio(`data-embryo/voice/${cur.id}-${k}.mp3?v=e37`); a.playbackRate = speed;
   VO.a = a; VO.k = k; VO.done = false;
   a.onended = () => { if (VO.a === a) { VO.done = true; kick(); } };
   a.play().catch(() => { VO.done = true; });
@@ -502,7 +502,7 @@ export const lesVoice = () => $('#aVoice').click();
 export async function openAnim(id, opts = {}) {
   init();
   const meta = ANIMS.find(x => x.id === id) || ANIMS[0]; id = meta.id;
-  if (!FULL[id]) FULL[id] = (await import(`./anims/${id}.js?v=e36`)).default;
+  if (!FULL[id]) FULL[id] = (await import(`./anims/${id}.js?v=e37`)).default;
   const a = FULL[id];
   les = null;
   if (opts.les) {                                                          // [id, step, moment in the step 0-1]

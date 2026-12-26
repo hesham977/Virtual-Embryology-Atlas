@@ -1,15 +1,15 @@
 /* ---------- 341. Variations of the great veins below the heart */
-import { V, ss, lerp, tissue, win, ellip, tube } from '../anim.js?v=e36';
-import { holdCam, matte } from './_repro.js?v=e36';
-import { kidneyE } from './_kit.js?v=e36';
-import { Vess, veinDefs, VC } from './_vess.js?v=e36';
+import { V, ss, lerp, tissue, win, ellip, tube } from '../anim.js?v=e37';
+import { holdCam, matte } from './_repro.js?v=e37';
+import { kidneyE } from './_kit.js?v=e37';
+import { Vess, veinDefs, VC } from './_vess.js?v=e37';
 
 export default {
   id: 'doubleivc', look: 'real', title: 'Variations of the inferior vena cava: double, left-sided, interrupted, retrocaval ureter', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 80, poster: 0.34,
   cam: [0, 0, 7, 0, 0, 0], view: holdCam([[0, 0.4, 0, 7.4, 0, -0.6, 0], [0.2, 0.5, -0.2, 6.4, 0, -0.9, 0], [0.4, -0.4, -0.2, 6.4, 0, -0.9, 0], [0.6, -2.0, 0.4, 7.0, 0, -0.1, 0], [0.8, 0.6, -0.2, 6.0, -0.2, -0.9, 0], [1, 0.6, -0.2, 6.0, -0.2, -0.9, 0]]),
   steps: [
     [0, 'The normal pattern', 'This is the normal inferior vena cava, on the right of the aorta. Each colour shows the vein from which a part is formed. Below the kidneys only the right supracardinal vein, in orange, has stayed. Every variation in the next steps is one piece that stayed too long, or one that was lost.'],
-    [0.2, 'Double inferior vena cava', 'If the left supracardinal vein also stays below the kidneys, there are two inferior venae cavae. The left one usually ends in the left renal vein, crosses in front of the aorta, and joins the right one. It is found in one to three of every hundred people. On CT it can be mistaken for enlarged lymph nodes.'],
+    [0.2, 'Double inferior vena cava', 'If the left supracardinal vein also stays below the kidneys, there are two inferior venae cavae. The left one usually ends in the left renal vein, crosses in front of the aorta, and joins the right one. It is found in fewer than one in a hundred people (about 0.7 %). On CT it can be mistaken for enlarged lymph nodes.'],
     [0.4, 'Left inferior vena cava', 'If the left supracardinal vein stays and the right one disappears, the vein below the kidneys lies on the left of the aorta. At the level of the renal veins it crosses to the right side and goes on normally. It matters in surgery of the abdominal aorta and when a filter is placed.'],
     [0.6, 'Interrupted, with azygos continuation', 'If the right subcardinal vein does not join the hepatic part, the piece between kidneys and liver is missing. The blood of the lower body then goes up through a wide azygos vein into the superior vena cava. The hepatic veins open directly into the right atrium. It is common in heterotaxy with many spleens.'],
     [0.8, 'Retrocaval ureter', 'If the right posterior cardinal vein, which lies in front of the ureter, forms the infrarenal part instead of the supracardinal vein, the right ureter passes behind the vein. It is squeezed there, and the kidney above it may swell. This is called retrocaval, or circumcaval, ureter.'],

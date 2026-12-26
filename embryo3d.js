@@ -4,7 +4,7 @@
    and stages 12-16 stretched 2.4x along the section axis to restore their proportions. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t } from './i18n.js?v=e36';
+import { t } from './i18n.js?v=e37';
 
 const $ = (s) => document.querySelector(s);
 const DIR = 'data-embryo/3d/', VER = 'e1';
@@ -53,7 +53,7 @@ function setup() {
   ctl.addEventListener('change', kick);
   new ResizeObserver(size).observe(cv); size();
 }
-function size() { const cv = $('#e3dCv'), r = cv.getBoundingClientRect(); if (!r.width) return; ren.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); kick(); }
+function size() { const cv = $('#e3dCv'), r = cv.getBoundingClientRect(); if (!r.width) return; ren.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.zoom = Math.min(1, cam.aspect); cam.updateProjectionMatrix(); kick(); }
 let spin = true, idle = 0;
 function kick() { if (!raf) raf = requestAnimationFrame(frame); }
 function frame() {

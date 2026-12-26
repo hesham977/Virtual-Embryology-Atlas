@@ -1,8 +1,8 @@
 /* ---------- 318. Methods of contraception */
 import * as THREE from 'three';
-import { V, M, ellip, tube, ball, ss, setOp, lerp, tissue, win } from '../anim.js?v=e36';
-import { R, dots, sperm, varTubeGeo } from './_kit.js?v=e36';
-import { matte, holdCam, uterusFront } from './_repro.js?v=e36';
+import { V, M, ellip, tube, ball, ss, setOp, lerp, tissue, win } from '../anim.js?v=e37';
+import { R, dots, sperm } from './_kit.js?v=e37';
+import { vtube, matte, holdCam, uterusFront } from './_repro.js?v=e37';
 
 export default {
   id: 'contracept', look: 'real', title: 'Contraception: where each method acts', ch: 'General embryology', sys: 'Genital system', dur: 82, poster: 0.62,
@@ -18,9 +18,9 @@ export default {
     const cp = new THREE.Vector2(), dm = M(0xf0e8b0, { op: 0.85, fade: true, side: THREE.DoubleSide, coat: 1 }), dia = new THREE.Mesh(new THREE.SphereGeometry(0.41, 40, 16, 0, Math.PI * 2, Math.PI * 0.55, Math.PI * 0.45), dm); dia.scale.set(1, 0.62, 0.8); dia.position.set(0, -0.98, -0.02); const rim = new THREE.Mesh(new THREE.TorusGeometry(0.405, 0.035, 10, 40), dm); rim.rotation.x = Math.PI / 2; rim.scale.set(1, 0.8, 1); rim.position.set(0, -1.0, -0.02); g.add(dia, rim);
     const sp = [...Array(12)].map((_, i) => { const q = sperm(g, { s: 0.42 }); q.G.rotation.z = Math.PI; return { q, x: (R(i) - 0.5) * 0.6, p: R(i + 4) }; });
     // arm with the implant
-    const Ar = new THREE.Group(); Ar.position.set(3.35, -0.9, 0); g.add(Ar); const skM = M(0xe6b096, { op: 0.4, fade: true }); skM.userData.skin = true; Ar.add(new THREE.Mesh(varTubeGeo([V(-0.2, 1.3, 0), V(0, 0.4, 0), V(0.02, -0.5, 0), V(-0.1, -1.4, 0)], (u) => 0.5 - 0.14 * u + 0.05 * Math.sin(u * 5), { seg: 40, rad: 30 }), skM), tube([V(-0.2, 1.3, -0.08), V(0, 0, -0.08), V(-0.1, -1.4, -0.08)], 0.13, matte(0xeadfcf), 20)); const rod = tube([V(-0.28, 0.28, 0.33), V(-0.24, -0.3, 0.33)], 0.045, M(0xffffff, { em: 0xd0e8ff, emI: 0.4, coat: 1 }), 6); Ar.add(rod);
+    const Ar = new THREE.Group(); Ar.position.set(3.35, -0.9, 0); g.add(Ar); const skM = M(0xe6b096, { op: 0.4, fade: true }); skM.userData.skin = true; Ar.add(new THREE.Mesh(vtube([V(-0.2, 1.3, 0), V(0, 0.4, 0), V(0.02, -0.5, 0), V(-0.1, -1.4, 0)], (u) => 0.5 - 0.14 * u + 0.05 * Math.sin(u * 5), { seg: 40, rad: 30 }), skM), tube([V(-0.2, 1.3, -0.08), V(0, 0, -0.08), V(-0.1, -1.4, -0.08)], 0.13, matte(0xeadfcf), 20)); const rod = tube([V(-0.28, 0.28, 0.33), V(-0.24, -0.3, 0.33)], 0.045, M(0xffffff, { em: 0xd0e8ff, emI: 0.4, coat: 1 }), 6); Ar.add(rod);
     const pg = dots(g, 26, M(0xff9ad0, { em: 0xd05090, emI: 0.6 }), (i, t) => { const u = (i / 26 + t * 6) % 1, to = i % 3 === 0 ? V(1.9, 0.45, 0.25) : i % 3 === 1 ? V(0.05, -0.6, 0.2) : V(0.3, 0.7, 0.2), a = V(3.0, -0.95, 0.5), p = a.lerp(to, u); p.y += 0.45 * Math.sin(u * Math.PI); return [p, 0.045 * win(t, 0.28, 0.5, 0.02) * Math.min(1, 5 * u, 5 * (1 - u))]; });
-    const mu = new THREE.Mesh(varTubeGeo([V(0, -0.95, -0.06), V(0, -0.55, -0.06), V(0, -0.15, -0.06)], (u) => 0.075 + 0.03 * Math.sin(u * Math.PI), { seg: 24, rad: 16 }), matte(0xd8e8a0)); g.add(mu);
+    const mu = new THREE.Mesh(vtube([V(0, -0.95, -0.06), V(0, -0.55, -0.06), V(0, -0.15, -0.06)], (u) => 0.075 + 0.03 * Math.sin(u * Math.PI), { seg: 24, rad: 16 }), matte(0xd8e8a0)); g.add(mu);
     const I = new THREE.Group(); g.add(I); const pl = matte(0xf4f4f4), cu = M(0xd87a3a, { coat: 1, rough: 0.25 }); cu.metalness = 0.6; I.add(tube([V(0, 0.68, 0.02), V(0, 0.2, 0.02), V(0, -0.02, 0.02)], 0.04, pl, 12), tube([V(-0.3, 0.72, 0.02), V(-0.1, 0.68, 0.02), V(0.1, 0.68, 0.02), V(0.3, 0.72, 0.02)], 0.035, pl, 16), tube(Array.from({ length: 160 }, (_, i) => V(0.055 * Math.cos(i * 0.6), 0.08 + 0.5 * i / 159, 0.02 + 0.055 * Math.sin(i * 0.6))), 0.014, cu, 400), tube([V(0, -0.02, 0.02), V(0.02, -0.6, 0.02), V(0.05, -1.25, 0.05)], 0.008, matte(0x90b8e8), 24)); [-1, 1].forEach(s => I.add(tube([V(s * 0.14, 0.685, 0.02), V(s * 0.25, 0.705, 0.02)], 0.046, cu, 6)));
     const ion = dots(g, 40, M(0xffb070, { em: 0xe07030, emI: 0.8 }), (i, t) => { const u = (R(i) + t * 8) % 1, a = R(i + 7) * 6.28; return [V(0.36 * u * Math.cos(a), 0.45 + 0.4 * u * Math.sin(a), 0.1), 0.022 * win(t, 0.56, 0.74, 0.02) * Math.sin(u * Math.PI)]; });
     const cl = [-1, 1].map(s => { const c = new THREE.Group(); c.position.set(s * 1.15, 1.2, -0.08); const m = M(0xc8d4e0, { rough: 0.25, coat: 1 }); [-0.09, 0.09].forEach(x => { const b = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.035, 10, 28), m); b.rotation.y = Math.PI / 2 - s * 0.35; b.position.x = x; c.add(b); }); const gap = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.1, 20), matte(0x140606)); gap.rotation.z = Math.PI / 2 - s * 0.35; c.add(gap); g.add(c); return c; });

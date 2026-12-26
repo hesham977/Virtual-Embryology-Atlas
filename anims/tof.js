@@ -1,7 +1,7 @@
 /* ---------- 33. Tetralogy of Fallot */
 import * as THREE from 'three';
-import { Flow, V, keyCam, lerp, ss, win } from '../anim.js?v=e36';
-import { heart4, stdFlows, RED, BLUE, MIX, rbcOpts, REAL } from './_heart4.js?v=e36';
+import { Flow, V, keyCam, lerp, ss, win } from '../anim.js?v=e37';
+import { heart4, stdFlows, RED, BLUE, MIX, rbcOpts, REAL } from './_heart4.js?v=e37';
 
 export default {
   id: 'tof', look: 'real', title: 'Tetralogy of Fallot', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 48, poster: 0.6,

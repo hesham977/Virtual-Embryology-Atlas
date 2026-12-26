@@ -1,7 +1,7 @@
 /* ---------- 339. The superior vena cava and left brachiocephalic vein */
-import { V, M, ss, lerp, tissue, win, ellip, tube, Flow, RBC } from '../anim.js?v=e36';
-import { holdCam } from './_repro.js?v=e36';
-import { Vess, veinDefs, VC } from './_vess.js?v=e36';
+import { V, M, ss, lerp, tissue, win, ellip, tube, Flow, RBC } from '../anim.js?v=e37';
+import { holdCam } from './_repro.js?v=e37';
+import { Vess, veinDefs, VC } from './_vess.js?v=e37';
 
 export default {
   id: 'svcform', look: 'real', title: 'The cardinal veins and the superior vena cava', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 80, poster: 0.6,

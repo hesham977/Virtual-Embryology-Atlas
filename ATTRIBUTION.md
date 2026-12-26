@@ -774,3 +774,6 @@ Ten original animations were added (323-332) for the two lectures on the heart: 
 
 ## Vascular lecture (e36)
 Ten original animations were added (333-342) for the lecture on the vascular system: order of the aortic arches, the third, fourth and sixth arch, the recurrent laryngeal nerves, branches of the dorsal aorta, the superior and the inferior vena cava, variations of the inferior vena cava, and the ductus venosus. Drawings, code and narration text were made for this atlas.
+
+## Respiratory lecture (e37)
+Ten original animations were added (343-352) for the lecture on the respiratory system: the lung bud, the tracheo-oesophageal septum, the larynx from above, the bronchial tree, branching of the airway, the pleura, the blood-air barrier, surfactant, the signs of oesophageal atresia, and hernias of the diaphragm. Drawings, code and narration text were made for this atlas. The frequency of a double inferior vena cava was corrected (fewer than one in a hundred, about 0.7 %), with a new voice recording. The tubes in seven earlier animations (nerves and muscles of the arches, basal nuclei, contraception, male genital system, middle ear, seminiferous tubule, sperm) are now drawn with their outer surface.

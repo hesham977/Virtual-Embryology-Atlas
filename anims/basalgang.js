@@ -1,7 +1,8 @@
 /* ---------- 309. Basal nuclei and internal capsule (coronal section of the forebrain) */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, setOp, lerp, slabGeom, Slab, tissue } from '../anim.js?v=e36';
-import { grow, dots, R, varTubeGeo } from './_kit.js?v=e36';
+import { V, M, ellip, tube, keyCam, ss, setOp, lerp, slabGeom, Slab, tissue } from '../anim.js?v=e37';
+import { grow, dots, R } from './_kit.js?v=e37';
+import { vtube } from './_repro.js?v=e37';
 
 // The left half is a mirror image: the outline is flipped and re-ordered so that its surfaces still face outward.
 class MSlab extends Slab { constructor(m, s) { super(m); this.s = s; } set(loop, a, b) { super.set(this.s > 0 ? loop : loop.map(p => [-p[0], p[1]]).reverse(), a, b); } }
@@ -26,7 +27,7 @@ export default {
     const third = tube([V(0, 0.35, 0.02), V(0, -0.2, 0.02), V(0, -0.75, 0.02)], 0.05, csf, 12), roof = ellip(wallM, V(0, 0.45, 0), [0.45, 0.1, Z]), hyp = ellip(thM, V(0, -0.9, 0), [0.4, 0.2, Z]); g.add(third, roof, hyp);
     const fib = sd.flatMap(s => Array.from({ length: 16 }, (_, i) => { const z = lerp(-0.42, 0.62, (i % 8) / 7), f = (i < 8 ? 0 : 1), m = tube([V(s * lerp(1.5, 2.3, f), lerp(1.25, 0.9, f), z), V(s * lerp(1.15, 1.45, f), 0.6, z), V(s * 1.02, 0.1, z), V(s * 0.8, -0.45, z), V(s * 0.42, -1.2, z), V(s * 0.3, -1.9, z)], 0.04, icM, 50); g.add(m); return m; }));
     const inter = dots(g, 60, tissue(0x60c090), (i, t) => { const s = i % 2 ? 1 : -1, u = ((R(i) + t * 5) % 1), a = lerp(-1.1, 1.3, u), on = ss(t, 0.26, 0.3) * (1 - ss(t, 0.41, 0.44)); return [V(s * (1.3 + 0.95 * Math.cos(a)), 0.15 + 1.0 * Math.sin(a), Z + 0.05), 0.04 * on * Math.sin(u * Math.PI)]; });
-    const cc = new THREE.Group(); g.add(cc); const cmat = tissue(0xe07a4a, { fade: true }), arc = (r0, r1) => new THREE.Mesh(varTubeGeo([V(0.98, 0.3, 0.65), V(1.0, 0.85, 0.3), V(1.05, 1.0, -0.4), V(1.15, 0.55, -1.2), V(1.3, -0.3, -1.25), V(1.45, -0.95, -0.7), V(1.5, -1.05, 0.1)], (u) => lerp(r0, r1, Math.min(1, u * 1.6)), { seg: 60, rad: 18 }), cmat); sd.forEach(s => { const m = arc(0.2, 0.06); m.scale.x = s; if (s < 0) m.material.side = THREE.DoubleSide; cc.add(m); });
+    const cc = new THREE.Group(); g.add(cc); const cmat = tissue(0xe07a4a, { fade: true }), arc = (r0, r1) => new THREE.Mesh(vtube([V(0.98, 0.3, 0.65), V(1.0, 0.85, 0.3), V(1.05, 1.0, -0.4), V(1.15, 0.55, -1.2), V(1.3, -0.3, -1.25), V(1.45, -0.95, -0.7), V(1.5, -1.05, 0.1)], (u) => lerp(r0, r1, Math.min(1, u * 1.6)), { seg: 60, rad: 18 }), cmat); sd.forEach(s => { const m = arc(0.2, 0.06); m.scale.x = s; if (s < 0) m.material.side = THREE.DoubleSide; cc.add(m); });
     S.lab('Lateral ventricle', V(1.25, 0.65, Z), 0.02, 0.42, [70, -60]); S.lab('Third ventricle', V(0, 0, Z), 0.02, 0.42, [-10, -140]); S.lab('Thalamus', V(-0.45, -0.1, Z + 0.05), 0.03, 0.82, [-30, 150]); S.lab('Wall of the hemisphere', V(-2.2, 0.4, Z), 0.03, 0.2, [-30, -40]);
     S.lab('Ganglionic eminence', V(1.3, -0.35, Z + 0.05), 0.25, 0.42, [70, 70]); S.lab('Interneurons migrate to the cortex', V(2.25, 0.2, Z + 0.05), 0.29, 0.41, [20, -60]); S.lab('Internal capsule', V(1.02, 0.1, 0.66), 0.5, 0.82, [-30, -170]);
     S.lab('Caudate nucleus', V(0.78, 0.42, Z + 0.06), 0.66, 0.82, [-60, -110]); S.lab('Head of the caudate', V(1.15, 0.5, 0.62), 0.87, 1, [-70, -50]); S.lab('Lentiform nucleus', V(2.0, -0.1, 0.1), 0.87, 1, [-60, 110]); S.lab('Putamen', V(1.75, -0.1, Z + 0.05), 0.66, 0.82, [70, 10]); S.lab('Globus pallidus', V(1.32, -0.25, Z + 0.05), 0.67, 0.82, [90, 70]); S.lab('Tail of the caudate, temporal lobe', V(1.52, -0.98, -0.4), 0.88, 1, [70, 50]);

@@ -1,7 +1,7 @@
 /* ---------- 131. Bicuspid aortic valve and aortic stenosis */
 import * as THREE from 'three';
-import { Flow, V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e36';
-import { heart4, stdFlows, rbcOpts, REAL } from './_heart4.js?v=e36';
+import { Flow, V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e37';
+import { heart4, stdFlows, rbcOpts, REAL } from './_heart4.js?v=e37';
 
 export default {
   id: 'bicuspid', look: 'real', title: 'Bicuspid aortic valve and congenital aortic stenosis', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 46, poster: 0.5,

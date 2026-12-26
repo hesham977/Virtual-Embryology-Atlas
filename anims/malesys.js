@@ -1,8 +1,8 @@
 /* ---------- 313. Male genital system (seen from the left side, front of the body toward the viewer's left) */
 import * as THREE from 'three';
-import { V, M, ellip, tube, ss, setOp, lerp, tissue, Flow, win, Blobs } from '../anim.js?v=e36';
-import { varTubeGeo, grow, R } from './_kit.js?v=e36';
-import { holdCam, matte, slab, oval, ring } from './_repro.js?v=e36';
+import { V, M, ellip, tube, ss, setOp, lerp, tissue, Flow, win, Blobs } from '../anim.js?v=e37';
+import { grow, R } from './_kit.js?v=e37';
+import { vtube, holdCam, matte, slab, oval, ring } from './_repro.js?v=e37';
 
 export default {
   id: 'malesys', look: 'real', title: 'The male genital system and the path of the sperm', ch: 'General embryology', sys: 'Genital system', dur: 86, poster: 0.5,
@@ -16,15 +16,15 @@ export default {
   ],
   build(S) {
     const g = S.root, D = 86;
-    const blM = matte(0xe8b8a0), bl = ellip(blM, V(-0.1, 1.02, 0), [0.52, 0.47, 0.46]); bl.rotation.z = -0.35; g.add(bl, new THREE.Mesh(varTubeGeo([V(0.0, 0.8, 0), V(0.08, 0.6, 0), V(0.12, 0.42, 0)], (u) => 0.32 - 0.22 * u, { seg: 20, rad: 24 }), blM));
+    const blM = matte(0xe8b8a0), bl = ellip(blM, V(-0.1, 1.02, 0), [0.52, 0.47, 0.46]); bl.rotation.z = -0.35; g.add(bl, new THREE.Mesh(vtube([V(0.0, 0.8, 0), V(0.08, 0.6, 0), V(0.12, 0.42, 0)], (u) => 0.32 - 0.22 * u, { seg: 20, rad: 24 }), blM));
     const pb = ellip(matte(0xeadfcf), V(-0.85, 0.42, 0), [0.2, 0.36, 0.18]); pb.rotation.z = 0.5; g.add(pb);
-    const re = new THREE.Mesh(varTubeGeo([V(1.0, 1.9, 0), V(1.15, 1.2, 0), V(1.25, 0.5, 0), V(1.0, 0.0, 0), V(1.15, -0.5, 0)], (u) => 0.26 + 0.05 * Math.sin(u * 14) - 0.1 * ss(u, 0.75, 1), { seg: 60, rad: 24 }), tissue(0xd8987a, { op: 0.35, fade: true })); g.add(re);
+    const re = new THREE.Mesh(vtube([V(1.0, 1.9, 0), V(1.15, 1.2, 0), V(1.25, 0.5, 0), V(1.0, 0.0, 0), V(1.15, -0.5, 0)], (u) => 0.26 + 0.05 * Math.sin(u * 14) - 0.1 * ss(u, 0.75, 1), { seg: 60, rad: 24 }), tissue(0xd8987a, { op: 0.35, fade: true })); g.add(re);
     const prM = matte(0xc88a5a, { op: 0.82 }), pr = ellip(prM, V(0.14, 0.2, 0), [0.32, 0.27, 0.3]); g.add(pr);
-    const svM = matte(0xe8b050), sv = [-1, 1].map(s => { const m = new THREE.Mesh(varTubeGeo([V(0.42, 0.42, s * 0.1), V(0.6, 0.62, s * 0.26), V(0.68, 0.88, s * 0.4), V(0.6, 1.1, s * 0.5)], (u) => (0.05 + 0.09 * Math.sin(Math.PI * Math.min(1, u * 0.9 + 0.08))) * (1 + 0.22 * Math.sin(u * 38)), { seg: 90, rad: 18 }), svM); g.add(m); return m; });
+    const svM = matte(0xe8b050), sv = [-1, 1].map(s => { const m = new THREE.Mesh(vtube([V(0.42, 0.42, s * 0.1), V(0.6, 0.62, s * 0.26), V(0.68, 0.88, s * 0.4), V(0.6, 1.1, s * 0.5)], (u) => (0.05 + 0.09 * Math.sin(Math.PI * Math.min(1, u * 0.9 + 0.08))) * (1 + 0.22 * Math.sin(u * 38)), { seg: 90, rad: 18 }), svM); g.add(m); return m; });
     const buM = matte(0x9ac070), bu = ellip(buM, V(0.36, -0.2, 0.12), [0.09, 0.08, 0.08]); g.add(bu, tube([V(0.36, -0.2, 0.12), V(0.15, -0.3, 0.06), V(-0.05, -0.32, 0.02)], 0.018, buM, 12));
     const urM = matte(0xf4d890), UR = [V(0.12, 0.45, 0), V(0.14, 0.2, 0), V(0.14, -0.08, 0), V(0.02, -0.3, 0), V(-0.35, -0.26, 0), V(-0.95, -0.1, 0), V(-1.35, -0.35, 0), V(-1.5, -0.95, 0), V(-1.54, -1.45, 0)], ur = tube(UR, 0.05, urM, 90); g.add(ur);
-    const csM = tissue(0xd87a8a, { op: 0.5, fade: true }), cs = new THREE.Mesh(varTubeGeo(UR.slice(3).concat(V(-1.55, -1.5, 0)), (u) => u < 0.1 ? 0.16 - 0.3 * u : u > 0.84 ? 0.13 + 0.13 * Math.max(0, Math.sin((u - 0.84) / 0.16 * Math.PI)) ** 0.8 : 0.13, { seg: 80, rad: 24 }), csM); g.add(cs);
-    const ccM = tissue(0xb84a5a, { op: 0.75, fade: true }), cc = [-1, 1].map(s => { const m = new THREE.Mesh(varTubeGeo([V(-0.05, -0.12, s * 0.28), V(-0.4, -0.02, s * 0.15), V(-0.95, 0.12, s * 0.12), V(-1.5, -0.18, s * 0.12), V(-1.72, -0.75, s * 0.12), V(-1.75, -1.2, s * 0.1)], (u) => 0.13 * Math.min(1, u * 9 + 0.25) * Math.min(1, (1 - u) * 10 + 0.15), { seg: 70, rad: 20 }), ccM); g.add(m); return m; });
+    const csM = tissue(0xd87a8a, { op: 0.5, fade: true }), cs = new THREE.Mesh(vtube(UR.slice(3).concat(V(-1.55, -1.5, 0)), (u) => u < 0.1 ? 0.16 - 0.3 * u : u > 0.84 ? 0.13 + 0.13 * Math.max(0, Math.sin((u - 0.84) / 0.16 * Math.PI)) ** 0.8 : 0.13, { seg: 80, rad: 24 }), csM); g.add(cs);
+    const ccM = tissue(0xb84a5a, { op: 0.75, fade: true }), cc = [-1, 1].map(s => { const m = new THREE.Mesh(vtube([V(-0.05, -0.12, s * 0.28), V(-0.4, -0.02, s * 0.15), V(-0.95, 0.12, s * 0.12), V(-1.5, -0.18, s * 0.12), V(-1.72, -0.75, s * 0.12), V(-1.75, -1.2, s * 0.1)], (u) => 0.13 * Math.min(1, u * 9 + 0.25) * Math.min(1, (1 - u) * 10 + 0.15), { seg: 70, rad: 20 }), ccM); g.add(m); return m; });
     // testis with its coat opened on the near side
     const T = new THREE.Group(); T.position.set(-0.45, -1.45, 0); T.rotation.z = 0.25; g.add(T); const cut = 2.0, tuM = matte(0xf0e4dc, { side: THREE.DoubleSide }), pfl = (r) => Array.from({ length: 40 }, (_, i) => { const a = -Math.PI / 2 + Math.PI * i / 39; return new THREE.Vector2(Math.max(0.001, r * 0.72 * Math.cos(a)), r * Math.sin(a)); });
     T.add(new THREE.Mesh(new THREE.LatheGeometry([...pfl(0.5), ...pfl(0.455).reverse()], 60, cut / 2, Math.PI * 2 - cut), tuM)); T.children[0].rotation.y = -0.25;
@@ -32,7 +32,7 @@ export default {
     const medM = matte(0xf4ecd8), rt = ellip(medM, V(0.25, 0.02, 0.02), [0.07, 0.2, 0.09]); T.add(rt);
     const epM = matte(0xb87ac0), EP = Array.from({ length: 120 }, (_, i) => { const u = i / 119, a = lerp(1.35, -1.35, u), w = 0.055 * (1.25 - 0.7 * u); return V(0.12 + 0.36 * Math.cos(a) + w * Math.sin(i * 1.5), 0.56 * Math.sin(a), 0.02 + w * Math.cos(i * 1.5)); }), ep = tube(EP, 0.026, epM, 600); T.add(ep); [0.18, 0.12, 0.06].forEach((y, i) => T.add(tube([V(0.26, y, 0.05), V(0.3, 0.28 + y * 0.6, 0.06), V(0.3 - 0.03 * i, 0.46, 0.04)], 0.014, epM, 14)));
     T.updateMatrixWorld(true); const eT = T.localToWorld(V(0.2, -0.54, 0.02));
-    const dvM = matte(0x5a90d0), DV = [eT, V(-0.02, -1.6, 0.12), V(0.05, -1.0, 0.18), V(-0.25, -0.3, 0.35), V(-0.55, 0.6, 0.45), V(-0.4, 1.35, 0.5), V(0.1, 1.5, 0.52), V(0.5, 1.15, 0.36), V(0.5, 0.75, 0.16), V(0.42, 0.42, 0.06)], dv = new THREE.Mesh(varTubeGeo(DV, (u) => 0.042 + 0.035 * Math.exp(-(((u - 0.9) / 0.06) ** 2)), { seg: 160, rad: 14 }), dvM); g.add(dv); const ej = tube([V(0.42, 0.42, 0.06), V(0.28, 0.26, 0.02), V(0.15, 0.12, 0)], 0.024, dvM, 12); g.add(ej);
+    const dvM = matte(0x5a90d0), DV = [eT, V(-0.02, -1.6, 0.12), V(0.05, -1.0, 0.18), V(-0.25, -0.3, 0.35), V(-0.55, 0.6, 0.45), V(-0.4, 1.35, 0.5), V(0.1, 1.5, 0.52), V(0.5, 1.15, 0.36), V(0.5, 0.75, 0.16), V(0.42, 0.42, 0.06)], dv = new THREE.Mesh(vtube(DV, (u) => 0.042 + 0.035 * Math.exp(-(((u - 0.9) / 0.06) ** 2)), { seg: 160, rad: 14 }), dvM); g.add(dv); const ej = tube([V(0.42, 0.42, 0.06), V(0.28, 0.26, 0.02), V(0.15, 0.12, 0)], 0.024, dvM, 12); g.add(ej);
     const scM = tissue(0xd89a80, { op: 0.28, fade: true }), sc = ellip(scM, V(-0.42, -1.5, 0), [0.62, 0.72, 0.5]); g.add(sc);
     const fl = new Flow(g, [T.localToWorld(V(-0.2, 0.1, 0.12)), T.localToWorld(V(0.25, 0.1, 0.12)), T.localToWorld(V(0.3, 0.45, 0.12)), T.localToWorld(V(0.5, 0.0, 0.1)), ...DV.map(p => p.clone().add(V(0, 0, 0.05))), V(0.15, 0.12, 0.06), ...UR.slice(2).map(p => p.clone().add(V(0, 0, 0.08)))], 70, 0xffffff, 0.034, 0.55);
     // cross-section of the shaft, set beside the organ

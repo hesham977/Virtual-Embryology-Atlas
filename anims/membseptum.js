@@ -1,8 +1,8 @@
 /* ---------- 331. Closing the interventricular foramen: the septum seen from the right ventricle (front of the heart on the viewer's right) */
 import * as THREE from 'three';
-import { V, M, tube, ss, setOp, lerp, tissue, win, Flow, RBC } from '../anim.js?v=e36';
-import { matte, holdCam, MSlab, ring, oval } from './_repro.js?v=e36';
-import { closed, HC } from './_hsec.js?v=e36';
+import { V, M, tube, ss, setOp, lerp, tissue, win, Flow, RBC } from '../anim.js?v=e37';
+import { matte, holdCam, MSlab, ring, oval } from './_repro.js?v=e37';
+import { closed, HC } from './_hsec.js?v=e37';
 
 export default {
   id: 'membseptum', look: 'real', title: 'The membranous septum: three tissues close one opening', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 84, poster: 0.36,

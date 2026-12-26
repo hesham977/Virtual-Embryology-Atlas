@@ -1,8 +1,8 @@
 /* ---------- 314. Seminiferous tubule: cells, Sertoli cells, hormones and timing */
 import * as THREE from 'three';
-import { V, M, ellip, tube, ball, ss, setOp, lerp, tissue, win } from '../anim.js?v=e36';
-import { R, dots, sperm, varTubeGeo } from './_kit.js?v=e36';
-import { holdCam, matte, slab, oval, ring } from './_repro.js?v=e36';
+import { V, M, ellip, tube, ball, ss, setOp, lerp, tissue, win } from '../anim.js?v=e37';
+import { R, dots, sperm } from './_kit.js?v=e37';
+import { vtube, holdCam, matte, slab, oval, ring } from './_repro.js?v=e37';
 const RO = 1.75, pol = (r, a, z = 0) => V(r * Math.cos(a), r * Math.sin(a), z);
 
 export default {
@@ -19,7 +19,7 @@ export default {
     const nuc = (c) => tissue(c, { bump: 0.5 }), bodyM = (c) => M(c, { op: 0.5, fade: true, rough: 0.25, coat: 0.8 });
     // germ cells: n around, radius, cell size, colours (body, nucleus)
     const L = [[26, 1.6, 0.13, 0xe8a07a, 0x8a3a5a], [20, 1.28, 0.18, 0xf0b88a, 0x9a4a78], [26, 0.98, 0.115, 0xf0d0a0, 0xa85a88], [36, 0.76, 0.085, 0xf4e0c0, 0x7a4a98]], cells = L.map(([n, r, s, c, k], q) => { const f = (i) => { const z = i >= n ? -0.32 : 0.02 + 0.06 * (R(i + q * 9) - 0.5), a = (i % n) / n * 6.283 + (i >= n ? 0.5 : 0) * 6.283 / n + 0.12 * (R(i * 3 + q) - 0.5); return pol(r + 0.05 * (R(i * 7 + q) - 0.5), a, z); }; return [dots(g, n * 2, bodyM(c), (i) => [f(i), s]), dots(g, n * 2, nuc(k), (i) => [f(i), s * 0.55])]; });
-    const NS = 9, seM = tissue(0x6ab0a0, { op: 0.62, fade: true }), seN = nuc(0x2a6a68), ser = [...Array(NS)].map((_, i) => { const a = (i + 0.5) / NS * 6.283 + 0.06, m = new THREE.Mesh(varTubeGeo([pol(1.74, a, 0.06), pol(1.5, a, 0.1), pol(1.1, a + 0.03, 0.12), pol(0.8, a - 0.02, 0.12), pol(0.62, a, 0.1)], (u) => 0.2 * (1 - u) ** 1.2 + 0.055 + 0.02 * Math.sin(u * 22), { seg: 40, rad: 16 }), seM), n = ellip(seN, pol(1.5, a, 0.16), [0.1, 0.07, 0.07]); n.rotation.z = a; g.add(m, n); return a; });
+    const NS = 9, seM = tissue(0x6ab0a0, { op: 0.62, fade: true }), seN = nuc(0x2a6a68), ser = [...Array(NS)].map((_, i) => { const a = (i + 0.5) / NS * 6.283 + 0.06, m = new THREE.Mesh(vtube([pol(1.74, a, 0.06), pol(1.5, a, 0.1), pol(1.1, a + 0.03, 0.12), pol(0.8, a - 0.02, 0.12), pol(0.62, a, 0.1)], (u) => 0.2 * (1 - u) ** 1.2 + 0.055 + 0.02 * Math.sin(u * 22), { seg: 40, rad: 16 }), seM), n = ellip(seN, pol(1.5, a, 0.16), [0.1, 0.07, 0.07]); n.rotation.z = a; g.add(m, n); return a; });
     const spz = [...Array(18)].map((_, i) => { const a = ser[i % NS] + (i < 9 ? 0.05 : -0.1), sp = sperm(g, { s: 0.42 }); sp.G.position.copy(pol(0.58 - 0.04 * (i % 3), a, 0.08 * (i % 2))); sp.G.rotation.z = a + Math.PI / 2; return sp; });
     const juM = tissue(0xffd040, { em: 0xc09020, emI: 0.6, fade: true }), ju = [...Array(NS)].map((_, i) => { const a = i / NS * 6.283 + 0.06, m = tube([pol(1.44, a - 0.2, 0.14), pol(1.46, a, 0.18), pol(1.44, a + 0.2, 0.14)], 0.022, juM, 12); g.add(m); return m; });
     const leM = matte(0xe8b850), le = [[2.12, 0.75], [2.3, 0.9], [2.1, 0.98], [2.38, 0.68], [2.15, -0.7], [2.35, -0.85]].map(([r, a]) => { const p = pol(r, a, 0), m = ellip(leM, p, [0.17, 0.15, 0.15]); g.add(m, ball(0.065, nuc(0x8a4a2a), p.clone().add(V(0.02, 0.02, 0.11)))); return p; }), cap = tube([pol(2.6, 0.45, -0.1), pol(2.5, 0.8, -0.05), pol(2.35, 1.12, -0.1), pol(2.3, 1.5, -0.2)], 0.09, matte(0xc83a48), 30); g.add(cap);

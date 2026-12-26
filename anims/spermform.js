@@ -1,8 +1,8 @@
 /* ---------- 315. The mature sperm and the semen analysis */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, ss, setOp, lerp, tissue, win } from '../anim.js?v=e36';
-import { R, sperm, varTubeGeo } from './_kit.js?v=e36';
-import { holdCam } from './_repro.js?v=e36';
+import { V, M, ellip, tube, reTube, ss, setOp, lerp, tissue, win } from '../anim.js?v=e37';
+import { R, sperm } from './_kit.js?v=e37';
+import { vtube, holdCam } from './_repro.js?v=e37';
 
 export default {
   id: 'spermform', look: 'real', title: 'Structure of a sperm, abnormal forms and semen analysis', ch: 'General embryology', sys: 'Genital system', dur: 80, poster: 0.35,
@@ -32,7 +32,7 @@ export default {
     S.lab('Spiral of mitochondria', V(-0.7, -0.12, 0.12), 0.41, 0.58, [-40, 80]); S.lab('Principal piece', V(1.3, 0, 0.08), 0.42, 0.58, [30, 90]); S.lab('End piece', () => pt(0)[N - 2], 0.42, 0.58, [10, 70]); S.lab('Nine pairs around a central pair', V(1.45, 1.5, 0.15), 0.44, 0.58, [50, -20]);
     ['Normal', 'Large head', 'Two heads', 'Two tails', 'Coiled tail'].forEach((n, i) => S.lab(n, V(HX[i], 1.12, 0), 0.61, 0.8, [-20, -34]));
     S.lab('At least 16 million per mL', V(0.4, 0.6, 0), 0.84, 1, [60, -90]); S.lab('Some do not move', () => sw[4].q.G.position, 0.86, 1, [40, 60]);
-    return (t) => { const s = t * D, a = 1 - ss(t, 0.57, 0.6), b = win(t, 0.58, 0.8, 0.02), f = ss(t, 0.8, 0.83); A.visible = a > 0.01; A.scale.setScalar(Math.max(0.001, a)); if (A.visible) { const P = pt(s * 0.5); reTube(core, P, 0.05, 90); sheath.geometry.dispose(); sheath.geometry = varTubeGeo(P.slice(0, 52), (u) => u < 0.26 ? 0.165 : 0.1 * (1 - 0.55 * (u - 0.26) / 0.74), { seg: 90, rad: 16 }); const c = new THREE.CatmullRomCurve3(P); reTube(mito, Array.from({ length: 170 }, (_, i) => { const u = 0.012 + 0.225 * i / 169, p = c.getPoint(u), w = i / 169 * 6.283 * 12; return V(p.x, p.y + 0.115 * Math.cos(w), 0.115 * Math.sin(w)); }), 0.036, 420); }
+    return (t) => { const s = t * D, a = 1 - ss(t, 0.57, 0.6), b = win(t, 0.58, 0.8, 0.02), f = ss(t, 0.8, 0.83); A.visible = a > 0.01; A.scale.setScalar(Math.max(0.001, a)); if (A.visible) { const P = pt(s * 0.5); reTube(core, P, 0.05, 90); sheath.geometry.dispose(); sheath.geometry = vtube(P.slice(0, 52), (u) => u < 0.26 ? 0.165 : 0.1 * (1 - 0.55 * (u - 0.26) / 0.74), { seg: 90, rad: 16 }); const c = new THREE.CatmullRomCurve3(P); reTube(mito, Array.from({ length: 170 }, (_, i) => { const u = 0.012 + 0.225 * i / 169, p = c.getPoint(u), w = i / 169 * 6.283 * 12; return V(p.x, p.y + 0.115 * Math.cos(w), 0.115 * Math.sin(w)); }), 0.036, 420); }
       setOp(acM, 1); setOp(hm, 1); const x = win(t, 0.4, 0.58, 0.02); C.visible = x > 0.01; C.scale.setScalar(Math.max(0.001, x)); B.visible = b > 0.01; B.scale.setScalar(Math.max(0.001, b)); if (b > 0.01) { ab.forEach((q, i) => q.beat(s * 0.4 + (i === 4 ? 1.6 : 0) + i * 0.3)); } F.visible = f > 0.01; F.scale.setScalar(Math.max(0.001, f)); if (f > 0.01) sw.forEach(({ q, x, y, z, v, a }, i) => { const u = ((x + 3.5 + v * s * 0.5) % 7 + 7) % 7 - 3.5; q.G.position.set(-u, y + 0.25 * Math.sin(u + i), z); q.G.rotation.z = Math.PI / 2 * -1 + a * 0.3 + Math.PI * 0; q.G.rotation.z = -Math.PI / 2 + 0.2 * Math.cos(u + i); q.beat(v < 0.1 ? 0 : s * v + i); }); };
   },
 };

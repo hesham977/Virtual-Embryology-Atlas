@@ -1,6 +1,7 @@
 /* ---------- 307. Nerves and muscles of the pharyngeal arches (left side, face toward the viewer's left) */
-import { V, M, tube, keyCam, ss, setOp, lerp, tissue, Blobs, ellip } from '../anim.js?v=e36';
-import { grow, dots, R, varTubeGeo } from './_kit.js?v=e36';
+import { V, M, tube, keyCam, ss, setOp, lerp, tissue, Blobs, ellip } from '../anim.js?v=e37';
+import { grow, dots, R } from './_kit.js?v=e37';
+import { vtube } from './_repro.js?v=e37';
 import * as THREE from 'three';
 const NC = 0xf8e070, A = [0xd85048, 0xe08a3a, 0x3aa878, 0x5a80d8, 0x9060c8];
 
@@ -21,7 +22,7 @@ export default {
     const boneM = tissue(0xeadfcf, { op: 0.9, fade: true }), mand = tube([V(0.42, 0.66, 0.4), V(0.36, 0.2, 0.42), V(0.1, 0.0, 0.38), V(-0.45, -0.02, 0.3), V(-0.9, 0.05, 0)], 0.1, boneM, 40), hy = tube([V(0.35, -0.42, 0.32), V(0, -0.5, 0.26), V(-0.28, -0.5, 0)], 0.05, boneM, 20), lar = ellip(tissue(0xb8cce0, { op: 0.75, fade: true }), V(-0.05, -0.92, 0.1), [0.28, 0.26, 0.24]), cri = ellip(tissue(0xb8cce0, { op: 0.75, fade: true }), V(0, -1.28, 0.08), [0.23, 0.1, 0.22]), tra = tube([V(0, -1.36, 0.02), V(0.05, -2.5, 0)], 0.18, tissue(0xe0c0b0, { op: 0.7, fade: true }), 20), bs = tube([V(0.75, 1.5, 0), V(0.85, 0.8, 0), V(0.85, -0.1, 0)], 0.24, tissue(0xe8d8c0), 30); g.add(mand, hy, lar, cri, tra, bs);
     const ms = A.map(c => tissue(c, { fade: true, bump: 1.0 }));
     // spindle-shaped muscle bellies: several fibre bundles side by side
-    const mus = (i, a, b, w, n = 5, r = 0.055, bow = 0.12) => { const o = []; for (let k = 0; k < n; k++) { const f = n > 1 ? k / (n - 1) - 0.5 : 0, p = a.clone().add(w.clone().multiplyScalar(f)), q = b.clone().add(w.clone().multiplyScalar(f * 0.35)), m = p.clone().lerp(q, 0.5).add(V(0, 0, bow)); const me = new THREE.Mesh(varTubeGeo([p, p.clone().lerp(m, 0.6), m, q.clone().lerp(m, 0.6), q], (u) => r * (0.35 + 0.65 * Math.sin(Math.PI * Math.min(1, Math.max(0, u))) ** 0.6), { seg: 24, rad: 10 }), ms[i]); g.add(me); o.push(me); } return o; };
+    const mus = (i, a, b, w, n = 5, r = 0.055, bow = 0.12) => { const o = []; for (let k = 0; k < n; k++) { const f = n > 1 ? k / (n - 1) - 0.5 : 0, p = a.clone().add(w.clone().multiplyScalar(f)), q = b.clone().add(w.clone().multiplyScalar(f * 0.35)), m = p.clone().lerp(q, 0.5).add(V(0, 0, bow)); const me = new THREE.Mesh(vtube([p, p.clone().lerp(m, 0.6), m, q.clone().lerp(m, 0.6), q], (u) => r * (0.35 + 0.65 * Math.sin(Math.PI * Math.min(1, Math.max(0, u))) ** 0.6), { seg: 24, rad: 10 }), ms[i]); g.add(me); o.push(me); } return o; };
     const M1 = [...mus(0, V(0.1, 1.55, 0.72), V(0.22, 0.5, 0.52), V(1.1, 0, 0), 11, 0.06, 0.06), ...mus(0, V(0.0, 0.62, 0.62), V(0.24, 0.02, 0.52), V(0.42, 0, 0), 6, 0.06), ...mus(0, V(-0.3, -0.46, 0.12), V(-0.8, 0.0, 0.08), V(0.05, 0.05, 0.1), 3, 0.05, 0.02)];
     const M2 = [...mus(1, V(-0.62, 1.5, 0.5), V(-0.72, 1.05, 0.52), V(0.5, 0, -0.2), 7, 0.045, 0.05), ...mus(1, V(-0.12, 0.75, 0.62), V(-0.8, 0.5, 0.36), V(0, 0.4, 0), 4, 0.04, 0.05), ...mus(1, V(-0.05, 0.3, 0.6), V(-0.78, 0.36, 0.36), V(0, 0.22, 0), 4, 0.045, 0.05), ...mus(1, V(-0.35, -0.02, 0.46), V(0.05, -1.7, 0.6), V(0.8, 0, 0.1), 9, 0.03, 0.02), ...mus(1, V(0.65, 0.35, 0.42), V(-0.05, -0.48, 0.3), V(0.1, 0, 0), 2, 0.05, 0.02)];
     const M3 = mus(2, V(0.55, 0.25, 0.42), V(0.2, -0.75, 0.28), V(0.12, 0, 0), 3, 0.06, 0.02), M4 = [...mus(3, V(-0.18, -1.24, 0.22), V(0.08, -0.98, 0.36), V(0.16, 0, 0), 4, 0.04, 0.02), ...mus(3, V(0.42, -0.1, 0.32), V(0.36, -1.1, 0.26), V(0.3, 0, -0.1), 6, 0.045, 0.02)], M6 = [...mus(4, V(0.22, -1.24, 0.1), V(0.2, -0.88, 0.16), V(0.08, 0, 0.2), 4, 0.045, 0.02)];

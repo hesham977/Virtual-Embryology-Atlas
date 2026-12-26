@@ -1,7 +1,7 @@
 /* Shared parts for the lecture animations 311-322: mirrored slabs, rods, chromatids, dividing cells and the uterus in coronal section. */
 import * as THREE from 'three';
-import { V, M, Slab, keyCam, tissue, tube, ellip, ribbonGeom, crv } from '../anim.js?v=e36';
-import { varTubeGeo } from './_kit.js?v=e36';
+import { V, M, Slab, keyCam, tissue, tube, ellip, ribbonGeom, crv } from '../anim.js?v=e37';
+import { varTubeGeo } from './_kit.js?v=e37';
 // The left half is a mirror image: the outline is flipped and re-ordered so that its surfaces still face outward.
 export class MSlab extends Slab { constructor(m, s = 1) { super(m); this.s = s; } set(loop, a, b) { super.set(this.s > 0 ? loop : loop.map(p => [-p[0], p[1]]).reverse(), a, b); } }
 // Camera keys that stay still while a step is explained and move only at its start.
@@ -43,3 +43,5 @@ export function uterusFront(g) {
     const c = crv(T), A = c.getPoints(24).slice(0, 22).map(p => p.clone().add(V(0, 0, -0.06))), Bt = A.map((p, i) => V(s * (0.42 + 2.1 * i / 21), -0.55 - 0.12 * Math.sin(i / 21 * Math.PI), -0.16)), br = new THREE.Mesh(ribbonGeom(A, Bt), O.brM); br.userData.noShadow = true; g.add(br); return { tb, ov, ol, rl, br }; });
   return O;
 }
+// varTubeGeo with its surface facing outward (the triangles of the original face inward).
+export const vtube = (P, r, o) => { const g = varTubeGeo(P, r, o), I = g.index.array; for (let i = 0; i < I.length; i += 3) { const k = I[i + 1]; I[i + 1] = I[i + 2]; I[i + 2] = k; } g.computeVertexNormals(); return g; };

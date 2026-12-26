@@ -1,7 +1,8 @@
 /* ---------- 308. Middle ear cavity and ossicles (coronal section of the right ear seen from in front: lateral on the viewer's left) */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, setOp, lerp, tissue, Blobs } from '../anim.js?v=e36';
-import { varTubeGeo, dots, R } from './_kit.js?v=e36';
+import { V, M, ellip, tube, reTube, keyCam, ss, setOp, lerp, tissue, Blobs } from '../anim.js?v=e37';
+import { dots, R } from './_kit.js?v=e37';
+import { vtube } from './_repro.js?v=e37';
 
 export default {
   id: 'ossicles', look: 'real', title: 'The middle ear: tympanic cavity, ossicles and eardrum', ch: 'Systemic embryology', sys: 'Eye and ear', dur: 82, poster: 0.72,
@@ -20,8 +21,8 @@ export default {
     const cav = new THREE.Mesh(new THREE.BufferGeometry(), enM), eam = new THREE.Mesh(new THREE.BufferGeometry(), ecM); cav.position.z = -0.25; eam.position.z = -0.1; g.add(cav, eam);
     const cm = [tissue(0xe06a5a, { fade: true }), tissue(0xd8885a, { fade: true }), tissue(0xf0c050, { fade: true })];
     const os = new THREE.Group(); g.add(os);
-    os.add(ellip(cm[0], V(-0.32, 0.92, 0.12), [0.16, 0.18, 0.15]), new THREE.Mesh(varTubeGeo([V(-0.32, 0.85, 0.12), V(-0.42, 0.5, 0.12), V(-0.5, 0.15, 0.12), V(-0.46, -0.1, 0.12)], (u) => 0.075 - 0.035 * u, { seg: 24, rad: 14 }), cm[0]));
-    os.add(ellip(cm[1], V(-0.04, 0.88, 0.1), [0.17, 0.16, 0.14]), new THREE.Mesh(varTubeGeo([V(-0.02, 0.8, 0.1), V(0.0, 0.5, 0.1), V(0.03, 0.28, 0.1), V(0.12, 0.22, 0.1)], (u) => 0.075 - 0.03 * u, { seg: 24, rad: 14 }), cm[1]), tube([V(0, 0.92, 0.1), V(0.12, 0.98, -0.05), V(0.2, 1.0, -0.15)], 0.05, cm[1], 10));
+    os.add(ellip(cm[0], V(-0.32, 0.92, 0.12), [0.16, 0.18, 0.15]), new THREE.Mesh(vtube([V(-0.32, 0.85, 0.12), V(-0.42, 0.5, 0.12), V(-0.5, 0.15, 0.12), V(-0.46, -0.1, 0.12)], (u) => 0.075 - 0.035 * u, { seg: 24, rad: 14 }), cm[0]));
+    os.add(ellip(cm[1], V(-0.04, 0.88, 0.1), [0.17, 0.16, 0.14]), new THREE.Mesh(vtube([V(-0.02, 0.8, 0.1), V(0.0, 0.5, 0.1), V(0.03, 0.28, 0.1), V(0.12, 0.22, 0.1)], (u) => 0.075 - 0.03 * u, { seg: 24, rad: 14 }), cm[1]), tube([V(0, 0.92, 0.1), V(0.12, 0.98, -0.05), V(0.2, 1.0, -0.15)], 0.05, cm[1], 10));
     os.add(ellip(cm[2], V(0.18, 0.22, 0.1), [0.06, 0.05, 0.05]), tube([V(0.2, 0.24, 0.1), V(0.4, 0.38, 0.1), V(0.62, 0.35, 0.1)], 0.028, cm[2], 16), tube([V(0.2, 0.2, 0.1), V(0.4, 0.07, 0.1), V(0.62, 0.09, 0.1)], 0.028, cm[2], 16), ellip(cm[2], V(0.65, 0.22, 0.1), [0.035, 0.2, 0.14]));
     const ie = new Blobs(60, tissue(0x9a7ad0, { op: 0.7, fade: true }), 1.2); ie.begin(); ie.add(V(0.0, 0.1, 0), [0.32, 0.42, 0.3], 0x9a7ad0); for (let i = 0; i < 26; i++) { const u = i / 25, a = u * 4.4 * Math.PI, r = 0.34 * (1 - 0.75 * u); ie.add(V(0.12 + r * Math.cos(a), -0.45 + r * Math.sin(a), 0.1 + 0.3 * u), [0.12, 0.12, 0.12], 0x9a7ad0); } ie.end(); ie.mc.position.set(1.05, 0.1, -0.1); g.add(ie.mc); [[0, 0.4], [1.2, 0.38], [0, 0.34]].forEach(([ry, r], i) => { const m = new THREE.Mesh(new THREE.TorusGeometry(r * 0.8, 0.045, 10, 40), ie.mc.material); m.position.set(1.15, 0.65, -0.1); m.rotation.set(i === 2 ? 1.4 : 0.2, ry, 0); g.add(m); });
     const lay = [0x5a88d8, 0xf0e0e0, 0xe8b840].map((c, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.62, 40, 20, 0, Math.PI * 2, 0, 0.85), tissue(c, { op: [0.75, 0.9, 0.75][i], fade: true, side: THREE.DoubleSide })); m.rotation.z = -Math.PI / 2 - 0.35; g.add(m); return m; });
@@ -35,8 +36,8 @@ export default {
     let last = '';
     return (t) => { const a = ss(t, 0.0, 0.16), b = ss(t, 0.4, 0.56), sep = ss(t, 0.62, 0.68) * (1 - ss(t, 0.78, 0.82)), k = [a, b].map(v => v.toFixed(2)).join();
       if (k !== last) { last = k; cav.geometry.dispose(); const tipx = lerp(0.9, -0.35, a);
-        cav.geometry = varTubeGeo([V(2.2, -1.7, 0), V(1.5, -1.35, 0), V(lerp(1.3, 0.75, a), -0.95, 0), V(lerp(1.0, 0.1, a), lerp(-0.7, 0.1, b * 0.9), 0), V(tipx, lerp(-0.45, 0.65, b), 0), V(tipx - 0.08, lerp(-0.4, 1.0, b), 0)], (u) => u < 0.5 ? 0.17 - 0.05 * Math.sin(u * 6) : lerp(0.17, lerp(0.24, 0.72, b), Math.sin(Math.min(1, (u - 0.5) / 0.3) * Math.PI / 2)) * Math.sqrt(Math.max(0, 1 - Math.max(0, (u - 0.8) / 0.2) ** 2)), { seg: 70, rad: 32 });
-        eam.geometry.dispose(); const ex = lerp(-1.7, -0.85, a); eam.geometry = varTubeGeo([V(-2.9, 0.2, 0), V(-2.3, 0.15, 0), V(lerp(-2.0, -1.5, a), 0.1, 0), V(ex, 0.12, 0)], (u) => lerp(0.42, 0.3, Math.min(1, u * 3)) * (1 + 0.35 * b * u) * Math.sqrt(Math.max(0, 1 - Math.max(0, (u - 0.93) / 0.07) ** 2)), { seg: 50, rad: 30 }); }
+        cav.geometry = vtube([V(2.2, -1.7, 0), V(1.5, -1.35, 0), V(lerp(1.3, 0.75, a), -0.95, 0), V(lerp(1.0, 0.1, a), lerp(-0.7, 0.1, b * 0.9), 0), V(tipx, lerp(-0.45, 0.65, b), 0), V(tipx - 0.08, lerp(-0.4, 1.0, b), 0)], (u) => u < 0.5 ? 0.17 - 0.05 * Math.sin(u * 6) : lerp(0.17, lerp(0.24, 0.72, b), Math.sin(Math.min(1, (u - 0.5) / 0.3) * Math.PI / 2)) * Math.sqrt(Math.max(0, 1 - Math.max(0, (u - 0.8) / 0.2) ** 2)), { seg: 70, rad: 32 });
+        eam.geometry.dispose(); const ex = lerp(-1.7, -0.85, a); eam.geometry = vtube([V(-2.9, 0.2, 0), V(-2.3, 0.15, 0), V(lerp(-2.0, -1.5, a), 0.1, 0), V(ex, 0.12, 0)], (u) => lerp(0.42, 0.3, Math.min(1, u * 3)) * (1 + 0.35 * b * u) * Math.sqrt(Math.max(0, 1 - Math.max(0, (u - 0.93) / 0.07) ** 2)), { seg: 50, rad: 30 }); }
       const o = ss(t, 0.2, 0.32); cm.forEach(m => { setOp(m, o); m.color.setHex(0xa8c4e4).lerp(new THREE.Color([0xe06a5a, 0xd8885a, 0xf0c050][cm.indexOf(m)]), ss(t, 0.28, 0.36)); }); os.visible = o > 0.01; cells.set(t);
       const d = ss(t, 0.56, 0.62); lay.forEach((m, i) => { m.position.set(-1.12 + (i - 1) * (0.05 + 0.16 * sep), 0.1, 0.05); setOp(m.material, d); m.visible = d > 0.01; }); setOp(enM, 1 - 0.45 * b); setOp(ecM, 1 - 0.4 * d); fold.forEach(m => { m.visible = b > 0.8; }); air.set(t); };
   },
