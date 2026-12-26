@@ -1,10 +1,10 @@
 /* Lectures: the topics of the embryology course as ready 3D scenes and pictures, with notes and tables.
    Notes and tables: original text written for this atlas (data-les/). 3D scenes: the steps of the atlas's own animations. Pictures: the images of the atlas, each with its own licence and credit. */
-import { t } from './i18n.js?v=e31';
-import { openAnim, stopAnim, lesPlay, lesOff, lesLabels, lesZoom, lesVoice } from './anim.js?v=e31';
+import { t } from './i18n.js?v=e32';
+import { openAnim, stopAnim, lesPlay, lesOff, lesLabels, lesZoom, lesVoice } from './anim.js?v=e32';
 
 const $ = (s) => document.querySelector(s);
-const VER = 'l3', HV = 'e22', HD = 'data-embryo/', LD = 'data-les/';
+const VER = 'l3', HV = 'e22', TV = 'e32', HD = 'data-embryo/', LD = 'data-les/';
 const COL = ['#ffd23f', '#4cc9f0', '#ff6b6b', '#7ae582', '#f78bd0', '#ff9f43', '#a78bfa', '#2ee6c5', '#f4f1de', '#c5e063', '#ff5da2', '#6ea8ff', '#e0a96d', '#b8f2e6', '#ffb3c1', '#d4bfff'];
 const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const rich = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
@@ -32,7 +32,7 @@ function step(d) {
 /* ---------------------------------------------------------------- one topic */
 export async function go(l, i, k = 0) {
   const my = ++tr; await index(); if (!IDX[l]) return menu();
-  const d = await lec(l), q = d.topics[i]; TH ||= (await json(`${HD}index.json?v=${HV}`)); if (my !== tr) return; if (!q) return menu();
+  const d = await lec(l), q = d.topics[i]; TH ||= (await json(`${HD}index.json?v=${TV}`)); if (my !== tr) return; if (!q) return menu();
   cur = { l, i, q, d, k }; document.body.classList.add('lesson'); $('#lesView').hidden = false; $('#lesStage').append($('#aStage')); hideMenu();
   try { history.replaceState(null, '', `#lecture=${IDX[l].k}.${i + 1}`); } catch { /* framed page */ }
   $('#lesPick').innerHTML = `<small>${esc(t('lectures'))} · L${IDX[l].k}</small><b>${esc(IDX[l].t)}</b>`;
@@ -43,7 +43,7 @@ function thumb(x) {
   if (x.a) return `background-image:url(${LD}th/${x.a[0]}-${x.a[1]}.webp?v=${VER});background-size:cover;background-position:center`;
   if (x.f) return `background-image:url(${x.f}?v=${VER});background-size:cover;background-position:center`;
   const T = TH.thumb, n = x[1], r = Math.ceil(TH.chapters.find(c => c.id === x[0]).n / T.cols), w = 84, h = 56;
-  return `background-image:url(${HD}thumb/${x[0]}.webp?v=${HV});background-size:${T.cols * w}px ${r * h}px;background-position:-${(n % T.cols) * w}px -${Math.floor(n / T.cols) * h}px`;
+  return `background-image:url(${HD}thumb/${x[0]}.webp?v=${TV});background-size:${T.cols * w}px ${r * h}px;background-position:-${(n % T.cols) * w}px -${Math.floor(n / T.cols) * h}px`;
 }
 function strip() { const P = cur.q.im, el = $('#lesStrip'); el.hidden = P.length < 2; el.innerHTML = P.map((x, n) => `<button data-k="${n}" style="${thumb(x)}" aria-label="Picture ${n + 1}" class="${x.a ? 'a3' : ''}"></button>`).join(''); }
 async function show(k) {

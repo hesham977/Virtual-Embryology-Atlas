@@ -1,11 +1,11 @@
 /* Embryology atlas: openly licensed images by chapter (Wikimedia Commons; each image keeps its own author and licence),
    plus real 3D embryos (embryo3d.js). Website-only material (data-embryo/): not part of the offline app. */
-import { t } from './i18n.js?v=e31';
-import { show3d, lang3d } from './embryo3d.js?v=e31';
-import { ANIMS, openAnim, stopAnim, animLang } from './anim.js?v=e31';
+import { t } from './i18n.js?v=e32';
+import { show3d, lang3d } from './embryo3d.js?v=e32';
+import { ANIMS, openAnim, stopAnim, animLang } from './anim.js?v=e32';
 
 const $ = (s) => document.querySelector(s);
-const DIR = 'data-embryo/', VER = 'e22', JV = 'e31';     // pictures keep their version; texts and names have their own
+const DIR = 'data-embryo/', VER = 'e22', JV = 'e32';     // pictures keep their version; texts and names have their own
 const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const SECS = ['general', 'systemic', 'models'];
 let IDX = null;
@@ -55,7 +55,7 @@ function markNav() {
 /* ---------------------------------------------------------------- gallery */
 const thumbStyle = (cid, n) => {
   const T = IDX.thumb, x = (n % T.cols) * T.w, y = Math.floor(n / T.cols) * T.h;
-  return `background-image:url(${DIR}thumb/${cid}.webp?v=${VER});background-position:-${x}px -${y}px`;
+  return `background-image:url(${DIR}thumb/${cid}.webp?v=${JV});background-position:-${x}px -${y}px`;
 };
 function tile(cid, n, title, sub) {
   const d = document.createElement('button'); d.className = 'hTile';

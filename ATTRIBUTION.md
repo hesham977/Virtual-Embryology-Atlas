@@ -759,3 +759,6 @@ The spoken narration of the 3D animations was written for this atlas and voiced 
 
 ## Names on the pictures (e31)
 The 1281 named points on 203 pictures were placed for this atlas after looking at each picture and comparing it with its description; all of them were then checked again by eye. The covers of the self-test only lie over names that are printed in the original pictures: the pictures themselves are unchanged.
+
+## More pictures (e32)
+60 pictures from Wikimedia Commons were added to three chapters (limbs, skeleton and muscles; fetal period; digestive system). Author, licence and source page are shown under each picture. All were resized; four were also cropped (marked as adapted). Titles, descriptions and named points were written for this atlas.
