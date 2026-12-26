@@ -1,6 +1,6 @@
 /* ---------- 220. Congenital lobar overinflation */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e29';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e33';
 
 export default {
   id: 'lobaremph', look: 'real', title: 'Congenital lobar overinflation (lobar emphysema)', ch: 'Clinical embryology', sys: 'Respiratory system', dur: 44, poster: 0.55,

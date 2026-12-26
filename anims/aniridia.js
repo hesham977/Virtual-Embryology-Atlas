@@ -1,7 +1,7 @@
 /* ---------- 194. Aniridia and PAX6 */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e29';
-import { irisSkin , kidneyE } from './_kit.js?v=e29';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e33';
+import { irisSkin , kidneyE } from './_kit.js?v=e33';
 
 export default {
   id: 'aniridia', look: 'real', title: 'Aniridia: PAX6 and the development of the iris', ch: 'Clinical embryology', sys: 'Eye and ear', dur: 42, poster: 0.55,

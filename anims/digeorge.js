@@ -1,6 +1,6 @@
 /* ---------- 73. Pharyngeal pouch derivatives and DiGeorge syndrome */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e29';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e33';
 
 export default {
   id: 'digeorge', look: 'real', title: 'Pharyngeal pouches, thymus and parathyroids: DiGeorge syndrome', ch: 'Clinical embryology', sys: 'Head and neck', dur: 46, poster: 0.36,

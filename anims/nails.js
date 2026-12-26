@@ -1,7 +1,7 @@
 /* ---------- 244. Development of the nails */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Blobs } from '../anim.js?v=e29';
-import { skinMat } from './_kit.js?v=e29';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Blobs } from '../anim.js?v=e33';
+import { skinMat } from './_kit.js?v=e33';
 
 export default {
   id: 'nails', look: 'real', title: 'Development of the nails', ch: 'Systemic embryology', sys: 'Skin and integument', dur: 44, poster: 0.62,

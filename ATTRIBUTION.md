@@ -762,3 +762,6 @@ The 1281 named points on 203 pictures were placed for this atlas after looking a
 
 ## More pictures (e32)
 60 pictures from Wikimedia Commons were added to three chapters (limbs, skeleton and muscles; fetal period; digestive system). Author, licence and source page are shown under each picture. All were resized; four were also cropped (marked as adapted). Titles, descriptions and named points were written for this atlas.
+
+## More animations (e33)
+Ten original animations were added (301-310): the sinus venosus, the fate of the heart tube, partition of the mesoderm, chorionic villi, secondary neurulation, cartilages of the pharyngeal arches, nerves and muscles of the arches, the middle ear, the basal nuclei and internal capsule, and the brain stem. Drawings, code and narration text were made for this atlas. All files now ask for the same version of the animation engine, so it is downloaded once.

@@ -1,7 +1,7 @@
 /* ---------- 257. Pulmonary agenesis, aplasia and hypoplasia */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e29';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e29';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e33';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e33';
 
 export default {
   id: 'pulmagenesis', look: 'real', title: 'Pulmonary agenesis, aplasia and hypoplasia', ch: 'Clinical embryology', sys: 'Respiratory system', dur: 44, poster: 0.6,

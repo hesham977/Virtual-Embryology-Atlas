@@ -1,6 +1,6 @@
 /* ---------- 130. Somites, myotomes and the origin of skeletal muscle */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e29';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e33';
 
 export default {
   id: 'myotome', look: 'real', title: 'Somites and myotomes: epaxial and hypaxial muscles', ch: 'Systemic embryology', sys: 'Musculoskeletal system', dur: 44, poster: 0.62,

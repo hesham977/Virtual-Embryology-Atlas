@@ -1,6 +1,6 @@
 /* ---------- 137. Development of the larynx */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e29';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e33';
 
 export default {
   id: 'larynx', look: 'real', title: 'Development of the larynx: laryngomalacia, webs and atresia', ch: 'Systemic embryology', sys: 'Respiratory system', dur: 44, poster: 0.55,

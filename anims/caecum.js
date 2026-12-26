@@ -1,6 +1,6 @@
 /* ---------- 150. The caecum and appendix */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, crv } from '../anim.js?v=e29';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, crv } from '../anim.js?v=e33';
 
 export default {
   id: 'caecum', look: 'real', title: 'Development of the caecum and appendix: subhepatic caecum and mobile caecum', ch: 'Clinical embryology', sys: 'Digestive system', dur: 44, poster: 0.62,

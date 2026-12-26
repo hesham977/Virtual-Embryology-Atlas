@@ -1,6 +1,6 @@
 /* ---------- 155. Chiari malformations */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e29';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e33';
 
 export default {
   id: 'chiari', look: 'real', title: 'Chiari malformations: hindbrain herniation through the foramen magnum', ch: 'Clinical embryology', sys: 'Nervous system', dur: 44, poster: 0.55,

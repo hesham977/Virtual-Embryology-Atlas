@@ -1,7 +1,7 @@
 /* ---------- 205. Sprengel deformity */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, SPHs } from '../anim.js?v=e29';
-import { torso, skinMat } from './_kit.js?v=e29';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, SPHs } from '../anim.js?v=e33';
+import { torso, skinMat } from './_kit.js?v=e33';
 
 export default {
   id: 'sprengel', look: 'real', title: 'Sprengel deformity: failure of descent of the scapula', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 42, poster: 0.62,

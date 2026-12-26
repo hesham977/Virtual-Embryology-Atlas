@@ -1,7 +1,7 @@
 /* ---------- 92. Nondisjunction and trisomy */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e29';
-import { cellBody, chromosome } from './_kit.js?v=e29';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e33';
+import { cellBody, chromosome } from './_kit.js?v=e33';
 
 export default {
   id: 'nondisj', look: 'real', title: 'Nondisjunction in meiosis: trisomy 21 and monosomy X', ch: 'Clinical embryology', sys: 'Early development', dur: 44, poster: 0.5,

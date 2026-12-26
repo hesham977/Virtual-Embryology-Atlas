@@ -1,10 +1,10 @@
 /* Lectures: the topics of the embryology course as ready 3D scenes and pictures, with notes and tables.
    Notes and tables: original text written for this atlas (data-les/). 3D scenes: the steps of the atlas's own animations. Pictures: the images of the atlas, each with its own licence and credit. */
-import { t } from './i18n.js?v=e32';
-import { openAnim, stopAnim, lesPlay, lesOff, lesLabels, lesZoom, lesVoice } from './anim.js?v=e32';
+import { t } from './i18n.js?v=e33';
+import { openAnim, stopAnim, lesPlay, lesOff, lesLabels, lesZoom, lesVoice } from './anim.js?v=e33';
 
 const $ = (s) => document.querySelector(s);
-const VER = 'l3', HV = 'e22', TV = 'e32', HD = 'data-embryo/', LD = 'data-les/';
+const VER = 'l3', HV = 'e22', TV = 'e33', HD = 'data-embryo/', LD = 'data-les/';
 const COL = ['#ffd23f', '#4cc9f0', '#ff6b6b', '#7ae582', '#f78bd0', '#ff9f43', '#a78bfa', '#2ee6c5', '#f4f1de', '#c5e063', '#ff5da2', '#6ea8ff', '#e0a96d', '#b8f2e6', '#ffb3c1', '#d4bfff'];
 const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const rich = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');

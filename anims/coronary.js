@@ -1,8 +1,8 @@
 /* ---------- 211. Development of the coronary arteries */
 import * as THREE from 'three';
-import { V, M, tube, keyCam, ss, win, setOp } from '../anim.js?v=e29';
-import { heart4, stdFlows } from './_heart4.js?v=e29';
-import { R, grow, dots } from './_kit.js?v=e29';
+import { V, M, tube, keyCam, ss, win, setOp } from '../anim.js?v=e33';
+import { heart4, stdFlows } from './_heart4.js?v=e33';
+import { R, grow, dots } from './_kit.js?v=e33';
 
 export default {
   id: 'coronary', look: 'real', title: 'Development of the coronary arteries', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.62,

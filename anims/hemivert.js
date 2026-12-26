@@ -1,6 +1,6 @@
 /* ---------- 243. Hemivertebra and congenital scoliosis */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e29';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e33';
 
 export default {
   id: 'hemivert', look: 'real', title: 'Hemivertebra and congenital scoliosis', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 44, poster: 0.6,

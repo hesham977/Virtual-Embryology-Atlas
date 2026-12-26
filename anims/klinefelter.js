@@ -1,6 +1,6 @@
 /* ---------- 162. Klinefelter syndrome */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, SPHs } from '../anim.js?v=e29';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, SPHs } from '../anim.js?v=e33';
 
 export default {
   id: 'klinefelter', look: 'real', title: 'Klinefelter syndrome (47,XXY): small testes and infertility', ch: 'Clinical embryology', sys: 'Genital system', dur: 42, poster: 0.5,

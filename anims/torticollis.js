@@ -1,7 +1,7 @@
 /* ---------- 169. Congenital muscular torticollis */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, reTube } from '../anim.js?v=e29';
-import { skinMat, torso, face } from './_kit.js?v=e29';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, reTube } from '../anim.js?v=e33';
+import { skinMat, torso, face } from './_kit.js?v=e33';
 
 export default {
   id: 'torticollis', look: 'real', title: 'Congenital muscular torticollis', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 42, poster: 0.55,

@@ -1,7 +1,7 @@
 /* ---------- 299. The ovarian and uterine cycles */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e29';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e29';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e33';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e33';
 
 export default {
   id: 'ovulation', look: 'real', title: 'The ovarian and uterine cycles', ch: 'General embryology', sys: 'Genital system', dur: 46, poster: 0.6,

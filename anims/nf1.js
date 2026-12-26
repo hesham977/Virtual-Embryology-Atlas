@@ -1,7 +1,7 @@
 /* ---------- 199. Neurofibromatosis type 1 */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e29';
-import { skinMat, torso, face, torsoPt, torsoR } from './_kit.js?v=e29';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e33';
+import { skinMat, torso, face, torsoPt, torsoR } from './_kit.js?v=e33';
 
 export default {
   id: 'nf1', look: 'real', title: 'Neurofibromatosis type 1: a disorder of neural crest derivatives', ch: 'Clinical embryology', sys: 'Skin and integument', dur: 44, poster: 0.62,

@@ -1,6 +1,6 @@
 /* ---------- 101. Cerebral cortex: neuronal migration, lissencephaly and microcephaly */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, SPHs } from '../anim.js?v=e29';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, SPHs } from '../anim.js?v=e33';
 
 export default {
   id: 'cortex', look: 'real', title: 'Building the cerebral cortex: neuronal migration, lissencephaly and microcephaly', ch: 'Clinical embryology', sys: 'Nervous system', dur: 46, poster: 0.36,

@@ -1,7 +1,7 @@
 /* ---------- 267. Swyer syndrome: 46,XY complete gonadal dysgenesis */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e29';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e29';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e33';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e33';
 
 export default {
   id: 'swyer', look: 'real', title: 'Swyer syndrome: 46,XY complete gonadal dysgenesis', ch: 'Clinical embryology', sys: 'Genital system', dur: 44, poster: 0.6,
