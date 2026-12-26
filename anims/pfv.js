@@ -1,7 +1,7 @@
 /* ---------- 282. Persistent fetal vasculature (hyaloid system) */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e26';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e26';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e29';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e29';
 
 export default {
   id: 'pfv', look: 'real', title: 'Persistent fetal vasculature (hyaloid system)', ch: 'Clinical embryology', sys: 'Eye and ear', dur: 44, poster: 0.6,

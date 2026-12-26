@@ -1,6 +1,6 @@
 /* ---------- 94. Fertilization */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, SPHs } from '../anim.js?v=e26';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, SPHs } from '../anim.js?v=e29';
 
 export default {
   id: 'fertil', look: 'real', title: 'Fertilisation: capacitation, acrosome reaction and the zona reaction', ch: 'General embryology', sys: 'Early development', dur: 46, poster: 0.5,

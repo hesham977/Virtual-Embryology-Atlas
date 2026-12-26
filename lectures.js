@@ -1,7 +1,7 @@
 /* Lectures: the topics of the embryology course as ready 3D scenes and pictures, with notes and tables.
    Notes and tables: original text written for this atlas (data-les/). 3D scenes: the steps of the atlas's own animations. Pictures: the images of the atlas, each with its own licence and credit. */
-import { t } from './i18n.js?v=e26';
-import { openAnim, stopAnim, lesPlay, lesOff, lesLabels, lesZoom, lesVoice } from './anim.js?v=e26';
+import { t } from './i18n.js?v=e29';
+import { openAnim, stopAnim, lesPlay, lesOff, lesLabels, lesZoom, lesVoice } from './anim.js?v=e29';
 
 const $ = (s) => document.querySelector(s);
 const VER = 'l3', HV = 'e22', HD = 'data-embryo/', LD = 'data-les/';

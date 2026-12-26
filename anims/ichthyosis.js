@@ -1,7 +1,7 @@
 /* ---------- 290. Congenital ichthyosis and the collodion baby */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e26';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e26';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e29';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e29';
 
 export default {
   id: 'ichthyosis', look: 'real', title: 'Congenital ichthyosis and the collodion baby', ch: 'Clinical embryology', sys: 'Skin and integument', dur: 44, poster: 0.6,

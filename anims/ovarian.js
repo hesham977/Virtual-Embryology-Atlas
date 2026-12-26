@@ -1,6 +1,6 @@
 /* ---------- 93. The ovarian cycle and ovulation */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win } from '../anim.js?v=e26';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win } from '../anim.js?v=e29';
 
 export default {
   id: 'ovarian', look: 'real', title: 'The ovarian cycle: follicle development, ovulation and the corpus luteum', ch: 'General embryology', sys: 'Early development', dur: 46, poster: 0.52,

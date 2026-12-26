@@ -1,6 +1,6 @@
 /* ---------- 146. The oesophagus: lengthening, stenosis and hiatus hernia */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, reTube } from '../anim.js?v=e26';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, reTube } from '../anim.js?v=e29';
 
 export default {
   id: 'oesoph', look: 'real', title: 'Development of the oesophagus: stenosis and congenital hiatus hernia', ch: 'Clinical embryology', sys: 'Digestive system', dur: 42, poster: 0.62,

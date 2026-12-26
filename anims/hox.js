@@ -1,7 +1,7 @@
 /* ---------- 175. Hox genes and the body plan */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e26';
-import { vertebra } from './_kit.js?v=e26';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e29';
+import { vertebra } from './_kit.js?v=e29';
 
 export default {
   id: 'hox', look: 'real', title: 'Hox genes and the head-to-tail body plan', ch: 'General embryology', sys: 'Early development', dur: 44, poster: 0.5,

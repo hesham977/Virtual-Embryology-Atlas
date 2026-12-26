@@ -1,6 +1,6 @@
 /* ---------- 154. The autonomic nervous system */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, SPHs } from '../anim.js?v=e26';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, SPHs } from '../anim.js?v=e29';
 
 export default {
   id: 'autonomic', look: 'real', title: 'Development of the sympathetic and parasympathetic nervous system', ch: 'Systemic embryology', sys: 'Nervous system', dur: 44, poster: 0.62,

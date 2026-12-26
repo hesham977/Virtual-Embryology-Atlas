@@ -1,6 +1,6 @@
 /* ---------- 225. Remnants of the genital ducts */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e26';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e29';
 
 export default {
   id: 'gartner', look: 'real', title: 'Remnants of the genital ducts: Gartner duct cysts and appendages', ch: 'Clinical embryology', sys: 'Genital system', dur: 44, poster: 0.55,

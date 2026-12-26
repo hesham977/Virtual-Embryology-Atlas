@@ -1,6 +1,6 @@
 /* ---------- 122. The bladder and the trigone */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e26';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e29';
 
 export default {
   id: 'trigone', look: 'real', title: 'The urinary bladder: urogenital sinus and the trigone', ch: 'Systemic embryology', sys: 'Urinary system', dur: 44, poster: 0.62,

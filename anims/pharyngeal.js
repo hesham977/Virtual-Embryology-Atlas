@@ -1,6 +1,6 @@
 /* ---------- 15. Pharyngeal apparatus */
 import * as THREE from 'three';
-import { Blobs, C, M, V, ball, ellip, keyCam, lerp, reTube, setOp, ss, tube, win } from '../anim.js?v=e26';
+import { Blobs, C, M, V, ball, ellip, keyCam, lerp, reTube, setOp, ss, tube, win } from '../anim.js?v=e29';
 
 export default {
   id: 'pharyngeal', look: 'real', title: 'Pharyngeal arches, pouches and clefts', ch: 'Systemic embryology', dur: 52, poster: 0.2,

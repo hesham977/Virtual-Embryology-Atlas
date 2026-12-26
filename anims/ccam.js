@@ -1,7 +1,7 @@
 /* ---------- 216. Congenital pulmonary airway malformation */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e26';
-import { R, dots } from './_kit.js?v=e26';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e29';
+import { R, dots } from './_kit.js?v=e29';
 
 export default {
   id: 'ccam', look: 'real', title: 'Congenital pulmonary airway malformation', ch: 'Clinical embryology', sys: 'Respiratory system', dur: 44, poster: 0.55,

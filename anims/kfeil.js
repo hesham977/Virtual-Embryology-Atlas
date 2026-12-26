@@ -1,6 +1,6 @@
 /* ---------- 242. Klippel-Feil syndrome */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e26';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e29';
 
 export default {
   id: 'kfeil', look: 'real', title: 'Klippel-Feil syndrome: fused cervical vertebrae', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 44, poster: 0.55,

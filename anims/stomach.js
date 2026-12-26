@@ -1,7 +1,7 @@
 /* ---------- 117. Rotation of the stomach and the lesser sac */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, reTube, setOp, ss, win, tube } from '../anim.js?v=e26';
-import { stomachGeo, spleenGeo } from './_kit.js?v=e26';
+import { M, V, ellip, keyCam, lerp, reTube, setOp, ss, win, tube } from '../anim.js?v=e29';
+import { stomachGeo, spleenGeo } from './_kit.js?v=e29';
 
 export default {
   id: 'stomach', look: 'real', title: 'Rotation of the stomach and formation of the lesser sac', ch: 'Systemic embryology', sys: 'Digestive system', dur: 44, poster: 0.62,

@@ -1,7 +1,7 @@
 /* ---------- 68. Limb defects */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e26';
-import { skinMat } from './_kit.js?v=e26';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e29';
+import { skinMat } from './_kit.js?v=e29';
 
 export default {
   id: 'limbdef', look: 'real', title: 'Limb defects: syndactyly, polydactyly, meromelia and cleft hand', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 46, poster: 0.36,

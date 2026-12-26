@@ -1,7 +1,7 @@
 /* ---------- 279. Development of the cornea and anterior chamber */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e26';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e26';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e29';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e29';
 
 export default {
   id: 'cornea', look: 'real', title: 'Development of the cornea and anterior chamber', ch: 'Systemic embryology', sys: 'Eye and ear', dur: 44, poster: 0.6,
@@ -9,7 +9,7 @@ export default {
   steps: [
     [0, 'Lens vesicle separates from the surface', 'After the lens vesicle pinches off in the sixth week, the overlying surface ectoderm closes over it. This ectoderm becomes the corneal epithelium.'],
     [0.24, 'Waves of neural crest', 'Neural crest cells migrate into the space between the surface ectoderm and the lens in successive waves. The first wave forms the corneal endothelium on the inner surface; the second forms the keratocytes of the corneal stroma, which lay down tightly ordered collagen fibrils that make the cornea transparent. Another wave forms the iris stroma.'],
-    [0.5, 'The anterior chamber and drainage angle', 'A space opens between the cornea and the iris and lens: the anterior chamber. At its angle, neural crest mesenchyme forms the trabecular meshwork and Schlemm canal, through which aqueous humour drains. The pupillary membrane over the lens normally breaks down before birth.'],
+    [0.5, 'The anterior chamber and drainage angle', 'A space opens between the cornea and the iris and lens: the anterior chamber. At its angle, neural crest mesenchyme forms the trabecular meshwork, and the canal of Schlemm forms from vessels beside it; aqueous humour drains through both. The pupillary membrane over the lens normally breaks down before birth.'],
     [0.74, 'Anterior segment dysgenesis', 'When these crest-derived tissues develop abnormally, the result is anterior segment dysgenesis: in Peters anomaly the cornea has a central opacity where it stays attached to the lens or iris; in Axenfeld-Rieger syndrome strands of iris attach to a prominent Schwalbe line, often with glaucoma. Large corneas suggest congenital glaucoma, while small ones occur with microphthalmia.'],
   ],
   build(S) {

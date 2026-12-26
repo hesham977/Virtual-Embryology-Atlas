@@ -1,6 +1,6 @@
 /* ---------- 78. Sutures, fontanelles and craniosynostosis */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, tube, win } from '../anim.js?v=e26';
+import { M, V, ellip, keyCam, lerp, setOp, ss, tube, win } from '../anim.js?v=e29';
 
 export default {
   id: 'cranio', look: 'real', title: 'Skull sutures, fontanelles and craniosynostosis', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 46, poster: 0.42,

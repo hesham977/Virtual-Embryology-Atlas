@@ -1,6 +1,6 @@
 /* ---------- 127. Limb rotation and dermatomes */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e26';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e29';
 
 export default {
   id: 'dermatomes', look: 'real', title: 'Rotation of the limbs and the pattern of dermatomes', ch: 'Systemic embryology', sys: 'Musculoskeletal system', dur: 44, poster: 0.62,

@@ -1,6 +1,6 @@
 /* ---------- 77. Amniotic band sequence */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e26';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e29';
 
 export default {
   id: 'amnioband', look: 'real', title: 'Amniotic band sequence', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 40, poster: 0.62,

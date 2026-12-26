@@ -1,6 +1,6 @@
 /* ---------- 145. Gut duplications and stenosis */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e26';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e29';
 
 export default {
   id: 'gutdup', look: 'real', title: 'Recanalisation of the gut and duplication cysts', ch: 'Clinical embryology', sys: 'Digestive system', dur: 42, poster: 0.62,

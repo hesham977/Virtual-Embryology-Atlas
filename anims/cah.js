@@ -1,12 +1,12 @@
 /* ---------- 222. Congenital adrenal hyperplasia */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e26';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e29';
 
 export default {
   id: 'cah', look: 'real', title: 'Congenital adrenal hyperplasia', ch: 'Clinical embryology', sys: 'Genital system', dur: 44, poster: 0.55,
   cam: [0.6, 0.2, 7.6, 0.0, -0.4, 0.0], view: keyCam([[0.0, 0.6, 0.2, 7.6, 0.0, -0.4, 0.0], [0.24, 1.4, 0.2, 4.6, 0.6, -0.6, 0.0], [0.5, 0.4, -0.8, 5.6, 0.0, -1.6, 0.0], [0.74, 0.6, 0.2, 7.2, 0.0, -0.4, 0.0], [1.0, 0.6, 0.2, 7.6, 0.0, -0.4, 0.0]]),
   steps: [
-    [0, 'The fetal adrenal cortex', 'The adrenal cortex develops from coelomic mesoderm, and from the eighth week it is making steroids. Under the control of ACTH from the pituitary it makes cortisol, aldosterone and androgens.'],
+    [0, 'The fetal adrenal cortex', 'The adrenal cortex develops from coelomic mesoderm, and from the eighth week it is making steroids. ACTH from the pituitary controls its cortisol and androgens; aldosterone depends mainly on angiotensin.'],
     [0.24, 'A blocked enzyme', 'In about 95 percent of congenital adrenal hyperplasia, 21-hydroxylase is deficient, an autosomal recessive condition. Cortisol cannot be made, so the pituitary releases more ACTH. The cortex enlarges, and the precursors pile up and are diverted into androgens.'],
     [0.5, 'Virilisation of a female fetus', 'In a 46,XX fetus excess androgens enlarge the genital tubercle into a clitoris resembling a penis and fuse the labioscrotal folds, while the ovaries, uterus and tubes are normal. Affected boys have normal genitalia at birth.'],
     [0.74, 'Salt-wasting and treatment', 'In the severe form aldosterone is also lacking, and in the second week of life babies develop vomiting, dehydration, low sodium and high potassium, which can be fatal. Newborn screening measures 17-hydroxyprogesterone. Treatment replaces glucocorticoid and mineralocorticoid; surgery on the genitalia is individualised.'],

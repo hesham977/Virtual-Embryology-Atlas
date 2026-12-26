@@ -1,7 +1,7 @@
 /* ---------- 239. Spiral artery remodelling and pre-eclampsia */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e26';
-import { R, dots } from './_kit.js?v=e26';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e29';
+import { R, dots } from './_kit.js?v=e29';
 
 export default {
   id: 'spiral', look: 'real', title: 'Spiral artery remodelling and pre-eclampsia', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 46, poster: 0.42,

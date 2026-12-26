@@ -752,3 +752,7 @@ Notes and tables (`data-les/`): original text written for this atlas (all rights
 ## Narration of the animations
 
 The spoken narration of the 3D animations was written for this atlas and voiced with the open-weight Kokoro-82M text-to-speech model (hexgrad, Apache 2.0 licence), run through kokoro-onnx (MIT licence), voice af_heart.
+
+## Checking
+
+- e29: a random sample of 300 items (90 pictures, 130 animation steps, 40 questions, 40 lecture topics) was checked item by item; doubtful points were looked up in textbooks. Three corrections: control of aldosterone, origin of the canal of Schlemm (both with a new voice recording) and the name of the urethra on a model.
