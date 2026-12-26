@@ -1,7 +1,7 @@
 /* ---------- 292. Dating a pregnancy: gestational age and fetal size */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e35';
-import { fetus, R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e35';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e36';
+import { fetus, R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e36';
 
 export default {
   id: 'dating', look: 'real', title: 'Dating a pregnancy: gestational age and fetal size', ch: 'General embryology', sys: 'Early development', dur: 44, poster: 0.6,
