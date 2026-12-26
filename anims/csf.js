@@ -1,7 +1,7 @@
 /* ---------- 234. Choroid plexus and the circulation of cerebrospinal fluid */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e35';
-import { R, dots } from './_kit.js?v=e35';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e36';
+import { R, dots } from './_kit.js?v=e36';
 
 export default {
   id: 'csf', look: 'real', title: 'Choroid plexus and the circulation of cerebrospinal fluid', ch: 'Systemic embryology', sys: 'Nervous system', dur: 46, poster: 0.55,

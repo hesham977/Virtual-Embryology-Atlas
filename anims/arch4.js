@@ -1,0 +1,25 @@
+/* ---------- 335. The fourth aortic arch */
+import { V, ss, lerp, tissue, tube, win } from '../anim.js?v=e36';
+import { holdCam } from './_repro.js?v=e36';
+import { Vess, archDefs, INI } from './_vess.js?v=e36';
+
+export default {
+  id: 'arch4', look: 'real', title: 'The fourth aortic arch: arch of the aorta and right subclavian artery', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 80, poster: 0.62,
+  cam: [0, 0, 7, 0, 0, 0], view: holdCam([[0, 2.0, 0.7, 7.0, 0, 0, 0], [0.2, -2.6, 0.5, 7.0, 0, -0.2, 0], [0.4, 0.8, 0.5, 5.6, 0.35, 0.2, 0], [0.6, -1.0, 0.8, 5.6, -0.6, 0.6, 0], [0.8, 0.5, 0.4, 7.2, 0, 0, 0], [1, 0.5, 0.4, 7.2, 0, 0, 0]]),
+  steps: [
+    [0, 'The fourth pair', 'The fourth aortic arches, in orange, begin as a matching pair. They are the first arches in which the right and the left side follow completely different ways. The left side will carry the blood of the whole body, and the right side only the blood of one arm.'],
+    [0.2, 'The right dorsal aorta opens the ring', 'At first the two dorsal aortae surround the pharynx like a ring and join below. The part of the right dorsal aorta below the seventh intersegmental artery then disappears, and the ring is opened. If this part stays, trachea and oesophagus remain enclosed in a vascular ring.'],
+    [0.4, 'Left side: part of the aortic arch', 'On the left the fourth arch forms the part of the arch of the aorta between the left common carotid and the left subclavian artery. The part before it comes from the aortic sac, and the part after it, the descending aorta, from the left dorsal aorta. So the arch of the adult is built from three pieces.'],
+    [0.6, 'Right side: the subclavian artery', 'On the right the fourth arch forms the first part of the right subclavian artery. The next part comes from the right dorsal aorta, and the rest from the right seventh intersegmental artery. The left subclavian artery has only one source: the left seventh intersegmental artery.'],
+    [0.8, 'When it goes wrong', 'If the left fourth arch is missing, the aortic arch is interrupted between the left carotid and the left subclavian artery, typical of the deletion 22q11. If the right fourth arch is lost, the right subclavian artery arises as the last branch of the aortic arch and passes behind the oesophagus.'],
+  ],
+  build(S) {
+    const g = S.root, A = new Vess(g, archDefs()), O = 0xf0924a, tr = tube([V(0, 1.6, -0.1), V(0, 0.4, -0.12), V(0, -0.3, -0.15), V(0, -1.6, -0.2)], 0.17, tissue(0xc8d4e0, { op: 0.3, fade: true }), 30), oe = tube([V(0, 1.6, -0.42), V(0, 0, -0.42), V(0.05, -2.2, -0.45)], 0.12, tissue(0xe0a080, { op: 0.6, fade: true }), 30); g.add(tr, oe);
+    const ab = tube([V(0.68, 0.0, -0.3), V(0.35, 0.22, -0.68), V(-0.3, 0.55, -0.68), V(-0.95, 0.9, -0.25), V(-1.4, 0.87, 0)], 0.085, tissue(0xf0c040), 50); g.add(ab);
+    S.lab('Left fourth arch', A.at('a4L', 0.5, [0.05, 0, 0.05]), 0.03, 0.4, [80, 0]); S.lab('Right fourth arch', A.at('a4R', 0.5, [-0.05, 0, 0.05]), 0.03, 0.4, [-80, 0]); S.lab('Aortic sac', A.at('asc', 0.8, [0, 0, 0.2]), 0.04, 0.2, [130, 20]); S.lab('Right dorsal aorta: this part disappears', V(-0.6, -1.25, -0.5), 0.23, 0.4, [-80, 40]); S.lab('Seventh intersegmental artery', V(-1.35, -1.05, -0.25), 0.24, 0.4, [-50, -50]);
+    S.lab('From the aortic sac', A.at('hL', 0.5, [0, 0, 0.18]), 0.48, 0.6, [-130, -60]); S.lab('From the left fourth arch', A.at('a4L', 0.5, [0, 0.12, 0.1]), 0.48, 0.6, [90, -60]); S.lab('From the left dorsal aorta', A.at('lL', 0.4, [0.12, 0, 0.05]), 0.48, 0.6, [90, 10]); S.lab('Left subclavian artery', A.at('iL', 0.6, [0, 0.05, 0]), 0.49, 0.8, [40, -50]);
+    S.lab('1: right fourth arch', A.at('a4R', 0.5, [0, 0.05, 0.08]), 0.66, 0.8, [80, -90]); S.lab('2: right dorsal aorta', A.at('dR', 0.5, [0, 0.05, 0.08]), 0.66, 0.8, [-40, -80]); S.lab('3: seventh intersegmental artery', A.at('iR', 0.6, [0, 0, 0.08]), 0.66, 0.8, [-60, 60]);
+    S.lab('Gap: interrupted aortic arch', V(0.5, 0.18, 0.1), 0.85, 1, [110, -80]); S.lab('Aberrant right subclavian, behind the oesophagus', V(-0.6, 0.72, -0.5), 0.85, 1, [-90, 60]);
+    return (t) => { const k = ss(t, 0.4, 0.5), ld = ss(t, 0.24, 0.34), bad = ss(t, 0.81, 0.85); A.set(k, (n) => { const b = n.replace(/[RL]$/, ''); if (b === 'a1' || b === 'a2') return { op: 0 }; if (n === 'lR') return { op: 1 - ld, k: 0, keep: true, col: 0xf0c040, r: 1 - 0.6 * ld }; if (b === 'ec') return { op: ss(t, 0.46, 0.52) * 0.5 }; if (n === 'a4L') return { col: O, op: 1 - bad }; if (n === 'a4R') return { col: O, op: 1 - bad }; if (n === 'dR') return { col: t > 0.58 ? 0xe86aa0 : INI, op: 1 - bad }; if (n === 'iR') return { col: t > 0.58 ? 0x8a78e0 : INI }; if (n === 'iL') return { col: t > 0.4 ? 0x8a78e0 : INI }; if (['pt', 'pR', 'pL', 'gR', 'gL', 'qL', 'qR'].includes(n)) return { op: 0.3, col: 0x8898d0 }; if (n === 'hL' || n === 'asc') return { col: t > 0.4 ? 0xd84a5a : INI }; if (n === 'lL' || n === 'dL' || n === 'da') return { col: t > 0.4 ? 0xb83048 : INI }; return { op: b === 'c' || b === 'a3' || b === 'dh' || b === 'dc' ? 0.6 : 1 }; }); ab.visible = bad > 0.5; };
+  },
+};

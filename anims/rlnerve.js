@@ -1,0 +1,32 @@
+/* ---------- 337. Why the recurrent laryngeal nerves differ */
+import * as THREE from 'three';
+import { V, ss, lerp, tissue, tube, ellip, crv } from '../anim.js?v=e36';
+import { holdCam, matte } from './_repro.js?v=e36';
+import { grow } from './_kit.js?v=e36';
+import { Vess, archDefs, INI } from './_vess.js?v=e36';
+
+export default {
+  id: 'rlnerve', look: 'real', title: 'Why the right and left recurrent laryngeal nerves differ', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 80, poster: 0.66,
+  cam: [0, 0, 7, 0, 0, 0], view: holdCam([[0, 1.4, 0.4, 7.2, 0, 0, 0], [0.2, -1.6, 0.4, 7.0, 0, 0, 0], [0.4, 0.4, 0.5, 6.6, 0, 0.55, 0], [0.6, 0.6, 0.5, 6.0, 0, 0.6, 0], [0.82, 0.3, 0.5, 6.6, 0, 0.55, 0], [1, 0.3, 0.5, 6.6, 0, 0.55, 0]]),
+  steps: [
+    [0, 'The nerve of the sixth arch', 'The recurrent laryngeal nerve is the branch of the vagus for the sixth pharyngeal arch. In the early embryo it is short. On both sides it leaves the vagus, passes below the sixth aortic arch, and goes straight to the developing larynx. At this time right and left are the same.'],
+    [0.2, 'The heart pulls the arteries down', 'The heart now moves down from the neck into the thorax and takes the aortic arches with it. The larynx stays in the neck. Each nerve is caught below its artery, so it is pulled down like a thread around a hook and must run back up to the larynx. This is why it is called recurrent.'],
+    [0.4, 'Right side: the hook is lost', 'On the right the distal part of the sixth arch disappears, and there is no fifth arch. The nerve slips upward until it is stopped by the next artery, the fourth arch. This becomes the right subclavian artery. So the right nerve turns around the right subclavian artery, at the root of the neck.'],
+    [0.6, 'Left side: the hook stays', 'On the left the distal part of the sixth arch stays as the ductus arteriosus, later the ligamentum arteriosum. The left nerve remains hooked below it and the arch of the aorta, deep in the chest. It is therefore much longer than the right one.'],
+    [0.82, 'In the clinic', 'The long course explains why the left nerve is more often damaged by disease in the chest, such as a cancer of the left lung, enlarged lymph nodes or an aneurysm of the aortic arch. The sign is a hoarse voice. When the right subclavian artery is aberrant, the right nerve has no hook, and runs directly to the larynx.'],
+  ],
+  build(S) {
+    const g = S.root, A = new Vess(g, archDefs()), la = new THREE.Group(); g.add(la); la.add(ellip(tissue(0xb8cce0), V(0, 0, 0), [0.24, 0.27, 0.22]), ellip(tissue(0xb8cce0), V(0, -0.33, 0), [0.19, 0.09, 0.19])); const tr = new THREE.Mesh(new THREE.BufferGeometry(), tissue(0xc8d4e0, { op: 0.4, fade: true })); g.add(tr);
+    const vM = matte(0xf0d050), rM = tissue(0xffe860, { em: 0xc0a020, emI: 0.35 }), mk = (m, r) => { const o = new THREE.Mesh(new THREE.BufferGeometry(), m); o.userData.r = r; g.add(o); return o; }, vg = [mk(vM, 0.042), mk(vM, 0.042)], rc = [mk(rM, 0.034), mk(rM, 0.034)];
+    // control points: embryo, after descent, adult
+    const VE = (s) => [[1.15 * s, 2.3, -0.1], [1.2 * s, 1.2, 0.1], [1.22 * s, 0.1, 0.12], [1.18 * s, -0.55, 0.1], [1.1 * s, -1.5, -0.1]], RE = (s) => [[1.19 * s, -0.4, 0.12], [1.05 * s, -0.6, 0.0], [0.75 * s, -0.55, -0.1], [0.4 * s, -0.3, -0.05], [0.16 * s, 0.0, 0.0]];
+    const VR = [[-0.8, 2.4, -0.1], [-0.78, 1.6, 0.1], [-0.76, 1.05, 0.22], [-0.66, 0.5, 0.12], [-0.45, -0.9, -0.3]], RR = [[-0.76, 0.85, 0.22], [-0.76, 0.68, 0.06], [-0.62, 0.72, -0.14], [-0.35, 1.15, -0.14], [-0.17, 1.62, -0.05]], VL = [[0.8, 2.4, -0.1], [0.74, 1.4, 0.25], [0.68, 0.5, 0.28], [0.74, -0.1, 0.22], [0.5, -1.4, -0.25]], RL = [[0.72, 0.05, 0.27], [0.72, -0.34, 0.08], [0.5, -0.32, -0.32], [0.24, 0.5, -0.28], [0.17, 1.62, -0.06]], v3 = (P) => P.map(p => V(...p)), mix = (P, Q, k) => v3(P).map((p, i) => p.lerp(V(...Q[i]), k)); let k0 = -1, C = [];
+    const nR = tube([V(-0.77, 1.9, 0.02), V(-0.5, 1.75, 0.0), V(-0.18, 1.62, -0.02)], 0.036, rM, 20); g.add(nR); const ab = tube([V(0.68, 0.0, -0.3), V(0.35, 0.22, -0.68), V(-0.3, 0.55, -0.68), V(-0.95, 0.9, -0.25), V(-1.4, 0.87, 0)], 0.085, tissue(0xf0924a), 50); g.add(ab); const tum = ellip(matte(0xa89060), V(0.98, -0.18, 0.12), [0.24, 0.2, 0.2]); g.add(tum);
+    const at = (i, u) => () => C[i] ? C[i].getPointAt(u) : V();
+    S.lab('Larynx', () => la.position.clone().add(V(0.1, 0.1, 0.2)), 0.03, 1, [110, -50]); S.lab('Vagus nerve', at(1, 0.3), 0.03, 0.82, [70, -20]); S.lab('Sixth arch', A.at('pR', 0.8, [0, 0, 0.08]), 0.04, 0.4, [-100, 10]); S.lab('Recurrent laryngeal nerve', at(3, 0.35), 0.05, 0.4, [90, 50]); S.lab('The heart descends', V(0, -1.2, 0.6), 0.25, 0.4, [-130, 30]);
+    S.lab('Right subclavian artery', A.at('a4R', 0.6, [0, 0.05, 0.05]), 0.47, 0.93, [-100, -30]); S.lab('Right nerve hooks here', V(-0.74, 0.68, 0.05), 0.48, 0.82, [-100, 40]); S.lab('Ductus, later ligamentum arteriosum', V(0.6, -0.12, 0.15), 0.65, 0.82, [100, 60]); S.lab('Arch of the aorta', V(0.5, 0.3, 0.1), 0.62, 0.82, [130, -30]); S.lab('Left nerve hooks here', V(0.66, -0.36, -0.02), 0.65, 1, [-150, 60]);
+    S.lab('Disease in the chest: hoarse voice', V(1.12, -0.15, 0.2), 0.86, 0.93, [60, 20]); S.lab('Aberrant artery: non-recurrent right nerve', V(-0.5, 1.75, 0), 0.945, 1, [-90, -30]);
+    return (t) => { const k = lerp(0, 0.5, ss(t, 0.2, 0.34)) + 0.5 * ss(t, 0.4, 0.52), ab1 = t > 0.935; if (Math.abs(k - k0) > 0.001) { k0 = k; C = [crv(mix(VE(-1), VR, k)), crv(mix(VE(1), VL, k)), crv(mix(RE(-1), RR, k)), crv(mix(RE(1), RL, k))]; [vg[0], vg[1], rc[0], rc[1]].forEach((m, i) => { m.geometry.dispose(); m.geometry = new THREE.TubeGeometry(C[i], 60, m.userData.r, 10); }); const y = lerp(0.1, 1.75, k); la.position.set(0, y, 0); tr.geometry.dispose(); tr.geometry = new THREE.TubeGeometry(crv([V(0, y - 0.38, 0), V(0, y - 0.8, -0.05), V(0, -1.4, -0.15)]), 30, 0.16, 18); }
+      A.set(k, (n) => { const b = n.replace(/[RL]$/, ''); if (b === 'a1' || b === 'a2' || b === 'ec' || b === 'dc') return { op: 0 }; if (n === 'qR') return { op: 1 - ss(t, 0.38, 0.46), keep: true, k: 0.0, col: 0xf0c040 }; if (b === 'p' || n === 'qL') return { col: n === 'qL' ? 0xa868e0 : 0x5a80e0 }; if (b === 'a4') return { col: 0xf0924a, op: ab1 && n === 'a4R' ? 0 : 1 }; if (n === 'dR' && ab1) return { op: 0 }; if (n === 'pt') return { col: k > 0.3 ? 0x5a80e0 : INI, op: 0.6 }; return { op: b === 'c' || b === 'a3' || b === 'dh' ? 0.35 : 0.8 }; }); nR.visible = ab.visible = ab1; rc[0].visible = !ab1; tum.visible = t > 0.84 && !ab1; };
+  },
+};

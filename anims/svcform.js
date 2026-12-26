@@ -1,0 +1,24 @@
+/* ---------- 339. The superior vena cava and left brachiocephalic vein */
+import { V, M, ss, lerp, tissue, win, ellip, tube, Flow, RBC } from '../anim.js?v=e36';
+import { holdCam } from './_repro.js?v=e36';
+import { Vess, veinDefs, VC } from './_vess.js?v=e36';
+
+export default {
+  id: 'svcform', look: 'real', title: 'The cardinal veins and the superior vena cava', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 80, poster: 0.6,
+  cam: [0, 0, 7, 0, 0, 0], view: holdCam([[0, 0.6, 0.4, 7.8, 0, 0, 0], [0.2, 0.4, 0.9, 6.4, 0, 1.0, 0], [0.42, -0.4, 0.9, 5.6, 0, 1.05, 0], [0.62, 0.8, 0.8, 5.6, 0, 1.0, 0], [0.82, -0.3, 0.8, 5.8, 0, 0.95, 0], [1, -0.3, 0.8, 5.8, 0, 0.95, 0]]),
+  steps: [
+    [0, 'The cardinal veins', 'The cardinal veins drain the body of the embryo itself. On each side an anterior cardinal vein brings blood from the head, and a posterior cardinal vein from the trunk. They join to form the common cardinal vein, a short vessel that enters the sinus venosus.'],
+    [0.2, 'A link from left to right', 'By about the eighth week a slanting connection opens between the two anterior cardinal veins. Blood from the left side of the head and the left arm now crosses to the right. This connection is the left brachiocephalic vein.'],
+    [0.42, 'The left side fades', 'Below the connection the left anterior cardinal vein carries hardly any blood and disappears. Its top end stays as part of the left superior intercostal vein. The left common cardinal vein shrinks to the small oblique vein of the left atrium, beside the coronary sinus.'],
+    [0.62, 'The superior vena cava', 'On the right all pieces are kept. The part above the connection becomes the right brachiocephalic vein. The superior vena cava is formed by two pieces: the right anterior cardinal vein below the connection, and the right common cardinal vein. The arch of the azygos vein comes from the right posterior cardinal vein.'],
+    [0.82, 'If the left vein stays', 'If the left anterior and common cardinal veins persist, there is a left superior vena cava, usually together with a normal right one. It opens into a wide coronary sinus. It rarely causes symptoms, but a catheter or pacemaker lead from the left arm then takes an unexpected course.'],
+  ],
+  build(S) {
+    const g = S.root, D = 80, A = new Vess(g, veinDefs()), ht = ellip(tissue(0xc05a60, { op: 0.55, fade: true }), V(0.0, 0.27, 0.2), [0.7, 0.48, 0.42]), cs = ellip(tissue(0x3a60c8), V(0.1, 0.34, -0.08), [0.3, 0.09, 0.09]); g.add(ht, cs); const lv = tube([V(0.6, 1.6, 0), V(0.68, 1.3, 0.02), V(0.68, 1.0, 0.02), V(0.55, 0.66, -0.04), V(0.28, 0.4, -0.08)], 0.13, tissue(VC.ant), 40); g.add(lv);
+    const fl = new Flow(g, [V(0.74, 2.1, 0.14), V(0.66, 1.78, 0.14), V(0.25, 1.5, 0.18), V(-0.1, 1.4, 0.18), V(-0.44, 1.26, 0.18), V(-0.44, 0.9, 0.18), V(-0.42, 0.6, 0.16)], 44, 0, 0.05, 0.55, { geo: RBC, mat: M(0x7a2050, { rough: 0.35, coat: 0.8, flat: true }) });
+    S.lab('Anterior cardinal vein', A.at('auL', 0.5, [0.05, 0, 0.05]), 0.03, 0.42, [80, -10]); S.lab('Posterior cardinal vein', V(1.05, -0.8, 0.05), 0.03, 0.2, [70, 10]); S.lab('Common cardinal vein', A.at('ccL', 0.3, [0, 0, 0.12]), 0.04, 0.42, [90, 20]); S.lab('Sinus venosus and heart', V(0.0, 0.15, 0.6), 0.04, 0.2, [-150, 60]);
+    S.lab('Left brachiocephalic vein', A.at('lbv', 0.45, [0, 0, 0.1]), 0.27, 1, [40, -110]); S.lab('This part disappears', V(0.9, 1.05, 0.08), 0.46, 0.62, [70, 10]); S.lab('Oblique vein of the left atrium', A.at('ccL', 0.3, [0, 0, 0.04]), 0.54, 0.82, [100, 40]);
+    S.lab('Right brachiocephalic vein', A.at('auR', 0.6, [0, 0, 0.1]), 0.66, 1, [-90, -30]); S.lab('Right anterior cardinal part', A.at('adR', 0.7, [-0.05, 0, 0.14]), 0.67, 0.82, [-100, -10]); S.lab('Right common cardinal part', A.at('ccR', 0.7, [-0.05, 0, 0.14]), 0.67, 0.82, [-110, 40]); S.lab('Arch of the azygos vein', A.at('puR', 0.5, [0, 0, 0]), 0.68, 0.82, [-130, 100]); S.lab('Left superior vena cava', V(0.7, 1.1, 0.12), 0.87, 1, [90, 0]); S.lab('Wide coronary sinus', V(0.2, 0.34, 0.0), 0.88, 1, [130, 50]); S.lab('Superior vena cava', V(-0.45, 0.95, 0.15), 0.87, 1, [-100, 10]);
+    return (t) => { const k = ss(t, 0.44, 0.58), li = ss(t, 0.21, 0.29), ls = ss(t, 0.82, 0.86), low = 1 - ss(t, 0.18, 0.24); A.set(k, (n) => { if (n === 'lbv') return { gr: li, op: li > 0.01 ? 1 : 0, r: lerp(0.8, 1, k) }; if (n === 'adL') { const f = ss(t, 0.45, 0.55); return { op: 1 - f, keep: true, k: 0, r: lerp(1, 0.4, f), col: f > 0.02 && f < 1 ? 0xf0c040 : 0x5a80e0 }; } if (n === 'ccL') return { op: 1 - ls }; if (n === 'puR') return { op: 1 }; if (n === 'auL') return {}; if (/^(pm|pu)/.test(n)) return { op: k > 0.02 ? (1 - k) : 1 }; if (/^(au|ad|cc)R/.test(n)) return {}; return { op: n === 'zuR' || n === 'hep' ? 0.45 * k : 0 }; }); fl.update(t * D, win(t, 0.56, 0.82, 0.02)); cs.visible = k > 0.6; lv.visible = ls > 0.5; cs.scale.set(0.3, 0.09, 0.09).multiplyScalar(1); cs.scale.y = cs.scale.z = lerp(0.08, 0.16, ls); };
+  },
+};
