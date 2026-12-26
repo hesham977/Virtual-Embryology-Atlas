@@ -1,19 +1,19 @@
 /* Embryology atlas: openly licensed images by chapter (Wikimedia Commons; each image keeps its own author and licence),
    plus real 3D embryos (embryo3d.js). Website-only material (data-embryo/): not part of the offline app. */
-import { t } from './i18n.js?v=e30';
-import { show3d, lang3d } from './embryo3d.js?v=e30';
-import { ANIMS, openAnim, stopAnim, animLang } from './anim.js?v=e30';
+import { t } from './i18n.js?v=e31';
+import { show3d, lang3d } from './embryo3d.js?v=e31';
+import { ANIMS, openAnim, stopAnim, animLang } from './anim.js?v=e31';
 
 const $ = (s) => document.querySelector(s);
-const DIR = 'data-embryo/', VER = 'e22';
+const DIR = 'data-embryo/', VER = 'e22', JV = 'e31';     // pictures keep their version; texts and names have their own
 const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const SECS = ['general', 'systemic', 'models'];
 let IDX = null;
 const CH = {};                                 // loaded chapter files
-const S = { ch: null, i: -1, list: null, on: new Set(), all: false, hover: -1, zoom: 1, px: 0, py: 0, quiz: null, score: [0, 0], q: '' };
+const S = { ch: null, i: -1, list: null, on: new Set(), all: false, hover: -1, zoom: 1, px: 0, py: 0, quiz: null, score: [0, 0], q: '', nm: !(innerWidth < 760 || innerHeight < 481), test: false, rev: new Set(), nh: -1 };
 let cv, g, img = null, spr = null, sprData = null, raf = 0, started = false;
 
-const get = async (f) => { const r = await fetch(`${DIR}${f}?v=${VER}`); if (!r.ok) throw new Error(`${f}: ${r.status}`); return r; };
+const get = async (f) => { const r = await fetch(`${DIR}${f}?v=${JV}`); if (!r.ok) throw new Error(`${f}: ${r.status}`); return r; };
 const chap = async (id) => CH[id] || (CH[id] = await (await get(`${id}.json`)).json());
 const loadImg = (src) => new Promise((ok, no) => { const im = new Image(); im.decoding = 'async'; im.onload = () => ok(im); im.onerror = () => no(new Error(src)); im.src = src; });
 
@@ -165,7 +165,7 @@ function search(q) {
 async function openImage(cid, n, keepQuiz) {
   if (!keepQuiz) stopQuiz(true);
   const C = await chap(cid), it = C.items[n];
-  S.ch = cid; S.i = n; S.on.clear(); S.hover = -1; markNav();
+  S.ch = cid; S.i = n; S.on.clear(); S.hover = -1; S.rev.clear(); S.nh = -1; markNav(); nameBar(it);
   $('#hGal').hidden = true; $('#e3d').hidden = true; hideAnim(); $('#hViewer').hidden = false; $('#hBusy').hidden = false;
   const c = IDX.chapters.find(x => x.id === cid);
   $('#hTitle').innerHTML = `<small>${esc(c.name)}${it.topic && it.topic !== c.name ? ' › ' + esc(it.topic) : ''}${it.sub ? ' › ' + esc(it.sub) : ''}</small><b>${esc(it.t)}</b>`;
@@ -209,8 +209,9 @@ function fit() {
   S.zoom = 1; S.px = 0; S.py = 0;
 }
 function base() {
-  const s = Math.min(cv.width / img.width, cv.height / img.height) * S.zoom;
-  return { s, x: (cv.width - img.width * s) / 2 + S.px, y: (cv.height - img.height * s) / 2 + S.py };
+  const it = CH[S.ch] && CH[S.ch].items[S.i], n = it && namesOn(it) ? 2 * (nameW() + 12 * dprOf()) : 0;
+  const s = Math.min((cv.width - n) / img.width, (cv.height - inset()) / img.height) * S.zoom;
+  return { s, x: (cv.width - img.width * s) / 2 + S.px, y: (cv.height + inset() - img.height * s) / 2 + S.py };
 }
 function draw() {
   cancelAnimationFrame(raf);
@@ -219,7 +220,7 @@ function draw() {
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height);
     const B = base(); g.imageSmoothingQuality = 'high';
     g.drawImage(img, B.x, B.y, img.width * B.s, img.height * B.s);
-    const it = CH[S.ch].items[S.i]; if (!spr || !it) return;
+    const it = CH[S.ch] && CH[S.ch].items[S.i]; if (it) overlay(it, B); if (!spr || !it) return;
     const show = (k) => S.all || S.on.has(k) || S.hover === k || (S.quiz && S.quiz.k === k);
     it.labels.forEach((L, k) => {
       if (!show(k)) return;
@@ -228,6 +229,82 @@ function draw() {
     });
     g.globalAlpha = 1;
   });
+}
+/* names of the structures: points inside the picture with the names at its sides; in the self-test the names
+   (also the printed ones, whose places are known) are covered until they are touched */
+const small = () => innerWidth < 761 || innerHeight < 481, inset = () => { const it = CH[S.ch] && CH[S.ch].items[S.i]; return small() && it && (it.pts || it.hid) ? 38 * dprOf() : 0; };
+const dprOf = () => cv.width / (cv.getBoundingClientRect().width || 1);
+const nameW = () => { const d = dprOf(), W = cv.width / d; return d * (W < 480 ? 82 : W < 760 ? 112 : 158); };
+const namesOn = (it) => !!it.pts && S.nm && !S.test;
+function nameBar(it) {
+  $('#hNames').hidden = !it.pts; $('#hTest').hidden = !it.pts && !it.hid;
+  $('#hDesc').classList.toggle('veil', S.test);
+  $('#hNames').classList.toggle('on', S.nm && !S.test); $('#hTest').classList.toggle('on', S.test);
+}
+function wrapName(s, w) {
+  const out = []; let l = '';
+  for (const q of s.split(' ')) { const m = l ? `${l} ${q}` : q; if (l && g.measureText(m).width > w) { out.push(l); l = q; } else l = m; }
+  out.push(l); return out;
+}
+function plate(x, y, w, h, r) { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); }
+const pt = (p, B) => [B.x + p[1] / 1000 * img.width * B.s, B.y + p[2] / 1000 * img.height * B.s];
+function dot(x, y, d, on) { g.beginPath(); g.arc(x, y, (on ? 5 : 3.6) * d, 0, 7); g.fillStyle = on ? '#ffe9a8' : '#e4b45c'; g.fill(); g.lineWidth = 1.4 * d; g.strokeStyle = '#17181b'; g.stroke(); }
+function tag(t, x, y, d, W) {                       // a name beside its own point
+  g.font = `650 ${12.5 * d}px system-ui,sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left';
+  const w = g.measureText(t).width + 12 * d, l = x + 9 * d + w > W ? x - 9 * d - w : x + 9 * d;
+  plate(Math.max(0, l), y - 11 * d, w, 22 * d, 6 * d); g.fillStyle = 'rgba(20,21,25,.92)'; g.fill(); g.fillStyle = '#ffe2a6'; g.fillText(t, Math.max(0, l) + 6 * d, y + 0.5 * d);
+}
+function overlay(it, B) {
+  const d = dprOf(), W = cv.width, H = cv.height;
+  if (S.test && it.hid) {
+    g.font = `800 ${12 * d}px system-ui,sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'center';
+    it.hid.forEach((b, k) => {
+      if (S.rev.has(k)) return;
+      const x = B.x + b[0] / 1000 * img.width * B.s, y = B.y + b[1] / 1000 * img.height * B.s, w = (b[2] - b[0]) / 1000 * img.width * B.s, h = (b[3] - b[1]) / 1000 * img.height * B.s;
+      plate(x, y, w, h, Math.min(5 * d, h / 3)); g.fillStyle = S.nh === k ? '#e4c07e' : '#c9974a'; g.fill(); g.lineWidth = d; g.strokeStyle = '#5b3d0d'; g.stroke();
+      if (h > 9 * d) { g.fillStyle = '#2a1d07'; g.fillText('?', x + w / 2, y + h / 2 + 0.5 * d); }
+    });
+  }
+  if (!it.pts) return;
+  if (S.test) {
+    it.pts.forEach((p, k) => { const [x, y] = pt(p, B); if (S.rev.has(k)) return; g.beginPath(); g.arc(x, y, 9 * d, 0, 7); g.fillStyle = S.nh === k ? '#ffe2a6' : '#e4b45c'; g.fill(); g.lineWidth = 1.5 * d; g.strokeStyle = '#17181b'; g.stroke(); g.font = `800 ${11.5 * d}px system-ui,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#2a1d07'; g.fillText('?', x, y + 0.5 * d); });
+    it.pts.forEach((p, k) => { if (!S.rev.has(k)) return; const [x, y] = pt(p, B); dot(x, y, d, true); tag(p[0], x, y, d, W); });
+    return;
+  }
+  if (!S.nm) { if (S.nh >= 0 && it.pts[S.nh]) { const [x, y] = pt(it.pts[S.nh], B); dot(x, y, d, true); tag(it.pts[S.nh][0], x, y, d, W); } return; }
+  const free0 = B.x + img.width * B.s + 8 * d + nameW() < W - 60 * d, tiny = W / d < 760, land = innerHeight < 481, nw = nameW(), lh = (tiny ? 11.5 : 13.5) * d, iw = img.width * B.s; g.font = `650 ${(tiny ? 10 : 12) * d}px system-ui,sans-serif`;
+  const top = [(small() ? 42 : 6) * d, (land || free0 ? 6 : 96) * d], bots = [H - 6 * d, H - (land ? 92 : 6) * d], mid = Math.max(nw, Math.min(W - nw, B.x + iw / 2)), side = [[], []], use = [0, 0];
+  const I = it.pts.map((p, k) => { const [x, y] = pt(p, B), L = wrapName(p[0], nw); return { k, x, y, L, h: L.length * lh + 4 * d }; }).filter(i => i.x > 2 && i.y > 2 && i.x < W - 2 && i.y < H - 2);
+  for (const i of I.sort((a, b) => Math.abs(b.x - mid) - Math.abs(a.x - mid))) {
+    let q = i.x < mid ? 0 : 1; const o = 1 - q, near = Math.abs(i.x - mid) < iw * 0.12;
+    if (use[q] + i.h > bots[q] - top[q] || (near && use[q] > use[o] + 2 * i.h)) q = o;
+    if (use[q] + i.h > bots[q] - top[q]) continue; use[q] += i.h; side[q].push(i);
+  }
+  cv.dataset.names = `${side[0].length + side[1].length}/${it.pts.length}`;
+  const col = [Math.max(nw + 4 * d, Math.min(B.x - 8 * d, mid)), Math.min(W - nw - 4 * d, Math.max(B.x + iw + 8 * d, mid))], light = document.documentElement.dataset.theme === 'light';
+  g.textBaseline = 'middle';
+  for (let q = 0; q < 2; q++) {
+    const Z = side[q].sort((a, b) => a.y - b.y), s = q ? 1 : -1;
+    let y = top[q]; for (const i of Z) { i.t = Math.max(y, i.y - i.h / 2); y = i.t + i.h; }
+    y = bots[q]; for (let j = Z.length - 1; j >= 0; j--) { Z[j].t = Math.min(Z[j].t, y - Z[j].h); y = Z[j].t; }
+    for (const i of Z) {
+      const c = i.t + i.h / 2, on = S.nh === i.k, line = () => { g.beginPath(); g.moveTo(col[q] - s * 2 * d, c); g.lineTo(col[q] - s * 9 * d, c); g.lineTo(i.x, i.y); g.stroke(); };
+      g.lineWidth = (on ? 4 : 3) * d; g.strokeStyle = 'rgba(15,16,19,.6)'; line(); g.lineWidth = (on ? 2 : 1.1) * d; g.strokeStyle = on ? '#ffe2a6' : '#f0d8a4'; line();
+    }
+    for (const i of Z) {
+      const on = S.nh === i.k, tw = Math.max(...i.L.map(l => g.measureText(l).width)); dot(i.x, i.y, d, on);
+      plate(q ? col[q] : col[q] - tw - 8 * d, i.t + d, tw + 8 * d, i.h - 2 * d, 4 * d); g.fillStyle = on ? '#5a4214' : light ? 'rgba(255,253,247,.94)' : 'rgba(20,21,25,.86)'; g.fill();
+      g.textAlign = q ? 'left' : 'right'; g.fillStyle = on ? '#ffe9a8' : light ? '#26231c' : '#eef0f3';
+      i.L.forEach((l, j) => g.fillText(l, col[q] + s * 4 * d, i.t + 2 * d + lh * (j + 0.5)));
+    }
+  }
+}
+function nearName(ev, r) {                           // point or cover under the pointer
+  const it = CH[S.ch] && CH[S.ch].items[S.i]; if (!it || !img) return -1;
+  const b = cv.getBoundingClientRect(), d = cv.width / b.width, x = (ev.clientX - b.left) * d, y = (ev.clientY - b.top) * d, B = base();
+  if (it.pts) { let best = -1, m = (r * d) ** 2; it.pts.forEach((p, k) => { const [u, v] = pt(p, B), q = (u - x) ** 2 + (v - y) ** 2; if (q < m) { m = q; best = k; } }); return best; }
+  if (it.hid && S.test) { const u = (x - B.x) / (img.width * B.s) * 1000, v = (y - B.y) / (img.height * B.s) * 1000, e = 5; return it.hid.findIndex((q, k) => !S.rev.has(k) && u > q[0] - e && u < q[2] + e && v > q[1] - e && v < q[3] + e); }
+  return -1;
 }
 function hit(ev) {   // which label's arrow or outline is under the pointer (only labels currently shown)
   if (!sprData || S.quiz) return -1;
@@ -245,18 +322,23 @@ function hit(ev) {   // which label's arrow or outline is under the pointer (onl
 }
 function wire() {
   cv = $('#hCv'); g = cv.getContext('2d');
-  const pts = new Map(); let drag = null, pinch = null;
-  cv.addEventListener('pointerdown', (e) => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, e); if (pts.size === 1) drag = { x: e.clientX, y: e.clientY, px: S.px, py: S.py }; else { drag = null; const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), z: S.zoom }; } });
+  const pts = new Map(); let drag = null, pinch = null, far = 0;
+  $('#hNames').onclick = () => { if (S.test) { S.test = false; S.nm = true; } else S.nm = !S.nm; S.nh = -1; S.rev.clear(); nameBar(CH[S.ch].items[S.i]); draw(); };
+  $('#hTest').onclick = () => { S.test = !S.test; S.nh = -1; S.rev.clear(); nameBar(CH[S.ch].items[S.i]); draw(); };
+  cv.addEventListener('pointerdown', (e) => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, e); far = pts.size > 1 ? 99 : 0; if (pts.size === 1) drag = { x: e.clientX, y: e.clientY, px: S.px, py: S.py }; else { drag = null; const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), z: S.zoom }; } });
   cv.addEventListener('pointermove', (e) => {
     if (pts.has(e.pointerId)) pts.set(e.pointerId, e);
     const dpr = cv.width / cv.getBoundingClientRect().width;
     if (pinch && pts.size === 2) { const [a, b] = [...pts.values()]; S.zoom = Math.max(1, Math.min(12, pinch.z * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / pinch.d)); draw(); return; }
-    if (drag) { S.px = drag.px + (e.clientX - drag.x) * dpr; S.py = drag.py + (e.clientY - drag.y) * dpr; cv.style.cursor = 'grabbing'; draw(); return; }
+    if (drag) { far = Math.max(far, Math.hypot(e.clientX - drag.x, e.clientY - drag.y)); if (far < 4) return; S.px = drag.px + (e.clientX - drag.x) * dpr; S.py = drag.py + (e.clientY - drag.y) * dpr; cv.style.cursor = 'grabbing'; draw(); return; }
+    const nk = nearName(e, 13); if (nk !== S.nh) { S.nh = nk; draw(); }
+    if (nk >= 0) { $('#hTip').hidden = true; cv.style.cursor = 'pointer'; return; }
     const k = hit(e), tip = $('#hTip');
     if (k >= 0) { const L = CH[S.ch].items[S.i].labels[k]; tip.textContent = L.t; tip.hidden = false; const r = $('#histoView').getBoundingClientRect(); tip.style.left = `${e.clientX - r.left + 14}px`; tip.style.top = `${e.clientY - r.top + 14}px`; cv.style.cursor = 'help'; }
     else { tip.hidden = true; cv.style.cursor = 'grab'; }
   });
-  const up = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) { drag = null; cv.style.cursor = 'grab'; } };
+  const up = (e) => {
+    if (e.type === 'pointerup' && drag && far < 5) { const k = nearName(e, e.pointerType === 'mouse' ? 14 : 22); if (S.test) { if (k >= 0) S.rev.add(k); } else if (e.pointerType !== 'mouse') S.nh = k; draw(); } pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) { drag = null; cv.style.cursor = 'grab'; } };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   cv.addEventListener('wheel', (e) => {
     e.preventDefault(); if (!img) return;

@@ -212,6 +212,7 @@ const D = {
   w_liver: ["Liver", "Foie", "Hígado", "Fígado", "Leber", "الكبد", "肝", "肝", "간", "यकृत"],
   rad_labels: ["Coloured labels", "Étiquettes en couleur", "Etiquetas en color", "Rótulos coloridos", "Farbige Markierungen", "التسميات الملونة", "彩色标注", "色付きラベル", "색상 라벨", "रंगीन लेबल"],
   rad_op: ["Label opacity", "Opacité des étiquettes", "Opacidad de las etiquetas", "Opacidade dos rótulos", "Deckkraft der Markierungen", "شفافية التسميات", "标注不透明度", "ラベルの不透明度", "라벨 불투명도", "लेबल अपारदर्शिता"],
+  rad_names: ["Names on the picture", "Noms sur l'image", "Nombres en la imagen", "Nomes na imagem", "Namen am Bild", "الأسماء على الصورة", "图上名称", "画像上の名称", "영상 위 이름", "चित्र पर नाम"],
   rad_quiz: ["Test yourself", "S'entraîner", "Ponte a prueba", "Teste-se", "Selbsttest", "اختبر نفسك", "自测", "腕試し", "스스로 테스트", "स्वयं परखें"],
   rad_structs: ["Structures in this study", "Structures de cet examen", "Estructuras de este estudio", "Estruturas deste exame", "Strukturen dieser Untersuchung", "التراكيب في هذه الدراسة", "本检查中的结构", "この検査の構造", "이 검사의 구조", "इस अध्ययन की संरचनाएँ"],
   rad_filter: ["Filter structures", "Filtrer les structures", "Filtrar estructuras", "Filtrar estruturas", "Strukturen filtern", "تصفية التراكيب", "筛选结构", "構造を絞り込む", "구조 필터", "संरचनाएँ छाँटें"],

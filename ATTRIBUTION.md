@@ -756,3 +756,6 @@ The spoken narration of the 3D animations was written for this atlas and voiced 
 ## Checking
 
 - e29: a random sample of 300 items (90 pictures, 130 animation steps, 40 questions, 40 lecture topics) was checked item by item; doubtful points were looked up in textbooks. Three corrections: control of aldosterone, origin of the canal of Schlemm (both with a new voice recording) and the name of the urethra on a model.
+
+## Names on the pictures (e31)
+The 1281 named points on 203 pictures were placed for this atlas after looking at each picture and comparing it with its description; all of them were then checked again by eye. The covers of the self-test only lie over names that are printed in the original pictures: the pictures themselves are unchanged.
