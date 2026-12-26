@@ -1,6 +1,6 @@
 /* ---------- 95. Assisted reproduction: IVF and ICSI */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, SPHs } from '../anim.js?v=e33';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, SPHs } from '../anim.js?v=e34';
 
 export default {
   id: 'ivf', look: 'real', title: 'Assisted reproduction: in vitro fertilisation and ICSI', ch: 'Clinical embryology', sys: 'Early development', dur: 44, poster: 0.42,

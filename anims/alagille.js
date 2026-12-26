@@ -1,7 +1,7 @@
 /* ---------- 259. Alagille syndrome: too few bile ducts */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e33';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e33';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e34';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e34';
 
 export default {
   id: 'alagille', look: 'real', title: 'Alagille syndrome: too few bile ducts', ch: 'Clinical embryology', sys: 'Digestive system', dur: 44, poster: 0.6,

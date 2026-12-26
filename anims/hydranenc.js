@@ -1,6 +1,6 @@
 /* ---------- 197. Hydranencephaly and porencephaly */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e33';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e34';
 
 export default {
   id: 'hydranenc', look: 'real', title: 'Hydranencephaly and porencephaly: destruction of the developing brain', ch: 'Clinical embryology', sys: 'Nervous system', dur: 42, poster: 0.62,

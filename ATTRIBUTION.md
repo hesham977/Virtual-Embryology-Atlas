@@ -765,3 +765,6 @@ The 1281 named points on 203 pictures were placed for this atlas after looking a
 
 ## More animations (e33)
 Ten original animations were added (301-310): the sinus venosus, the fate of the heart tube, partition of the mesoderm, chorionic villi, secondary neurulation, cartilages of the pharyngeal arches, nerves and muscles of the arches, the middle ear, the basal nuclei and internal capsule, and the brain stem. Drawings, code and narration text were made for this atlas. All files now ask for the same version of the animation engine, so it is downloaded once.
+
+## Animations for every lecture topic (e34)
+Twelve original animations were added (311-322) for the lecture topics that had none: mitosis, meiosis, the male and female genital systems, the seminiferous tubule, the sperm, the endometrium, contraception, the history of embryology, the midbrain, the tone map of the cochlea, and the nasal cavities. All 665 topics of the 43 lectures now show at least one animation. Drawings, code and narration text were made for this atlas.

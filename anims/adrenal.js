@@ -1,7 +1,7 @@
 /* ---------- 84. Development of the suprarenal (adrenal) gland */
 import * as THREE from 'three';
-import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, SPHs } from '../anim.js?v=e33';
-import { kidneyGeo, adrenalGeo } from './_kit.js?v=e33';
+import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, SPHs } from '../anim.js?v=e34';
+import { kidneyGeo, adrenalGeo } from './_kit.js?v=e34';
 
 export default {
   id: 'adrenal', look: 'real', title: 'Development of the suprarenal gland: cortex and medulla', ch: 'Systemic embryology', sys: 'Urinary system', dur: 42, poster: 0.5,

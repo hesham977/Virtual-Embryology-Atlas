@@ -1,7 +1,7 @@
 /* Virtual Embryology Atlas: page shell (language, theme, panel). The atlas itself is embryo.js, embryo3d.js and anim.js. */
-import { LANGS, t, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=e33';
-import { openEmbryo, embryoLang } from './embryo.js?v=e33';
-import { init as lecInit, lecLang } from './lectures.js?v=e33';
+import { LANGS, t, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=e34';
+import { openEmbryo, embryoLang } from './embryo.js?v=e34';
+import { init as lecInit, lecLang } from './lectures.js?v=e34';
 
 const $ = (s) => document.querySelector(s);
 const FLAGS = {

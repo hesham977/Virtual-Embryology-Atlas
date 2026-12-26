@@ -1,0 +1,29 @@
+/* ---------- 319. History of embryology: preformation and epigenesis */
+import * as THREE from 'three';
+import { V, M, ellip, tube, ball, ss, setOp, lerp, tissue, win, fib } from '../anim.js?v=e34';
+import { R, dots, fetus } from './_kit.js?v=e34';
+import { matte, holdCam } from './_repro.js?v=e34';
+
+export default {
+  id: 'history', look: 'real', title: 'A short history: preformation and epigenesis', ch: 'General embryology', sys: 'Early development', dur: 72, poster: 0.14,
+  cam: [0, 0, 6, 0, 0, 0], view: holdCam([[0, 0.3, 0.2, 7.0, 0, -0.3, 0], [0.32, 0.2, 0.4, 7.4, 0, 0, 0], [0.66, 0.3, 0.5, 7.8, 0, 0, 0], [1, 0.3, 0.5, 7.8, 0, 0, 0]]),
+  steps: [
+    [0, 'Preformation', 'In the seventeenth and eighteenth centuries many scholars believed that a tiny, ready-made person was already present in the sperm, or in the egg, and only had to grow larger. This idea is called preformation, and it is wrong. Long before, Aristotle had opened hens\' eggs day by day, and Leonardo da Vinci had drawn the fetus in the uterus.'],
+    [0.32, 'Epigenesis', 'The other idea is epigenesis: the parts of the body appear step by step from simple material. Under better microscopes observers saw that a new individual starts as one cell, that this cell divides, that the cells form layers, and that organs appear only later. The microscope had proved epigenesis right.'],
+    [0.66, 'Staging human embryos', 'In the eighteen eighties Wilhelm His built the first full series of human embryos and studied them in serial sections. Later the Carnegie collection was used to define twenty-three stages for the first eight weeks. The Carnegie stages depend on the form of the embryo, not only on its length or age, and they are still used today.'],
+  ],
+  build(S) {
+    const g = S.root, D = 72, A = new THREE.Group(), B = new THREE.Group(), C = new THREE.Group(); g.add(A, B, C);
+    const hd = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), M(0xb8d4f0, { op: 0.2, fade: true, coat: 1, rough: 0.12 })); hd.scale.set(1.05, 1.4, 0.8); hd.position.y = 0.5; A.add(hd); const F = new THREE.Group(); F.position.set(0, 0.5, 0); F.scale.setScalar(0.78); A.add(F); fetus(F, { res: 72 }); const tl = tube([V(0, -0.9, 0), V(0.1, -1.4, 0), V(-0.18, -2.0, 0), V(0.2, -2.6, 0), V(-0.1, -3.2, 0)], 0.1, M(0xc8dcf4, { coat: 1, rough: 0.2 }), 60); A.add(tl);
+    // step-by-step: one cell, many cells, a layered disc, an embryo
+    const cM = (c = 0xf1b7a1) => matte(c), X = [-3.0, -1.1, 0.9, 3.0], P = X.map(x => { const G = new THREE.Group(); G.position.set(x, 0, 0); B.add(G); return G; }); P[0].add(new THREE.Mesh(new THREE.SphereGeometry(0.55, 48, 32), M(0xf4d0b8, { op: 0.5, fade: true, rough: 0.2 })), ball(0.18, tissue(0x9a5ab0))); dots(P[1], 34, cM(), (i) => { const p = fib(34, i).multiplyScalar(0.42); return [p, 0.17]; });
+    [[0x4f8de8, 0.12], [0xe0524c, 0], [0xf2be45, -0.12]].forEach(([c, y]) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.68, 0.09, 48), cM(c)); m.position.y = y; P[2].add(m); }); P[2].rotation.x = 0.45;
+    const emb = (G, s, n) => { const e = tube(Array.from({ length: 24 }, (_, i) => { const a = lerp(2.5, -1.7, i / 23); return V(0.42 * Math.cos(a) * s, 0.55 * Math.sin(a) * s, 0); }), 0.15 * s, cM(0xf0b8a4), 50); G.add(e, ellip(cM(0xf0b8a4), V(-0.3 * s, 0.42 * s, 0), [0.26 * s, 0.24 * s, 0.22 * s]), ball(0.045 * s, matte(0x2a2030), V(-0.4 * s, 0.45 * s, 0.19 * s)), ellip(matte(0xc83a48), V(-0.16 * s, 0.12 * s, 0.03), [0.13 * s, 0.13 * s, 0.13 * s])); for (let i = 0; i < n; i++) { const a = lerp(1.2, -1.3, i / (n - 1)); G.add(ellip(cM(0xe89a88), V(0.44 * Math.cos(a) * s, 0.57 * Math.sin(a) * s, 0.12 * s), [0.05 * s, 0.045 * s, 0.05 * s])); } [[0.28, 0.12], [0.2, -0.38]].forEach(([x, y]) => G.add(ellip(cM(0xf4c4b0), V(x * s, y * s, 0.17 * s), [0.1 * s, 0.08 * s, 0.08 * s]))); }; emb(P[3], 1.15, 12);
+    const ar = [0, 1, 2].map(i => { const a = V((X[i] + X[i + 1]) / 2 - 0.16, 0, 0), m = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.24, 16), matte(0xf0e0c0)); m.rotation.z = -Math.PI / 2; m.position.copy(a).add(V(0.16, 0, 0)); B.add(m); return m; });
+    const SX = [-3.1, -1.85, -0.35, 1.5], G4 = SX.map(x => { const G = new THREE.Group(); G.position.set(x, 0, 0); C.add(G); return G; }); emb(G4[0], 0.5, 10); emb(G4[1], 0.8, 12); emb(G4[2], 1.15, 12); const f2 = new THREE.Group(); f2.scale.setScalar(0.85); f2.rotation.y = -0.6; G4[3].add(f2); fetus(f2, { res: 64 }); const base = new THREE.Mesh(new THREE.BoxGeometry(7, 0.1, 1.3), matte(0x8a5a3a)); base.position.set(-0.4, -1.12, 0); C.add(base); SX.forEach((x, i) => { const p = tube([V(x, -1.1, 0), V(x, -[0.3, 0.48, 0.7, 0.8][i], 0)], 0.022, matte(0xc8c8d0), 6); C.add(p); });
+    S.lab('A tiny person inside the sperm: wrong', V(0.3, 0.9, 0.7), 0.04, 0.32, [80, -40]); S.lab('It only had to grow', V(-0.3, 0.1, 0.6), 0.08, 0.32, [-120, 30]);
+    ['One cell', 'Many cells', 'Three layers', 'Organs appear'].forEach((n, i) => S.lab(n, V(X[i], [0.55, 0.6, 0.35, 0.95][i], 0.1), 0.36 + 0.05 * i, 0.66, [-20, -44])); S.lab('Epigenesis: step by step', V(0, -0.6, 0), 0.54, 0.66, [-60, 60]);
+    S.lab('Wilhelm His: the first series', V(-3.1, 0.3, 0), 0.7, 1, [-10, 90]); S.lab('Carnegie stages 1 to 23: the first 8 weeks', V(-0.35, 0.75, 0), 0.74, 1, [-40, -60]); S.lab('Ordered by form, not only by length', V(1.5, 0.85, 0.2), 0.78, 1, [30, -40]);
+    return (t) => { const a = 1 - ss(t, 0.31, 0.33), c = ss(t, 0.655, 0.675); A.visible = a > 0.5; B.visible = a <= 0.5 && c < 0.5; C.visible = c >= 0.5; F.scale.setScalar(0.78 * lerp(0.55, 1, ss(t, 0.02, 0.24))); setOp(hd.material, 1); P.forEach((p, i) => { const k = ss(t, 0.335 + 0.05 * i, 0.355 + 0.05 * i); p.scale.setScalar(Math.max(0.001, k)); p.visible = k > 0.01; if (i) ar[i - 1].visible = k > 0.3; }); P[2].rotation.y = t * 6; P[1].rotation.y = t * 8; G4.forEach((p, i) => { const k = ss(t, 0.68 + 0.025 * i, 0.71 + 0.025 * i); p.scale.setScalar(Math.max(0.001, k)); }); };
+  },
+};

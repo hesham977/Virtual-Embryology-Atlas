@@ -3,7 +3,7 @@
 Free, non-commercial embryology atlas by Prof. Hesham N. Mustafa, covering **general embryology** and
 **systemic (special) embryology**:
 
-- **310 original 3D animations** with step-by-step captions and labels that follow the structures: week 1
+- **322 original 3D animations** with step-by-step captions and labels that follow the structures: week 1
   (fertilization to blastocyst), week 2 (implantation, bilaminar disc), gastrulation, neurulation, folding of the
   embryo, heart tube and cardiac looping, lung development, midgut herniation and rotation, kidney development,
   and the growth of real embryos from Carnegie stage 12 to 23.

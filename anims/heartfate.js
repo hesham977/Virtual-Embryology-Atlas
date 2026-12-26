@@ -1,5 +1,5 @@
 /* ---------- 302. Fate of the five dilatations of the heart tube (anterior view: the patient's right is the viewer's left) */
-import { V, M, keyCam, ss, setOp, lerp, Blobs, VarTube, crv, tissue, recolor, tube } from '../anim.js?v=e33';
+import { V, M, keyCam, ss, setOp, lerp, Blobs, VarTube, crv, tissue, recolor, tube } from '../anim.js?v=e34';
 const C = { sv: 0x5a74d0, at: 0xd8a03c, ve: 0xc83a48, bu: 0x4aa86a, tr: 0xb064c0 };
 
 export default {

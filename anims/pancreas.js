@@ -1,6 +1,6 @@
 /* ---------- 142. The pancreas, islets and the infant of a diabetic mother */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, SPHs } from '../anim.js?v=e33';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, SPHs } from '../anim.js?v=e34';
 
 export default {
   id: 'pancreas', look: 'real', title: 'Development of the pancreas, the islets and the infant of a diabetic mother', ch: 'Systemic embryology', sys: 'Digestive system', dur: 46, poster: 0.4,

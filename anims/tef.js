@@ -1,6 +1,6 @@
 /* ---------- 44. Esophageal atresia and tracheoesophageal fistula */
 import * as THREE from 'three';
-import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e33';
+import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e34';
 
 export default {
   id: 'tef', look: 'real', title: 'Esophageal atresia and tracheoesophageal fistula', ch: 'Clinical embryology', sys: 'Respiratory system', dur: 48, poster: 0.42,

@@ -1,7 +1,7 @@
 /* ---------- 59. Descent of the testis, cryptorchidism, hydrocele and indirect hernia */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube, crv } from '../anim.js?v=e33';
-import { kidneyE } from './_kit.js?v=e33';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube, crv } from '../anim.js?v=e34';
+import { kidneyE } from './_kit.js?v=e34';
 
 export default {
   id: 'testdesc', look: 'real', title: 'Descent of the testis: cryptorchidism, hydrocele and indirect inguinal hernia', ch: 'Clinical embryology', sys: 'Genital system', dur: 48, poster: 0.3,

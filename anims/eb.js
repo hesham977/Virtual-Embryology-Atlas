@@ -1,6 +1,6 @@
 /* ---------- 209. Epidermolysis bullosa */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e33';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e34';
 
 export default {
   id: 'eb', look: 'real', title: 'Epidermolysis bullosa: the layers that hold skin together', ch: 'Clinical embryology', sys: 'Skin and integument', dur: 44, poster: 0.62,

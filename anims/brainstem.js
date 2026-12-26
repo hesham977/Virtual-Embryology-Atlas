@@ -1,7 +1,7 @@
 /* ---------- 310. Brain stem: alar and basal plates, functional columns and cranial nerve nuclei (section of the medulla) */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, setOp, lerp, Slab, tissue } from '../anim.js?v=e33';
-import { grow, dots, R } from './_kit.js?v=e33';
+import { V, M, ellip, tube, keyCam, ss, setOp, lerp, Slab, tissue } from '../anim.js?v=e34';
+import { grow, dots, R } from './_kit.js?v=e34';
 const K = [['GSE', 0xd84848], ['SVE', 0xe88a3a], ['GVE', 0xe8c040], ['GVA, SVA', 0x4ab080], ['GSA', 0x4a90e0], ['SSA', 0x9068d0]];
 
 // The left half is a mirror image: the outline is flipped and re-ordered so that its surfaces still face outward.

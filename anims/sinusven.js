@@ -1,6 +1,6 @@
 /* ---------- 301. Fate of the sinus venosus (posterior view: the patient's left is the viewer's left) */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, setOp, lerp, Blobs, tissue } from '../anim.js?v=e33';
+import { V, M, ellip, tube, reTube, keyCam, ss, setOp, lerp, Blobs, tissue } from '../anim.js?v=e34';
 
 export default {
   id: 'sinusven', look: 'real', title: 'The sinus venosus and its fate', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 80, poster: 0.12,

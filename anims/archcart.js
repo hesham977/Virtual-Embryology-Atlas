@@ -1,6 +1,6 @@
 /* ---------- 306. Skeleton of the pharyngeal arches (seen from the left side, face toward the viewer's left) */
-import { V, M, ellip, tube, reTube, keyCam, ss, setOp, lerp, tissue, Blobs, win } from '../anim.js?v=e33';
-import { grow } from './_kit.js?v=e33';
+import { V, M, ellip, tube, reTube, keyCam, ss, setOp, lerp, tissue, Blobs, win } from '../anim.js?v=e34';
+import { grow } from './_kit.js?v=e34';
 const A = [0xe05a50, 0xe8b040, 0x4ab080, 0x5a88e0, 0x9a68d8];
 
 export default {

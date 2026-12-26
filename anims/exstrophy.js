@@ -1,6 +1,6 @@
 /* ---------- 57. Exstrophy of the bladder */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e33';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e34';
 
 export default {
   id: 'exstrophy', look: 'real', title: 'Exstrophy of the bladder and epispadias', ch: 'Clinical embryology', sys: 'Urinary system', dur: 40, poster: 0.6,

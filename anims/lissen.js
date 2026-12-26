@@ -1,7 +1,7 @@
 /* ---------- 231. Neuronal migration and lissencephaly */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e33';
-import { R, dots } from './_kit.js?v=e33';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e34';
+import { R, dots } from './_kit.js?v=e34';
 
 export default {
   id: 'lissen', look: 'real', title: 'Neuronal migration and lissencephaly', ch: 'Clinical embryology', sys: 'Nervous system', dur: 46, poster: 0.6,

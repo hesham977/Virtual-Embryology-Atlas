@@ -1,6 +1,6 @@
 /* ---------- 224. Müllerian agenesis (MRKH syndrome) */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e33';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e34';
 
 export default {
   id: 'mrkh', look: 'real', title: 'Müllerian agenesis (Mayer-Rokitansky-Küster-Hauser syndrome)', ch: 'Clinical embryology', sys: 'Genital system', dur: 44, poster: 0.62,

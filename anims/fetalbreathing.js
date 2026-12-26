@@ -1,7 +1,7 @@
 /* ---------- 258. Fetal lung fluid, fetal breathing and the first breath */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e33';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e33';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e34';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e34';
 
 export default {
   id: 'fetalbreathing', look: 'real', title: 'Fetal lung fluid, fetal breathing and the first breath', ch: 'Systemic embryology', sys: 'Respiratory system', dur: 46, poster: 0.4,

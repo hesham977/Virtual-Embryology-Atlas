@@ -1,0 +1,35 @@
+/* ---------- 316. Female genital system (from in front, uterus opened; then a median section) */
+import * as THREE from 'three';
+import { V, M, ellip, tube, ball, ss, setOp, lerp, tissue, win } from '../anim.js?v=e34';
+import { R, dots, varTubeGeo } from './_kit.js?v=e34';
+import { holdCam, matte, slab, smooth, oval, uterusFront } from './_repro.js?v=e34';
+
+export default {
+  id: 'femalesys', look: 'real', title: 'The female genital system: ovary, uterine tube, uterus and vagina', ch: 'General embryology', sys: 'Genital system', dur: 88, poster: 0.12,
+  cam: [0, 0.3, 7, 0, 0, 0], view: holdCam([[0, 0.4, 0.4, 7.6, 0, -0.35, 0], [0.18, 1.8, 0.9, 4.0, 1.7, 0.75, 0], [0.38, 0.2, 0.4, 5.0, 0, 0.1, 0], [0.58, 0.8, 1.0, 6.4, 0.6, 0.1, 0], [0.76, 0.2, 0.4, 7.4, 0, 0, 0], [1, 0.4, 0.4, 7.2, 0, 0, 0]]),
+  steps: [
+    [0, 'Overview', 'These are the female genital organs from in front, with the uterus and vagina opened. The ovaries make oocytes, oestrogen and progesterone. The uterine tubes catch the oocyte and are the place of fertilization. The uterus holds and feeds the embryo. The vagina leads from the cervix to the vulva.'],
+    [0.18, 'Uterine tube', 'The uterine tube is about ten centimetres long. From the ovary inward it has the infundibulum with its finger-like fimbriae, the wide ampulla, where fertilization usually happens, the narrow isthmus, and the intramural part inside the wall of the uterus. Cilia and smooth muscle move the oocyte toward the uterus.'],
+    [0.38, 'Parts and wall of the uterus', 'The uterus has a fundus above the openings of the tubes, a body, an isthmus about one centimetre long, and a cervix. Its wall has three layers: the perimetrium outside, the thick smooth muscle of the myometrium, and the endometrium inside. The functional layer of the endometrium is shed at menstruation, and the basal layer rebuilds it.'],
+    [0.58, 'Ligaments', 'The broad ligament is a double fold of peritoneum that runs from the side of the uterus to the wall of the pelvis and carries the uterine tube in its upper edge. The ovarian ligament joins the ovary to the uterus. The round ligament runs forward through the inguinal canal to the labium majus.'],
+    [0.76, 'Position and vagina', 'In a median section, with the front on the left, the uterus normally leans forward over the bladder: it is anteverted and anteflexed. The rectum lies behind it. The cervical canal runs from the internal os to the external os. Around the cervix the vagina forms the fornices, and the posterior fornix is the deepest.'],
+  ],
+  build(S) {
+    const g = S.root, D = 88, A = new THREE.Group(), B = new THREE.Group(); g.add(A, B); const O = uterusFront(A);
+    const fo = dots(A, 14, matte(0xe8a060), (i) => { const a = i / 7 * 6.283, s = i < 7 ? 1 : -1; return [V(s * 1.78 + 0.2 * Math.cos(a), 0.42 + 0.11 * Math.sin(a), 0.17), 0.045]; });
+    const oo = ball(0.07, M(0xfff0c0, { em: 0xffc060, emI: 0.6 })); A.add(oo); const tc = new THREE.CatmullRomCurve3([V(1.9, 0.5, 0.25), V(2.2, 0.55, 0.25), V(2.44, 0.85, 0.26), V(2.15, 1.2, 0.2), V(1.6, 1.32, 0.13), V(1.1, 1.18, 0.04), V(0.74, 0.98, 0.1), V(0.4, 0.8, 0.0)]);
+    // median section: front of the body to the left
+    const st = (P, w) => { const n = P.length, L = [], Q = []; for (let i = 0; i < n; i++) { const a = P[Math.max(0, i - 1)], b = P[Math.min(n - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, r = typeof w === 'function' ? w(i / (n - 1)) : w; L.push([P[i][0] + dy / l * r, P[i][1] - dx / l * r]); Q.push([P[i][0] - dy / l * r, P[i][1] + dx / l * r]); } return [...L, ...Q.reverse()]; };
+    const sl = (P, w, c, z0, z1, n = 60) => slab(B, matte(c), st(smooth(P, n), w), z0, z1);
+    const rec = [[1.75, 2.0], [1.7, 1.2], [1.45, 0.4], [1.5, -0.4], [1.3, -1.1], [1.7, -1.7]]; sl(rec, 0.3, 0xd8a080, -0.4, 0.1); sl(rec, 0.16, 0x8a4a3a, -0.4, 0.13);
+    const vg = [[0.62, -0.02], [0.5, -0.5], [0.3, -1.1], [0.1, -1.8]]; sl(vg, (u) => 0.27 - 0.06 * u, 0xe8a0a0, -0.4, 0.1); sl([[0.7, 0.1], ...vg], (u) => 0.13 - 0.05 * u, 0xb05a68, -0.4, 0.13); 
+    const ut = [[0.58, -0.18], [0.5, 0.3], [0.22, 0.72], [-0.3, 0.98], [-0.95, 1.02]], uw = (u) => (u < 0.34 ? 0.2 : 0.2 + 0.3 * Math.sin(Math.min(1, (u - 0.34) / 0.5) * Math.PI / 2)) * Math.sqrt(Math.max(0.0005, 1 - Math.max(0, (u - 0.82) / 0.18) ** 2)), ui = (u) => (u < 0.35 ? 0.035 : 0.075) * Math.sqrt(Math.max(0.001, 1 - Math.max(0, (u - 0.9) / 0.1) ** 2)), uc = [[0.58, -0.2], [0.5, 0.3], [0.22, 0.72], [-0.2, 0.94], [-0.62, 1.0]]; sl(ut, (u) => uw(u) + 0.03, 0xf0c8bc, -0.4, 0.14, 90); sl(ut, uw, 0xe08a88, -0.4, 0.17, 90); sl(uc, (u) => ui(u) + 0.06, 0xd8485a, -0.4, 0.19); sl(uc, ui, 0x7a2434, -0.4, 0.21);
+    const bl2 = (d) => oval(-0.78, -0.18, 0.68 - d, 0.42 - d, -0.32); slab(B, matte(0xe8b8a0), bl2(0.0), -0.4, 0.08); slab(B, matte(0xf0dc98), bl2(0.13), -0.4, 0.12); sl([[-0.55, -0.62], [-0.42, -1.1], [-0.35, -1.65]], 0.06, 0xf0dc98, -0.4, 0.1); const pu = ellip(matte(0xeadfcf), V(-1.5, -0.45, -0.15), [0.22, 0.42, 0.25]); pu.rotation.z = 0.6; B.add(pu);
+    S.lab('Uterine tube', V(1.6, 1.42, 0), 0.02, 0.18, [30, -40]); S.lab('Ovary', V(1.8, 0.4, 0.2), 0.02, 0.18, [90, 60]); S.lab('Uterus', V(-0.55, 0.6, 0.16), 0.03, 0.18, [-160, 90]); S.lab('Cervix', V(-0.2, -0.65, 0.16), 0.04, 0.18, [-110, 20]); S.lab('Vagina', V(-0.5, -1.5, 0.13), 0.04, 0.18, [-80, 20]);
+    S.lab('Fimbriae', V(2.4, 0.42, 0.25), 0.21, 0.38, [40, 60]); S.lab('Infundibulum', V(2.42, 0.72, 0.28), 0.21, 0.38, [60, -10]); S.lab('Ampulla: fertilization', V(2.0, 1.32, 0.1), 0.22, 0.38, [40, -50]); S.lab('Isthmus', V(1.15, 1.25, 0), 0.22, 0.38, [-20, -60]); S.lab('Intramural part', V(0.72, 0.96, 0.16), 0.23, 0.38, [-60, 70]);
+    S.lab('Fundus', V(0, 1.1, 0.16), 0.41, 0.58, [30, -50]); S.lab('Body', V(0.58, 0.45, 0.16), 0.42, 0.58, [120, 40]); S.lab('Isthmus', V(0.25, -0.2, 0.16), 0.42, 0.58, [120, 20]); S.lab('Cervix', V(0.22, -0.6, 0.16), 0.42, 0.58, [120, 30]); S.lab('Endometrium', V(-0.33, 0.55, 0.13), 0.43, 0.58, [-140, -30]); S.lab('Myometrium', V(-0.5, 0.4, 0.16), 0.43, 0.58, [-120, 20]); S.lab('Perimetrium', V(-0.43, -0.03, 0.17), 0.44, 0.58, [-120, 40]);
+    S.lab('Broad ligament', V(1.35, 0.0, -0.12), 0.61, 0.76, [40, 130]); S.lab('Ovarian ligament', V(1.1, 0.62, 0.0), 0.62, 0.76, [-20, -110]); S.lab('Round ligament', V(2.05, -0.38, 0.68), 0.62, 0.76, [60, 20]);
+    S.lab('Uterus: anteverted, anteflexed', V(-0.7, 1.25, 0.18), 0.81, 1, [-30, -40]); S.lab('Bladder', V(-0.8, -0.15, 0.13), 0.81, 1, [-110, 30]); S.lab('Rectum', V(1.5, 0.6, 0.14), 0.82, 1, [70, -20]); S.lab('Internal os', V(0.47, 0.36, 0.22), 0.83, 1, [30, -70]); S.lab('External os', V(0.58, -0.17, 0.22), 0.83, 1, [170, 50]); S.lab('Posterior fornix', V(0.78, 0.0, 0.14), 0.83, 1, [140, 0]); S.lab('Vagina', V(0.3, -1.1, 0.14), 0.82, 1, [-60, 60]);
+    return (t) => { const b = ss(t, 0.755, 0.785); A.visible = b < 0.5; B.visible = b >= 0.5; const k = (t - 0.2) / 0.17, on = win(t, 0.2, 0.38, 0.015); oo.visible = on > 0.02; if (oo.visible) oo.position.copy(tc.getPointAt(Math.min(1, Math.max(0, k)))); setOp(O.brM, 0.6 + 1.2 * win(t, 0.58, 0.76)); fo.set(t); };
+  },
+};

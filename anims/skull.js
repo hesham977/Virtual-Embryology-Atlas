@@ -1,6 +1,6 @@
 /* ---------- 144. Development of the skull */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e33';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e34';
 
 export default {
   id: 'skull', look: 'real', title: 'Development of the skull: neurocranium and viscerocranium', ch: 'Systemic embryology', sys: 'Musculoskeletal system', dur: 44, poster: 0.8,

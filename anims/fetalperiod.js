@@ -1,7 +1,7 @@
 /* ---------- 100. The fetal period: growth, dating and viability */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e33';
-import { fetus } from './_kit.js?v=e33';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e34';
+import { fetus } from './_kit.js?v=e34';
 
 export default {
   id: 'fetalperiod', look: 'real', title: 'The fetal period: growth, dating and viability', ch: 'General embryology', sys: 'Early development', dur: 46, poster: 0.6,
