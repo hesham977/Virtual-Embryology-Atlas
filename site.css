@@ -150,3 +150,42 @@ body.lesson #top,body.lesson #side,body.lesson #histoView{visibility:hidden}
 @media (max-width:760px){ #lesView.is3 #lesVoice{display:none!important} #lesView.is3 #lesPlay{order:5;width:42px} #lesNames{margin-inline-start:0!important} #lesView.is3 #lesBar select{min-width:80px} }
 /* low screens: the text of an animation stands beside the model, so the model stays large */
 @media (min-width:900px) and (max-height:820px){ #anim:not([hidden]){display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 262px} #aTop,#aBar{grid-column:1/-1} #aStage{grid-column:1;grid-row:2;min-height:0} #anim #aCap{grid-column:2;grid-row:2;margin:0 12px 0 0;max-height:none;overflow:auto;font-size:13px} #anim #aCap p{font-size:13px} #aBar{flex-wrap:nowrap;padding-top:6px;padding-bottom:6px} #aBar button{flex:none} #aBar .aBtn{padding-left:9px;padding-right:9px;font-size:12px} #aSeek{min-width:40px;flex:1 1 60px} }
+
+/* ---- phone layout: compact header, two rows of keys that always hold their text ---- */
+@media (max-width:760px){
+  #top{row-gap:5px;padding:6px 8px 4px} #top button.icon,#top button.pill,#top a.pill,#top #langBtn,#top .logo{height:34px} #top button.icon,#top .logo{width:34px}
+  #top .seg a.tab,#top .seg button{padding:4px 5px;font-size:12.5px} #top .tabs a.tab{min-height:28px}
+  .top3d{gap:6px 5px;margin:0 0 4px}
+  .top3d button.b3d,.top3d button.b3d:nth-child(n+4),[dir=rtl] .top3d button.b3d,[dir=rtl] .top3d button.b3d:nth-child(n+4){height:33px;min-width:0;padding:0 3px;gap:4px;font-size:10.8px;line-height:1.04;letter-spacing:0;border-radius:10px;grid-column:span 3}
+  .top3d button.b3d svg{width:17px;height:17px;padding:3px;flex:none} .top3d button.b3d span{min-width:0;overflow-wrap:break-word;hyphens:auto}
+}
+@media (max-width:380px){ .top3d button.b3d,.top3d button.b3d:nth-child(n+4),[dir=rtl] .top3d button.b3d,[dir=rtl] .top3d button.b3d:nth-child(n+4){font-size:9.9px;gap:3px;padding:0 2px} .top3d button.b3d svg{width:14px;height:14px;padding:2px} }
+@media (max-width:760px){
+  #hTop{padding:4px 8px;gap:7px} #hTitle b{font-size:14.5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden} #hZoom{margin-top:6px}
+  #hGal header.hero{padding:10px 0 4px} #hGal header.hero h2{font-size:25px;line-height:1.15} #side{max-height:calc(100% - var(--top) - 60px)}
+}
+@media (max-width:760px){
+  .top3d button.b3d,.top3d button.b3d:nth-child(n+4),[dir=rtl] .top3d button.b3d,[dir=rtl] .top3d button.b3d:nth-child(n+4){grid-column:span 4}
+  /* a model or an animation gets the whole screen: the section keys step aside, the grid button leads back */
+  body:has(#e3d:not([hidden])) .top3d,body:has(#anim:not([hidden])) .top3d{display:none}
+  #e3dTop,#aTop{padding:4px 8px;gap:8px} #e3dTop{flex-wrap:wrap} #e3dTop .tt b{white-space:normal} #e3dStages{flex:1 1 100%;flex-wrap:nowrap;justify-content:space-between} #e3dStages button{flex:1;padding:6px 4px;font-size:12.5px}
+  #e3dInfo{margin:6px;max-height:22vh;padding:8px 12px} #aCap{max-height:23vh;padding:8px 12px}
+}
+
+/* phone held sideways: one line for the sites, one low line of keys, the rest of the screen for the picture */
+@media (max-height:480px) and (orientation:landscape){
+  #top{flex-wrap:wrap;gap:4px 6px;padding:4px 8px 3px} #top .brand .bt,#top .search{display:none} #top .brand{margin:0}
+  #top button.icon,#top button.pill,#top a.pill,#top #langBtn,#top .logo{height:30px} #top button.icon,#top .logo{width:30px}
+  #top .seg.tabs,#top .tabs{order:0;flex:1 1 auto;width:auto;display:flex} #top #bodySeg{order:0} #top .seg{padding:2px} #top .seg a.tab,#top .seg button{padding:3px 6px;font-size:12px;min-height:24px}
+  .top3d,.top3d.six{display:flex;flex-wrap:nowrap;gap:4px;margin:0 0 3px}
+  .top3d button.b3d,.top3d button.b3d:nth-child(n),.top3d.six button.b3d:nth-child(n),[dir=rtl] .top3d button.b3d:nth-child(n){flex:1 1 auto;height:27px;padding:0 5px;gap:3px;font-size:10.4px;border-radius:9px;white-space:nowrap} .top3d button.b3d svg{width:15px;height:15px;padding:2px}
+  #side{max-height:calc(100% - var(--top) - 12px)}
+}
+@media (max-height:480px) and (orientation:landscape){
+  body:has(#hViewer:not([hidden])) .top3d,body:has(#e3d:not([hidden])) .top3d,body:has(#anim:not([hidden])) .top3d{display:none}
+  #hViewer:not([hidden]),#anim:not([hidden]),#e3d:not([hidden]){display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 34%} #hTop{grid-column:1/-1;padding:2px 8px} #hCv{grid-area:2/1;width:100%;height:100%} #hDesc{grid-area:2/2;max-height:none;margin:2px 8px 6px;font-size:12.5px} #hZoom{top:auto;bottom:10px;right:calc(34% + 14px)} [dir=rtl] #hZoom{right:auto;left:calc(34% + 14px)}
+  #lesView{padding:4px;gap:4px;grid-template:auto minmax(0,1fr)/34% minmax(0,1fr)} #lesView #lesCard{grid-area:2/1;width:auto;max-height:100%} #lesView #lesMain{grid-area:2/2} #lesView #lesBar{grid-column:1/-1;flex-wrap:nowrap} #lesBar .pk{flex:0 1 auto!important;max-width:230px!important;overflow:hidden} #lesBar .pk b{display:block;overflow:hidden;text-overflow:ellipsis} #lesBar .x{order:9!important}
+}
+@media (max-height:480px) and (orientation:landscape){
+  #anim:not([hidden]){grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 36%} #aTop,#e3dTop{grid-column:1/-1;padding:2px 8px;flex-wrap:nowrap} #e3dStages{flex:0 0 auto} #aStage,#e3dWrap{grid-area:2/1;height:100%} #aCap,#e3dInfo{grid-area:2/2;max-height:none;margin:0 6px 4px 0;min-height:0} #aBar{grid-column:1/-1;padding:2px 8px 4px;flex-wrap:nowrap} #aPlay{width:32px;height:32px} #aSteps,#aTime,#aCam{display:none!important} #aBar button{flex:none}
+}
