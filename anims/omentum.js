@@ -1,9 +1,9 @@
 /* ---------- 356. The greater omentum (sagittal section, front on the viewer left) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e38';
-import { grow, dots, R } from './_kit.js?v=e38';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e38';
-import { finger, closed } from './_hsec.js?v=e38';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e39';
+import { grow, dots, R } from './_kit.js?v=e39';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e39';
+import { finger, closed } from './_hsec.js?v=e39';
 
 export default {
   id: 'omentum', look: 'real', title: 'The greater omentum: four layers that become one apron', ch: 'Systemic embryology', sys: 'Digestive system', dur: 80, poster: 0.5,

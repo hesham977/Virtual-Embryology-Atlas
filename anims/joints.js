@@ -1,7 +1,7 @@
 /* ---------- 241. Development of synovial joints */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e38';
-import { longBoneGeo } from './_kit.js?v=e38';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e39';
+import { longBoneGeo } from './_kit.js?v=e39';
 
 export default {
   id: 'joints', look: 'real', title: 'Development of synovial joints', ch: 'Systemic embryology', sys: 'Musculoskeletal system', dur: 44, poster: 0.6,

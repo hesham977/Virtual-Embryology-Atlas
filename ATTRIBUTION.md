@@ -780,3 +780,6 @@ Ten original animations were added (343-352) for the lecture on the respiratory 
 
 ## Foregut lecture (e38)
 Ten original animations were added (353-362) for the first lecture on the digestive system: the wall of the gut, the foregut and its derivatives, the omental bursa in cross-section, the greater omentum, the lesser omentum and falciform ligament, the turn and fixation of the duodenum, the liver bud, the fetal liver, the gallbladder and bile duct, and the islets of the pancreas. Drawings, code and narration text were made for this atlas.
+
+## Midgut and hindgut lecture (e39)
+Ten original animations were added (363-372) for the second lecture on the digestive system: the limbs of the midgut loop, rotation counted in degrees with the duodenojejunal flexure, defects of rotation, the appendix, fixation of the colon, omphalocele and gastroschisis in section, Meckel diverticulum in section, the hindgut, types of intestinal atresia, and anorectal anomalies in boys and girls. Drawings, code and narration text were made for this atlas.
