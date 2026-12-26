@@ -12,8 +12,8 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
-import { t as tr } from './i18n.js?v=e34';
-import { STAGES, loadStage } from './embryo3d.js?v=e34';
+import { t as tr } from './i18n.js?v=e35';
+import { STAGES, loadStage } from './embryo3d.js?v=e35';
 
 const $ = (s) => document.querySelector(s);
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -231,7 +231,7 @@ class Labels {
   }
   update(cam, t, on, W, H) {
     this.box.classList.toggle('sd', !!les); if (les) return this.sides(cam, t, on, W, H);
-    const p = V();
+    const p = V(), Q = [];
     for (const L of this.L) {
       const k = on ? win(t, L.a, L.b, 0.02) : 0;
       let ok = k > 0.02;
@@ -242,7 +242,15 @@ class Labels {
       L.d.style.opacity = L.dot.style.opacity = L.ln.style.opacity = ok ? k : 0;
       if (!ok) continue;
       const x = (p.x * 0.5 + 0.5) * W, y = (-p.y * 0.5 + 0.5) * H;
-      const lx = x + L.off[0], ly = y + L.off[1];
+      const w = L.d.offsetWidth + 5, neg = L.off[0] < 0, fx = x + L.off[0], fy = y + L.off[1], lx = neg ? Math.max(fx, w) : Math.min(fx, W - w), ly = Math.min(Math.max(fy, 15), H - 15);
+      Q.push({ L, x, y, lx, ly, l: neg ? lx - w : lx, w, moved: Math.abs(lx - fx) + Math.abs(ly - fy) > 1 });
+    }
+    // a name never leaves the picture; a name that had to be moved in looks for a free place
+    Q.sort((a, b) => a.moved - b.moved); const done = [];
+    for (const q of Q) {
+      const { L, x, y, lx } = q, hit = (h) => done.some(o => q.l < o.l + o.w && o.l < q.l + q.w && Math.abs(h - o.ly) < 24);
+      if (q.moved && hit(q.ly)) for (let d = 6; d < 150; d += 6) { const h = [q.ly - d, q.ly + d].find(h => h > 14 && h < H - 14 && !hit(h)); if (h !== undefined) { q.ly = h; break; } }
+      done.push(q); const ly = q.ly;
       L.dot.style.transform = `translate(${x - 4}px,${y - 4}px)`;
       L.d.style.transform = `translate(${L.off[0] < 0 ? `calc(${lx}px - 100%)` : `${lx}px`},${ly - 11}px)`;
       L.ln.setAttribute('x1', x); L.ln.setAttribute('y1', y); L.ln.setAttribute('x2', lx); L.ln.setAttribute('y2', ly);
@@ -342,7 +350,7 @@ function RoundedBox(w, h, d, r = 0.12) {
 
 /* ================================================================ the animations
    Each animation lives in anims/<id>.js and is loaded only when opened; anims/index.json lists them for the gallery. */
-export const ANIMS = await fetch('anims/index.json?v=e34').then(r => r.json()).catch(() => []);
+export const ANIMS = await fetch('anims/index.json?v=e35').then(r => r.json()).catch(() => []);
 const FULL = {};
 
 /* ================================================================ player */
@@ -457,12 +465,12 @@ let lastStep = -1;
 /* narration: one recorded clip per step; the timeline waits at the end of a step until its clip has finished */
 const VO = { on: true, man: null, a: null, k: -1, done: true };
 try { VO.on = localStorage.getItem('embryo.voice') !== '0'; } catch { /* storage blocked */ }
-fetch('data-embryo/voice/index.json?v=e34').then(r => r.ok ? r.json() : null).then(m => { VO.man = m; }).catch(() => {});
+fetch('data-embryo/voice/index.json?v=e35').then(r => r.ok ? r.json() : null).then(m => { VO.man = m; }).catch(() => {});
 function voStop() { if (VO.a) { VO.a.pause(); VO.a = null; } VO.k = -1; VO.done = true; }
 function voPlay(k) {
   voStop();
   if (!VO.on || !VO.man || !VO.man[cur.id] || !VO.man[cur.id][k]) return;   // 0 = step without a recorded clip
-  const a = new Audio(`data-embryo/voice/${cur.id}-${k}.mp3?v=e34`); a.playbackRate = speed;
+  const a = new Audio(`data-embryo/voice/${cur.id}-${k}.mp3?v=e35`); a.playbackRate = speed;
   VO.a = a; VO.k = k; VO.done = false;
   a.onended = () => { if (VO.a === a) { VO.done = true; kick(); } };
   a.play().catch(() => { VO.done = true; });
@@ -494,7 +502,7 @@ export const lesVoice = () => $('#aVoice').click();
 export async function openAnim(id, opts = {}) {
   init();
   const meta = ANIMS.find(x => x.id === id) || ANIMS[0]; id = meta.id;
-  if (!FULL[id]) FULL[id] = (await import(`./anims/${id}.js?v=e34`)).default;
+  if (!FULL[id]) FULL[id] = (await import(`./anims/${id}.js?v=e35`)).default;
   const a = FULL[id];
   les = null;
   if (opts.les) {                                                          // [id, step, moment in the step 0-1]

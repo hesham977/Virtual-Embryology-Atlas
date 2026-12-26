@@ -768,3 +768,6 @@ Ten original animations were added (301-310): the sinus venosus, the fate of the
 
 ## Animations for every lecture topic (e34)
 Twelve original animations were added (311-322) for the lecture topics that had none: mitosis, meiosis, the male and female genital systems, the seminiferous tubule, the sperm, the endometrium, contraception, the history of embryology, the midbrain, the tone map of the cochlea, and the nasal cavities. All 665 topics of the 43 lectures now show at least one animation. Drawings, code and narration text were made for this atlas.
+
+## Heart lectures (e35)
+Ten original animations were added (323-332) for the two lectures on the heart: heart fields, fusion of the heart tubes, the head fold, layers of the heart wall, looping, the inside of the right atrium, the atrioventricular canal, the muscular and the membranous interventricular septum, and the cardiac neural crest. Drawings, code and narration text were made for this atlas.

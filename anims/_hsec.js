@@ -1,0 +1,29 @@
+/* Coronal section of the embryonic heart, opened from in front (the patient's right is the viewer's left). */
+import * as THREE from 'three';
+import { V, lerp, tissue } from '../anim.js?v=e35';
+import { MSlab, matte, ring } from './_repro.js?v=e35';
+export const HC = { wall: 0xb8424c, epi: 0xe8a090, cav: 0x5a1822, cush: 0xf0cc88, sept: 0xc8505a, prim: 0x70b0c8, mem: 0xf4e0a0, fat: 0xf0d088 };
+export const closed = (P, n = 150) => { const c = new THREE.CatmullRomCurve3(P.map(p => V(p[0], p[1], 0)), true, 'centripetal'); return Array.from({ length: n }, (_, i) => { const p = c.getPointAt(i / n); return [p.x, p.y]; }); };
+// a finger of tissue: centre line P, half width w(u), rounded free end
+export const finger = (P, w, tip = 0.12) => { const L = [], Q = [], n = P.length; P.forEach((p, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(n - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, u = i / (n - 1), r = (typeof w === 'function' ? w(u) : w) * Math.sqrt(Math.max(0.0004, 1 - Math.max(0, (u - 1 + tip) / tip) ** 2)); L.push([p[0] + dy / l * r, p[1] - dx / l * r]); Q.push([p[0] - dy / l * r, p[1] + dx / l * r]); }); return [...L, ...Q.reverse()]; };
+export class HSec {
+  constructor(g, Z = 0.45) {
+    this.Z = Z; const mk = (m) => { const s = new MSlab(m); g.add(s.mesh); return s; };
+    this.wallM = matte(HC.wall); this.epiM = matte(HC.epi); this.cavM = matte(HC.cav); this.cuM = matte(HC.cush); this.seM = matte(HC.sept); this.spM = matte(HC.prim); this.meM = matte(HC.mem);
+    this.wall = mk(this.wallM); this.epi = mk(this.epiM); this.cav = mk(this.cavM); this.sep = mk(this.seM); this.sp = mk(this.spM); this.cu = mk(this.cuM); this.lc = [mk(this.cuM), mk(this.cuM)]; this.mem = mk(this.meM); this.k = '';
+  }
+  // cx, cw: centre and half width of the AV canal; ven: widening of the ventricles; sep: height of the muscular septum 0-1; sp: septum primum 0-1; cu: fused cushions 0-1; lat: side cushions 0-1; mem: membranous closure 0-1; hole: muscular defect 0-1
+  set(p) {
+    const k = JSON.stringify(p, (q, v) => (typeof v === 'number' ? +v.toFixed(3) : v)); if (k === this.k) return; this.k = k; const { Z } = this, cx = p.cx ?? 0, cw = p.cw ?? 0.78, ve = p.ven ?? 1, a = cx + cw, b = cx - cw, vx = lerp(0.95, 1.32, ve), vy = lerp(-1.3, -1.72, ve);
+    const inn = closed([[a, 0.08], [a + 0.08, 0.28], [1.18, 0.55], [1.24, 1.0], [0.8, 1.38], [0, 1.44], [-0.8, 1.38], [-1.24, 1.0], [-1.18, 0.55], [b - 0.08, 0.28], [b, 0.08], [b - 0.08, -0.12], [-vx * 0.95, -0.38], [-vx, -0.95], [-vx * 0.62, vy + 0.12], [0, vy], [vx * 0.62, vy + 0.12], [vx, -0.95], [vx * 0.95, -0.38], [a + 0.08, -0.12]]).map(([x, y], i) => { const t = y < -0.35 ? 0.045 * Math.sin(i * 1.25) : 0; const l = Math.hypot(x, y + 0.95) || 1; return [x - x / l * Math.abs(t), y - (y + 0.95) / l * Math.abs(t)]; });
+    const ou = closed([[1.36, 0.08], [1.42, 0.55], [1.4, 1.1], [0.9, 1.56], [0, 1.6], [-0.9, 1.56], [-1.4, 1.1], [-1.42, 0.55], [-1.36, 0.08], [-(vx + 0.24), -0.4], [-(vx + 0.27), -1.0], [-(vx * 0.62 + 0.18), vy - 0.14], [0, vy - 0.26], [vx * 0.62 + 0.18, vy - 0.14], [vx + 0.27, -1.0], [vx + 0.24, -0.4]]), o2 = ou.map(([x, y]) => [x * 1.035, y * 1.03 - 0.003]);
+    this.cav.set(inn, -Z - 0.06, -Z + 0.04); this.wall.set(ring(ou, inn), -Z, Z); this.epi.set(ring(o2, ou), -Z, Z - 0.02);
+    const sx = p.sx ?? 0, h = p.sep ?? 0, top = lerp(vy + 0.12, -0.32, h), bt = vy - 0.02; this.sep.mesh.visible = h > 0.02;
+    if (h > 0.02) { const n = 40, S = Array.from({ length: n }, (_, i) => [sx + 0.03 * Math.sin(i * 0.08), lerp(bt, top, i / (n - 1))]), w = (u) => lerp(0.3, 0.13, Math.min(1, u * 2.2)); const F = finger(S, w, 0.1); if (p.hole > 0.02) { const y0 = lerp(bt, top, 0.42), r = 0.16 * p.hole; const cutA = finger(S.filter(q => q[1] < y0 - r), (u) => lerp(0.3, 0.17, Math.min(1, u * 1.6)), 0.2), cutB = S.filter(q => q[1] > y0 + r); this.sep.set(cutA, -Z, Z + 0.01); this.up ||= (() => { const s = new MSlab(this.seM); this.sep.mesh.parent.add(s.mesh); return s; })(); this.up.mesh.visible = true; const lo = cutB[0], m = cutB.map(q => q); this.up.set(closed([[lo[0] + 0.1, lo[1]], [m[Math.floor(m.length / 2)][0] + 0.15, (lo[1] + top) / 2], [sx + 0.1, top - 0.02], [sx, top], [sx - 0.1, top - 0.02], [sx - 0.15, (lo[1] + top) / 2], [lo[0] - 0.1, lo[1]], [lo[0], lo[1] - 0.05]], 60), -Z, Z + 0.01); } else { this.sep.set(F, -Z, Z + 0.01); if (this.up) this.up.mesh.visible = false; } }
+    const cu = p.cu ?? 0; this.cu.mesh.visible = cu > 0.03; if (cu > 0.03) this.cu.set(closed([[0.34 * cu, 0.1], [0.2 * cu, 0.26 * cu + 0.06], [0, 0.28 * cu + 0.06], [-0.2 * cu, 0.26 * cu + 0.06], [-0.34 * cu, 0.1], [-0.2 * cu, -0.12 * cu], [0, -0.17 * cu], [0.2 * cu, -0.12 * cu]], 70), -Z, Z + 0.03);
+    const la = p.lat ?? 0; this.lc.forEach((s, i) => { s.mesh.visible = la > 0.03; if (la > 0.03) { const x = i ? b : a, d = i ? 1 : -1; s.set(closed([[x - d * 0.06, 0.3], [x + d * 0.2 * la, 0.16], [x + d * 0.24 * la, 0.02], [x + d * 0.1 * la, -0.14], [x - d * 0.08, -0.16], [x - d * 0.12, 0.08]].sort(() => 0), 50)[Symbol.iterator] ? (i ? closed([[x - 0.08, -0.16], [x + 0.1 * la, -0.14], [x + 0.24 * la, 0.02], [x + 0.2 * la, 0.16], [x - 0.06, 0.3], [x - 0.12, 0.08]], 50) : closed([[x + 0.08, 0.3], [x - 0.2 * la, 0.16], [x - 0.24 * la, 0.02], [x - 0.1 * la, -0.14], [x + 0.08, -0.16], [x + 0.12, 0.08]], 50)) : [], -Z, Z + 0.02); } });
+    const sp = p.sp ?? 0; this.sp.mesh.visible = sp > 0.03; if (sp > 0.03) this.sp.set(finger(Array.from({ length: 24 }, (_, i) => [0.03 * Math.sin(i * 0.3), lerp(1.5, lerp(1.4, 0.24, sp), i / 23)]), 0.045, 0.06), -Z, Z);
+    const me = p.mem ?? 0; this.mem.mesh.visible = me > 0.03; if (me > 0.03) this.mem.set(finger(Array.from({ length: 14 }, (_, i) => [0.01, lerp(-0.08, lerp(-0.1, -0.42, me), i / 13)]), 0.06, 0.1), -Z, Z + 0.02);
+    this.vy = vy; this.top = top; this.vx = vx;
+  }
+}
