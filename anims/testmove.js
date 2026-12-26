@@ -1,0 +1,26 @@
+/* ---------- 390. What moves the testis (seen from in front) */
+import * as THREE from 'three';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e41';
+import { grow, dots, R } from './_kit.js?v=e41';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e41';
+import { finger, closed } from './_hsec.js?v=e41';
+import { pathTube, tipR } from './_gut.js?v=e41';
+import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO, pelvis, testis, WAY } from './_gonad.js?v=e41';
+
+export default {
+  id: 'testmove', look: 'real', title: 'What moves the testis: timetable, forces and hormones', ch: 'Systemic embryology', sys: 'Genital system', dur: 80, poster: 0.55,
+  cam: [0, 0, 6, 0, 0, 0], view: holdCam([[0, 0.3, 0.1, 7.6, 0, -0.15, 0], [0.2, 0.3, 0.2, 6.2, 0, 0, 0], [0.4, 0.6, -0.3, 5.0, 0, -0.6, 0.1], [0.62, 0.5, -0.5, 5.2, 0, -0.7, 0.1], [0.82, 0.3, 0.1, 7.6, 0, -0.15, 0], [1, 0.3, 0.1, 7.6, 0, -0.15, 0]]),
+  steps: [
+    [0, 'Week eight: high on the back wall', 'In the eighth week the testis lies high on the back wall of the abdomen, just below the kidney. There it gets its artery directly from the aorta. A band of soft tissue, the gubernaculum, runs from its lower end to the place where the scrotum will be.'],
+    [0.2, 'Week twelve: at the deep ring', 'In the first phase the gubernaculum becomes short and thick and holds the testis near the groin, while the body grows away from it. The hormone INSL3 from the Leydig cells controls this phase. In the twelfth week the testis lies near the deep inguinal ring.'],
+    [0.4, 'Week twenty-eight: in the canal', 'The testis waits there for many weeks. In the second phase it passes through the inguinal canal, at about the twenty-eighth week. The swollen gubernaculum keeps the canal wide, the pressure in the abdomen pushes, and androgens are needed.'],
+    [0.62, 'Week thirty-three: in the scrotum', 'At about the thirty-third week the testis reaches the scrotum. The gubernaculum shrinks to a small band. In a boy who is born too early the testis may still be on its way. It often comes down during the first months.'],
+    [0.82, 'It takes its vessels along', 'The testis takes its vessels, nerves and lymph vessels with it. So the lymph of the testis goes to the nodes beside the aorta in the lumbar region, and not to the groin. A testicular cancer therefore spreads there first. And pain from a kidney stone can be felt in the testis.'],
+  ],
+  build(S) {
+    const g = S.root, wt = (t) => 0.42 * ss(t, 0.21, 0.33) + 0.3 * ss(t, 0.42, 0.54) + 0.28 * ss(t, 0.63, 0.73); pelvis(g); const T = [1, -1].map(s => testis(g, s)); const no = [0.95, 0.65, 0.35].flatMap(y => [1, -1].map(s => { const m = ellip(M(0x70e080, { em: 0x208030, emI: 0.6 }), V(s * 0.26, y, -0.45), [0.09, 0.12, 0.08]); g.add(m); return m; })), ly = [1, -1].map(s => { const W = WAY(s), P = Array.from({ length: 10 }, (_, i) => W.getPoint(1 - i / 9 * 0.92).add(V(s * 0.09, 0.05, 0.06))); P.push(V(s * 0.28, 0.75, -0.4)); return { m: pathTube(g, P, 0.024, M(0x70e080, { em: 0x208030, emI: 0.6 }), 100), c: new THREE.CatmullRomCurve3(P) }; }), ld = dots(g, 30, M(0xc0ffc0, { em: 0x60e070, emI: 0.9 }), (i, t) => { const u = (R(i) + t * 6) % 1; return [ly[i % 2].c.getPoint(u), 0.045 * ss(t, 0.85, 0.88)]; }); const pr = dots(g, 36, M(0x90c0ff, { em: 0x3060c0, emI: 0.7 }), (i, t) => { const u = (R(i) + t * 9) % 1, s = i % 2 ? 1 : -1; return [V(s * lerp(0.5 + 0.6 * R(i + 4), 0.95, u), lerp(0.55, -0.15, u), 0.1), 0.045 * win(t, 0.42, 0.62, 0.02) * Math.sin(Math.PI * u)]; }), ho = dots(g, 40, M(0xffd050, { em: 0xe09010, emI: 0.9 }), (i, t) => { const s = i % 2 ? 1 : -1, W = WAY(s), w = wt(t), u = (R(i) + t * 7) % 1; return [W.getPoint(Math.min(1, lerp(w, Math.min(1, w + 0.45), u))).add(V(0.16 * (R(i + 5) - 0.5), 0, 0.18)), 0.036 * win(t, 0.22, 0.62, 0.02) * Math.sin(Math.PI * u)]; }); const at = (d) => () => T[0].G.position.clone().add(V(...d));
+    S.lab('Kidney', V(-0.95, 1.8, -0.3), 0.03, 0.2, [-90, -20]); S.lab('Testis', at([0.18, 0, 0.1]), 0.03, 1, [120, -30]); S.lab('Artery from the aorta', V(-0.35, 1.0, -0.4), 0.04, 0.2, [-150, -30]); S.lab('Gubernaculum', V(-0.92, -0.05, 0.1), 0.05, 0.4, [-110, 20]); S.lab('Week 8', V(0.75, 1.15, -0.3), 0.06, 0.2, [130, 40]); S.lab('Week 12', at([0.18, -0.15, 0.1]), 0.31, 0.4, [120, 40]); S.lab('Deep inguinal ring', V(-1.1, -0.42, 0.1), 0.24, 0.62, [-100, 20]); S.lab('INSL3', V(-0.75, -0.1, 0.2), 0.24, 0.4, [-150, -90]);
+    S.lab('Week 28', at([0.18, -0.15, 0.1]), 0.52, 0.62, [120, 40]); S.lab('Pressure in the abdomen', V(-0.8, 0.35, 0.1), 0.44, 0.62, [-110, -50]); S.lab('Superficial ring', V(-0.68, -1.0, 0.45), 0.44, 0.62, [-120, 60]); S.lab('Week 33', at([0.18, -0.15, 0.1]), 0.71, 0.82, [120, 40]); S.lab('Scrotum', V(-0.7, -1.8, 0.6), 0.64, 1, [-90, 30]); S.lab('Lymph nodes beside the aorta', V(-0.3, 0.68, -0.4), 0.86, 1, [-150, -30]); S.lab('Artery still from the aorta', V(0.5, 0.95, -0.3), 0.87, 1, [150, -40]);
+    return (t) => { const w = wt(t), f = lerp(0.25, 1, ss(t, 0.21, 0.3)) * (1 - 0.8 * ss(t, 0.62, 0.7)); T.forEach(o => o.set(w, f)); ld.set(t); pr.set(t); ho.set(t); const l = ss(t, 0.82, 0.86); no.forEach(m => { m.visible = l > 0.05; }); ly.forEach(o => grow(o.m, l)); };
+  },
+};

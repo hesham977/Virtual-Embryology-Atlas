@@ -1,7 +1,7 @@
 /* ---------- 240. Umbilical hernia */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e40';
-import { skinMat } from './_kit.js?v=e40';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e41';
+import { skinMat } from './_kit.js?v=e41';
 
 export default {
   id: 'umbhernia', look: 'real', title: 'Umbilical hernia in infants', ch: 'Clinical embryology', sys: 'Digestive system', dur: 44, poster: 0.55,

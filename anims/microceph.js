@@ -1,7 +1,7 @@
 /* ---------- 232. Microcephaly */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e40';
-import { R, dots } from './_kit.js?v=e40';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e41';
+import { R, dots } from './_kit.js?v=e41';
 
 export default {
   id: 'microceph', look: 'real', title: 'Microcephaly: too few neurons', ch: 'Clinical embryology', sys: 'Nervous system', dur: 44, poster: 0.62,

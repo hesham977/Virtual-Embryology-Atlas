@@ -786,3 +786,6 @@ Ten original animations were added (363-372) for the second lecture on the diges
 
 ## Urinary and genital lectures (e40)
 Sixteen original animations were added (373-388) for the lecture on the urinary system and the first lecture on the genital system: the urogenital ridge, the three kidney systems, the mesonephros, branching of the ureteric bud, genes of the kidney, the nephron, the urogenital sinus, levels of obstruction, the indifferent gonad, the testis, the ovary, genes of sex determination, the two pairs of genital ducts, male ducts, female ducts, and the hormones. Drawings, code and narration text were made for this atlas. From this version on, the narration uses a pronunciation list for technical terms.
+
+## Second genital lecture (e41)
+Eight original animations were added (389-396) for the second lecture on the genital system: closure of the spongy urethra, the forces that move the testis, the coverings of the testis, the processus vaginalis (hernia, hydrocele, cysts), undescended and ectopic testis, the pathway in congenital adrenal hyperplasia, a table of the disorders of sex development, and the mammary gland. Drawings, code and narration text were made for this atlas.
