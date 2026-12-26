@@ -1,8 +1,8 @@
 /* ---------- 311. Cell cycle and mitosis (four chromosomes drawn for clarity) */
 import * as THREE from 'three';
-import { V, M, ss, setOp, lerp, tissue, tube, ball } from '../anim.js?v=e39';
-import { R, dots } from './_kit.js?v=e39';
-import { holdCam, Rod, chromatid, cellSkin } from './_repro.js?v=e39';
+import { V, M, ss, setOp, lerp, tissue, tube, ball } from '../anim.js?v=e40';
+import { R, dots } from './_kit.js?v=e40';
+import { holdCam, Rod, chromatid, cellSkin } from './_repro.js?v=e40';
 
 export default {
   id: 'mitosis', look: 'real', title: 'The cell cycle and mitosis', ch: 'General embryology', sys: 'Early development', dur: 80, poster: 0.5,

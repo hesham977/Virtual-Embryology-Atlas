@@ -1,7 +1,7 @@
 /* ---------- 207. VACTERL association */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e39';
-import { kidneyE } from './_kit.js?v=e39';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e40';
+import { kidneyE } from './_kit.js?v=e40';
 
 export default {
   id: 'vacterl', look: 'real', title: 'The VACTERL association', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 46, poster: 0.9,

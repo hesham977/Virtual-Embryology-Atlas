@@ -1,0 +1,27 @@
+/* ---------- 381. The indifferent gonad (section through one ridge, back at the top) */
+import * as THREE from 'three';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e40';
+import { grow, dots, R } from './_kit.js?v=e40';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e40';
+import { finger, closed } from './_hsec.js?v=e40';
+import { pathTube, tipR } from './_gut.js?v=e40';
+import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO } from './_gonad.js?v=e40';
+
+export default {
+  id: 'sexcord', look: 'real', title: 'The indifferent gonad: ridge, cords and germ cells', ch: 'Systemic embryology', sys: 'Genital system', dur: 80, poster: 0.55,
+  cam: [0, 0, 6, 0, 0, 0], view: holdCam([[0, 0.2, 0.3, 6.6, 0, 0.3, 0], [0.2, 0.3, 0.2, 5.0, 0.6, 0.2, 0], [0.42, 0.3, 0.2, 5.0, 0.6, 0.2, 0], [0.62, 0.3, 0.3, 6.2, 0.2, 0.3, 0], [0.82, 0.2, 0.3, 6.4, 0.1, 0.3, 0], [1, 0.2, 0.3, 6.4, 0.1, 0.3, 0]]),
+  steps: [
+    [0, 'A ridge beside the mesonephros', 'This is a section through the ridge on one side in the fifth week, with the back wall at the top. The mesonephros with its tubules lies at the side. Near the midline the gonadal ridge begins to swell. The two genital ducts run in the outer part.'],
+    [0.2, 'The surface becomes thick', 'The ridge is covered by the epithelium of the body cavity. Here this epithelium becomes thick, and the mesenchyme below it multiplies. So the ridge has two sources of its own: epithelium and mesenchyme.'],
+    [0.42, 'Cords grow inward', 'In the sixth week the surface epithelium sends finger-like cords into the mesenchyme, the primitive sex cords. They stay connected with the surface. The gonad now has an outer part, the cortex, and an inner part, the medulla.'],
+    [0.62, 'The germ cells arrive', 'The third source comes from far away. The primordial germ cells were formed near the yolk sac. They move along the dorsal mesentery and enter the ridge in the fifth to sixth week. They settle in and between the cords. If they do not arrive, the gonad does not develop.'],
+    [0.82, 'The same in both sexes', 'Until the seventh week nobody can say from the form whether this gonad will be a testis or an ovary. It is indifferent, or bipotential. The medulla can become a testis, and the cortex can become an ovary. The decision is made by a gene.'],
+  ],
+  build(S) {
+    const g = S.root, Z = 0.32; ridge(g); const go = new MSlab(matte(GO.st)), ep = new MSlab(matte(GO.ep)); g.add(go.mesh, ep.mesh); const [cx, cy, ra, rb] = GON, cM = matte(0xe0a040), cords = [...Array(13)].map((_, i) => { const a = lerp(-2.5, 1.9, i / 12), k = new MSlab(cM); g.add(k.mesh); return { k, a, l: 0.42 + 0.16 * R(i) }; }), zone = new MSlab(matte(0xd88878)); g.add(zone.mesh);
+    const N = 26, end = [...Array(N)].map((_, i) => { const c = cords[i % 13], q = 0.92 - c.l * (0.25 + 0.7 * R(i + 4)); return V(cx + ra * q * Math.cos(c.a), cy + rb * q * Math.sin(c.a), Z + 0.06); }), pgc = dots(g, N, M(0x70f0a0, { em: 0x208050, emI: 0.5 }), (i, t) => { const u = ss(t, 0.62 + 0.004 * i, 0.72 + 0.004 * i), c = new THREE.CatmullRomCurve3([V(3.1, 2.0 + 0.2 * R(i), Z + 0.1), V(2.3, 1.7 + 0.2 * R(i + 2), Z + 0.1), V(1.4, 1.35, Z + 0.1), end[i]]); return [c.getPoint(u), 0.085 * ss(t, 0.61, 0.63)]; }); const E = { r: 0.4 };
+    S.lab('Back wall of the body cavity', V(1.4, 1.9, Z), 0.03, 0.2, [90, -30]); S.lab('Mesonephros', V(-2.1, 1.1, Z), 0.03, 0.2, [-80, -30]); [[0.04, 0.2], [0.63, 1]].forEach(([a, b]) => { S.lab('Mesonephric duct', V(-1.68, 0.3, Z), a, b, [-90, 10]); S.lab('Paramesonephric duct', V(-1.98, -0.18, Z), a, b, [-80, 70]); }); S.lab('Gonadal ridge', () => V(cx + ra * E.r * 0.5, cy + 0.2, Z), 0.05, 0.2, [140, 40]); S.lab('Thick surface epithelium', () => V(cx + ra * E.r * 0.94, cy, Z), 0.26, 0.42, [90, 30]); S.lab('Mesenchyme', V(cx, cy, Z), 0.27, 0.42, [-40, 150]);
+    S.lab('Primitive sex cords', () => V(cords[8].x ?? 1.8, cords[8].y ?? 0, Z + 0.02), 0.5, 0.62, [110, -40]); S.lab('Cortex', V(cx + 0.2, cy - 0.92, Z), 0.52, 1, [70, 70]); S.lab('Medulla', V(cx - 0.05, cy + 0.05, Z), 0.52, 1, [-60, 180]); S.lab('Primordial germ cells', V(2.3, 1.75, Z + 0.1), 0.64, 0.76, [70, -40]); S.lab('Germ cells in the cords', () => end[8], 0.75, 1, [110, 30]); S.lab('Testis or ovary? Not yet visible', V(cx + 0.5, cy + 0.9, Z), 0.86, 1, [90, -80]); let k0 = '';
+    return (t) => { pgc.set(t); const r = lerp(0.45, 0.62, ss(t, 0.03, 0.16)) + 0.12 * ss(t, 0.2, 0.32) + 0.26 * ss(t, 0.42, 0.52), th = lerp(0.05, 0.14, ss(t, 0.22, 0.32)), c = ss(t, 0.43, 0.54), k = [r, th, c].map(v => v.toFixed(3)).join(); if (k === k0) return; k0 = k; E.r = r; const oy = cy + rb * (1 - r) * 0.75; go.set(oval(cx - 0.35 * (1 - r), oy, ra * r, rb * r, 0, 90), -Z, Z - 0.01); ep.set(ring(oval(cx - 0.35 * (1 - r), oy, ra * r, rb * r, 0, 90), oval(cx - 0.35 * (1 - r), oy, ra * r - th, rb * r - th, 0, 90)), -Z, Z + 0.01); zone.mesh.visible = c > 0.05; zone.set(oval(cx, oy, 0.5 * c + 0.02, 0.42 * c + 0.02, 0, 60), -Z, Z); cords.forEach((o) => { o.k.mesh.visible = c > 0.03; if (c <= 0.03) return; const p = (q, d = 0) => [cx + ra * q * r / 1.0 * Math.cos(o.a + d), oy + rb * q * r * Math.sin(o.a + d)]; const L = o.l * c; [o.x, o.y] = p(0.92 - L * 0.5); o.k.set(finger(smooth([p(0.96), p(0.92 - L * 0.5, 0.06), p(0.92 - L)], 14), 0.075, 0.25), -Z, Z + 0.02); }); };
+  },
+};

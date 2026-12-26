@@ -783,3 +783,6 @@ Ten original animations were added (353-362) for the first lecture on the digest
 
 ## Midgut and hindgut lecture (e39)
 Ten original animations were added (363-372) for the second lecture on the digestive system: the limbs of the midgut loop, rotation counted in degrees with the duodenojejunal flexure, defects of rotation, the appendix, fixation of the colon, omphalocele and gastroschisis in section, Meckel diverticulum in section, the hindgut, types of intestinal atresia, and anorectal anomalies in boys and girls. Drawings, code and narration text were made for this atlas.
+
+## Urinary and genital lectures (e40)
+Sixteen original animations were added (373-388) for the lecture on the urinary system and the first lecture on the genital system: the urogenital ridge, the three kidney systems, the mesonephros, branching of the ureteric bud, genes of the kidney, the nephron, the urogenital sinus, levels of obstruction, the indifferent gonad, the testis, the ovary, genes of sex determination, the two pairs of genital ducts, male ducts, female ducts, and the hormones. Drawings, code and narration text were made for this atlas. From this version on, the narration uses a pronunciation list for technical terms.

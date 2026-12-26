@@ -1,8 +1,8 @@
 /* ---------- 324. Making one heart tube (transverse section at the level of the heart) */
 import * as THREE from 'three';
-import { V, M, ellip, tube, ss, setOp, lerp, tissue, win, VarTube, crv } from '../anim.js?v=e39';
-import { grow } from './_kit.js?v=e39';
-import { matte, holdCam, MSlab, slab, smooth, oval } from './_repro.js?v=e39';
+import { V, M, ellip, tube, ss, setOp, lerp, tissue, win, VarTube, crv } from '../anim.js?v=e40';
+import { grow } from './_kit.js?v=e40';
+import { matte, holdCam, MSlab, slab, smooth, oval } from './_repro.js?v=e40';
 
 export default {
   id: 'tubefusion', look: 'real', title: 'Making one heart tube: folding, fusion and the transverse sinus', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 82, poster: 0.5,
