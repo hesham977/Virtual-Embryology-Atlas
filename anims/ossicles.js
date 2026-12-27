@@ -1,8 +1,8 @@
 /* ---------- 308. Middle ear cavity and ossicles (coronal section of the right ear seen from in front: lateral on the viewer's left) */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, setOp, lerp, tissue, Blobs } from '../anim.js?v=e44';
-import { dots, R } from './_kit.js?v=e44';
-import { vtube } from './_repro.js?v=e44';
+import { V, M, ellip, tube, reTube, keyCam, ss, setOp, lerp, tissue, Blobs } from '../anim.js?v=e45';
+import { dots, R } from './_kit.js?v=e45';
+import { vtube } from './_repro.js?v=e45';
 
 export default {
   id: 'ossicles', look: 'real', title: 'The middle ear: tympanic cavity, ossicles and eardrum', ch: 'Systemic embryology', sys: 'Eye and ear', dur: 82, poster: 0.72,

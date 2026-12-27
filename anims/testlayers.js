@@ -1,11 +1,11 @@
 /* ---------- 391. Coverings of the testis (schematic section through the abdominal wall and the scrotum) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e44';
-import { grow, dots, R } from './_kit.js?v=e44';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e44';
-import { finger, closed } from './_hsec.js?v=e44';
-import { pathTube, tipR } from './_gut.js?v=e44';
-import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO, pelvis, testis, WAY } from './_gonad.js?v=e44';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e45';
+import { grow, dots, R } from './_kit.js?v=e45';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e45';
+import { finger, closed } from './_hsec.js?v=e45';
+import { pathTube, tipR } from './_gut.js?v=e45';
+import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO, pelvis, testis, WAY } from './_gonad.js?v=e45';
 
 const LY = [['Peritoneum', 0x60a0e8], ['Transversalis fascia', 0xf0a040], ['Internal oblique', 0xc84850], ['External oblique', 0x9068c8], ['Skin', 0xe8c0a0]];
 export default {

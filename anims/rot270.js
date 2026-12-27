@@ -1,10 +1,10 @@
 /* ---------- 364. The rotation of the midgut counted in degrees (seen from in front) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, setOp } from '../anim.js?v=e44';
-import { grow, dots, R } from './_kit.js?v=e44';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e44';
-import { finger, closed } from './_hsec.js?v=e44';
-import { ADULT, GC, pathTube, tipR } from './_gut.js?v=e44';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, setOp } from '../anim.js?v=e45';
+import { grow, dots, R } from './_kit.js?v=e45';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e45';
+import { finger, closed } from './_hsec.js?v=e45';
+import { ADULT, GC, pathTube, tipR } from './_gut.js?v=e45';
 
 export default {
   id: 'rot270', look: 'real', title: 'Rotation of the midgut: 90 plus 180 degrees', ch: 'Systemic embryology', sys: 'Digestive system', dur: 82, poster: 0.5,

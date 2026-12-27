@@ -1,13 +1,13 @@
 /* ---------- 404. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e44';
-import { grow, dots, R } from './_kit.js?v=e44';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e44';
-import { finger, closed } from './_hsec.js?v=e44';
-import { pathTube, tipR } from './_gut.js?v=e44';
-import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO } from './_gonad.js?v=e44';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e45';
+import { grow, dots, R } from './_kit.js?v=e45';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e45';
+import { finger, closed } from './_hsec.js?v=e45';
+import { pathTube, tipR } from './_gut.js?v=e45';
+import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO } from './_gonad.js?v=e45';
 
-import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e44';
+import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e45';
 
 export default {
   id: 'anenceph', look: 'real', title: 'Anencephaly step by step: from an open neuropore to a missing brain', ch: 'Clinical embryology', sys: 'Nervous system', dur: 80, poster: 0.34,

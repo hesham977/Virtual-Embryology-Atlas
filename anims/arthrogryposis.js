@@ -1,7 +1,7 @@
 /* ---------- 204. Arthrogryposis and fetal akinesia */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e44';
-import { skinMat, torso, face } from './_kit.js?v=e44';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e45';
+import { skinMat, torso, face } from './_kit.js?v=e45';
 
 export default {
   id: 'arthrogryposis', look: 'real', title: 'Arthrogryposis: joint contractures from lack of fetal movement', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 44, poster: 0.62,

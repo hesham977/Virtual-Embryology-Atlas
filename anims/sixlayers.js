@@ -1,11 +1,11 @@
 /* ---------- 414. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e44';
-import { grow, dots, R } from './_kit.js?v=e44';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e44';
-import { finger, closed } from './_hsec.js?v=e44';
-import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e44';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow, RX } from './_brain.js?v=e44';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e45';
+import { grow, dots, R } from './_kit.js?v=e45';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e45';
+import { finger, closed } from './_hsec.js?v=e45';
+import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e45';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow, RX } from './_brain.js?v=e45';
 
 const LC = [0xb0b0c0, 0xf0d050, 0xf0a040, 0xe86850, 0xb858c0, 0x5870d8], NM = ['I: few cells, many fibres', 'II: to other cortex areas', 'III: to the other hemisphere', 'IV: receives from the thalamus', 'V: to the brain stem and spinal cord', 'VI: back to the thalamus'];
 export default {

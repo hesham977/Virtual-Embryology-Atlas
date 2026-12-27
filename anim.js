@@ -12,8 +12,8 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
-import { t as tr } from './i18n.js?v=e44';
-import { STAGES, loadStage } from './embryo3d.js?v=e44';
+import { t as tr } from './i18n.js?v=e45';
+import { STAGES, loadStage } from './embryo3d.js?v=e45';
 
 const $ = (s) => document.querySelector(s);
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -205,7 +205,14 @@ class Labels {
     this.L.push({ d, dot, ln, at, a, b, off });
   }
   // lecture mode: the names stand in two columns beside the model, each joined to its part by a line of its own colour
+  // hidden names: only the points are drawn; the one near the pointer shows its name
+  one(on, W) {
+    if (on) return; const m = this.at; let b = null, d = m ? m[2] * m[2] : 0; if (m) for (const L of this.L) if (L.P) { const q = (L.P[0] - m[0]) ** 2 + (L.P[1] - m[1]) ** 2; if (q < d) { d = q; b = L; } }
+    for (const L of this.L) { L.ln.style.opacity = 0; L.d.style.opacity = L === b ? 1 : 0; if (L === b) { const w = L.d.offsetWidth, h = L.d.offsetHeight; L.d.style.transform = `translate(${Math.max(4, Math.min(W - w - 4, L.P[0] + 12))}px,${L.P[1] > h + 16 ? L.P[1] - h - 10 : L.P[1] + 14}px)`; } L.dot.classList.toggle('hot', L === b); }
+    this.box.parentElement.style.cursor = b ? 'pointer' : '';
+  }
   sides(cam, t, on, W, H) {
+    const full = on; on = true; for (const L of this.L) L.P = null;
     const p = V(), cw = Math.min(176, W * 0.27), A = [];
     this.L.forEach((L, n) => {
       const f = playing ? undefined : les.f?.[n]; let ok = on && (f !== undefined || win(t, L.a, L.b, 0.02) > 0.3); if (f && L.d.textContent !== f) { L.t0 ??= L.d.textContent; L.d.textContent = f; } else if (!f && L.t0) { L.d.textContent = L.t0; L.t0 = undefined; }
@@ -225,13 +232,14 @@ class Labels {
       K.forEach((L, j) => {
         L.yy = playing && L.yy !== undefined && L.sd === L.s0 ? L.yy + (L.t - L.yy) * 0.25 : L.t; L.s0 = L.sd;
         const ex = e ? W - cw : cw; L.d.style.transform = e ? `translate(${ex}px,${L.yy}px)` : `translate(calc(${ex}px - 100%),${L.yy}px)`; L.dot.style.transform = `translate(${L.x - 4}px,${L.y - 4}px)`;
-        L.ln.setAttribute('x1', L.x); L.ln.setAttribute('y1', L.y); L.ln.setAttribute('x2', ex); L.ln.setAttribute('y2', L.yy + (hh[j] - 5) / 2);
+        L.ln.setAttribute('x1', L.x); L.ln.setAttribute('y1', L.y); L.ln.setAttribute('x2', ex); L.ln.setAttribute('y2', L.yy + (hh[j] - 5) / 2); L.P = [L.x, L.y];
       });
     });
+    this.one(full, W);
   }
   update(cam, t, on, W, H) {
     this.box.classList.toggle('sd', !!les); if (les) return this.sides(cam, t, on, W, H);
-    const p = V(), Q = [];
+    const p = V(), Q = [], full = on; on = true; for (const L of this.L) L.P = null;
     for (const L of this.L) {
       const k = on ? win(t, L.a, L.b, 0.02) : 0;
       let ok = k > 0.02;
@@ -243,7 +251,7 @@ class Labels {
       if (!ok) continue;
       const x = (p.x * 0.5 + 0.5) * W, y = (-p.y * 0.5 + 0.5) * H;
       const w = L.d.offsetWidth + 5, neg = L.off[0] < 0, fx = x + L.off[0], fy = y + L.off[1], lx = neg ? Math.max(fx, w) : Math.min(fx, W - w), ly = Math.min(Math.max(fy, 15), H - 15);
-      Q.push({ L, x, y, lx, ly, l: neg ? lx - w : lx, w, moved: Math.abs(lx - fx) + Math.abs(ly - fy) > 1 });
+      L.P = [x, y]; Q.push({ L, x, y, lx, ly, l: neg ? lx - w : lx, w, moved: Math.abs(lx - fx) + Math.abs(ly - fy) > 1 });
     }
     // a name never leaves the picture; a name that had to be moved in looks for a free place
     Q.sort((a, b) => a.moved - b.moved); const done = [];
@@ -255,6 +263,7 @@ class Labels {
       L.d.style.transform = `translate(${L.off[0] < 0 ? `calc(${lx}px - 100%)` : `${lx}px`},${ly - 11}px)`;
       L.ln.setAttribute('x1', x); L.ln.setAttribute('y1', y); L.ln.setAttribute('x2', lx); L.ln.setAttribute('y2', ly);
     }
+    this.one(full, W);
   }
 }
 
@@ -350,11 +359,13 @@ function RoundedBox(w, h, d, r = 0.12) {
 
 /* ================================================================ the animations
    Each animation lives in anims/<id>.js and is loaded only when opened; anims/index.json lists them for the gallery. */
-export const ANIMS = await fetch('anims/index.json?v=e44').then(r => r.json()).catch(() => []);
+export const ANIMS = await fetch('anims/index.json?v=e45').then(r => r.json()).catch(() => []);
 const FULL = {};
 
 /* ================================================================ player */
-let les = null, vign = null, composer = null, gtao = null, bloom = null, bokeh = null, LIGHTS = null, bgStd = null, bgReal = null, look = '', ren, scene, cam, ctl, labels, cur = null, upd = null, T = 0, playing = false, speed = 1, raf = 0, last = 0, autoCam = true, showLabels = true, root = null, inited = false;
+/* names stay hidden until the pointer touches a structure; the choice of the reader is kept and is shared by the four atlases */
+const allNames = () => { try { return localStorage.getItem('atlas.names') === 'all'; } catch { return false; } }, keepNames = (on) => { try { localStorage.setItem('atlas.names', on ? 'all' : 'hover'); } catch { /* storage blocked */ } };
+let les = null, vign = null, composer = null, gtao = null, bloom = null, bokeh = null, LIGHTS = null, bgStd = null, bgReal = null, look = '', ren, scene, cam, ctl, labels, cur = null, upd = null, T = 0, playing = false, speed = 1, raf = 0, last = 0, autoCam = true, showLabels = allNames(), root = null, inited = false;
 const S = { t: 0, dur: 40, kick: () => kick() };
 
 function init() {
@@ -420,7 +431,9 @@ function init() {
   $('#aSeek').onpointerdown = () => { if (playing) { play(false); $('#aSeek').dataset.resume = '1'; } };
   $('#aSeek').onpointerup = () => { if ($('#aSeek').dataset.resume) { delete $('#aSeek').dataset.resume; play(true); } };
   $('#aSpeed').onclick = () => { speed = speed === 1 ? 0.5 : speed === 0.5 ? 2 : 1; $('#aSpeed').textContent = `${speed}×`; if (VO.a) VO.a.playbackRate = speed; };
-  $('#aLabels').onclick = () => { showLabels = !showLabels; $('#aLabels').classList.toggle('on', showLabels); kick(); };
+  { const st = $('#aStage'), at = (e, r) => { const b = $('#aCv').getBoundingClientRect(); labels.at = [e.clientX - b.left, e.clientY - b.top, r]; if (!showLabels) kick(); }; st.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') at(e, 22); }); st.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') at(e, 34); }); st.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { labels.at = null; if (!showLabels) kick(); } }); }
+  $('#aLabels').classList.toggle('on', showLabels);
+  $('#aLabels').onclick = () => { showLabels = !showLabels; keepNames(showLabels); $('#aLabels').classList.toggle('on', showLabels); kick(); };
   $('#aCam').onclick = () => { autoCam = !autoCam; $('#aCam').classList.toggle('on', autoCam); kick(); };
   $('#aPrevStep').onclick = () => stepJump(-1); $('#aNextStep').onclick = () => stepJump(1);
   $('#aVoice').onclick = () => { VO.on = !VO.on; try { localStorage.setItem('embryo.voice', VO.on ? '1' : '0'); } catch { /* storage blocked */ } voButton(); if (!VO.on) voStop(); else if (playing) { lastStep = -1; kick(); } };
@@ -465,12 +478,12 @@ let lastStep = -1;
 /* narration: one recorded clip per step; the timeline waits at the end of a step until its clip has finished */
 const VO = { on: true, man: null, a: null, k: -1, done: true };
 try { VO.on = localStorage.getItem('embryo.voice') !== '0'; } catch { /* storage blocked */ }
-fetch('data-embryo/voice/index.json?v=e44').then(r => r.ok ? r.json() : null).then(m => { VO.man = m; }).catch(() => {});
+fetch('data-embryo/voice/index.json?v=e45').then(r => r.ok ? r.json() : null).then(m => { VO.man = m; }).catch(() => {});
 function voStop() { if (VO.a) { VO.a.pause(); VO.a = null; } VO.k = -1; VO.done = true; }
 function voPlay(k) {
   voStop();
   if (!VO.on || !VO.man || !VO.man[cur.id] || !VO.man[cur.id][k]) return;   // 0 = step without a recorded clip
-  const a = new Audio(`data-embryo/voice/${cur.id}-${k}.mp3?v=e44`); a.playbackRate = speed;
+  const a = new Audio(`data-embryo/voice/${cur.id}-${k}.mp3?v=e45`); a.playbackRate = speed;
   VO.a = a; VO.k = k; VO.done = false;
   a.onended = () => { if (VO.a === a) { VO.done = true; kick(); } };
   a.play().catch(() => { VO.done = true; });
@@ -502,7 +515,7 @@ export const lesVoice = () => $('#aVoice').click();
 export async function openAnim(id, opts = {}) {
   init();
   const meta = ANIMS.find(x => x.id === id) || ANIMS[0]; id = meta.id;
-  if (!FULL[id]) FULL[id] = (await import(`./anims/${id}.js?v=e44`)).default;
+  if (!FULL[id]) FULL[id] = (await import(`./anims/${id}.js?v=e45`)).default;
   const a = FULL[id];
   les = null;
   if (opts.les) {                                                          // [id, step, moment in the step 0-1]

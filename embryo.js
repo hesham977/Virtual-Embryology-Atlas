@@ -1,16 +1,19 @@
 /* Embryology atlas: openly licensed images by chapter (Wikimedia Commons; each image keeps its own author and licence),
    plus real 3D embryos (embryo3d.js). Website-only material (data-embryo/): not part of the offline app. */
-import { t } from './i18n.js?v=e44';
-import { show3d, lang3d } from './embryo3d.js?v=e44';
-import { ANIMS, openAnim, stopAnim, animLang } from './anim.js?v=e44';
+import { t } from './i18n.js?v=e45';
+import { show3d, lang3d } from './embryo3d.js?v=e45';
+import { ANIMS, openAnim, stopAnim, animLang } from './anim.js?v=e45';
 
 const $ = (s) => document.querySelector(s);
-const DIR = 'data-embryo/', VER = 'e22', JV = 'e44';     // pictures keep their version; texts and names have their own
+const DIR = 'data-embryo/', VER = 'e22', JV = 'e45';     // pictures keep their version; texts and names have their own
 const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const SECS = ['general', 'systemic', 'models'];
 let IDX = null;
 const CH = {};                                 // loaded chapter files
-const S = { ch: null, i: -1, list: null, on: new Set(), all: false, hover: -1, zoom: 1, px: 0, py: 0, quiz: null, score: [0, 0], q: '', nm: !(innerWidth < 760 || innerHeight < 481), test: false, rev: new Set(), nh: -1 };
+/* names stay hidden until the pointer touches a structure; the choice of the reader is kept and is shared by the four atlases */
+const allNames = () => { try { return localStorage.getItem('atlas.names') === 'all'; } catch { return false; } }, keepNames = (on) => { try { localStorage.setItem('atlas.names', on ? 'all' : 'hover'); } catch { /* storage blocked */ } };
+let mean = null;
+const S = { ch: null, i: -1, list: null, on: new Set(), all: false, hover: -1, zoom: 1, px: 0, py: 0, quiz: null, score: [0, 0], q: '', nm: allNames(), test: false, rev: new Set(), nh: -1 };
 let cv, g, img = null, spr = null, sprData = null, raf = 0, started = false;
 
 const get = async (f) => { const r = await fetch(`${DIR}${f}?v=${JV}`); if (!r.ok) throw new Error(`${f}: ${r.status}`); return r; };
@@ -237,7 +240,7 @@ const dprOf = () => cv.width / (cv.getBoundingClientRect().width || 1);
 const nameW = () => { const d = dprOf(), W = cv.width / d; return d * (W < 480 ? 82 : W < 760 ? 112 : 158); };
 const namesOn = (it) => !!it.pts && S.nm && !S.test;
 function nameBar(it) {
-  $('#hNames').hidden = !it.pts; $('#hTest').hidden = !it.pts && !it.hid;
+  $('#hNames').hidden = !it.pts && !it.hid; $('#hTest').hidden = !it.pts && !it.hid;
   $('#hDesc').classList.toggle('veil', S.test);
   $('#hNames').classList.toggle('on', S.nm && !S.test); $('#hTest').classList.toggle('on', S.test);
 }
@@ -265,13 +268,17 @@ function overlay(it, B) {
       if (h > 9 * d) { g.fillStyle = '#2a1d07'; g.fillText('?', x + w / 2, y + h / 2 + 0.5 * d); }
     });
   }
+  const cover = !S.test && !S.nm && !!it.hid;
+  if (cover) { g.font = `800 ${11 * d}px system-ui,sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'center'; mean ||= document.createElement('canvas'); mean.width = mean.height = 1; const m = mean.getContext('2d', { willReadFrequently: true });
+    it.hid.forEach((b, k) => { if (S.nh === k || S.rev.has(k)) return; const sx = b[0] / 1000 * img.width, sy = b[1] / 1000 * img.height, sw = (b[2] - b[0]) / 1000 * img.width, sh = (b[3] - b[1]) / 1000 * img.height, x = B.x + sx * B.s, y = B.y + sy * B.s, w = sw * B.s, h = sh * B.s; if (sw < 1 || sh < 1) return; const q = Math.max(4, sh * 0.5); m.drawImage(img, Math.max(0, sx - q), Math.max(0, sy - q), sw + 2 * q, sh + 2 * q, 0, 0, 1, 1); const c = m.getImageData(0, 0, 1, 1).data;
+      g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, Math.min(5 * d, h / 3)); else g.rect(x, y, w, h); g.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`; g.fill(); g.lineWidth = d; g.strokeStyle = 'rgba(201,151,74,.95)'; g.stroke(); if (h > 8 * d) { g.fillStyle = (c[0] + c[1] + c[2]) > 380 ? 'rgba(40,30,10,.75)' : 'rgba(255,240,205,.85)'; g.fillText('?', x + w / 2, y + h / 2 + 0.5 * d); } }); }
   if (!it.pts) return;
   if (S.test) {
     it.pts.forEach((p, k) => { const [x, y] = pt(p, B); if (S.rev.has(k)) return; g.beginPath(); g.arc(x, y, 9 * d, 0, 7); g.fillStyle = S.nh === k ? '#ffe2a6' : '#e4b45c'; g.fill(); g.lineWidth = 1.5 * d; g.strokeStyle = '#17181b'; g.stroke(); g.font = `800 ${11.5 * d}px system-ui,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#2a1d07'; g.fillText('?', x, y + 0.5 * d); });
     it.pts.forEach((p, k) => { if (!S.rev.has(k)) return; const [x, y] = pt(p, B); dot(x, y, d, true); tag(p[0], x, y, d, W); });
     return;
   }
-  if (!S.nm) { if (S.nh >= 0 && it.pts[S.nh]) { const [x, y] = pt(it.pts[S.nh], B); dot(x, y, d, true); tag(it.pts[S.nh][0], x, y, d, W); } return; }
+  if (!S.nm) { it.pts.forEach((p, k) => { if (k !== S.nh) { const [x, y] = pt(p, B); dot(x, y, d, false); } }); if (S.nh >= 0 && it.pts[S.nh]) { const [x, y] = pt(it.pts[S.nh], B); dot(x, y, d, true); tag(it.pts[S.nh][0], x, y, d, W); } return; }
   const free0 = B.x + img.width * B.s + 8 * d + nameW() < W - 60 * d, tiny = W / d < 760, land = innerHeight < 481, nw = nameW(), lh = (tiny ? 11.5 : 13.5) * d, iw = img.width * B.s; g.font = `650 ${(tiny ? 10 : 12) * d}px system-ui,sans-serif`;
   const top = [(small() ? 42 : 6) * d, (land || free0 ? 6 : 96) * d], bots = [H - 6 * d, H - (land ? 92 : 6) * d], mid = Math.max(nw, Math.min(W - nw, B.x + iw / 2)), side = [[], []], use = [0, 0];
   const I = it.pts.map((p, k) => { const [x, y] = pt(p, B), L = wrapName(p[0], nw); return { k, x, y, L, h: L.length * lh + 4 * d }; }).filter(i => i.x > 2 && i.y > 2 && i.x < W - 2 && i.y < H - 2);
@@ -303,16 +310,16 @@ function nearName(ev, r) {                           // point or cover under the
   const it = CH[S.ch] && CH[S.ch].items[S.i]; if (!it || !img) return -1;
   const b = cv.getBoundingClientRect(), d = cv.width / b.width, x = (ev.clientX - b.left) * d, y = (ev.clientY - b.top) * d, B = base();
   if (it.pts) { let best = -1, m = (r * d) ** 2; it.pts.forEach((p, k) => { const [u, v] = pt(p, B), q = (u - x) ** 2 + (v - y) ** 2; if (q < m) { m = q; best = k; } }); return best; }
-  if (it.hid && S.test) { const u = (x - B.x) / (img.width * B.s) * 1000, v = (y - B.y) / (img.height * B.s) * 1000, e = 5; return it.hid.findIndex((q, k) => !S.rev.has(k) && u > q[0] - e && u < q[2] + e && v > q[1] - e && v < q[3] + e); }
+  if (it.hid && (S.test || !S.nm)) { const u = (x - B.x) / (img.width * B.s) * 1000, v = (y - B.y) / (img.height * B.s) * 1000, e = 5; return it.hid.findIndex((q, k) => !S.rev.has(k) && u > q[0] - e && u < q[2] + e && v > q[1] - e && v < q[3] + e); }
   return -1;
 }
-function hit(ev) {   // which label's arrow or outline is under the pointer (only labels currently shown)
+function hit(ev, wide) {   // which label's arrow or outline is under the pointer; hidden ones answer too, from a little further away
   if (!sprData || S.quiz) return -1;
   const it = CH[S.ch].items[S.i], r = cv.getBoundingClientRect(), dpr = cv.width / r.width, B = base();
   const ix = ((ev.clientX - r.left) * dpr - B.x) / B.s, iy = ((ev.clientY - r.top) * dpr - B.y) / B.s;
   for (let k = it.labels.length - 1; k >= 0; k--) {
-    const L = it.labels[k]; if (!(S.all || S.on.has(k))) continue;
-    for (let dy = -3; dy <= 3; dy += 3) for (let dx = -3; dx <= 3; dx += 3) {
+    const L = it.labels[k], sw0 = S.all || S.on.has(k); if (wide ? sw0 || L.m : !sw0) continue; const R = wide ? 8 * dpr / B.s : 3, st = wide ? R / 2 : 3; if (ix < L.x - R || iy < L.y - R || ix > L.x + L.w + R || iy > L.y + L.h + R) continue;
+    for (let dy = -R; dy <= R; dy += st) for (let dx = -R; dx <= R; dx += st) {
       const x = Math.round((ix + dx - L.x) * L.sw / L.w), y = Math.round((iy + dy - L.y) * L.sh / L.h);
       if (x < 0 || y < 0 || x >= L.sw || y >= L.sh) continue;
       if (sprData[((L.sy + y) * spr.width + L.sx + x) * 4 + 3] > 60) return k;
@@ -323,7 +330,7 @@ function hit(ev) {   // which label's arrow or outline is under the pointer (onl
 function wire() {
   cv = $('#hCv'); g = cv.getContext('2d');
   const pts = new Map(); let drag = null, pinch = null, far = 0;
-  $('#hNames').onclick = () => { if (S.test) { S.test = false; S.nm = true; } else S.nm = !S.nm; S.nh = -1; S.rev.clear(); nameBar(CH[S.ch].items[S.i]); draw(); };
+  $('#hNames').onclick = () => { if (S.test) { S.test = false; S.nm = true; } else S.nm = !S.nm; keepNames(S.nm); S.nh = -1; S.rev.clear(); nameBar(CH[S.ch].items[S.i]); draw(); };
   $('#hTest').onclick = () => { S.test = !S.test; S.nh = -1; S.rev.clear(); nameBar(CH[S.ch].items[S.i]); draw(); };
   cv.addEventListener('pointerdown', (e) => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, e); far = pts.size > 1 ? 99 : 0; if (pts.size === 1) drag = { x: e.clientX, y: e.clientY, px: S.px, py: S.py }; else { drag = null; const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), z: S.zoom }; } });
   cv.addEventListener('pointermove', (e) => {
@@ -333,7 +340,7 @@ function wire() {
     if (drag) { far = Math.max(far, Math.hypot(e.clientX - drag.x, e.clientY - drag.y)); if (far < 4) return; S.px = drag.px + (e.clientX - drag.x) * dpr; S.py = drag.py + (e.clientY - drag.y) * dpr; cv.style.cursor = 'grabbing'; draw(); return; }
     const nk = nearName(e, 13); if (nk !== S.nh) { S.nh = nk; draw(); }
     if (nk >= 0) { $('#hTip').hidden = true; cv.style.cursor = 'pointer'; return; }
-    const k = hit(e), tip = $('#hTip');
+    let k = hit(e); const tip = $('#hTip'); { const h = k < 0 && !S.quiz ? hit(e, true) : -1; if (h !== S.hover) { S.hover = h; draw(); } if (k < 0) k = h; }
     if (k >= 0) { const L = CH[S.ch].items[S.i].labels[k]; tip.textContent = L.t; tip.hidden = false; const r = $('#histoView').getBoundingClientRect(); tip.style.left = `${e.clientX - r.left + 14}px`; tip.style.top = `${e.clientY - r.top + 14}px`; cv.style.cursor = 'help'; }
     else { tip.hidden = true; cv.style.cursor = 'grab'; }
   });
