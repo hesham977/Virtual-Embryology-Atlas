@@ -1,8 +1,8 @@
 /* ---------- 320. Development of the midbrain (transverse section, dorsal side up) */
 import * as THREE from 'three';
-import { V, M, ellip, tube, ss, setOp, lerp, tissue, win, cl } from '../anim.js?v=e50';
-import { R, dots, grow } from './_kit.js?v=e50';
-import { matte, holdCam, MSlab, smooth, oval } from './_repro.js?v=e50';
+import { V, M, ellip, tube, ss, setOp, lerp, tissue, win, cl } from '../anim.js?v=e51';
+import { R, dots, grow } from './_kit.js?v=e51';
+import { matte, holdCam, MSlab, smooth, oval } from './_repro.js?v=e51';
 
 export default {
   id: 'midbrain', look: 'real', title: 'The midbrain: colliculi, red nucleus and substantia nigra', ch: 'Systemic embryology', sys: 'Nervous system', dur: 82, poster: 0.62,

@@ -1,11 +1,11 @@
 /* ---------- 386. What the male makes from the ducts (seen from in front) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e50';
-import { grow, dots, R } from './_kit.js?v=e50';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e50';
-import { finger, closed } from './_hsec.js?v=e50';
-import { pathTube, tipR } from './_gut.js?v=e50';
-import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO } from './_gonad.js?v=e50';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e51';
+import { grow, dots, R } from './_kit.js?v=e51';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e51';
+import { finger, closed } from './_hsec.js?v=e51';
+import { pathTube, tipR } from './_gut.js?v=e51';
+import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO } from './_gonad.js?v=e51';
 
 const W2 = [[1.0, 1.35, 0], [1.22, 0.95, 0], [1.2, 0.1, 0], [1.1, -0.55, -0.05], [0.8, -1.05, -0.15], [0.42, -1.45, -0.15], [0.12, -1.95, 0.15]];
 export default {

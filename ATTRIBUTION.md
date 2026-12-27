@@ -818,3 +818,9 @@ Seventeen original animations were added (451-467) for lectures 17, 20 and 21. G
 
 `zonablock`, `compaction`, `lacunastage`, `chorcavity`, `mesospread`, `notostages`: original 3D models, texts and layouts made for this atlas. Narration: synthetic voice (Kokoro TTS). Facts checked against Moore, *The Developing Human*, Langman's *Medical Embryology* and *Larsen's Human Embryology*; no pictures were taken from these books.
 - Review of e50: `chorcavity` (amnion against the cytotrophoblast on day 9, places of the labels), `notostages` (cross section in step with the lengthwise section), `mesospread` (mesoderm beside the notochord while the streak moves back).
+
+## Lectures 10, 11, 12 and 13: seven more animations (e51)
+
+`bmpborder`, `crestexit`, `ucoelom`, `twodoors`, `cordmaking`, `placlobe`, `afterbirth`: original 3D models, texts and layouts made for this atlas. Narration: synthetic voice (Kokoro TTS). Facts checked against Moore, *The Developing Human*, Langman's *Medical Embryology* and *Larsen's Human Embryology*; no pictures were taken from these books.
+
+In review: the vitelline duct of `cordmaking` runs inside the cord up to the chorion; the crest cells of `bmpborder` lie on the top of the folds and the neural tube is closed.

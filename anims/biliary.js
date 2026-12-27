@@ -1,6 +1,6 @@
 /* ---------- 53. Extrahepatic biliary atresia */
 import * as THREE from 'three';
-import { Flow, M, V, ellip, keyCam, setOp, ss, win, tube } from '../anim.js?v=e50';
+import { Flow, M, V, ellip, keyCam, setOp, ss, win, tube } from '../anim.js?v=e51';
 
 export default {
   id: 'biliary', look: 'real', title: 'Extrahepatic biliary atresia', ch: 'Clinical embryology', sys: 'Digestive system', dur: 42, poster: 0.42,

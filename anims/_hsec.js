@@ -1,7 +1,7 @@
 /* Coronal section of the embryonic heart, opened from in front (the patient's right is the viewer's left). */
 import * as THREE from 'three';
-import { V, lerp, tissue } from '../anim.js?v=e50';
-import { MSlab, matte, ring } from './_repro.js?v=e50';
+import { V, lerp, tissue } from '../anim.js?v=e51';
+import { MSlab, matte, ring } from './_repro.js?v=e51';
 export const HC = { wall: 0xb8424c, epi: 0xe8a090, cav: 0x5a1822, cush: 0xf0cc88, sept: 0xc8505a, prim: 0x70b0c8, mem: 0xf4e0a0, fat: 0xf0d088 };
 export const closed = (P, n = 150) => { const c = new THREE.CatmullRomCurve3(P.map(p => V(p[0], p[1], 0)), true, 'centripetal'); return Array.from({ length: n }, (_, i) => { const p = c.getPointAt(i / n); return [p.x, p.y]; }); };
 // a finger of tissue: centre line P, half width w(u), rounded free end

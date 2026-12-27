@@ -1,13 +1,13 @@
 /* ---------- 482. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e50';
-import { grow, dots, R } from './_kit.js?v=e50';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e50';
-import { finger, closed } from './_hsec.js?v=e50';
-import { NC, star, spark, wire } from './_cord.js?v=e50';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e50';
-import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e50';
-import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e50';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e51';
+import { grow, dots, R } from './_kit.js?v=e51';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e51';
+import { finger, closed } from './_hsec.js?v=e51';
+import { NC, star, spark, wire } from './_cord.js?v=e51';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e51';
+import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e51';
+import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e51';
 
 export default {
   id: 'lacunastage', look: 'real', title: 'Days 8 to 13: lacunae, fibrin plug and the first maternal blood', ch: 'General embryology', sys: 'Placenta and membranes', dur: 90, poster: 0.55,

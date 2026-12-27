@@ -1,7 +1,7 @@
 /* ---------- 280. Duane retraction syndrome and the nerves of eye movement */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e50';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e50';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e51';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e51';
 
 export default {
   id: 'duane', look: 'real', title: 'Duane retraction syndrome and the nerves of eye movement', ch: 'Clinical embryology', sys: 'Eye and ear', dur: 44, poster: 0.6,

@@ -1,10 +1,10 @@
 /* ---------- 366. Caecum and appendix: growth, taeniae and positions (seen from in front) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, setOp } from '../anim.js?v=e50';
-import { grow, dots, R } from './_kit.js?v=e50';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e50';
-import { finger, closed } from './_hsec.js?v=e50';
-import { ADULT, GC, pathTube, tipR } from './_gut.js?v=e50';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, setOp } from '../anim.js?v=e51';
+import { grow, dots, R } from './_kit.js?v=e51';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e51';
+import { finger, closed } from './_hsec.js?v=e51';
+import { ADULT, GC, pathTube, tipR } from './_gut.js?v=e51';
 
 const POS = [['Behind the caecum: most often', [[0.05, -0.55, -0.3], [-0.05, 0.1, -0.62], [0.05, 0.75, -0.55]], 0x90e050, [-170, -60]], ['Into the pelvis', [[0.1, -0.68, 0], [0.4, -1.15, 0.1], [0.75, -1.65, 0.1]], 0xf0b040, [90, 10]], ['Below the caecum', [[0.0, -0.75, 0], [-0.25, -1.15, 0.1], [-0.6, -1.5, 0.1]], 0x70c0f0, [-80, 20]], ['In front of the ileum', [[0.15, -0.55, 0.2], [0.65, -0.2, 0.45], [1.15, 0.45, 0.4]], 0xf08090, [100, -60]], ['Behind the ileum', [[0.15, -0.5, -0.2], [0.75, -0.1, -0.4], [1.5, 0.75, -0.4]], 0xc090f0, [60, -70]]];
 export default {
