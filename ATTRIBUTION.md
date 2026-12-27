@@ -792,3 +792,6 @@ Eight original animations were added (389-396) for the second lecture on the gen
 
 ## Narration (e42)
 The narration of 1,257 steps was recorded again with the synthetic voice, using a pronunciation list of technical terms. The text of the narration did not change.
+
+## First nervous system lecture (e43)
+Ten original animations were added (397-406) for the lecture on the neural tube and the spinal cord: the wall of the neural tube, the shape of a neuron, the family tree of glia, the levels of the cord, the fibres of a spinal nerve, the SHH and BMP signals, the places where the tube stays open, anencephaly, lumbar puncture, and the diagnosis and repair of open spina bifida. Drawings, code and narration text were made for this atlas. The narration of some older steps was recorded again to correct abbreviations and Roman numerals.

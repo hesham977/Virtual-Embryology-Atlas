@@ -1,0 +1,34 @@
+/* ---------- 403. */
+import * as THREE from 'three';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e43';
+import { grow, dots, R } from './_kit.js?v=e43';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e43';
+import { finger, closed } from './_hsec.js?v=e43';
+import { pathTube, tipR } from './_gut.js?v=e43';
+import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO } from './_gonad.js?v=e43';
+
+import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e43';
+
+export default {
+  id: 'npfail', look: 'real', title: 'Where the neural tube stays open: the place decides the defect', ch: 'Clinical embryology', sys: 'Nervous system', dur: 84, poster: 0.35,
+  cam: [0, 0, 6, 0, 0, 0], view: holdCam([[0, 0.1, 0.5, 5.8, 0, 0, 0], [0.22, 0.1, 0.5, 5.8, 0, 0, 0], [0.4, 0.1, 0.5, 5.8, 0, 0, 0], [0.58, 0.1, 0.5, 5.8, 0, 0, 0], [0.76, 0.1, 0.4, 5.8, 0, 0, 0], [1, 0.1, 0.4, 5.8, 0, 0, 0]]),
+  steps: [
+    [0, 'Normal closure', 'We look at the back of the embryo, with the head on the left. The two folds first meet in the future neck. Closure then runs toward the head and toward the tail. The cranial neuropore closes on day 25 and the caudal neuropore on day 28.'],
+    [0.22, 'Open at the head', 'If the cranial neuropore stays open, the brain is not covered and is destroyed. This is anencephaly. The baby cannot live.'],
+    [0.4, 'Open at the lower back', 'If the caudal neuropore stays open, the cord lies open in the lumbar and sacral region. This is open spina bifida. The nerves below this level do not work well.'],
+    [0.58, 'Open from head to back', 'If closure fails already at its start in the neck, the brain and the spine both stay open. This is craniorachischisis. It is the most severe form, and it is rare.'],
+    [0.76, 'Why folic acid must be early', 'Look at the time line. The tube is closed by day 28 after fertilisation. At that time many women only begin to know that they are pregnant. So folic acid starts before pregnancy: 400 micrograms a day, and 4 to 5 milligrams after an affected child.'],
+  ],
+  build(S) {
+    const g = S.root, A = new THREE.Group(), TL = new THREE.Group(); g.add(A, TL); const L = 2.9, half = (x) => { const u = (x + L) / (2 * L); return 1.15 * Math.sqrt(Math.max(0.0001, 1 - Math.abs(2 * u - 1) ** 3.2)) * (1.05 - 0.22 * u); };
+    slab(A, matte(NC.skin), [...Array.from({ length: 70 }, (_, i) => { const x = lerp(-L, L, i / 69); return [x, -half(x)]; }), ...Array.from({ length: 70 }, (_, i) => { const x = lerp(L, -L, i / 69); return [x, half(x)]; })], -0.25, -0.05);
+    const X0 = -2.55, X1 = 2.5, fm = matte(0x8868d8), pm = matte(0xd85870), tm = matte(0xf0c8b0), F = [1, -1].map(() => { const m = new THREE.Mesh(new THREE.BufferGeometry(), fm); A.add(m); return m; }), plate = new THREE.Mesh(new THREE.BufferGeometry(), matte(0xd85870, { side: THREE.DoubleSide })), seam = new THREE.Mesh(new THREE.BufferGeometry(), tm); A.add(plate, seam); const som = Array.from({ length: 16 }, (_, i) => [1, -1].map(s => { const e = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 12), matte(0xe8a890)); e.scale.set(0.1, 0.12, 0.09); e.position.set(-0.85 + i * 0.2, s * 0.52, 0); A.add(e); return e; }));
+    const wide = (x) => 0.2 + 0.24 * Math.exp(-(((x + 2.1) / 0.55) ** 2)) + 0.08 * Math.exp(-(((x - 2.3) / 0.4) ** 2)); let k0 = '';
+    const set = (a, b) => { const k = a.toFixed(3) + b.toFixed(3); if (k === k0) return; k0 = k; const gap = (x) => { const d = x < a ? a - x : x > b ? x - b : 0; return Math.min(1, d / 0.45); }, n = 60, P = (s) => Array.from({ length: n }, (_, i) => { const x = lerp(X0, X1, i / (n - 1)), q = gap(x); return V(x, s * (0.07 + wide(x) * Math.sqrt(q) * 0.95), 0.1 + 0.05 * (1 - q)); }); F.forEach((m, i) => { m.geometry.dispose(); m.geometry = vtube(P(i ? -1 : 1), (u) => 0.1 * Math.sqrt(Math.max(0.03, Math.min(1, u * 14, (1 - u) * 14))), { seg: 110, rad: 14 }); }); plate.geometry.dispose(); plate.geometry = sheet((u, v) => { const x = lerp(X0 + 0.05, X1 - 0.05, u), h = 0.07 + wide(x) * Math.sqrt(gap(x)) * 0.95, w = 2 * v - 1; return V(x, w * h, 0.0 + 0.09 * w * w); }, 110, 14); const sa = Math.max(a, X0) + 0.03, sb = Math.min(b, X1) - 0.03; seam.visible = sb - sa > 0.15; if (seam.visible) { seam.geometry.dispose(); seam.geometry = vtube([V(sa, 0, 0.07), V(lerp(sa, sb, 0.33), 0, 0.1), V(lerp(sa, sb, 0.66), 0, 0.1), V(sb, 0, 0.07)], (u) => 0.19 * Math.sqrt(Math.max(0.02, Math.min(1, u * 9, (1 - u) * 9))), { seg: 90, rad: 20 }); } };
+    // time line
+    const tx = (d) => -3.0 + d * 0.142, ln = wire(TL, matte(0xd8d4e8), [V(-3.1, 0, 0), V(0, 0, 0), V(3.1, 0, 0)], 0.035, 20); const box = (a, b, y0, y1, c) => slab(TL, matte(c), [[tx(a), y0], [tx(b), y0], [tx(b), y1], [tx(a), y1]], -0.1, 0.1), bb = box(18, 28, 0.12, 0.62, 0x8868d8), know = box(28, 42, -0.62, -0.12, 0x5a6478), fo = box(-3.5, 42, 0.85, 1.2, 0x40b070); for (let d = 0; d <= 42; d += 7) TL.add(tube([V(tx(d), -0.1, 0.02), V(tx(d), 0.1, 0.02)], 0.022, matte(0xffffff), 4));
+    S.lab('Head', V(-2.75, 0.3, 0), 0.01, 0.76, [-20, -90]); S.lab('Tail', V(2.7, 0.2, 0), 0.01, 0.76, [30, -90]); S.lab('Closure begins in the neck', V(-0.95, 0.15, 0.2), 0.03, 0.09, [60, -120]); S.lab('Cranial neuropore: closes on day 25', V(-2.1, 0.05, 0.1), 0.09, 0.21, [40, -150]); S.lab('Caudal neuropore: closes on day 28', V(2.15, -0.1, 0.1), 0.09, 0.21, [-60, 140]); S.lab('Somites', V(0.75, -0.55, 0.1), 0.03, 0.21, [-190, 60]); S.lab('Open brain: anencephaly', V(-2.05, -0.1, 0.1), 0.27, 0.4, [80, 150]); S.lab('Open cord: spina bifida', V(1.95, -0.1, 0.1), 0.45, 0.58, [-60, 150]); S.lab('All open: craniorachischisis', V(-0.2, -0.05, 0.05), 0.63, 0.76, [40, 160]);
+    S.lab('Fertilisation', V(tx(0), 0, 0.1), 0.77, 1, [10, 70]); S.lab('Day 14: period expected', V(tx(14), -0.05, 0.1), 0.79, 1, [-10, 100]); S.lab('Neural tube forms and closes', V(tx(23), 0.5, 0.1), 0.81, 1, [150, -40]); S.lab('Day 28', V(tx(28), 0, 0.1), 0.82, 1, [50, -30]); S.lab('Many women learn it only now', V(tx(35), -0.5, 0.1), 0.86, 1, [10, 60]); S.lab('Folic acid: from before pregnancy', V(tx(6), 1.05, 0.1), 0.89, 1, [40, -60]);
+    return (t) => { const L2 = t > 0.76; A.visible = !L2; TL.visible = L2; if (!L2) { const run = (t0, a, b) => { const u = ss(t, t0, t0 + 0.05); const v = u; return [lerp(-0.95, a, v), lerp(-0.95, b, v)]; }; let q; if (t < 0.22) { const u = ss(t, 0.05, 0.125), v = ss(t, 0.05, 0.15); q = [lerp(-0.94, X0 - 0.2, u), lerp(-0.95, X1 + 0.2, v)]; } else if (t < 0.4) q = run(0.215, -1.35, X1 + 0.2); else if (t < 0.58) q = run(0.395, X0 - 0.2, 1.25); else q = [5, 5]; if (t < 0.03 || t >= 0.58) { q = [6, 6.01]; } set(q[0], q[1]); } bb.mesh.scale.y = 1; bb.mesh.visible = t > 0.8; know.mesh.visible = t > 0.85; fo.mesh.visible = t > 0.88; };
+  },
+};

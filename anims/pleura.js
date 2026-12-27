@@ -1,8 +1,8 @@
 /* ---------- 348. Pleural cavities and pleura (transverse section, back of the embryo at the top) */
 import * as THREE from 'three';
-import { V, ss, lerp, tissue, win } from '../anim.js?v=e42';
-import { matte, holdCam, MSlab, slab, oval, ring, smooth } from './_repro.js?v=e42';
-import { finger, closed } from './_hsec.js?v=e42';
+import { V, ss, lerp, tissue, win } from '../anim.js?v=e43';
+import { matte, holdCam, MSlab, slab, oval, ring, smooth } from './_repro.js?v=e43';
+import { finger, closed } from './_hsec.js?v=e43';
 
 export default {
   id: 'pleura', look: 'real', title: 'Pleura and pleural cavities: how the lungs get their own space', ch: 'Systemic embryology', sys: 'Respiratory system', dur: 80, poster: 0.62,

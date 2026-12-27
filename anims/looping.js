@@ -1,7 +1,7 @@
 /* ---------- 327. Cardiac looping (anterior view: the patient's right is the viewer's left) */
 import * as THREE from 'three';
-import { V, M, tube, ss, setOp, lerp, tissue, win, VarTube, crv, recolor } from '../anim.js?v=e42';
-import { matte, holdCam } from './_repro.js?v=e42';
+import { V, M, tube, ss, setOp, lerp, tissue, win, VarTube, crv, recolor } from '../anim.js?v=e43';
+import { matte, holdCam } from './_repro.js?v=e43';
 const C = { sv: 0x5a74d0, at: 0xd8a03c, ve: 0xc83a48, bu: 0x4aa86a, tr: 0xb064c0 };
 
 export default {
