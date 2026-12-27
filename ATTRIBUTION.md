@@ -804,3 +804,7 @@ Twenty-four original animations were added (427-450). For the eye: the sources o
 
 ## Genetic causes, teratogens and prenatal diagnosis (e46)
 Seventeen original animations were added (451-467) for lectures 17, 20 and 21. Genetic causes: the four words for a birth defect, the causes of birth defects, the translocation carrier, the microdeletions, and the patterns of inheritance. Teratogens: radiation and heat, thalidomide, two groups of drugs, smoking and cocaine, and diseases of the mother. Prenatal diagnosis: ultrasound, nuchal translucency, alpha-fetoprotein, cell-free DNA, cordocentesis, and fetal surgery. Drawings, code and narration text were made for this atlas.
+
+## Lectures 1, 2 and 3: five more animations (e48)
+
+`bodyplanes`, `birthterms`, `cellcycle`, `chromcount`, `ovaryplace`: original 3D models, texts and layouts made for this atlas. Narration: synthetic voice (Kokoro TTS). Facts checked against Moore, *The Developing Human*, and Langman's *Medical Embryology* (planes and terms, periods after birth, viability, oocyte numbers); no pictures were taken from these books.

@@ -1,11 +1,11 @@
 /* ---------- 420. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e47';
-import { grow, dots, R } from './_kit.js?v=e47';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e47';
-import { finger, closed } from './_hsec.js?v=e47';
-import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e47';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow, RX, RC } from './_brain.js?v=e47';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e48';
+import { grow, dots, R } from './_kit.js?v=e48';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e48';
+import { finger, closed } from './_hsec.js?v=e48';
+import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e48';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow, RX, RC } from './_brain.js?v=e48';
 
 const CG = { s: 0x4890f0, e: 0xe05050, a: 0x38b068, x: 0xc0a040 };
 const CN = [['I', [-2.9, 0.35], [-3.45, -0.35], 's', 0.03], ['II', [-2.35, -0.2], [-2.75, -0.95], 's', 0.06], ['III', [-0.95, -0.12], [-1.75, -1.2], 'e', 0.21], ['IV', [-0.08, 0.52], [-1.35, -1.0], 'e', 0.25], ['VI', [0.75, -0.42], [-0.9, -1.35], 'e', 0.29], ['XII', [2.3, -0.32], [1.6, -1.0], 'e', 0.33], ['V', [0.45, -0.05], [-0.35, -1.25], 'a', 0.41], ['VII', [0.95, -0.18], [0.3, -1.45], 'a', 0.45], ['IX', [1.5, -0.1], [0.85, -1.5], 'a', 0.49], ['X', [1.85, -0.08], [1.9, -1.55], 'a', 0.53], ['VIII', [1.15, 0.05], [1.0, -0.85], 's', 0.62], ['XI', [3.1, -0.05], [2.75, -1.5], 'x', 0.67]];

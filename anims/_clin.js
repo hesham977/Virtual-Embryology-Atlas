@@ -1,10 +1,10 @@
 /* Shared parts for the genetics, teratogen and prenatal-test animations 451-467. The fetal profile looks to the left. */
 import * as THREE from 'three';
-import { V, lerp, ss, tissue } from '../anim.js?v=e47';
-import { matte, vtube, oval, ring, smooth } from './_repro.js?v=e47';
-import { K, sh, ccw, ball, dyn, pv, box } from './_brain.js?v=e47';
-import { finger } from './_hsec.js?v=e47';
-import { wire } from './_cord.js?v=e47';
+import { V, lerp, ss, tissue } from '../anim.js?v=e48';
+import { matte, vtube, oval, ring, smooth } from './_repro.js?v=e48';
+import { K, sh, ccw, ball, dyn, pv, box } from './_brain.js?v=e48';
+import { finger } from './_hsec.js?v=e48';
+import { wire } from './_cord.js?v=e48';
 export const PC = { skin: 0xeab8a0, brain: 0xe8b0c0, heart: 0xd84050, liver: 0x9a4838, kidney: 0xb05850, spine: 0xf0e4c0, ut: 0xc06a66, af: 0x3a6288, pl: 0x9a3040, plate: 0xd8a0b0, hot: 0xff4030, good: 0x58c078, bad: 0xe05048, m14: 0x4a90e0, m21: 0xf09040, mum: 0xc05868 };
 // fetus in profile; P.jaw, P.nose, P.ear, P.head, P.belly run 0-1.. and rebuild the outline
 export const prof = (g, o = {}) => { const G = new THREE.Group(); G.position.set(o.x ?? 0, o.y ?? 0, o.z ?? 0); G.scale.setScalar(o.s ?? 1); g.add(G); const P = { jaw: 1, nose: 1, ear: 1, head: 1, ...(o.P || {}) }, skm = matte(o.c ?? PC.skin), lm = matte(0xe0a890); const head = dyn(G, skm), body = K(G, skm, sh([[-0.42, 0.4], [0.15, 0.45], [0.62, 0.12], [0.88, -0.5], [0.78, -1.12], [0.35, -1.5], [-0.2, -1.52], [-0.5, -1.2], [-0.62, -0.6], [-0.6, -0.1]], 110), -0.4, 0), M = {}, O = {}; const part = (n, c, P2, z = 0.06) => { const m = M[n] ||= matte(c); (O[n] ||= []).push(K(G, m, P2, -0.1, z).mesh); };

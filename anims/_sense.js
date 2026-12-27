@@ -1,10 +1,10 @@
 /* Shared parts for the eye, ear and nose animations 427-450. The eye looks to the right. */
 import * as THREE from 'three';
-import { V, lerp, ss, tissue } from '../anim.js?v=e47';
-import { matte, vtube, oval } from './_repro.js?v=e47';
-import { dots, R } from './_kit.js?v=e47';
-import { K, sh, ccw, ball } from './_brain.js?v=e47';
-import { finger } from './_hsec.js?v=e47';
+import { V, lerp, ss, tissue } from '../anim.js?v=e48';
+import { matte, vtube, oval } from './_repro.js?v=e48';
+import { dots, R } from './_kit.js?v=e48';
+import { K, sh, ccw, ball } from './_brain.js?v=e48';
+import { finger } from './_hsec.js?v=e48';
 export const EC = { neuro: 0xa080e8, ecto: 0x50a8f0, crest: 0x40b878, meso: 0xe06050, grey: 0xb8b0b8, sclera: 0xf4ece0, choroid: 0x98404c, rpe: 0x3a2830, retina: 0xf0b8a0, lens: 0xc8e4f4, cornea: 0xb8dcf0, iris: 0x7a5030, vit: 0x26384c, ac: 0x2c5470, bone: 0xeadfcf, skin: 0xe8b8a0, muc: 0xe08890, cart: 0x90c0d8, endo: 0xe8c060, peri: 0x3c6ca8, enl: 0x48a0a0 };
 const D = Math.PI / 180;
 export const band = (r0, r1, a0, a1, cx = 0, cy = 0, n = 70) => { const P = (r) => Array.from({ length: n + 1 }, (_, i) => { const a = lerp(a0, a1, i / n) * D; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }); return [...P(r1), ...P(r0).reverse()]; };

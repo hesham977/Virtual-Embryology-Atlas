@@ -1,9 +1,9 @@
 /* ---------- 354. Everything that comes from the foregut (side view, front on the viewer left) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e47';
-import { grow, dots, R } from './_kit.js?v=e47';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e47';
-import { finger, closed } from './_hsec.js?v=e47';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e48';
+import { grow, dots, R } from './_kit.js?v=e48';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e48';
+import { finger, closed } from './_hsec.js?v=e48';
 
 export default {
   id: 'foregutmap', look: 'real', title: 'The foregut and all its derivatives', ch: 'Systemic embryology', sys: 'Digestive system', dur: 80, poster: 0.55,

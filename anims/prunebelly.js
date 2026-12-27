@@ -1,7 +1,7 @@
 /* ---------- 126. Prune belly syndrome */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e47';
-import { kidneyE } from './_kit.js?v=e47';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e48';
+import { kidneyE } from './_kit.js?v=e48';
 
 export default {
   id: 'prunebelly', look: 'real', title: 'Prune belly syndrome: abdominal wall muscles and the urinary tract', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 42, poster: 0.62,
