@@ -1,9 +1,9 @@
 /* ---------- 323. The heart fields (embryonic disc seen from the dorsal side, head end up, ectoderm lifted off) */
 import * as THREE from 'three';
-import { V, M, ellip, tube, ball, ss, setOp, lerp, tissue, win, VarTube, crv } from '../anim.js?v=e49';
-import { R, dots, grow } from './_kit.js?v=e49';
-import { matte, holdCam, slab, MSlab } from './_repro.js?v=e49';
-import { closed } from './_hsec.js?v=e49';
+import { V, M, ellip, tube, ball, ss, setOp, lerp, tissue, win, VarTube, crv } from '../anim.js?v=e50';
+import { R, dots, grow } from './_kit.js?v=e50';
+import { matte, holdCam, slab, MSlab } from './_repro.js?v=e50';
+import { closed } from './_hsec.js?v=e50';
 
 export default {
   id: 'cardfield', look: 'real', title: 'The heart fields: how the heart is started', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 88, poster: 0.55,

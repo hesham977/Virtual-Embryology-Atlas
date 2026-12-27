@@ -1,8 +1,8 @@
 /* ---------- 321. How the cochlea sorts high and low tones */
 import * as THREE from 'three';
-import { V, M, ellip, tube, ss, setOp, lerp, tissue, win, crv, mixC } from '../anim.js?v=e49';
-import { R, dots } from './_kit.js?v=e49';
-import { matte, holdCam } from './_repro.js?v=e49';
+import { V, M, ellip, tube, ss, setOp, lerp, tissue, win, crv, mixC } from '../anim.js?v=e50';
+import { R, dots } from './_kit.js?v=e50';
+import { matte, holdCam } from './_repro.js?v=e50';
 const HI = 0xf0a030, LO = 0x5a70e0;
 
 export default {

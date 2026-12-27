@@ -1,13 +1,13 @@
 /* ---------- 465. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e49';
-import { grow, dots, R } from './_kit.js?v=e49';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e49';
-import { finger, closed } from './_hsec.js?v=e49';
-import { NC, star, spark, wire } from './_cord.js?v=e49';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e49';
-import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e49';
-import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e49';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e50';
+import { grow, dots, R } from './_kit.js?v=e50';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e50';
+import { finger, closed } from './_hsec.js?v=e50';
+import { NC, star, spark, wire } from './_cord.js?v=e50';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e50';
+import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e50';
+import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e50';
 
 export default {
   id: 'nipt', look: 'real', title: 'Cell-free DNA: a test of the child in the blood of the mother', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 86, poster: 0.55,

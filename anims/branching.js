@@ -1,8 +1,8 @@
 /* ---------- 347. How the airway branches */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, makeTree, splitDirs, setOp } from '../anim.js?v=e49';
-import { dots, R } from './_kit.js?v=e49';
-import { vtube, matte, holdCam } from './_repro.js?v=e49';
+import { V, M, ss, lerp, tissue, win, ellip, makeTree, splitDirs, setOp } from '../anim.js?v=e50';
+import { dots, R } from './_kit.js?v=e50';
+import { vtube, matte, holdCam } from './_repro.js?v=e50';
 
 export default {
   id: 'branching', look: 'real', title: 'How the airway branches: a talk between two tissues', ch: 'Systemic embryology', sys: 'Respiratory system', dur: 80, poster: 0.36,

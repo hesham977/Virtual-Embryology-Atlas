@@ -1,7 +1,7 @@
 /* ---------- 202. Meconium and meconium ileus */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, reTube } from '../anim.js?v=e49';
-import { mirrored } from './_kit.js?v=e49';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, reTube } from '../anim.js?v=e50';
+import { mirrored } from './_kit.js?v=e50';
 
 export default {
   id: 'meconium', look: 'real', title: 'Meconium, meconium ileus and cystic fibrosis', ch: 'Clinical embryology', sys: 'Digestive system', dur: 44, poster: 0.62,

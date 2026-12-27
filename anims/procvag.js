@@ -1,11 +1,11 @@
 /* ---------- 392. When the processus vaginalis stays open */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e49';
-import { grow, dots, R } from './_kit.js?v=e49';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e49';
-import { finger, closed } from './_hsec.js?v=e49';
-import { pathTube, tipR } from './_gut.js?v=e49';
-import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO, pelvis, testis, WAY } from './_gonad.js?v=e49';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e50';
+import { grow, dots, R } from './_kit.js?v=e50';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e50';
+import { finger, closed } from './_hsec.js?v=e50';
+import { pathTube, tipR } from './_gut.js?v=e50';
+import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO, pelvis, testis, WAY } from './_gonad.js?v=e50';
 
 export default {
   id: 'procvag', look: 'real', title: 'Open processus vaginalis: hernia, hydrocele and cyst', ch: 'Clinical embryology', sys: 'Genital system', dur: 80, poster: 0.3,

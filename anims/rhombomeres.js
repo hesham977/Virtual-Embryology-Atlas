@@ -1,11 +1,11 @@
 /* ---------- 417. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e49';
-import { grow, dots, R } from './_kit.js?v=e49';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e49';
-import { finger, closed } from './_hsec.js?v=e49';
-import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e49';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow, RX, RC } from './_brain.js?v=e49';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e50';
+import { grow, dots, R } from './_kit.js?v=e50';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e50';
+import { finger, closed } from './_hsec.js?v=e50';
+import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e50';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow, RX, RC } from './_brain.js?v=e50';
 
 export default {
   id: 'rhombomeres', look: 'real', title: 'Eight segments of the hindbrain: rhombomeres, HOX genes and nerves', ch: 'Systemic embryology', sys: 'Nervous system', dur: 84, poster: 0.72,

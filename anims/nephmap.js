@@ -1,10 +1,10 @@
 /* ---------- 378. Which part of the S-shaped body becomes which part of the nephron */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e49';
-import { grow, dots, R } from './_kit.js?v=e49';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e49';
-import { finger, closed } from './_hsec.js?v=e49';
-import { pathTube, tipR } from './_gut.js?v=e49';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e50';
+import { grow, dots, R } from './_kit.js?v=e50';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e50';
+import { finger, closed } from './_hsec.js?v=e50';
+import { pathTube, tipR } from './_gut.js?v=e50';
 
 const SG = [['cap', 0x5a90e0, 'Capsule'], ['pct', 0xf09040, ''], ['loop', 0x60b870, ''], ['dct', 0xb070d0, '']];
 export default {

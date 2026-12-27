@@ -1,10 +1,10 @@
 /* ---------- 368. Omphalocele and gastroschisis in cross-section (front at the top) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, setOp } from '../anim.js?v=e49';
-import { grow, dots, R } from './_kit.js?v=e49';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e49';
-import { finger, closed } from './_hsec.js?v=e49';
-import { ADULT, GC, pathTube, tipR } from './_gut.js?v=e49';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, setOp } from '../anim.js?v=e50';
+import { grow, dots, R } from './_kit.js?v=e50';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e50';
+import { finger, closed } from './_hsec.js?v=e50';
+import { ADULT, GC, pathTube, tipR } from './_gut.js?v=e50';
 
 export default {
   id: 'wallsec', look: 'real', title: 'Omphalocele and gastroschisis: look at the layers', ch: 'Clinical embryology', sys: 'Digestive system', dur: 82, poster: 0.88,

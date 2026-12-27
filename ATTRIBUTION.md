@@ -813,3 +813,8 @@ Seventeen original animations were added (451-467) for lectures 17, 20 and 21. G
 
 `spermclone`, `spermiogen`, `twocell`, `graafian`, `twostops`, `cyclehorm`, `luteum`: original 3D models, texts and layouts made for this atlas. Narration: synthetic voice (Kokoro TTS). Facts checked against Moore, *The Developing Human*, and Langman's *Medical Embryology*; no pictures were taken from these books.
 - Review of e49: `twostops` (follicular cells instead of the zona before birth, crossing over shown), `spermclone` (sister spermatids X X and Y Y), `graafian` (cumulus cells, surface of the ovary over the follicle), `cyclehorm` (LH rises in its own step), `spermiogen` (mitochondria inside the cell).
+
+## Lectures 7, 8 and 9: six more animations (e50)
+
+`zonablock`, `compaction`, `lacunastage`, `chorcavity`, `mesospread`, `notostages`: original 3D models, texts and layouts made for this atlas. Narration: synthetic voice (Kokoro TTS). Facts checked against Moore, *The Developing Human*, Langman's *Medical Embryology* and *Larsen's Human Embryology*; no pictures were taken from these books.
+- Review of e50: `chorcavity` (amnion against the cytotrophoblast on day 9, places of the labels), `notostages` (cross section in step with the lengthwise section), `mesospread` (mesoderm beside the notochord while the streak moves back).

@@ -1,9 +1,9 @@
 /* ---------- 345. The inlet of the larynx seen from above (front at the top of the picture) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e49';
-import { matte, holdCam, MSlab, slab, oval, ring } from './_repro.js?v=e49';
-import { R } from './_kit.js?v=e49';
-import { closed } from './_hsec.js?v=e49';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e50';
+import { matte, holdCam, MSlab, slab, oval, ring } from './_repro.js?v=e50';
+import { R } from './_kit.js?v=e50';
+import { closed } from './_hsec.js?v=e50';
 
 export default {
   id: 'glottis', look: 'real', title: 'The larynx from above: slit, T shape and vocal folds', ch: 'Systemic embryology', sys: 'Respiratory system', dur: 80, poster: 0.7,
