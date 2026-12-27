@@ -1,8 +1,8 @@
 /* ---------- 317. The endometrium through one menstrual cycle */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, ball, ss, setOp, lerp, tissue, win } from '../anim.js?v=e48';
-import { R, dots } from './_kit.js?v=e48';
-import { matte, holdCam } from './_repro.js?v=e48';
+import { V, M, ellip, tube, reTube, ball, ss, setOp, lerp, tissue, win } from '../anim.js?v=e49';
+import { R, dots } from './_kit.js?v=e49';
+import { matte, holdCam } from './_repro.js?v=e49';
 
 export default {
   id: 'endomet', look: 'real', title: 'The endometrium: menstrual, proliferative and secretory phases', ch: 'General embryology', sys: 'Genital system', dur: 80, poster: 0.72,

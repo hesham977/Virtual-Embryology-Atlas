@@ -1,13 +1,13 @@
 /* ---------- 464. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e48';
-import { grow, dots, R } from './_kit.js?v=e48';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e48';
-import { finger, closed } from './_hsec.js?v=e48';
-import { NC, star, spark, wire } from './_cord.js?v=e48';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e48';
-import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e48';
-import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e48';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e49';
+import { grow, dots, R } from './_kit.js?v=e49';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e49';
+import { finger, closed } from './_hsec.js?v=e49';
+import { NC, star, spark, wire } from './_cord.js?v=e49';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e49';
+import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e49';
+import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e49';
 
 export default {
   id: 'afptest', look: 'real', title: 'Alpha-fetoprotein: a protein that leaks', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 84, poster: 0.35,

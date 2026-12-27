@@ -1,8 +1,8 @@
 /* ---------- 338. Branches of the dorsal aorta */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, tube, reTube, ellip, win, setOp } from '../anim.js?v=e48';
-import { holdCam, matte } from './_repro.js?v=e48';
-import { grow, kidneyE, R } from './_kit.js?v=e48';
+import { V, M, ss, lerp, tissue, tube, reTube, ellip, win, setOp } from '../anim.js?v=e49';
+import { holdCam, matte } from './_repro.js?v=e49';
+import { grow, kidneyE, R } from './_kit.js?v=e49';
 
 export default {
   id: 'dorsaorta', look: 'real', title: 'Branches of the dorsal aorta', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 82, poster: 0.62,

@@ -808,3 +808,8 @@ Seventeen original animations were added (451-467) for lectures 17, 20 and 21. G
 ## Lectures 1, 2 and 3: five more animations (e48)
 
 `bodyplanes`, `birthterms`, `cellcycle`, `chromcount`, `ovaryplace`: original 3D models, texts and layouts made for this atlas. Narration: synthetic voice (Kokoro TTS). Facts checked against Moore, *The Developing Human*, and Langman's *Medical Embryology* (planes and terms, periods after birth, viability, oocyte numbers); no pictures were taken from these books.
+
+## Lectures 4, 5 and 6: seven more animations (e49)
+
+`spermclone`, `spermiogen`, `twocell`, `graafian`, `twostops`, `cyclehorm`, `luteum`: original 3D models, texts and layouts made for this atlas. Narration: synthetic voice (Kokoro TTS). Facts checked against Moore, *The Developing Human*, and Langman's *Medical Embryology*; no pictures were taken from these books.
+- Review of e49: `twostops` (follicular cells instead of the zona before birth, crossing over shown), `spermclone` (sister spermatids X X and Y Y), `graafian` (cumulus cells, surface of the ovary over the follicle), `cyclehorm` (LH rises in its own step), `spermiogen` (mitochondria inside the cell).

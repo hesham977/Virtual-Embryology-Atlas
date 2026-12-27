@@ -1,0 +1,42 @@
+/* ---------- 473. */
+import * as THREE from 'three';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e49';
+import { grow, dots, R } from './_kit.js?v=e49';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e49';
+import { finger, closed } from './_hsec.js?v=e49';
+import { NC, star, spark, wire } from './_cord.js?v=e49';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e49';
+import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e49';
+import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e49';
+
+export default {
+  id: 'spermclone', look: 'real', title: 'Spermatogonia: stem cells, clones and cytoplasmic bridges', ch: 'General embryology', sys: 'Genital system', dur: 88, poster: 0.55,
+  cam: [0, 0, 6, 0, 0, 0], view: still(6.9),
+  steps: [
+    [0, 'Waiting until puberty', 'This is a sex cord in the testis of a small boy, cut across. The cord is solid. The large pale cells are germ cells, which arrived here before birth. The smaller cells around them will become Sertoli cells. For years almost nothing happens.'],
+    [0.2, 'Stem cells and type A', 'Shortly before puberty the cord opens and becomes a seminiferous tubule. The germ cells on the basement membrane are now spermatogonia. When a stem cell divides, one daughter stays a stem cell. The other one, a type A spermatogonium, starts on the way to sperm. So the store does not run out.'],
+    [0.4, 'A clone with bridges', 'The type A cell divides several times by mitosis. But the cells do not separate completely. They stay joined by thin bridges of cytoplasm. All cells that come from one type A cell are a clone, and they develop at the same time. The last ones are the type B spermatogonia.'],
+    [0.6, 'From type B to spermatids', 'Type B cells become primary spermatocytes, with forty-six chromosomes. After the first division of meiosis there are two secondary spermatocytes, and after the second division four spermatids, with twenty-three chromosomes each. In these divisions the bridges remain as well.'],
+    [0.8, 'Why the bridges are useful', 'Two of the four spermatids have an X chromosome, and two have a Y. Many important genes lie only on the X. Through the bridges the cells share their products, so the cells with a Y do not lack them. Only when the sperm are released does each one become free.'],
+  ],
+  build(S) {
+    const G = Array.from({ length: 4 }, () => { const e = new THREE.Group(); S.root.add(e); return e; }), [A, B, C, D] = G, col = { st: 0xf0c060, a: 0xe8a070, b: 0xd87878, p: 0xb070c0, s: 0x7888d8, t: 0x58b0c8 };
+    const cel = (g, x, y, r, c, nr = 0.5) => { const e = new THREE.Group(); e.position.set(x, y, 0); g.add(e); const m = matte(c); K(e, m, oval(0, 0, r, r, 0, 50), -0.12, 0.04); const n = ball(e, 0x6a4080, 0, 0, 0.05, r * nr); return { G: e, m, n }; };
+    const bm = K(A, 0xd0a088, oval(0, 0, 1.72, 1.72, 0, 120), -0.4, -0.25), inn = K(A, 0xf4dcd0, oval(0, 0, 1.63, 1.63, 0, 120), -0.35, -0.2), lu = dyn(A, 0x40283c);
+    const ser = Array.from({ length: 22 }, (_, i) => { const a = i / 22 * 6.283; return { c: cel(A, 0, 0, 0.17, 0x90c0a0, 0.45), a }; }), ser2 = Array.from({ length: 9 }, (_, i) => ({ c: cel(A, 0, 0, 0.16, 0x90c0a0, 0.45), a: i / 9 * 6.283 + 0.2 })), gc = Array.from({ length: 8 }, (_, i) => ({ c: cel(A, 0, 0, 0.3, 0xfaf0c8, 0.45), a: i / 8 * 6.283 + 0.3 }));
+    const S0 = cel(A, 0, 0, 0.24, col.st), dA = cel(A, 0, 0, 0.24, col.a);
+    const rows = [1, 2, 4, 8].map((n, r) => Array.from({ length: n }, (_, i) => { const w = 0.62, x = (i - (n - 1) / 2) * w, y = 1.3 - r * 0.88; return { c: cel(B, x, y, 0.235, r === 3 ? col.b : col.a), x, y }; })), brB = rows.slice(1).map((R0, r) => R0.slice(1).map((q, i) => K(B, r === 2 ? col.b : col.a, rodP([[R0[i].x + 0.1, q.y], [q.x - 0.1, q.y]], 0.05), -0.08, 0.02))), arB = [0, 1, 2].map(r => arrow(B, 0xc8d0dc, [-0.0, 1.0 - r * 0.88], [-0.0, 0.76 - r * 0.88], 0.2, 0.025));
+    const lv = [[1, col.p, 0.36], [2, col.s, 0.28], [4, col.t, 0.22]].map(([n, c, r], k) => { const y = 1.15 - k * 1.1, w = 0.78; const q = Array.from({ length: n }, (_, i) => cel(C, -0.5 + (i - (n - 1) / 2) * w, y, r, c, 0.55)); const b = Array.from({ length: n - 1 }, (_, i) => K(C, c, rodP([[-0.5 + (i - (n - 1) / 2) * w + 0.1, y], [-0.5 + (i + 1 - (n - 1) / 2) * w - 0.1, y]], 0.055), -0.08, 0.02)); return { q, b }; }), arC = [0, 1].map(k => arrow(C, 0xc8d0dc, [-0.5, 0.72 - k * 1.05], [-0.5, 0.42 - k * 1.05], 0.2, 0.03));
+    const X = [-1.95, -0.65, 0.65, 1.95], sd = X.map((x, i) => { const e = cel(D, x, 0, 0.5, i > 1 ? 0x6aa0e0 : 0xe88aa8, 0.42); return e; }), brD = [0, 1, 2].map(i => K(D, 0xc0a0c8, rodP([[X[i] + 0.4, 0], [X[i + 1] - 0.4, 0]], 0.09), -0.1, 0.02)), sh2 = dots(D, 36, tissue(0xffe860, { em: 0xffd840, emI: 0.8 }), () => [V(), 0]);
+    const XY = X.map((x, i) => { const m = matte(0xffffff), z = 0.28; return i > 1 ? [[[x, 0], [x - 0.09, 0.13]], [[x, 0], [x + 0.09, 0.13]], [[x, 0], [x, -0.12]]].map(P => K(D, m, rodP(P, 0.028), z - 0.05, z)) : [[[x - 0.09, -0.13], [x + 0.09, 0.13]], [[x + 0.09, -0.13], [x - 0.09, 0.13]]].map(P => K(D, m, rodP(P, 0.028), z - 0.05, z)); });
+    S.lab('Germ cell', () => gc[1].c.G.position.clone(), 0.02, 0.2, [120, -100]); S.lab('Future Sertoli cells', () => ser[8].c.G.position.clone(), 0.05, 0.2, [-90, -50]); S.lab('Solid cord, no lumen', V(0, -0.15, 0.1), 0.08, 0.2, [-200, 90]);
+    S.lab('Lumen', V(0, -0.3, 0), 0.24, 0.4, [-210, 60]); S.lab('Stem cell stays', () => S0.G.position.clone(), 0.3, 0.4, [110, 60]); S.lab('Type A: goes on', () => dA.G.position.clone(), 0.32, 0.4, [160, -50]); S.lab('Basement membrane', V(-1.2, 1.2, -0.25), 0.26, 0.4, [-60, -30]);
+    S.lab('One type A cell', V(0, 1.3, 0.1), 0.42, 0.6, [90, -20]); S.lab('Bridge of cytoplasm', V(0, -0.46, 0.05), 0.5, 0.6, [190, -50]); S.lab('Type B cells', V(1.55, -1.34, 0.1), 0.53, 0.6, [80, 50]);
+    S.lab('Primary spermatocyte: 46', V(-0.5, 1.15, 0.1), 0.62, 0.8, [170, -20]); S.lab('Secondary spermatocytes: 23', V(-0.11, 0.05, 0.1), 0.66, 0.8, [170, -20]); S.lab('Four spermatids: 23', V(0.67, -1.05, 0.1), 0.71, 0.8, [110, -30]); S.lab('Bridge', V(-1.28, -1.05, 0.05), 0.72, 0.8, [-60, 60]);
+    S.lab('With X', V(X[0], 0.4, 0), 0.82, 1, [-20, -80]); S.lab('With Y', V(X[2], 0.4, 0), 0.83, 1, [0, -80]); S.lab('Products pass through the bridges', V(0, 0, 0.05), 0.87, 1, [0, 140]);
+    return (t) => { const i = Math.min(4, Math.floor(t * 5 + 1e-6)), k = i < 2 ? 0 : i - 1; G.forEach((e, j) => { e.visible = j === k; }); if (k === 0) { const o = i ? ss(t, 0.21, 0.26) : 0, d = ss(t, 0.27, 0.31), p = (c, a, r) => c.G.position.set(r * Math.cos(a), r * Math.sin(a), 0); lu.m.visible = o > 0.05; if (o > 0.05) lu.set(oval(0, 0, 0.85 * o, 0.8 * o, 0, 90), -0.3, -0.1); ser.forEach(({ c, a }) => p(c, a, 1.43)); ser2.forEach(({ c, a }) => { p(c, a, 0.38 + 0.72 * o); c.G.visible = true; }); gc.forEach(({ c, a }, j) => { p(c, a, lerp(0.92, 1.36, o)); const s = lerp(1, 0.78, o); c.G.scale.set(s, s, 1); c.m.color.set(0xfaf0c8).lerp(new THREE.Color(col.st), o); c.G.position.z = 0.1; c.G.visible = !(j === 7 && d > 0); }); S0.G.visible = dA.G.visible = d > 0; const a0 = 7 / 8 * 6.283 + 0.3; S0.G.position.set(1.36 * Math.cos(a0 - 0.12 * d), 1.36 * Math.sin(a0 - 0.12 * d), 0.15); dA.G.position.set(lerp(1.36, 1.12, d) * Math.cos(a0 + 0.32 * d), lerp(1.36, 1.12, d) * Math.sin(a0 + 0.32 * d), 0.18); }
+      if (k === 1) { rows.forEach((R0, r) => { const a = r ? ss(t, 0.41 + 0.03 * r, 0.43 + 0.03 * r) : 1; R0.forEach(q => { q.c.G.visible = a > 0.02; q.c.G.position.x = lerp(0, q.x, a); }); if (r) { brB[r - 1].forEach(b => { b.mesh.visible = a > 0.95; }); arB[r - 1].visible = a > 0.02; } }); }
+      if (k === 2) lv.forEach((L, r) => { const a = r ? ss(t, 0.61 + 0.04 * r, 0.63 + 0.04 * r) : 1; L.q.forEach(q => pop(q, a)); L.b.forEach(b => { b.mesh.visible = a > 0.95; }); if (r) arC[r - 1].visible = a > 0.02; });
+      if (k === 3) { const M4 = new THREE.Matrix4(), on = t > 0.85; sh2.mesh.visible = on; if (on) for (let j = 0; j < 36; j++) { const f = (t * 14 + R(j)) % 1, q = j % 3, dir = R(j + 50) > 0.5 ? 1 : -1, s = 0.035; const x = lerp(X[q] - 0.25, X[q + 1] + 0.25, dir > 0 ? f : 1 - f), edge = Math.min(1, Math.abs(x - (X[q] + X[q + 1]) / 2) / 0.65); M4.makeScale(s, s, s); M4.setPosition(x, (R(j + 9) - 0.5) * lerp(0.1, 0.6, edge * edge), 0.12); sh2.mesh.setMatrixAt(j, M4); } sh2.mesh.instanceMatrix.needsUpdate = true; } };
+  },
+};

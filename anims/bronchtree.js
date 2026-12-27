@@ -1,8 +1,8 @@
 /* ---------- 346. Main, lobar and segmental bronchi (seen from in front: the right lung is on the viewer's left) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, ball, setOp } from '../anim.js?v=e48';
-import { grow, R } from './_kit.js?v=e48';
-import { vtube, matte, holdCam } from './_repro.js?v=e48';
+import { V, M, ss, lerp, tissue, win, ellip, tube, ball, setOp } from '../anim.js?v=e49';
+import { grow, R } from './_kit.js?v=e49';
+import { vtube, matte, holdCam } from './_repro.js?v=e49';
 const LC = { ru: 0x5a90e0, rm: 0x50b890, rl: 0xe89040, lu: 0x9a70d8, ll: 0xe06080 };
 
 export default {

@@ -1,10 +1,10 @@
 /* ---------- 369. Meckel diverticulum in section (mesentery at the top) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, setOp } from '../anim.js?v=e48';
-import { grow, dots, R } from './_kit.js?v=e48';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e48';
-import { finger, closed } from './_hsec.js?v=e48';
-import { ADULT, GC, pathTube, tipR } from './_gut.js?v=e48';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, setOp } from '../anim.js?v=e49';
+import { grow, dots, R } from './_kit.js?v=e49';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e49';
+import { finger, closed } from './_hsec.js?v=e49';
+import { ADULT, GC, pathTube, tipR } from './_gut.js?v=e49';
 
 export default {
   id: 'meckelsec', look: 'real', title: 'Meckel diverticulum: a true diverticulum opposite the mesentery', ch: 'Clinical embryology', sys: 'Digestive system', dur: 80, poster: 0.3,

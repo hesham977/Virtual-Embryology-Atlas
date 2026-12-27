@@ -1,7 +1,7 @@
 /* ---------- 173. Parturition */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e48';
-import { fetus as fetusKit } from './_kit.js?v=e48';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e49';
+import { fetus as fetusKit } from './_kit.js?v=e49';
 
 export default {
   id: 'parturition', look: 'real', title: 'Parturition: the onset and stages of labour', ch: 'General embryology', sys: 'Placenta and membranes', dur: 46, poster: 0.5,

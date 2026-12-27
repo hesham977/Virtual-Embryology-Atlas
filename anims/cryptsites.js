@@ -1,11 +1,11 @@
 /* ---------- 393. Undescended and ectopic testis (seen from in front) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e48';
-import { grow, dots, R } from './_kit.js?v=e48';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e48';
-import { finger, closed } from './_hsec.js?v=e48';
-import { pathTube, tipR } from './_gut.js?v=e48';
-import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO, pelvis, testis, WAY } from './_gonad.js?v=e48';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e49';
+import { grow, dots, R } from './_kit.js?v=e49';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e49';
+import { finger, closed } from './_hsec.js?v=e49';
+import { pathTube, tipR } from './_gut.js?v=e49';
+import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO, pelvis, testis, WAY } from './_gonad.js?v=e49';
 
 export default {
   id: 'cryptsites', look: 'real', title: 'Undescended testis: where it stops and why it is treated early', ch: 'Clinical embryology', sys: 'Genital system', dur: 80, poster: 0.3,
