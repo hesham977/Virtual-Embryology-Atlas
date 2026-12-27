@@ -1,8 +1,8 @@
 /* ---------- 340. The inferior vena cava: four pieces */
-import { V, M, ss, lerp, tissue, win, ellip, tube, Flow, RBC } from '../anim.js?v=e51';
-import { holdCam, matte } from './_repro.js?v=e51';
-import { kidneyE } from './_kit.js?v=e51';
-import { Vess, veinDefs, VC } from './_vess.js?v=e51';
+import { V, M, ss, lerp, tissue, win, ellip, tube, Flow, RBC } from '../anim.js?v=e52';
+import { holdCam, matte } from './_repro.js?v=e52';
+import { kidneyE } from './_kit.js?v=e52';
+import { Vess, veinDefs, VC } from './_vess.js?v=e52';
 
 export default {
   id: 'ivcform', look: 'real', title: 'The inferior vena cava: one vein made from four', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 86, poster: 0.72,

@@ -1,13 +1,13 @@
 /* ---------- 458. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e51';
-import { grow, dots, R } from './_kit.js?v=e51';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e51';
-import { finger, closed } from './_hsec.js?v=e51';
-import { NC, star, spark, wire } from './_cord.js?v=e51';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e51';
-import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e51';
-import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e51';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e52';
+import { grow, dots, R } from './_kit.js?v=e52';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e52';
+import { finger, closed } from './_hsec.js?v=e52';
+import { NC, star, spark, wire } from './_cord.js?v=e52';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e52';
+import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e52';
+import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e52';
 
 export default {
   id: 'drugsone', look: 'real', title: 'Drugs in pregnancy 1: five that harm the form', ch: 'Clinical embryology', sys: 'Early development', dur: 86, poster: 0.14,

@@ -1,7 +1,7 @@
 /* ---------- 312. Meiosis (two pairs of chromosomes drawn for clarity) */
 import * as THREE from 'three';
-import { V, M, ss, setOp, lerp, tissue, ball, win } from '../anim.js?v=e51';
-import { holdCam, Rod, chromatid, cellSkin } from './_repro.js?v=e51';
+import { V, M, ss, setOp, lerp, tissue, ball, win } from '../anim.js?v=e52';
+import { holdCam, Rod, chromatid, cellSkin } from './_repro.js?v=e52';
 const BL = 0x4a78d8, RE = 0xd84a58;
 
 export default {

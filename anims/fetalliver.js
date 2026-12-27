@@ -1,9 +1,9 @@
 /* ---------- 360. The fetal liver at work (section through liver cords and sinusoids) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e51';
-import { grow, dots, R } from './_kit.js?v=e51';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e51';
-import { finger, closed } from './_hsec.js?v=e51';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e52';
+import { grow, dots, R } from './_kit.js?v=e52';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e52';
+import { finger, closed } from './_hsec.js?v=e52';
 
 export default {
   id: 'fetalliver', look: 'real', title: 'The fetal liver: a blood factory that also makes bile', ch: 'Systemic embryology', sys: 'Digestive system', dur: 80, poster: 0.5,

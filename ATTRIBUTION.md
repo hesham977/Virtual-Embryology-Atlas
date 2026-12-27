@@ -824,3 +824,9 @@ Seventeen original animations were added (451-467) for lectures 17, 20 and 21. G
 `bmpborder`, `crestexit`, `ucoelom`, `twodoors`, `cordmaking`, `placlobe`, `afterbirth`: original 3D models, texts and layouts made for this atlas. Narration: synthetic voice (Kokoro TTS). Facts checked against Moore, *The Developing Human*, Langman's *Medical Embryology* and *Larsen's Human Embryology*; no pictures were taken from these books.
 
 In review: the vitelline duct of `cordmaking` runs inside the cord up to the chorion; the crest cells of `bmpborder` lie on the top of the folds and the neural tube is closed.
+
+## Lectures 14, 15, 16 and 19: six more animations (e52)
+
+`fluidcircle`, `twinmembranes`, `twinloss`, `daycalendar`, `bodyprop`, `tonsilpouch`: original 3D models, texts and layouts made for this atlas. Narration: synthetic voice (Kokoro TTS). Facts checked against Moore, *The Developing Human*, Langman's *Medical Embryology* and *Larsen's Human Embryology*; no pictures were taken from these books.
+
+In review: the somites and the caudal neuropore of `daycalendar` set at the right level; the umbilical cord shown from the first step of `fluidcircle`.

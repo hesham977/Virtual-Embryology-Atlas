@@ -1,9 +1,9 @@
 /* ---------- 361. Gallbladder and bile duct (seen from in front, the patient right on the viewer left) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e51';
-import { grow, dots, R } from './_kit.js?v=e51';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e51';
-import { finger, closed } from './_hsec.js?v=e51';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e52';
+import { grow, dots, R } from './_kit.js?v=e52';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e52';
+import { finger, closed } from './_hsec.js?v=e52';
 
 export default {
   id: 'gallbud', look: 'real', title: 'Gallbladder and bile duct: why the duct opens at the back', ch: 'Systemic embryology', sys: 'Digestive system', dur: 80, poster: 0.45,

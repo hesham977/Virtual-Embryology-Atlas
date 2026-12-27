@@ -1,13 +1,13 @@
 /* ---------- 401. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e51';
-import { grow, dots, R } from './_kit.js?v=e51';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e51';
-import { finger, closed } from './_hsec.js?v=e51';
-import { pathTube, tipR } from './_gut.js?v=e51';
-import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO } from './_gonad.js?v=e51';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e52';
+import { grow, dots, R } from './_kit.js?v=e52';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e52';
+import { finger, closed } from './_hsec.js?v=e52';
+import { pathTube, tipR } from './_gut.js?v=e52';
+import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO } from './_gonad.js?v=e52';
 
-import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e51';
+import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e52';
 
 export default {
   id: 'nervefibres', look: 'real', title: 'Inside a spinal nerve: which fibres come from where', ch: 'Systemic embryology', sys: 'Nervous system', dur: 86, poster: 0.72,

@@ -1,7 +1,7 @@
 /* ---------- 223. Processus vaginalis, hydrocele and inguinal hernia */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e51';
-import { skinMat } from './_kit.js?v=e51';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e52';
+import { skinMat } from './_kit.js?v=e52';
 
 export default {
   id: 'hydrocele', look: 'real', title: 'Processus vaginalis: hydrocele and inguinal hernia', ch: 'Clinical embryology', sys: 'Genital system', dur: 46, poster: 0.62,
