@@ -1,8 +1,8 @@
 /* ---------- 352. Congenital hernias of the diaphragm (seen from in front and above; the patient's left is the viewer's right) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e41';
-import { grow, R } from './_kit.js?v=e41';
-import { vtube, matte, holdCam } from './_repro.js?v=e41';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e42';
+import { grow, R } from './_kit.js?v=e42';
+import { vtube, matte, holdCam } from './_repro.js?v=e42';
 const RX = 1.9, RZ = 1.35, H = 0.75, dy = (x, z) => H * Math.sqrt(Math.max(0, 1 - (x / RX) ** 2 - (z / RZ) ** 2));
 
 export default {

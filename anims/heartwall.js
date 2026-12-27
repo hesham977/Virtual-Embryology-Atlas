@@ -1,8 +1,8 @@
 /* ---------- 326. Layers of the heart wall (heart tube opened along its length) */
 import * as THREE from 'three';
-import { V, M, ellip, tube, ss, setOp, lerp, tissue, win, Flow, RBC } from '../anim.js?v=e41';
-import { R, dots } from './_kit.js?v=e41';
-import { matte, holdCam } from './_repro.js?v=e41';
+import { V, M, ellip, tube, ss, setOp, lerp, tissue, win, Flow, RBC } from '../anim.js?v=e42';
+import { R, dots } from './_kit.js?v=e42';
+import { matte, holdCam } from './_repro.js?v=e42';
 
 export default {
   id: 'heartwall', look: 'real', title: 'Layers of the heart wall and where they come from', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 80, poster: 0.62,

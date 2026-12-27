@@ -1,10 +1,10 @@
 /* ---------- 374. The three kidney systems in time (seen from in front) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e41';
-import { grow, dots, R } from './_kit.js?v=e41';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e41';
-import { finger, closed } from './_hsec.js?v=e41';
-import { pathTube, tipR } from './_gut.js?v=e41';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e42';
+import { grow, dots, R } from './_kit.js?v=e42';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e42';
+import { finger, closed } from './_hsec.js?v=e42';
+import { pathTube, tipR } from './_gut.js?v=e42';
 
 export default {
   id: 'threekid', look: 'real', title: 'Three kidneys one after another: pronephros, mesonephros, metanephros', ch: 'Systemic embryology', sys: 'Urinary system', dur: 80, poster: 0.72,

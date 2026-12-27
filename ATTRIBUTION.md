@@ -789,3 +789,6 @@ Sixteen original animations were added (373-388) for the lecture on the urinary 
 
 ## Second genital lecture (e41)
 Eight original animations were added (389-396) for the second lecture on the genital system: closure of the spongy urethra, the forces that move the testis, the coverings of the testis, the processus vaginalis (hernia, hydrocele, cysts), undescended and ectopic testis, the pathway in congenital adrenal hyperplasia, a table of the disorders of sex development, and the mammary gland. Drawings, code and narration text were made for this atlas.
+
+## Narration (e42)
+The narration of 1,257 steps was recorded again with the synthetic voice, using a pronunciation list of technical terms. The text of the narration did not change.
