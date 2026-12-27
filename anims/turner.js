@@ -1,7 +1,7 @@
 /* ---------- 161. Turner syndrome */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e43';
-import { face, torso, skinMat } from './_kit.js?v=e43';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e44';
+import { face, torso, skinMat } from './_kit.js?v=e44';
 
 export default {
   id: 'turner', look: 'real', title: 'Turner syndrome (45,X): streak gonads and lymphatic defects', ch: 'Clinical embryology', sys: 'Genital system', dur: 44, poster: 0.55,

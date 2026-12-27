@@ -1,9 +1,9 @@
 /* ---------- 362. Acini and islets of the pancreas (section through a duct) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e43';
-import { grow, dots, R } from './_kit.js?v=e43';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e43';
-import { finger, closed } from './_hsec.js?v=e43';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e44';
+import { grow, dots, R } from './_kit.js?v=e44';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e44';
+import { finger, closed } from './_hsec.js?v=e44';
 
 export default {
   id: 'isletgen', look: 'real', title: 'Islets of the pancreas: cells that leave the duct', ch: 'Systemic embryology', sys: 'Digestive system', dur: 82, poster: 0.55,

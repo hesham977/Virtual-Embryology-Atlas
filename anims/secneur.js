@@ -1,6 +1,6 @@
 /* ---------- 305. Secondary neurulation (caudal end of the embryo, side view) */
-import { V, M, ellip, tube, reTube, keyCam, ss, setOp, lerp, Blobs, tissue } from '../anim.js?v=e43';
-import { dots, R, grow } from './_kit.js?v=e43';
+import { V, M, ellip, tube, reTube, keyCam, ss, setOp, lerp, Blobs, tissue } from '../anim.js?v=e44';
+import { dots, R, grow } from './_kit.js?v=e44';
 
 export default {
   id: 'secneur', look: 'real', title: 'Secondary neurulation: the caudal end of the spinal cord', ch: 'Systemic embryology', sys: 'Nervous system', dur: 78, poster: 0.5,

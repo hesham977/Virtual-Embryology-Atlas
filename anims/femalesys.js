@@ -1,8 +1,8 @@
 /* ---------- 316. Female genital system (from in front, uterus opened; then a median section) */
 import * as THREE from 'three';
-import { V, M, ellip, tube, ball, ss, setOp, lerp, tissue, win } from '../anim.js?v=e43';
-import { R, dots, varTubeGeo } from './_kit.js?v=e43';
-import { holdCam, matte, slab, smooth, oval, uterusFront } from './_repro.js?v=e43';
+import { V, M, ellip, tube, ball, ss, setOp, lerp, tissue, win } from '../anim.js?v=e44';
+import { R, dots, varTubeGeo } from './_kit.js?v=e44';
+import { holdCam, matte, slab, smooth, oval, uterusFront } from './_repro.js?v=e44';
 
 export default {
   id: 'femalesys', look: 'real', title: 'The female genital system: ovary, uterine tube, uterus and vagina', ch: 'General embryology', sys: 'Genital system', dur: 88, poster: 0.12,

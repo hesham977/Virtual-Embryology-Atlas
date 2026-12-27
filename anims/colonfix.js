@@ -1,10 +1,10 @@
 /* ---------- 367. How the colon is fixed (transverse section as on a CT) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, setOp } from '../anim.js?v=e43';
-import { grow, dots, R } from './_kit.js?v=e43';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e43';
-import { finger, closed } from './_hsec.js?v=e43';
-import { ADULT, GC, pathTube, tipR } from './_gut.js?v=e43';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, setOp } from '../anim.js?v=e44';
+import { grow, dots, R } from './_kit.js?v=e44';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e44';
+import { finger, closed } from './_hsec.js?v=e44';
+import { ADULT, GC, pathTube, tipR } from './_gut.js?v=e44';
 
 export default {
   id: 'colonfix', look: 'real', title: 'Fixing the colon: which mesentery stays and which disappears', ch: 'Systemic embryology', sys: 'Digestive system', dur: 80, poster: 0.5,

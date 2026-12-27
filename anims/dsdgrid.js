@@ -1,11 +1,11 @@
 /* ---------- 395. Disorders of sex development compared */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e43';
-import { grow, dots, R } from './_kit.js?v=e43';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e43';
-import { finger, closed } from './_hsec.js?v=e43';
-import { pathTube, tipR } from './_gut.js?v=e43';
-import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO, pelvis, testis, WAY } from './_gonad.js?v=e43';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e44';
+import { grow, dots, R } from './_kit.js?v=e44';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e44';
+import { finger, closed } from './_hsec.js?v=e44';
+import { pathTube, tipR } from './_gut.js?v=e44';
+import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO, pelvis, testis, WAY } from './_gonad.js?v=e44';
 
 const CO = ['Girl', 'Boy', 'CAH', 'AIS', '5α', 'No AMH', 'Swyer'], F = 0xf07aa8, B = 0x5a98e8, X = 0x8a8088, Q = 0xb088d8;
 const T = [[F, B, F, B, B, B, B], [F, B, F, B, B, B, X], [F, X, F, X, X, F, F], [F, B, Q, F, Q, B, F]];

@@ -1,7 +1,7 @@
 /* ---------- 32. Ventricular septal defects */
 import * as THREE from 'three';
-import { Flow, V, keyCam, lerp, ss, win } from '../anim.js?v=e43';
-import { heart4, stdFlows, RED, BLUE, MIX, rbcOpts, REAL } from './_heart4.js?v=e43';
+import { Flow, V, keyCam, lerp, ss, win } from '../anim.js?v=e44';
+import { heart4, stdFlows, RED, BLUE, MIX, rbcOpts, REAL } from './_heart4.js?v=e44';
 
 export default {
   id: 'vsd', look: 'real', title: 'Ventricular septal defects (VSD) and Eisenmenger syndrome', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 46, poster: 0.4,

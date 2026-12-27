@@ -1,7 +1,7 @@
 /* ---------- 336. The sixth aortic arch */
-import { V, M, ss, lerp, tissue, tube, win, ellip, Flow, RBC } from '../anim.js?v=e43';
-import { holdCam, matte } from './_repro.js?v=e43';
-import { Vess, archDefs, INI } from './_vess.js?v=e43';
+import { V, M, ss, lerp, tissue, tube, win, ellip, Flow, RBC } from '../anim.js?v=e44';
+import { holdCam, matte } from './_repro.js?v=e44';
+import { Vess, archDefs, INI } from './_vess.js?v=e44';
 
 export default {
   id: 'arch6', look: 'real', title: 'The sixth aortic arch: pulmonary arteries and ductus arteriosus', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 80, poster: 0.62,
