@@ -1,8 +1,8 @@
 /* ---------- 342. Umbilical veins and the ductus venosus */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, setOp, Flow, RBC } from '../anim.js?v=e46';
-import { holdCam, matte } from './_repro.js?v=e46';
-import { grow, R } from './_kit.js?v=e46';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, setOp, Flow, RBC } from '../anim.js?v=e47';
+import { holdCam, matte } from './_repro.js?v=e47';
+import { grow, R } from './_kit.js?v=e47';
 
 export default {
   id: 'ductven', look: 'real', title: 'Umbilical veins and the ductus venosus', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 80, poster: 0.68,

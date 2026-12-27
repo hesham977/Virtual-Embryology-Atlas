@@ -1,10 +1,10 @@
 /* ---------- 371. Types of intestinal atresia */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, setOp } from '../anim.js?v=e46';
-import { grow, dots, R } from './_kit.js?v=e46';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e46';
-import { finger, closed } from './_hsec.js?v=e46';
-import { ADULT, GC, pathTube, tipR } from './_gut.js?v=e46';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, setOp } from '../anim.js?v=e47';
+import { grow, dots, R } from './_kit.js?v=e47';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e47';
+import { finger, closed } from './_hsec.js?v=e47';
+import { ADULT, GC, pathTube, tipR } from './_gut.js?v=e47';
 
 export default {
   id: 'atresiatypes', look: 'real', title: 'Intestinal atresia: one cause, several types', ch: 'Clinical embryology', sys: 'Digestive system', dur: 82, poster: 0.5,

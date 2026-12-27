@@ -1,11 +1,11 @@
 /* ---------- 408. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e46';
-import { grow, dots, R } from './_kit.js?v=e46';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e46';
-import { finger, closed } from './_hsec.js?v=e46';
-import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e46';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow, RX } from './_brain.js?v=e46';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e47';
+import { grow, dots, R } from './_kit.js?v=e47';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e47';
+import { finger, closed } from './_hsec.js?v=e47';
+import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e47';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow, RX } from './_brain.js?v=e47';
 
 export default {
   id: 'choroidplex', look: 'real', title: 'The choroid plexus: how a thin roof becomes a fluid factory', ch: 'Systemic embryology', sys: 'Nervous system', dur: 82, poster: 0.52,

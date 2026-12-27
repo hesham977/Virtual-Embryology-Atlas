@@ -1,9 +1,9 @@
 /* Shared scenes for the lecture animations 381-388: a gonad in section, and the two pairs of genital ducts from in front. */
 import * as THREE from 'three';
-import { V, tissue, ellip, lerp } from '../anim.js?v=e46';
-import { matte, slab, oval, ring, smooth, MSlab, vtube } from './_repro.js?v=e46';
-import { finger, closed } from './_hsec.js?v=e46';
-import { pathTube, tipR } from './_gut.js?v=e46';
+import { V, tissue, ellip, lerp } from '../anim.js?v=e47';
+import { matte, slab, oval, ring, smooth, MSlab, vtube } from './_repro.js?v=e47';
+import { finger, closed } from './_hsec.js?v=e47';
+import { pathTube, tipR } from './_gut.js?v=e47';
 export const Z = 0.32, GO = { st: 0xe8b0a0, ep: 0xf0d080, me: 0xe09070, wd: 0x4898c8, pd: 0xd868a0 };
 // the ridge in section: mesonephros on the left, gonad on the right, back wall at the top
 export function ridge(g) {
@@ -21,7 +21,7 @@ export const mir = (P, s) => P.map(([x, y, z]) => [s * x, y, z ?? 0]);
 export const sinus = (g) => { const m = tissue(0xf0c850, { op: 0.5, fade: true }), a = pathTube(g, [[0, -1.35, 0.62], [0, -1.8, 0.42], [0, -2.3, 0.36], [0, -2.7, 0.36]], (u) => 0.3 * (1 - 0.45 * u), m); g.add(ellip(m, V(0, -1.35, 0.62), [0.42, 0.36, 0.32])); return a; };
 export const funnel = (g, s, m) => pathTube(g, mir([[1.38, 1.98, 0.12], [1.42, 1.86, 0.12], [1.45, 1.74, 0.12]], s), (u) => 0.2 - 0.12 * u, m);
 // The way of the testis from the back wall to the scrotum, seen from in front; s = 1 or -1, w = 0 (week 8) to 1 (scrotum).
-import { grow } from './_kit.js?v=e46';
+import { grow } from './_kit.js?v=e47';
 export const WAY = (s) => new THREE.CatmullRomCurve3([[0.62, 1.15, -0.35], [0.8, 0.5, -0.25], [0.95, -0.2, -0.05], [0.88, -0.72, 0.2], [0.6, -1.12, 0.42], [0.42, -1.65, 0.42]].map(p => V(s * p[0], p[1], p[2])));
 export function pelvis(g) {
   const red = matte(0xd83c48), skin = tissue(0xe8b0a0, { op: 0.16, fade: true, side: THREE.DoubleSide }); pathTube(g, [[0, 2.3, -0.6], [0, 0.6, -0.6], [0, -0.1, -0.6]], 0.13, red); const bn = matte(0xe0d4b0);

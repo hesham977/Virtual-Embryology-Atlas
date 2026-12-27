@@ -1,10 +1,10 @@
 /* ---------- 365. Defects of rotation compared (seen from in front) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, setOp } from '../anim.js?v=e46';
-import { grow, dots, R } from './_kit.js?v=e46';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e46';
-import { finger, closed } from './_hsec.js?v=e46';
-import { ADULT, GC, pathTube, tipR } from './_gut.js?v=e46';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, setOp } from '../anim.js?v=e47';
+import { grow, dots, R } from './_kit.js?v=e47';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e47';
+import { finger, closed } from './_hsec.js?v=e47';
+import { ADULT, GC, pathTube, tipR } from './_gut.js?v=e47';
 
 export default {
   id: 'rotdefects', look: 'real', title: 'Defects of rotation compared: normal, 90 degrees only, reversed, incomplete', ch: 'Clinical embryology', sys: 'Digestive system', dur: 80, poster: 0.3,

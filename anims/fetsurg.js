@@ -1,22 +1,22 @@
 /* ---------- 467. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e46';
-import { grow, dots, R } from './_kit.js?v=e46';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e46';
-import { finger, closed } from './_hsec.js?v=e46';
-import { NC, star, spark, wire } from './_cord.js?v=e46';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e46';
-import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e46';
-import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e46';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e47';
+import { grow, dots, R } from './_kit.js?v=e47';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e47';
+import { finger, closed } from './_hsec.js?v=e47';
+import { NC, star, spark, wire } from './_cord.js?v=e47';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e47';
+import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e47';
+import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e47';
 
 export default {
   id: 'fetsurg', look: 'real', title: 'Surgery before birth: laser, balloon, shunt and open repair', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 88, poster: 0.35,
   cam: [0, 0, 6, 0, 0, 0], view: still(7.2),
   steps: [
     [0, 'The laser', 'Some problems cannot wait until birth. Twins with one placenta can have joined vessels, and one twin gives blood to the other. A thin tube with a camera, the fetoscope, goes into the amniotic cavity. A laser closes the joined vessels. Now each twin has its own circulation.'],
-    [0.2, 'The balloon', 'Here the diaphragm has a hole. The gut lies in the chest, and the lungs stay small. A small balloon closes the windpipe for some weeks. The lungs make fluid, which cannot leave, and so they are stretched and grow. The balloon must be taken out before birth.'],
-    [0.4, 'The shunt', 'Here a valve blocks the urethra of a boy. The bladder becomes large, the kidneys suffer, and there is little fluid. A small tube leads the urine from the bladder into the amniotic cavity. The pressure falls, and the fluid comes back.'],
-    [0.6, 'Open repair', 'In open spina bifida the amniotic fluid and small injuries harm the bare spinal cord week after week. So the uterus is opened, the back of the fetus is closed, and the uterus is closed again. These children need a shunt for hydrocephalus less often, and more of them can walk.'],
+    [0.2, 'The balloon', 'Here the diaphragm has a hole. The gut lies in the chest, and the lungs stay small. In severe cases a small balloon closes the windpipe, from about week 27 to 29. The lungs make fluid, which cannot leave, and so they are stretched and grow. The balloon is taken out in week 34. In a large trial 40 of 100 children survived with it, and 15 of 100 without it.'],
+    [0.4, 'The shunt', 'Here a valve blocks the urethra of a boy. The bladder becomes large, the kidneys suffer, and there is little fluid. A small tube leads the urine from the bladder into the amniotic cavity. The pressure falls, the fluid comes back, and this helps the lungs. But the kidneys often stay weak, so the shunt does not cure every child.'],
+    [0.6, 'Open repair', 'In open spina bifida the amniotic fluid and small injuries harm the bare spinal cord week after week. So before week 26 the uterus is opened, the back of the fetus is closed, and the uterus is closed again. After this, 40 percent of the children need a shunt for hydrocephalus. After repair at birth it is 82 percent. And about twice as many can walk alone.'],
     [0.8, 'Two patients', 'Every operation has two patients. The mother takes a risk for her child. The main danger is that labour starts too early, or that the membranes break. So fetal surgery is done only in special centres, and only when waiting would be worse.'],
   ],
   build(S) {

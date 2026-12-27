@@ -1,10 +1,10 @@
 /* ---------- 380. Where urine is blocked: levels of obstruction and reflux (seen from in front) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e46';
-import { grow, dots, R } from './_kit.js?v=e46';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e46';
-import { finger, closed } from './_hsec.js?v=e46';
-import { pathTube, tipR } from './_gut.js?v=e46';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e47';
+import { grow, dots, R } from './_kit.js?v=e47';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e47';
+import { finger, closed } from './_hsec.js?v=e47';
+import { pathTube, tipR } from './_gut.js?v=e47';
 
 export default {
   id: 'obstlevels', look: 'real', title: 'Blocked and leaking urine: read the level from what is wide', ch: 'Clinical embryology', sys: 'Urinary system', dur: 80, poster: 0.68,

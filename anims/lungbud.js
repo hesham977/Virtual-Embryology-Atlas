@@ -1,8 +1,8 @@
 /* ---------- 343. The respiratory diverticulum (side view: front of the embryo toward the viewer's left) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, tube, ellip, setOp } from '../anim.js?v=e46';
-import { dots, R } from './_kit.js?v=e46';
-import { vtube, matte, holdCam, slab, oval, ring } from './_repro.js?v=e46';
+import { V, M, ss, lerp, tissue, win, tube, ellip, setOp } from '../anim.js?v=e47';
+import { dots, R } from './_kit.js?v=e47';
+import { vtube, matte, holdCam, slab, oval, ring } from './_repro.js?v=e47';
 
 export default {
   id: 'lungbud', look: 'real', title: 'The respiratory diverticulum: the first lung bud', ch: 'Systemic embryology', sys: 'Respiratory system', dur: 80, poster: 0.5,

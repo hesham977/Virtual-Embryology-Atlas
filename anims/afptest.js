@@ -1,13 +1,13 @@
 /* ---------- 464. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e46';
-import { grow, dots, R } from './_kit.js?v=e46';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e46';
-import { finger, closed } from './_hsec.js?v=e46';
-import { NC, star, spark, wire } from './_cord.js?v=e46';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e46';
-import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e46';
-import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e46';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e47';
+import { grow, dots, R } from './_kit.js?v=e47';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e47';
+import { finger, closed } from './_hsec.js?v=e47';
+import { NC, star, spark, wire } from './_cord.js?v=e47';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e47';
+import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e47';
+import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e47';
 
 export default {
   id: 'afptest', look: 'real', title: 'Alpha-fetoprotein: a protein that leaks', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 84, poster: 0.35,
@@ -17,7 +17,7 @@ export default {
     [0.2, 'An open defect lets it out', 'If the neural tube is open, there is no skin over the defect. The protein leaks directly into the amniotic fluid. The level in the fluid rises, and then also the level in the blood of the mother.'],
     [0.4, 'High AFP', 'So a high value makes us think of open spina bifida and anencephaly. In omphalocele and gastroschisis it leaks from the belly wall. But the commonest reasons are simple: the pregnancy is older than we thought, or there are twins. So the next step is always ultrasound.'],
     [0.6, 'Covered means normal', 'If skin covers the defect, nothing leaks. So in spina bifida occulta, and in other closed defects, the value is normal. A normal AFP does not exclude every defect of the spine.'],
-    [0.8, 'Low AFP', 'In Down syndrome and in trisomy 18 the value is on average low. Alone it is not enough. In the quadruple test it is used together with hCG, estriol and inhibin A. The usual time is weeks 15 to 20. This is a screening test, not a diagnosis.'],
+    [0.8, 'Low AFP', 'In Down syndrome and in trisomy 18 the value is on average low. Alone it is not enough. In the quadruple test it is used together with hCG, estriol and inhibin A. The blood is taken in weeks 15 to 20, best in weeks 16 to 18. This is a screening test, not a diagnosis.'],
   ],
   build(S) {
     const g = S.root, W = womb(g, { x: -0.75, y: 0, rx: 1.75, ry: 1.65, a0: 20, a1: 75, pt: 0.15, cord: [[1.05, 1.0], [1.05, 0.2], [0.5, -0.35], [0.0, -0.45]], cz: -0.1 }), F = prof(g, { x: -0.85, y: -0.05, s: 0.8 }); const pm = tissue(0xffd850, { em: 0xe0a010, emI: 0.7 }); const mk = (n, f) => { const D = dots(g, n, pm, () => [V(), 0]), M4 = new THREE.Matrix4(); return (t, k) => { D.mesh.visible = k > 0.01; if (k <= 0.01) return; for (let i = 0; i < n; i++) { const [p, s] = f(i, t), z = i / n < k ? s : 0; M4.makeScale(z, z, z).setPosition(p[0], p[1], p[2]); D.mesh.setMatrixAt(i, M4); } D.mesh.instanceMatrix.needsUpdate = true; }; }; const inn = mk(46, (i, t) => { const u = (R(i) + t * 3) % 1, a = u * 6.283, x = -0.95 + 0.33 * Math.cos(a) + 0.12 * R(i + 9), y = -0.42 + 0.72 * Math.sin(a) + 0.1 * R(i + 19); return [[x, y, 0.2], 0.036]; }), flu = mk(90, (i, t) => { const a = R(i) * 6.283, r = 0.84 + 0.12 * R(i + 50); return [[-0.75 + 1.72 * r * Math.cos(a) + 0.03 * Math.sin(t * 50 + i), 1.62 * r * Math.sin(a) + 0.03 * Math.cos(t * 40 + i), 0.1], 0.042]; }), leak = (P) => mk(26, (i, t) => { const u = (R(i) + t * 7) % 1, d = 0.75 * u; return [[P[0] + P[2] * d + 0.25 * u * (R(i + 5) - 0.5), P[1] + P[3] * d + 0.25 * u * (R(i + 6) - 0.5), 0.25], 0.05 * Math.sin(Math.PI * Math.min(1, u + 0.1))]; }), lk1 = leak([-0.36, -0.75, 0.75, -0.25]), lk2 = leak([-1.34, -0.72, -0.7, -0.2]);
