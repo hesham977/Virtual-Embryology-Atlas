@@ -1,11 +1,11 @@
 /* ---------- 413. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e45';
-import { grow, dots, R } from './_kit.js?v=e45';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e45';
-import { finger, closed } from './_hsec.js?v=e45';
-import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e45';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow, RX } from './_brain.js?v=e45';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e46';
+import { grow, dots, R } from './_kit.js?v=e46';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e46';
+import { finger, closed } from './_hsec.js?v=e46';
+import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e46';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow, RX } from './_brain.js?v=e46';
 
 export default {
   id: 'insula', look: 'real', title: 'How the insula is hidden, and how the first grooves appear', ch: 'Systemic embryology', sys: 'Nervous system', dur: 82, poster: 0.45,

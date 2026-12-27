@@ -1,7 +1,7 @@
 /* ---------- 196. Beckwith-Wiedemann syndrome */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e45';
-import { skinMat, torso, face } from './_kit.js?v=e45';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp } from '../anim.js?v=e46';
+import { skinMat, torso, face } from './_kit.js?v=e46';
 
 export default {
   id: 'bws', look: 'real', title: 'Beckwith-Wiedemann syndrome: overgrowth and an imprinting disorder', ch: 'Clinical embryology', sys: 'Digestive system', dur: 44, poster: 0.62,

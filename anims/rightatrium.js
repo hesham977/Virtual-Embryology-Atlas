@@ -1,8 +1,8 @@
 /* ---------- 328. The right atrium from inside (front wall removed; the septum is on the viewer's right) */
 import * as THREE from 'three';
-import { V, M, ellip, tube, ss, setOp, lerp, tissue, win, ball } from '../anim.js?v=e45';
-import { grow } from './_kit.js?v=e45';
-import { matte, holdCam } from './_repro.js?v=e45';
+import { V, M, ellip, tube, ss, setOp, lerp, tissue, win, ball } from '../anim.js?v=e46';
+import { grow } from './_kit.js?v=e46';
+import { matte, holdCam } from './_repro.js?v=e46';
 const RX = 1.6, RY = 1.65, RZ = 1.25, sz = (x, y) => -RZ * Math.sqrt(Math.max(0, 1 - (x / RX) ** 2 - (y / RY) ** 2));
 
 export default {

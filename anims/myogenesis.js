@@ -1,7 +1,7 @@
 /* ---------- 250. Skeletal muscle formation */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e45';
-import { R, dots } from './_kit.js?v=e45';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e46';
+import { R, dots } from './_kit.js?v=e46';
 
 export default {
   id: 'myogenesis', look: 'real', title: 'Skeletal muscle formation: myoblasts to fibres', ch: 'Systemic embryology', sys: 'Musculoskeletal system', dur: 46, poster: 0.62,

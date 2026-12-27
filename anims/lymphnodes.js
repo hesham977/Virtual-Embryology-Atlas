@@ -1,7 +1,7 @@
 /* ---------- 184. Lymph nodes, tonsils and the thymus */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, SPHs } from '../anim.js?v=e45';
-import { R, dots, face, torso, skinMat } from './_kit.js?v=e45';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, SPHs } from '../anim.js?v=e46';
+import { R, dots, face, torso, skinMat } from './_kit.js?v=e46';
 
 export default {
   id: 'lymphnodes', look: 'real', title: 'Development of lymph nodes, tonsils and the thymus', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.62,

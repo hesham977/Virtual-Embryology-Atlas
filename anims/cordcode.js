@@ -1,13 +1,13 @@
 /* ---------- 402. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e45';
-import { grow, dots, R } from './_kit.js?v=e45';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e45';
-import { finger, closed } from './_hsec.js?v=e45';
-import { pathTube, tipR } from './_gut.js?v=e45';
-import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO } from './_gonad.js?v=e45';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e46';
+import { grow, dots, R } from './_kit.js?v=e46';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e46';
+import { finger, closed } from './_hsec.js?v=e46';
+import { pathTube, tipR } from './_gut.js?v=e46';
+import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO } from './_gonad.js?v=e46';
 
-import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e45';
+import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e46';
 
 const DM = [['PAX3, PAX7', 0x4a80e0, 1.0, 0.16], ['PAX6', 0x40b0a0, 0.16, -0.24], ['NKX6.1', 0xe8a030, -0.24, -0.58], ['NKX2.2', 0xe05050, -0.58, -0.9]];
 export default {
