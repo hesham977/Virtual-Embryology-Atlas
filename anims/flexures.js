@@ -1,11 +1,11 @@
 /* ---------- 407. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e60';
-import { grow, dots, R } from './_kit.js?v=e60';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e60';
-import { finger, closed } from './_hsec.js?v=e60';
-import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e60';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow, RX } from './_brain.js?v=e60';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e61';
+import { grow, dots, R } from './_kit.js?v=e61';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e61';
+import { finger, closed } from './_hsec.js?v=e61';
+import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e61';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow, RX } from './_brain.js?v=e61';
 
 const S0 = [[0, 1.75], [0, 1.4], [0, 1.0], [0, 0.65], [0, 0.3], [0, -0.1], [0, -0.55], [0, -1.15], [0, -1.8]], S1 = [[0.95, 0.65], [0.85, 1.1], [0.4, 1.4], [0.02, 1.15], [-0.03, 0.65], [0, 0.1], [0, -0.45], [0, -1.1], [0, -1.8]], S2 = [[1.55, -0.05], [1.6, 0.5], [1.25, 0.95], [0.78, 0.92], [0.38, 0.68], [-0.02, 0.35], [-0.24, -0.25], [-0.12, -1.05], [0, -1.8]], S3 = [[1.95, 0.0], [2.05, 0.6], [1.68, 1.12], [1.2, 1.0], [0.98, 0.42], [0.38, 0.42], [-0.2, 0.28], [-0.2, -0.85], [0, -1.8]];
 export default {

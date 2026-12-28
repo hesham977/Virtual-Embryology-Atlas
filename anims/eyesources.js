@@ -1,12 +1,12 @@
 /* ---------- 427. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e60';
-import { grow, dots, R } from './_kit.js?v=e60';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e60';
-import { finger, closed } from './_hsec.js?v=e60';
-import { NC, star, spark, wire } from './_cord.js?v=e60';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e60';
-import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e60';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e61';
+import { grow, dots, R } from './_kit.js?v=e61';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e61';
+import { finger, closed } from './_hsec.js?v=e61';
+import { NC, star, spark, wire } from './_cord.js?v=e61';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e61';
+import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e61';
 
 export default {
   id: 'eyesources', look: 'real', title: 'Who builds the eye: a colour map of its sources', ch: 'Systemic embryology', sys: 'Eye and ear', dur: 82, poster: 0.95,

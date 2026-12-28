@@ -1,8 +1,8 @@
 /* ---------- 318. Methods of contraception */
 import * as THREE from 'three';
-import { V, M, ellip, tube, ball, ss, setOp, lerp, tissue, win } from '../anim.js?v=e60';
-import { R, dots, sperm } from './_kit.js?v=e60';
-import { vtube, matte, holdCam, uterusFront } from './_repro.js?v=e60';
+import { V, M, ellip, tube, ball, ss, setOp, lerp, tissue, win } from '../anim.js?v=e61';
+import { R, dots, sperm } from './_kit.js?v=e61';
+import { vtube, matte, holdCam, uterusFront } from './_repro.js?v=e61';
 
 export default {
   id: 'contracept', look: 'real', title: 'Contraception: where each method acts', ch: 'General embryology', sys: 'Genital system', dur: 82, poster: 0.62,

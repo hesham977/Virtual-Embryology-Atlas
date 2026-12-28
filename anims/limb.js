@@ -1,6 +1,6 @@
 /* ---------- 21. Limb development */
 import * as THREE from 'three';
-import { Blobs, M, V, ellip, keyCam, lerp, mixC, setOp, ss, win, tube, reTube } from '../anim.js?v=e60';
+import { Blobs, M, V, ellip, keyCam, lerp, mixC, setOp, ss, win, tube, reTube } from '../anim.js?v=e61';
 
 export default {
   id: 'limb', look: 'real', title: 'Limb development: bud, AER, digits and rotation', ch: 'Systemic embryology', dur: 50, poster: 0.62,

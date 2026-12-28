@@ -1,6 +1,6 @@
 /* ---------- 153. Myelination */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e60';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e61';
 
 export default {
   id: 'myelin', look: 'real', title: 'Myelination of the nervous system', ch: 'Systemic embryology', sys: 'Nervous system', dur: 44, poster: 0.5,

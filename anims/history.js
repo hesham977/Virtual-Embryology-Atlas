@@ -1,8 +1,8 @@
 /* ---------- 319. History of embryology: preformation and epigenesis */
 import * as THREE from 'three';
-import { V, M, ellip, tube, ball, ss, setOp, lerp, tissue, win, fib } from '../anim.js?v=e60';
-import { R, dots, fetus } from './_kit.js?v=e60';
-import { matte, holdCam } from './_repro.js?v=e60';
+import { V, M, ellip, tube, ball, ss, setOp, lerp, tissue, win, fib } from '../anim.js?v=e61';
+import { R, dots, fetus } from './_kit.js?v=e61';
+import { matte, holdCam } from './_repro.js?v=e61';
 
 export default {
   id: 'history', look: 'real', title: 'A short history: preformation and epigenesis', ch: 'General embryology', sys: 'Early development', dur: 72, poster: 0.14,

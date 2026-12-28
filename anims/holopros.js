@@ -1,7 +1,7 @@
 /* ---------- 75. Holoprosencephaly */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e60';
-import { face, skinMat } from './_kit.js?v=e60';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e61';
+import { face, skinMat } from './_kit.js?v=e61';
 
 export default {
   id: 'holopros', look: 'real', title: 'Holoprosencephaly: when the forebrain fails to divide', ch: 'Clinical embryology', sys: 'Nervous system', dur: 44, poster: 0.5,

@@ -1,10 +1,10 @@
 /* ---------- 363. What the two limbs of the midgut loop become */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, setOp } from '../anim.js?v=e60';
-import { grow, dots, R } from './_kit.js?v=e60';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e60';
-import { finger, closed } from './_hsec.js?v=e60';
-import { ADULT, GC, pathTube, tipR } from './_gut.js?v=e60';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, setOp } from '../anim.js?v=e61';
+import { grow, dots, R } from './_kit.js?v=e61';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e61';
+import { finger, closed } from './_hsec.js?v=e61';
+import { ADULT, GC, pathTube, tipR } from './_gut.js?v=e61';
 
 const SEQ = [['duo', 0, 0.16], ['jej', 0.16, 0.36], ['ilu', 0.36, 0.5], ['ill', 0.5, 0.62], ['asc', 0.62, 0.8], ['tra', 0.8, 1]];
 export default {

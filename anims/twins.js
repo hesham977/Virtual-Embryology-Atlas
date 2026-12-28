@@ -1,6 +1,6 @@
 /* ---------- 24. Twins and their membranes */
 import * as THREE from 'three';
-import { Blobs, M, V, ellip, keyCam, lerp, setOp, ss, win } from '../anim.js?v=e60';
+import { Blobs, M, V, ellip, keyCam, lerp, setOp, ss, win } from '../anim.js?v=e61';
 
 export default {
   id: 'twins', look: 'real', title: 'Twins: chorionicity and amnionicity', ch: 'General embryology', dur: 50, poster: 0.5,

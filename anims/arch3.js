@@ -1,7 +1,7 @@
 /* ---------- 334. The third aortic arch: the carotid arteries */
-import { V, ss, lerp, tissue, tube } from '../anim.js?v=e60';
-import { holdCam } from './_repro.js?v=e60';
-import { Vess, archDefs, INI, PNK } from './_vess.js?v=e60';
+import { V, ss, lerp, tissue, tube } from '../anim.js?v=e61';
+import { holdCam } from './_repro.js?v=e61';
+import { Vess, archDefs, INI, PNK } from './_vess.js?v=e61';
 const HI = { c: 0xe04a88, a3: 0xf07ab8, dh: 0xb868d8, ec: 0x60b8d8 };
 
 export default {

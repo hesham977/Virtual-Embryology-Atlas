@@ -245,3 +245,5 @@ body.mbig #e3dBar,body.mbig #e3dChips{padding:6px 8px} body.mbig #e3d #e3dMain{f
 #e3dNm span.two{transform:translate(-50%,calc(-100% - 10px))}
 #aKey{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:7px;font-size:12px;line-height:1.4;color:var(--mut,inherit)} #aKey:empty{display:none} #aKey span{display:inline-flex;align-items:center;gap:5px} #aKey i{width:10px;height:10px;border-radius:50%;border:1px solid rgba(128,128,128,.6);background:var(--c)}
 #aSeek{min-height:24px} #qbExit{min-height:24px} #e3dSc{width:24px;height:24px;vertical-align:middle}
+#e3dInfo .note{margin:10px 0;padding:8px 12px;border-inline-start:3px solid var(--gold);font-size:13.5px;line-height:1.6}
+@media (min-width:901px){ #e3dChips{max-height:112px;overflow-y:auto} }

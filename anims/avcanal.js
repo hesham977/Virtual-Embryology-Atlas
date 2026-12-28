@@ -1,8 +1,8 @@
 /* ---------- 329. Dividing the atrioventricular canal */
 import * as THREE from 'three';
-import { V, M, ss, lerp, win, Flow, RBC } from '../anim.js?v=e60';
-import { matte, holdCam, MSlab, oval, ring } from './_repro.js?v=e60';
-import { HSec, closed, HC } from './_hsec.js?v=e60';
+import { V, M, ss, lerp, win, Flow, RBC } from '../anim.js?v=e61';
+import { matte, holdCam, MSlab, oval, ring } from './_repro.js?v=e61';
+import { HSec, closed, HC } from './_hsec.js?v=e61';
 
 export default {
   id: 'avcanal', look: 'real', title: 'Dividing the atrioventricular canal', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 80, poster: 0.72,

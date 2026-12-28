@@ -1,6 +1,6 @@
 /* ---------- 123. Remnants of the genital ducts */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e60';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e61';
 
 export default {
   id: 'ductremn', look: 'real', title: 'Remnants of the genital ducts: appendix testis, Gartner cyst and paroophoron', ch: 'Clinical embryology', sys: 'Genital system', dur: 46, poster: 0.36,

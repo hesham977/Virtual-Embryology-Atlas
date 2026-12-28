@@ -1,14 +1,14 @@
 /* Embryology atlas: openly licensed images by chapter (Wikimedia Commons; each image keeps its own author and licence),
    plus real 3D embryos (embryo3d.js). Website-only material (data-embryo/): not part of the offline app. */
-import { t } from './i18n.js?v=e60';
-import { STAGES as CS } from './stages.js?v=e60';
-import { start, search as find, chapterHead, homeCard, seen, copyLink, relang, preload } from './plus.js?v=e60';
+import { t } from './i18n.js?v=e61';
+import { STAGES as CS } from './stages.js?v=e61';
+import { start, search as find, chapterHead, homeCard, seen, copyLink, relang, preload } from './plus.js?v=e61';
 const where = (d) => dispatchEvent(new CustomEvent('atlas:where', { detail: d })), MK = { tile: (...a) => tile(...a), anim: (...a) => animTile(...a) };
-import { structPage, findStructs } from './structs.js?v=e60';
-import { ANIMS, openAnim, stopAnim, animLang, show3d, lang3d } from './engine.js?v=e60';
+import { structPage, findStructs } from './structs.js?v=e61';
+import { ANIMS, openAnim, stopAnim, animLang, show3d, lang3d } from './engine.js?v=e61';
 
 const $ = (s) => document.querySelector(s);
-const DIR = 'data-embryo/', VER = 'e22', JV = 'e60';     // pictures keep their version; texts and names have their own
+const DIR = 'data-embryo/', VER = 'e22', JV = 'e61';     // pictures keep their version; texts and names have their own
 const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const SECS = ['general', 'systemic', 'models'];
 const N3D = CS.reduce((a, s) => a + s.src.length, 0);   // real embryos in 3D

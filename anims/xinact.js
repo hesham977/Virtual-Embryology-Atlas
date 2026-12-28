@@ -1,7 +1,7 @@
 /* ---------- 297. X-inactivation and dosage compensation */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e60';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e60';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e61';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e61';
 
 export default {
   id: 'xinact', look: 'real', title: 'X-inactivation and dosage compensation', ch: 'General embryology', sys: 'Early development', dur: 44, poster: 0.6,

@@ -1,14 +1,15 @@
-/* 3D embryos: real human embryos of Carnegie stages 11-23, from three open collections (see stages.js and ATTRIBUTION.md):
+/* 3D embryos: real human embryos of Carnegie stages 9-23, from four open collections (see stages.js and ATTRIBUTION.md):
+   Hikspoors et al. 2022, stages 9 and 10 (CC BY 4.0; parts of the embryo, no body surface),
    HDBR Atlas (CC BY-NC-SA 4.0), Multi-dimensional Human Embryo MRI (CC BY-NC-SA 4.0), NIH 3D / Virtual Human Embryo (CC BY 4.0).
    Surface, organs, real MRI sections, names, and two embryos side by side.
    All models lie in one frame: x = left of the embryo, y = cranial, z = ventral. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, lang } from './i18n.js?v=e60';
-import { STAGES as CS, NAMES, SRC, nameOf } from './stages.js?v=e60';
+import { t, lang } from './i18n.js?v=e61';
+import { STAGES as CS, NAMES, SRC, HEART, BLOOD, nameOf } from './stages.js?v=e61';
 
 const $ = (s) => document.querySelector(s);
-const DIR = 'data-embryo/3d/', VER = 'e1', NV = 'e60';
+const DIR = 'data-embryo/3d/', VER = 'e1', NV = 'e61';
 const cache = {};
 /* the six NIH 3D surfaces, also used by the growth animation */
 export const STAGES = [
@@ -68,9 +69,10 @@ async function pack(src, cs) {
   }
   return (packs[id] = finish({ cs, src, G, h }));
 }
-const PAIR = new Set(['eyes', 'otic', 'kidneys', 'suprarenals', 'meso', 'lungs', 'drg', 'crest', 'nerves', 'somites']);
+const PAIR = new Set(['eyes', 'otic', 'kidneys', 'suprarenals', 'meso', 'lungs', 'drg', 'crest', 'nerves', 'somites', 'somitomeres', 'coelom', 'venplex', 'dao', 'vao', 'vitv', 'umbv', 'hcc', 'inflow', 'atria']);
+const bare = (x) => !!x && !x.p.G.body;   // stages 9 and 10 have no body surface: their parts are always shown
 function finish(p) {   // size of the body, and the point of every organ where its name is fixed
-  p.box = new THREE.Box3().setFromBufferAttribute(p.G.body.attributes.position); p.at = {};
+  p.box = new THREE.Box3(); for (const g of p.G.body ? [p.G.body] : Object.values(p.G)) p.box.union(new THREE.Box3().setFromBufferAttribute(g.attributes.position)); p.at = {};
   for (const n in p.G) {
     if (n === 'body') continue; const a = p.G[n].attributes.position, c = new THREE.Vector3(), v = new THREE.Vector3(); let k = 0;
     const mid = (p.box.min.x + p.box.max.x) / 2, side = PAIR.has(n);
@@ -93,7 +95,7 @@ async function volume(p) {   // the MRI of the same embryo: every transverse sli
 /* ---------------------------------------------------------------- scene */
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const allN = () => { try { return localStorage.getItem('atlas.names') === 'all'; } catch { return false; } };
-const Q = { cs: 16, src: null, mode: 'body', ax: 'x', cut: 0.5, flip: false, b: null, bsrc: null, scale: false, off: new Set(), hot: null, names: allN(), spin: false };
+const Q = { cs: 16, src: null, mode: 'body', ax: 'x', cut: 0.5, flip: false, b: null, bsrc: null, scale: false, off: new Set(), part: 'all', hot: null, names: allN(), spin: false };
 let ren, scene, cam, ctl, raf = 0, started = false, A = null, B = null, quad = null, plane = new THREE.Plane(), tok = 0;
 const ar = () => lang() === 'ar', L = (e, a) => (ar() ? a : e), esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const stage = (cs) => CS.find(x => x.cs === cs);
@@ -114,15 +116,18 @@ function setup() {
   wrap.addEventListener('pointerleave', () => hot(null));
 }
 const half = () => Q.b != null;
+/* stages 9 and 10: the whole embryo, the heart, or the way of the blood */
+const partBox = () => { const b = new THREE.Box3(); for (const n of Q.part === 'heart' ? HEART : ['atria', 'lvl', 'rvl', 'inflow', 'hcc', 'vao', 'lvm']) if (A.p.G[n]) b.union(new THREE.Box3().setFromBufferAttribute(A.p.G[n].attributes.position)); return b; };
+function part(k) { Q.part = k; Q.off.clear(); if (k !== 'all') for (const n in A.p.G) if (!(k === 'heart' ? HEART : BLOOD).includes(n)) Q.off.add(n); bars(); dress(); fit(true, k === 'all' ? undefined : [0, 0, 1]); }
 function size() { const r = $('#e3dCv').getBoundingClientRect(); if (!r.width) return; ren.setSize(r.width, r.height, false); fit(false); kick(); }
 /* the embryo fills the picture: distance from its own box and the shape of the window */
 let dist = 4;
 function fit(turn = true, dir) {
   const r = $('#e3dCv').getBoundingClientRect(); if (!r.width || !A) return;
   const w = half() ? r.width / 2 : r.width; cam.aspect = w / r.height; cam.updateProjectionMatrix();
-  const b = A.p.box, T = Math.tan(cam.fov * Math.PI / 360), hv = (b.max.y - b.min.y) / 2, hz = Math.hypot(b.max.z - b.min.z, (b.max.x - b.min.x)) / 2, names = Q.names || Q.mode === 'organs' ? 0.8 : 1;
+  const near = bare(A) && !half() && Q.part !== 'all', b = near ? partBox() : A.p.box, T = Math.tan(cam.fov * Math.PI / 360), hv = (b.max.y - b.min.y) / 2, hz = Math.hypot(b.max.z - b.min.z, (b.max.x - b.min.x)) / 2, names = Q.names || Q.mode === 'organs' ? 0.8 : 1;
   const d = Math.max(hv / T / (half() ? 0.8 : 0.93), hz / T / cam.aspect / (0.93 * (cam.aspect < 1.1 ? 1 : names))) + (b.max.x - b.min.x) * 0.35, k = turn ? 1 : cam.position.distanceTo(ctl.target) / dist; dist = d;
-  if (turn) { const v = dir || [-1, 0, 0]; ctl.target.set(0, 0, 0); cam.position.set(v[0], v[1], v[2]).multiplyScalar(d); } else cam.position.sub(ctl.target).setLength(d * k).add(ctl.target);
+  if (turn) { const v = dir || [-1, 0, 0]; if (near) b.getCenter(ctl.target); else ctl.target.set(0, 0, 0); cam.position.set(v[0], v[1], v[2]).multiplyScalar(d).add(ctl.target); } else cam.position.sub(ctl.target).setLength(d * k).add(ctl.target);
   ctl.update(); kick();
 }
 function kick() { if (!raf) raf = requestAnimationFrame(frame); }
@@ -155,18 +160,18 @@ function drop(x) { if (!x) return; scene.remove(x.g); for (const n in x.M) x.M[n
 function dress() {
   const cut = Q.mode === 'cut' && A && A.p.h && A.p.h.vol && !half();
   for (const x of [A, B]) if (x) {
-    const org = Q.mode === 'organs' && Object.keys(x.p.G).length > 1;
+    const org = bare(x) || (Q.mode === 'organs' && Object.keys(x.p.G).length > 1);
     for (const n in x.M) {
       const m = x.M[n]; if (n === 'body') { m.material.dispose(); m.material = skin(n, org); m.renderOrder = org ? 3 : 0; m.visible = !Q.off.has('body'); } else m.visible = org && !Q.off.has(n);
       m.material.clippingPlanes = cut ? [plane] : null;
       if (n !== 'body') { const dim = Q.hot && Q.hot !== n; m.material.emissive.set(Q.hot === n ? 0x442200 : 0); m.material.transparent = !!dim; m.material.opacity = dim ? 0.35 : 1; }
       m.material.needsUpdate = true;
     }
-    const f = Q.scale && half() ? mean(x.p.cs) / Math.max(mean(A.p.cs), B ? mean(B.p.cs) : 0) : 1; x.g.scale.setScalar(f);
+    const f = Q.scale && half() ? mean(x.p) / Math.max(mean(A.p), B ? mean(B.p) : 0) : 1; x.g.scale.setScalar(f);
   }
   if (quad) quad.visible = !!cut; if (cut) section(); kick();
 }
-const mean = (cs) => { const l = stage(cs).len; return (l[0] + l[1]) / 2; };
+const mean = (p) => { if (p.h && p.h.mm) return p.h.mm; const l = stage(p.cs).len; return (l[0] + l[1]) / 2; };   // hk: the measured length of the model
 
 /* ---------------------------------------------------------------- the MRI section: the embryo is opened at the plane and the scan is laid on it */
 const AXES = { x: ['Sagittal', 'سهمي'], z: ['Coronal', 'إكليلي'], y: ['Transverse', 'مستعرض'] };
@@ -201,7 +206,7 @@ function tags(w, h) {
     sv.innerHTML = ''; const n = Q.hot, c = NAMES[n][2].toString(16).padStart(6, '0');
     box.innerHTML = [A, B].map((x, i) => { if (!x || !x.p.at[n] || !x.M[n].visible) return ''; V3.copy(x.p.at[n]).multiplyScalar(x.g.scale.x).project(cam); return `<span class="two" style="left:${((V3.x + 1) / 4 + i / 2) * w}px;top:${(1 - V3.y) / 2 * h}px;--c:#${c}">${esc(nameOf(n, x.p.cs, x.p.src, ar()))}</span>`; }).join(''); return;
   }
-  const P = []; for (const n in A.p.at) { if (!A.M[n].visible || !(Q.names || Q.hot === n)) continue; V3.copy(A.p.at[n]).project(cam); P.push({ n, x: (V3.x + 1) / 2 * w, y: (1 - V3.y) / 2 * h }); }
+  const P = []; for (const n in A.p.at) { if (!A.M[n].visible || !(Q.names || Q.hot === n) || (Q.hot !== n && bare(A) && Q.part === 'all' && HEART.includes(n) && !Q.off.has('pericard'))) continue; V3.copy(A.p.at[n]).project(cam); P.push({ n, x: (V3.x + 1) / 2 * w, y: (1 - V3.y) / 2 * h }); }
   const S = [P.filter(p => p.x < w / 2), P.filter(p => p.x >= w / 2)]; if (P.length > 5) while (Math.abs(S[0].length - S[1].length) > 2) { const k = S[0].length > S[1].length ? 0 : 1; S[k].sort((a, b) => Math.abs(a.x - w / 2) - Math.abs(b.x - w / 2)); S[1 - k].push(S[k].shift()); }
   let H = '', G = ''; const gap = 31;
   S.forEach((l, k) => { l.sort((a, b) => a.y - b.y); let y = 0; l.forEach((p) => { p.ty = Math.max(p.y, y); y = p.ty + gap; }); let over = y - gap - (h - 26); for (let i = l.length - 1; i >= 0 && over > 0; i--) { const lim = i === l.length - 1 ? h - 26 : l[i + 1].ty - gap; if (l[i].ty > lim) l[i].ty = lim; }
@@ -218,7 +223,7 @@ function paint() {
   const row = (h, f) => `<tr><th scope="row">${h}</th>${cols.map(([x, m]) => `<td>${f(x, m)}</td>`).join('')}</tr>`;
   const list = (a) => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   const orgs = (x, m) => m ? Object.keys(m.p.G).filter(n => n !== 'body').map(n => esc(nameOf(n, x.cs, m.p.src, ar()))).join(L(', ', '، ')) || L('surface only', 'السطح فقط') : '';
-  box.innerHTML = `<div class="hd"><button data-go="-1" class="icon" aria-label="${L('Previous stage', 'المرحلة السابقة')}"${Q.cs === 11 ? ' disabled' : ''}>‹</button><div><small>${esc(t('e_cs', s.cs))}</small><h3>${esc(s.t[k])}</h3></div><button data-go="1" class="icon" aria-label="${L('Next stage', 'المرحلة التالية')}"${Q.cs === 23 ? ' disabled' : ''}>›</button></div>
+  box.innerHTML = `<div class="hd"><button data-go="-1" class="icon" aria-label="${L('Previous stage', 'المرحلة السابقة')}"${Q.cs === 9 ? ' disabled' : ''}>‹</button><div><small>${esc(t('e_cs', s.cs))}</small><h3>${esc(s.t[k])}</h3></div><button data-go="1" class="icon" aria-label="${L('Next stage', 'المرحلة التالية')}"${Q.cs === 23 ? ' disabled' : ''}>›</button></div>
     <div class="sp"><span>${L('Specimen', 'العينة')}</span>${s.src.map(x => `<button data-src="${x}" aria-pressed="${x === Q.src}" class="${x === Q.src ? 'on' : ''}">${SRC[x].n[k]}</button>`).join('')}</div>
     ${two ? `<div class="sp"><span>${L('Compared with', 'مقارنة مع')} CS${two.cs}</span>${two.src.map(x => `<button data-bsrc="${x}" aria-pressed="${x === Q.bsrc}" class="${x === Q.bsrc ? 'on' : ''}">${SRC[x].n[k]}</button>`).join('')}</div>` : ''}
     <table>${two ? `<thead><tr><td></td>${cols.map(([x]) => `<th scope="col">CS${x.cs}</th>`).join('')}</tr></thead>` : ''}
@@ -227,31 +232,34 @@ function paint() {
     ${cols.some(([x]) => x.som) ? row(L('Somite pairs', 'أزواج السوميتات'), x => x.som ? `<bdi dir="ltr">${x.som}</bdi>` : L('not used', 'لا تُستخدم')) : ''}
     ${row(L('External features', 'العلامات الخارجية'), x => list(x.f[k]))}
     ${row(L('Organs in this model', 'الأعضاء في هذا النموذج'), orgs)}</table>
+    ${cols.map(([x]) => x.note ? `<p class="note"><b>${L('About this specimen', 'عن هذه العينة')} (CS${x.cs}):</b> ${esc(x.note[k])}</p>` : '').join('')}
     <div class="rel"><b>${L('Animations of this period', 'أنيميشن لهذه الفترة')}</b>${s.rel.map(id => `<button data-an="${id}">${esc(rel(id))}</button>`).join('')}</div>
     ${cols.map(([x, m]) => m ? credit(x.cs, m.p.src, k) : '').join('')}
     <p class="cr">${L('Age, length and features: Moore, Persaud and Torchia, The Developing Human, table 5-1; revised ages: O’Rahilly and Müller 2010. The features describe the stage; one specimen may differ, and preserved embryos can be slightly deformed.', 'العمر والطول والعلامات: Moore, Persaud and Torchia, The Developing Human، جدول 5-1؛ والأعمار المراجَعة: O’Rahilly and Müller 2010. العلامات تصف المرحلة، وقد تختلف عينة بعينها، والعينات المحفوظة قد يتغير شكلها قليلًا.')}</p>`;
-  dispatchEvent(new CustomEvent('atlas:organs', { detail: [...new Set(cols.flatMap(([, m]) => m ? Object.keys(m.p.G).filter(n => n !== 'body') : []))] }));
+  dispatchEvent(new CustomEvent('atlas:organs', { detail: [...new Set(cols.flatMap(([, m]) => m ? Object.keys(m.p.G).filter(n => n !== 'body').map(n => HEART.includes(n) ? 'heart' : n === 'dao' || n === 'vao' ? 'vessels' : n) : []))] }));
   for (const b of box.querySelectorAll('[data-go]')) b.onclick = () => show3d(Q.cs + +b.dataset.go);
   for (const b of box.querySelectorAll('[data-src]')) b.onclick = () => { Q.src = b.dataset.src; refresh(); };
   for (const b of box.querySelectorAll('[data-bsrc]')) b.onclick = () => { Q.bsrc = b.dataset.bsrc; refresh(); };
   for (const b of box.querySelectorAll('[data-an]')) b.onclick = () => dispatchEvent(new CustomEvent('atlas:anim', { detail: b.dataset.an }));
 }
 let ANL = {}; const rel = (id) => (ANL[id] || id).split(/[:(]/)[0].trim(); export function setTitles(list) { ANL = Object.fromEntries(list.map(a => [a.id, a.title])); }
-const credit = (cs, src, k) => { const c = SRC[src]; return `<p class="cr"><b>CS${cs} · ${c.n[k]}</b> ${esc(c.how[k])}. ${L('Source', 'المصدر')}: <a href="${c.url(cs)}" target="_blank" rel="noopener">${esc(c.cr)}</a>, <a href="${c.lu}" target="_blank" rel="noopener">${c.lic}</a>, ${L('adapted (simplified and smoothed)', 'بتصرف (تبسيط وتنعيم)')}.</p>`; };
+const credit = (cs, src, k) => { const c = SRC[src]; return `<p class="cr"><b>CS${cs} · ${c.n[k]}</b> ${esc(c.how[k])}. ${L('Source', 'المصدر')}: <a href="${c.url(cs)}" target="_blank" rel="noopener">${esc(c.cr)}</a>, <a href="${c.lu}" target="_blank" rel="noopener">${c.lic}</a>, ${c.ad ? c.ad[k] : L('adapted (simplified and smoothed)', 'بتصرف (تبسيط وتنعيم)')}.</p>`; };
 function bars() {
   const k = ar() ? 1 : 0, org = A && Object.keys(A.p.G).length > 1, vol = A && A.p.h && A.p.h.vol;
   for (const b of $('#e3dStages').children) { if (+b.dataset.cs === Q.cs && !b.classList.contains('on')) { const p = b.parentElement; p.scrollLeft += b.getBoundingClientRect().left - p.getBoundingClientRect().left - p.clientWidth / 2 + b.offsetWidth / 2; } b.classList.toggle('on', +b.dataset.cs === Q.cs); b.setAttribute('aria-pressed', +b.dataset.cs === Q.cs); }
-  const M = [['body', L('Surface', 'السطح'), 1], ['organs', L('Organs', 'الأعضاء'), org || (B && Object.keys(B.p.G).length > 1)], ['cut', L('MRI section', 'مقطع بالرنين'), !half() && stage(Q.cs).src.includes('mr')]];
+  const M = [['body', L('Surface', 'السطح'), !bare(A) || (B && !bare(B))], ['organs', L('Organs', 'الأعضاء'), org || (B && Object.keys(B.p.G).length > 1)], ['cut', L('MRI section', 'مقطع بالرنين'), !half() && stage(Q.cs).src.includes('mr')]];
   const bar = $('#e3dBar'); bar.dir = ar() ? 'rtl' : 'ltr';
   bar.innerHTML = `<div class="seg" role="group" aria-label="${L('Display', 'طريقة العرض')}">${M.map(([m, n, ok]) => `<button data-m="${m}" aria-pressed="${Q.mode === m}" class="${Q.mode === m ? 'on' : ''}"${ok ? '' : ' disabled'}>${n}</button>`).join('')}</div>
     ${Q.mode === 'cut' && vol ? `<div class="seg" role="group" aria-label="${L('Plane', 'المستوى')}">${Object.keys(AXES).map(a => `<button data-ax="${a}" aria-pressed="${Q.ax === a}" class="${Q.ax === a ? 'on' : ''}">${AXES[a][k]}</button>`).join('')}</div><label class="sl"><input id="e3dCut" type="range" min="0" max="1" step="0.005" value="${Q.cut}" aria-label="${L('Position of the section', 'موضع المقطع')}"><span id="e3dMm" dir="ltr"></span></label><button data-x="flip">${L('Other side', 'الجهة الأخرى')}</button>`
     : `<div class="seg" role="group" aria-label="${L('View', 'زاوية الرؤية')}"><button data-v="-1,0,0">${L('Right', 'يمين')}</button><button data-v="1,0,0">${L('Left', 'يسار')}</button><button data-v="0,0,1">${L('Front', 'أمام')}</button><button data-v="0,0,-1">${L('Back', 'خلف')}</button></div>`}
+    ${bare(A) && !half() ? `<div class="seg" role="group" aria-label="${L('Parts', 'الأجزاء')}">${[['all', L('Whole embryo', 'الجنين كله')], ['heart', L('Heart', 'القلب')], ['blood', L('Blood vessels', 'الأوعية والدم')]].map(([p, n]) => `<button data-p="${p}" aria-pressed="${Q.part === p}" class="${Q.part === p ? 'on' : ''}">${n}</button>`).join('')}</div>` : ''}
     ${Q.mode === 'organs' && !half() ? `<button data-x="names" aria-pressed="${Q.names}" class="${Q.names ? 'on' : ''}">${L('All names', 'كل الأسماء')}</button>` : ''}
     <label class="cmp">${L('Compare with', 'قارن مع')} <select id="e3dB"><option value="">${L('none', 'بدون')}</option>${CS.map(s => `<option value="${s.cs}"${Q.b === s.cs ? ' selected' : ''}>CS${s.cs}</option>`).join('')}</select></label>
     ${half() ? `<label class="cmp"><input id="e3dSc" type="checkbox"${Q.scale ? ' checked' : ''}> ${L('true relative size', 'الحجم النسبي الحقيقي')}</label>` : ''}`;
   for (const b of bar.querySelectorAll('[data-m]')) b.onclick = () => mode(b.dataset.m);
   for (const b of bar.querySelectorAll('[data-ax]')) b.onclick = () => { Q.ax = b.dataset.ax; Q.cut = 0.5; Q.flip = false; bars(); dress(); fit(true, viewOf[Q.ax]()); };
   for (const b of bar.querySelectorAll('[data-v]')) b.onclick = () => fit(true, b.dataset.v.split(',').map(Number));
+  for (const b of bar.querySelectorAll('[data-p]')) b.onclick = () => part(b.dataset.p);
   const q = (s) => bar.querySelector(s);
   if (q('#e3dCut')) q('#e3dCut').oninput = (e) => { Q.cut = +e.target.value; section(); };
   if (q('[data-x=flip]')) q('[data-x=flip]').onclick = () => { Q.flip = !Q.flip; dress(); fit(true, viewOf[Q.ax]()); };
@@ -259,7 +267,7 @@ function bars() {
   q('#e3dB').onchange = (e) => { Q.b = e.target.value ? +e.target.value : null; Q.bsrc = null; if (Q.b != null && Q.mode === 'cut') Q.mode = 'body'; refresh(true); };
   if (q('#e3dSc')) q('#e3dSc').onchange = (e) => { Q.scale = e.target.checked; dress(); };
   const ch = $('#e3dChips'); ch.dir = ar() ? 'rtl' : 'ltr'; ch.hidden = Q.mode !== 'organs'; ch.innerHTML = '';
-  if (Q.mode === 'organs') { const set = new Set([A, B].flatMap(x => x ? Object.keys(x.p.G) : [])); for (const n of Object.keys(NAMES)) if (set.has(n)) { const b = document.createElement('button'); b.dataset.n = n; b.style.setProperty('--c', '#' + NAMES[n][2].toString(16).padStart(6, '0')); b.textContent = nameOf(n, Q.cs, Q.src, ar()); b.className = Q.off.has(n) ? 'off' : ''; b.setAttribute('aria-pressed', !Q.off.has(n)); b.onclick = () => { Q.off.has(n) ? Q.off.delete(n) : Q.off.add(n); b.classList.toggle('off', Q.off.has(n)); b.setAttribute('aria-pressed', !Q.off.has(n)); dress(); }; b.onpointerenter = (e) => { if (e.pointerType === 'mouse' && n !== 'body') hot(n); }; b.onpointerleave = () => hot(null); ch.appendChild(b); } }
+  if (Q.mode === 'organs') { const set = new Set([A, B].flatMap(x => x ? Object.keys(x.p.G) : [])); const only = bare(A) && !half() && Q.part !== 'all' ? (Q.part === 'heart' ? HEART : BLOOD) : null; for (const n of Object.keys(NAMES)) if (set.has(n) && (!only || only.includes(n))) { const b = document.createElement('button'); b.dataset.n = n; b.style.setProperty('--c', '#' + NAMES[n][2].toString(16).padStart(6, '0')); b.textContent = nameOf(n, Q.cs, Q.src, ar()); b.className = Q.off.has(n) ? 'off' : ''; b.setAttribute('aria-pressed', !Q.off.has(n)); b.onclick = () => { Q.off.has(n) ? Q.off.delete(n) : Q.off.add(n); b.classList.toggle('off', Q.off.has(n)); b.setAttribute('aria-pressed', !Q.off.has(n)); dress(); }; b.onpointerenter = (e) => { if (e.pointerType === 'mouse' && n !== 'body') hot(n); }; b.onpointerleave = () => hot(null); ch.appendChild(b); } }
   $('#e3dTwo').hidden = !half(); if (half()) $('#e3dTwo').innerHTML = [Q.cs, Q.b].map(c => `<span dir="ltr"><b>CS${c}</b> <bdi>${stage(c).day}</bdi> <bdi>${L('days', 'يوم')}</bdi> · <bdi dir="ltr">${stage(c).len.join('–')} mm</bdi></span>`).join('');
   $('#e3dSpin').classList.toggle('on', Q.spin); $('#e3dSpin').setAttribute('aria-pressed', Q.spin);
 }
@@ -273,10 +281,13 @@ const tell = () => dispatchEvent(new CustomEvent('atlas:where', { detail: `embry
 async function refresh(turn) {
   const id = ++tok, s = stage(Q.cs); if (Q.b != null && Q.mode === 'cut') Q.mode = 'body'; if (!s.src.includes(Q.src)) Q.src = s.src[0];
   if (Q.mode === 'cut') { if (s.src.includes('mr')) Q.src = 'mr'; else Q.mode = 'body'; } if (Q.mode === 'organs' && Q.src === 'n3') Q.mode = 'body';
+  if (Q.src === 'hk' && Q.b == null && Q.mode !== 'organs') { Q.mode = 'organs'; Q.back = true; } else if (Q.src !== 'hk' && Q.back) { Q.back = false; Q.mode = 'body'; }
   if (Q.b != null) { const b = stage(Q.b); if (!b.src.includes(Q.bsrc)) Q.bsrc = b.src.includes(Q.src) ? Q.src : b.src[0]; }
+  if (Q.src === 'hk' && Q.b != null && Q.bsrc === 'hk' && Q.mode === 'body') { Q.mode = 'organs'; Q.back = true; }   // two embryos without a body surface
   busy(1);
   try {
     const [pa, pb] = await Promise.all([pack(Q.src, Q.cs), Q.b != null ? pack(Q.bsrc, Q.b) : null]); if (id !== tok) return;
+    if (Q.part !== 'all') { Q.part = 'all'; Q.off.clear(); turn = true; }
     drop(A); drop(B); A = put(pa); B = pb ? put(pb) : null; Q.hot = null; bars(); paint(); dress(); fit(!!turn || !dist || dist === 4);
     tell();
   } catch (e) { $('#e3dInfo').innerHTML = `<p role="alert">${L('This model could not be loaded. Check the connection and try again.', 'تعذّر تحميل النموذج. راجع الاتصال بالإنترنت وحاول مرة أخرى.')}</p>`; throw e; } finally { busy(-1); }
@@ -291,7 +302,7 @@ export async function show3d(cs, opt = {}) {
     $('#e3dSnap').onclick = snap;
     if (calm) Q.spin = false;
   }
-  const first = !A; if (cs) Q.cs = Math.min(23, Math.max(11, +cs)); if ('with' in opt) { Q.b = +opt.with || null; Q.mode = opt.view || 'body'; } else if (opt.view) Q.mode = opt.view;
+  const first = !A; if (cs) Q.cs = Math.min(23, Math.max(9, +cs)); if ('with' in opt) { Q.b = +opt.with || null; Q.mode = opt.view || 'body'; } else if (opt.view) Q.mode = opt.view;
   await refresh(first);
 }
 function snap() {   // the saved picture carries its source and licence
