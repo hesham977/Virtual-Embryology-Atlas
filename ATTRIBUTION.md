@@ -19,6 +19,8 @@ All images except the MRI sections and the HDBR photographs of the last part of 
 
 The adapted HDBR and MRI models stay under CC BY-NC-SA 4.0: anyone may reuse them for non-commercial purposes with the same attribution and licence. Ages, lengths and features of the stages: Moore, Persaud and Torchia, *The Developing Human*, 10th ed., table 5-1; revised ages: O'Rahilly and Müller, *Cells Tissues Organs* 2010;192:73–84.
 
+Stages 1 to 8 are shown with pictures, not with 3D models, because no 3D reconstruction of a real specimen with a licence that allows adapted copies was found (the reconstructions of stages 7 and 8 in the 3D Atlas of Human Embryology, de Bakker et al., *Science* 2016;354:aag0053, are CC BY-NC-ND 4.0 and are only linked). Every picture says whether it is a photograph of a real embryo, a drawing of a real specimen or a scheme, and shows its own author, licence and source. Ages: Moore, Persaud and Torchia, *The Developing Human*, 10th ed.; revised mean ages of O'Rahilly and Müller 2010 as listed by de Bakker, *Life* 2023;13:1084; sizes: O'Rahilly and Müller 1987.
+
 ## Animations and code
 
 The 3D animations are original work drawn in code for this atlas (all rights reserved, see LICENSE). They are simplified teaching schematics and not to scale. Rendering uses [three.js](https://threejs.org) (MIT).

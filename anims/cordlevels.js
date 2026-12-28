@@ -1,13 +1,13 @@
 /* ---------- 400. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e61';
-import { grow, dots, R } from './_kit.js?v=e61';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e61';
-import { finger, closed } from './_hsec.js?v=e61';
-import { pathTube, tipR } from './_gut.js?v=e61';
-import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO } from './_gonad.js?v=e61';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e62';
+import { grow, dots, R } from './_kit.js?v=e62';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e62';
+import { finger, closed } from './_hsec.js?v=e62';
+import { pathTube, tipR } from './_gut.js?v=e62';
+import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO } from './_gonad.js?v=e62';
 
-import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e61';
+import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e62';
 
 const LV = [['Neck', { rx: 1.45, ry: 1.02, vh: 0.72, dh: 0.4, lat: 0, s: 1.0 }, 1.15], ['Chest', { rx: 1.02, ry: 0.98, vh: 0.3, dh: 0.24, lat: 0.2, s: 0.92 }, 0.25], ['Lumbar', { rx: 1.12, ry: 1.0, vh: 0.78, dh: 0.52, lat: 0, s: 0.98 }, -0.72], ['Sacral', { rx: 0.86, ry: 0.95, vh: 0.62, dh: 0.5, lat: 0, s: 0.78 }, -1.12], ['Early', { rx: 1.15, ry: 1.0, vh: 0.72, dh: 0.4, lat: 0, s: 0.8 }, 0.25]];
 const mix = (a, b, u) => Object.fromEntries(Object.keys(a).map(k => [k, lerp(a[k], b[k], u)]));

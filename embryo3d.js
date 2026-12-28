@@ -5,11 +5,12 @@
    All models lie in one frame: x = left of the embryo, y = cranial, z = ventral. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, lang } from './i18n.js?v=e61';
-import { STAGES as CS, NAMES, SRC, HEART, BLOOD, nameOf } from './stages.js?v=e61';
+import { t, lang } from './i18n.js?v=e62';
+import { STAGES as CS, NAMES, SRC, HEART, BLOOD, nameOf } from './stages.js?v=e62';
+import { EARLY, PHOTOS, KIND, OUT } from './early.js?v=e62';
 
 const $ = (s) => document.querySelector(s);
-const DIR = 'data-embryo/3d/', VER = 'e1', NV = 'e61';
+const DIR = 'data-embryo/3d/', VER = 'e1', NV = 'e62';
 const cache = {};
 /* the six NIH 3D surfaces, also used by the growth animation */
 export const STAGES = [
@@ -223,7 +224,7 @@ function paint() {
   const row = (h, f) => `<tr><th scope="row">${h}</th>${cols.map(([x, m]) => `<td>${f(x, m)}</td>`).join('')}</tr>`;
   const list = (a) => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   const orgs = (x, m) => m ? Object.keys(m.p.G).filter(n => n !== 'body').map(n => esc(nameOf(n, x.cs, m.p.src, ar()))).join(L(', ', '، ')) || L('surface only', 'السطح فقط') : '';
-  box.innerHTML = `<div class="hd"><button data-go="-1" class="icon" aria-label="${L('Previous stage', 'المرحلة السابقة')}"${Q.cs === 9 ? ' disabled' : ''}>‹</button><div><small>${esc(t('e_cs', s.cs))}</small><h3>${esc(s.t[k])}</h3></div><button data-go="1" class="icon" aria-label="${L('Next stage', 'المرحلة التالية')}"${Q.cs === 23 ? ' disabled' : ''}>›</button></div>
+  box.innerHTML = `<div class="hd"><button data-go="-1" class="icon" aria-label="${L('Previous stage', 'المرحلة السابقة')}">‹</button><div><small>${esc(t('e_cs', s.cs))}</small><h3>${esc(s.t[k])}</h3></div><button data-go="1" class="icon" aria-label="${L('Next stage', 'المرحلة التالية')}"${Q.cs === 23 ? ' disabled' : ''}>›</button></div>
     <div class="sp"><span>${L('Specimen', 'العينة')}</span>${s.src.map(x => `<button data-src="${x}" aria-pressed="${x === Q.src}" class="${x === Q.src ? 'on' : ''}">${SRC[x].n[k]}</button>`).join('')}</div>
     ${two ? `<div class="sp"><span>${L('Compared with', 'مقارنة مع')} CS${two.cs}</span>${two.src.map(x => `<button data-bsrc="${x}" aria-pressed="${x === Q.bsrc}" class="${x === Q.bsrc ? 'on' : ''}">${SRC[x].n[k]}</button>`).join('')}</div>` : ''}
     <table>${two ? `<thead><tr><td></td>${cols.map(([x]) => `<th scope="col">CS${x.cs}</th>`).join('')}</tr></thead>` : ''}
@@ -233,11 +234,13 @@ function paint() {
     ${row(L('External features', 'العلامات الخارجية'), x => list(x.f[k]))}
     ${row(L('Organs in this model', 'الأعضاء في هذا النموذج'), orgs)}</table>
     ${cols.map(([x]) => x.note ? `<p class="note"><b>${L('About this specimen', 'عن هذه العينة')} (CS${x.cs}):</b> ${esc(x.note[k])}</p>` : '').join('')}
+    ${!two && PHOTOS[s.cs] ? `<div class="phs"><b>${L('Photographs of real embryos of this stage', 'صور لأجنة حقيقية في هذه المرحلة')}</b><div class="fg">${figs(s.cs)}</div></div>` : ''}
     <div class="rel"><b>${L('Animations of this period', 'أنيميشن لهذه الفترة')}</b>${s.rel.map(id => `<button data-an="${id}">${esc(rel(id))}</button>`).join('')}</div>
     ${cols.map(([x, m]) => m ? credit(x.cs, m.p.src, k) : '').join('')}
     <p class="cr">${L('Age, length and features: Moore, Persaud and Torchia, The Developing Human, table 5-1; revised ages: O’Rahilly and Müller 2010. The features describe the stage; one specimen may differ, and preserved embryos can be slightly deformed.', 'العمر والطول والعلامات: Moore, Persaud and Torchia, The Developing Human، جدول 5-1؛ والأعمار المراجَعة: O’Rahilly and Müller 2010. العلامات تصف المرحلة، وقد تختلف عينة بعينها، والعينات المحفوظة قد يتغير شكلها قليلًا.')}</p>`;
   dispatchEvent(new CustomEvent('atlas:organs', { detail: [...new Set(cols.flatMap(([, m]) => m ? Object.keys(m.p.G).filter(n => n !== 'body').map(n => HEART.includes(n) ? 'heart' : n === 'dao' || n === 'vao' ? 'vessels' : n) : []))] }));
   for (const b of box.querySelectorAll('[data-go]')) b.onclick = () => show3d(Q.cs + +b.dataset.go);
+  wire(box);
   for (const b of box.querySelectorAll('[data-src]')) b.onclick = () => { Q.src = b.dataset.src; refresh(); };
   for (const b of box.querySelectorAll('[data-bsrc]')) b.onclick = () => { Q.bsrc = b.dataset.bsrc; refresh(); };
   for (const b of box.querySelectorAll('[data-an]')) b.onclick = () => dispatchEvent(new CustomEvent('atlas:anim', { detail: b.dataset.an }));
@@ -246,7 +249,7 @@ let ANL = {}; const rel = (id) => (ANL[id] || id).split(/[:(]/)[0].trim(); expor
 const credit = (cs, src, k) => { const c = SRC[src]; return `<p class="cr"><b>CS${cs} · ${c.n[k]}</b> ${esc(c.how[k])}. ${L('Source', 'المصدر')}: <a href="${c.url(cs)}" target="_blank" rel="noopener">${esc(c.cr)}</a>, <a href="${c.lu}" target="_blank" rel="noopener">${c.lic}</a>, ${c.ad ? c.ad[k] : L('adapted (simplified and smoothed)', 'بتصرف (تبسيط وتنعيم)')}.</p>`; };
 function bars() {
   const k = ar() ? 1 : 0, org = A && Object.keys(A.p.G).length > 1, vol = A && A.p.h && A.p.h.vol;
-  for (const b of $('#e3dStages').children) { if (+b.dataset.cs === Q.cs && !b.classList.contains('on')) { const p = b.parentElement; p.scrollLeft += b.getBoundingClientRect().left - p.getBoundingClientRect().left - p.clientWidth / 2 + b.offsetWidth / 2; } b.classList.toggle('on', +b.dataset.cs === Q.cs); b.setAttribute('aria-pressed', +b.dataset.cs === Q.cs); }
+  mark(Q.cs);
   const M = [['body', L('Surface', 'السطح'), !bare(A) || (B && !bare(B))], ['organs', L('Organs', 'الأعضاء'), org || (B && Object.keys(B.p.G).length > 1)], ['cut', L('MRI section', 'مقطع بالرنين'), !half() && stage(Q.cs).src.includes('mr')]];
   const bar = $('#e3dBar'); bar.dir = ar() ? 'rtl' : 'ltr';
   bar.innerHTML = `<div class="seg" role="group" aria-label="${L('Display', 'طريقة العرض')}">${M.map(([m, n, ok]) => `<button data-m="${m}" aria-pressed="${Q.mode === m}" class="${Q.mode === m ? 'on' : ''}"${ok ? '' : ' disabled'}>${n}</button>`).join('')}</div>
@@ -292,17 +295,42 @@ async function refresh(turn) {
     tell();
   } catch (e) { $('#e3dInfo').innerHTML = `<p role="alert">${L('This model could not be loaded. Check the connection and try again.', 'تعذّر تحميل النموذج. راجع الاتصال بالإنترنت وحاول مرة أخرى.')}</p>`; throw e; } finally { busy(-1); }
 }
+/* ---------------------------------------------------------------- stages 1-8: photographs and drawings, no 3D model */
+const figs = (cs) => { const k = ar() ? 1 : 0; return (PHOTOS[cs] || []).map(([id, kd, e, a, by, lic, url]) => `<figure class="k${kd}"><button data-im="${id}" aria-label="${esc(k ? a : e)}"><img src="data-embryo/img/${id}.webp" alt="" loading="lazy"></button><figcaption><b>${esc(KIND[kd][k])}</b>${esc(k ? a : e)}<small dir="ltr"><a href="${url}" target="_blank" rel="noopener">${esc(by)}</a>, ${esc(lic)}</small></figcaption></figure>`).join(''); };
+const wire = (box) => { for (const b of box.querySelectorAll('[data-im]')) b.onclick = () => { location.hash = `image=${b.dataset.im}`; }; };
+function early(on) {
+  const w = $('#e3dWrap'); let p = $('#e3dPh'); if (!p) { p = document.createElement('div'); p.id = 'e3dPh'; p.tabIndex = 0; w.appendChild(p); }
+  w.classList.toggle('early', on); p.hidden = !on; $('#e3dBar').hidden = on; if (on) $('#e3dChips').hidden = true; return p;
+}
+function showEarly() {
+  const s = EARLY.find(x => x.cs === Q.early), k = ar() ? 1 : 0, p = early(true), box = $('#e3dInfo'); ++tok; Q.spin = false;
+  p.dir = box.dir = k ? 'rtl' : 'ltr'; p.setAttribute('aria-label', L('Pictures of this stage', 'صور هذه المرحلة'));
+  p.innerHTML = `<p class="lead">${s.none ? L('No openly licensed picture of a real human embryo of this stage was found, so only schemes are shown.', 'لم نجد صورة مرخّصة لجنين بشري حقيقي في هذه المرحلة، لذلك تظهر رسوم توضيحية فقط.') : s.cs === 1 ? L('A scheme, not a photograph of a real specimen. Press it to enlarge it.', 'رسم توضيحي وليس صورة لعينة حقيقية. اضغط على الرسم لتكبيره.') : L('Pictures, not a 3D model. Press a picture to enlarge it.', 'صور وليست نموذجًا ثلاثي الأبعاد. اضغط على الصورة لتكبيرها.')}</p><div class="fg n${PHOTOS[s.cs].length}">${figs(s.cs)}</div>`; wire(p); p.scrollTop = 0;
+  const row = (h, v) => `<tr><th scope="row">${h}</th><td>${v}</td></tr>`;
+  box.innerHTML = `<div class="hd"><button data-go="-1" class="icon" aria-label="${L('Previous stage', 'المرحلة السابقة')}"${s.cs === 1 ? ' disabled' : ''}>‹</button><div><small>${esc(t('e_cs', s.cs))}</small><h3>${esc(s.t[k])}</h3></div><button data-go="1" class="icon" aria-label="${L('Next stage', 'المرحلة التالية')}">›</button></div>
+    <table>${row(L('Age (days after fertilization)', 'العمر (أيام بعد الإخصاب)'), `<bdi dir="ltr">${s.day}</bdi><small>${L('revised 2010', 'مراجعة 2010')}: <bdi dir="ltr">≈ ${s.rev}</bdi></small>`)}${row(L('Size', 'الحجم'), `<bdi dir="ltr">${s.len} mm</bdi>`)}${row(L('Features', 'العلامات'), `<ul>${s.f[k].map(x => `<li>${esc(x)}</li>`).join('')}</ul>`)}</table>
+    ${OUT[s.cs] ? `<p class="note">${L('A 3D reconstruction of this stage exists in the 3D Atlas of Human Embryology (Amsterdam). Its licence, CC BY-NC-ND 4.0, does not allow adapted copies, so it is only linked here:', 'توجد إعادة بناء ثلاثية الأبعاد لهذه المرحلة في أطلس أمستردام 3D Atlas of Human Embryology. ورخصته CC BY-NC-ND 4.0 لا تسمح بنسخ معدّلة، لذلك نضع الرابط فقط:')} <a href="${OUT[s.cs]}" target="_blank" rel="noopener">3dembryoatlas.com</a></p>` : ''}
+    <div class="rel"><b>${L('Animations of this period', 'أنيميشن لهذه الفترة')}</b>${s.rel.map(id => `<button data-an="${id}">${esc(rel(id))}</button>`).join('')}</div>
+    <p class="cr">${L('Age and features: Moore, Persaud and Torchia, The Developing Human; O’Rahilly and Müller 1987 and 2010 (revised mean ages as listed by de Bakker, Life 2023;13:1084).', 'العمر والعلامات: Moore, Persaud and Torchia, The Developing Human؛ وO’Rahilly and Müller 1987 و2010 (متوسط الأعمار المراجَعة كما في de Bakker, Life 2023;13:1084).')}</p>`;
+  for (const b of box.querySelectorAll('[data-go]')) b.onclick = () => show3d(s.cs + +b.dataset.go);
+  for (const b of box.querySelectorAll('[data-an]')) b.onclick = () => dispatchEvent(new CustomEvent('atlas:anim', { detail: b.dataset.an }));
+  box.scrollTop = 0; mark(s.cs); dispatchEvent(new CustomEvent('atlas:where', { detail: `embryo=cs${s.cs}` }));
+}
+function mark(cs) { for (const b of $('#e3dStages').children) { const on = +b.dataset.cs === cs; if (on && !b.classList.contains('on')) { const p = b.parentElement; p.scrollLeft += b.getBoundingClientRect().left - p.getBoundingClientRect().left - p.clientWidth / 2 + b.offsetWidth / 2; } b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); } }
 export async function show3d(cs, opt = {}) {
   if (!started) {
     started = true; setup();
     const bar = $('#e3dStages'); bar.innerHTML = '';
+    for (const s of EARLY) { const b = document.createElement('button'); b.dataset.cs = s.cs; b.className = 'ph'; b.innerHTML = `CS${s.cs}<small dir="ltr">${s.day}</small>`; b.setAttribute('aria-label', `Carnegie stage ${s.cs}, day ${s.day}, pictures`); b.onclick = () => show3d(s.cs); bar.appendChild(b); }
     for (const s of CS) { const b = document.createElement('button'); b.dataset.cs = s.cs; b.innerHTML = `CS${s.cs}<small dir="ltr">${s.day}</small>`; b.setAttribute('aria-label', `Carnegie stage ${s.cs}, day ${s.day}`); b.onclick = () => show3d(s.cs); bar.appendChild(b); }
     $('#e3dSpin').onclick = () => { Q.spin = !Q.spin; bars(); kick(); };
     $('#e3dReset').onclick = () => fit(true, Q.mode === 'cut' ? viewOf[Q.ax]() : undefined);
     $('#e3dSnap').onclick = snap;
     if (calm) Q.spin = false;
   }
-  const first = !A; if (cs) Q.cs = Math.min(23, Math.max(9, +cs)); if ('with' in opt) { Q.b = +opt.with || null; Q.mode = opt.view || 'body'; } else if (opt.view) Q.mode = opt.view;
+  if (cs && +cs < 9) { Q.early = Math.max(1, Math.round(+cs)); showEarly(); return; } if (!cs && Q.early) { showEarly(); return; }
+  const first = !A || !!Q.early; if (Q.early) { Q.early = 0; early(false); size(); }
+  if (cs) Q.cs = Math.min(23, Math.max(9, +cs)); if ('with' in opt) { Q.b = +opt.with || null; Q.mode = opt.view || 'body'; } else if (opt.view) Q.mode = opt.view;
   await refresh(first);
 }
 function snap() {   // the saved picture carries its source and licence
@@ -311,5 +339,5 @@ function snap() {   // the saved picture carries its source and licence
   x.font = `${f}px sans-serif`; while (x.measureText(T).width > o.width - 20 && f > 7) { f--; x.font = `${f}px sans-serif`; } x.fillText(T, 10, c.height + h * 0.65);
   const a = document.createElement('a'); a.download = `embryo-CS${Q.cs}${half() ? `-CS${Q.b}` : ''}.png`; a.href = o.toDataURL('image/png'); a.click();
 }
-export function lang3d() { if (A) { bars(); paint(); dress(); } }
+export function lang3d() { if (Q.early) { showEarly(); return; } if (A) { bars(); paint(); dress(); } }
 export const dbg3d = { Q, mode, refresh, fit, get A() { return A; } };

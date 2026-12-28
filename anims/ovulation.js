@@ -1,7 +1,7 @@
 /* ---------- 299. The ovarian and uterine cycles */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e61';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e61';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e62';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e62';
 
 export default {
   id: 'ovulation', look: 'real', title: 'The ovarian and uterine cycles', ch: 'General embryology', sys: 'Genital system', dur: 46, poster: 0.6,
@@ -10,7 +10,7 @@ export default {
     [0, 'Hormonal control', 'Each month, gonadotrophin-releasing hormone from the hypothalamus drives the pituitary to release FSH and LH. These act on the ovary, and the ovarian hormones in turn shape the endometrium of the uterus, preparing it for a possible implantation.'],
     [0.24, 'The follicular phase', 'FSH recruits a group of follicles; one becomes dominant and grows into a mature, Graafian follicle with a fluid-filled antrum. Its granulosa cells make rising oestrogen, which rebuilds the endometrium in the proliferative phase. The primary oocyte inside is still arrested in prophase of meiosis I.'],
     [0.5, 'Ovulation', 'High oestrogen triggers a surge of LH. The oocyte completes meiosis I, forming a secondary oocyte and a polar body, and arrests again in metaphase II. About 36 hours after the surge the follicle ruptures and releases the oocyte with its cumulus cells, swept into the uterine tube by the fimbriae.'],
-    [0.74, 'The luteal phase', 'The ruptured follicle becomes the corpus luteum, which secretes progesterone and oestrogen and turns the endometrium into a secretory lining rich in glycogen. If no embryo implants, the corpus luteum regresses after about 14 days, progesterone falls and the functional layer of the endometrium is shed as menstruation. If an embryo does implant, its hCG rescues the corpus luteum.'],
+    [0.74, 'The luteal phase', 'The ruptured follicle becomes the corpus luteum, which secretes progesterone and oestrogen and turns the endometrium into a secretory lining rich in glycogen. If no embryo implants, the corpus luteum regresses 10 to 12 days after ovulation, progesterone falls and the functional layer of the endometrium is shed as menstruation. If an embryo does implant, its hCG rescues the corpus luteum.'],
   ],
   build(S) {
     const g = S.root, D = 46;

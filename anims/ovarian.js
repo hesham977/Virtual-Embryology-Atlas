@@ -1,6 +1,6 @@
 /* ---------- 93. The ovarian cycle and ovulation */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win } from '../anim.js?v=e61';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win } from '../anim.js?v=e62';
 
 export default {
   id: 'ovarian', look: 'real', title: 'The ovarian cycle: follicle development, ovulation and the corpus luteum', ch: 'General embryology', sys: 'Early development', dur: 46, poster: 0.52,
@@ -10,7 +10,7 @@ export default {
     [0.2, 'Growing follicles', 'The follicular cells become cuboidal and multiply to form the granulosa layer, and the zona pellucida forms around the oocyte. The surrounding stroma forms the theca interna, which makes androgens that granulosa cells convert to oestrogen.'],
     [0.4, 'The mature follicle', 'Fluid collects in an antrum, and usually only one dominant follicle reaches maturity. The oocyte sits on a mound of granulosa cells, the cumulus oophorus, and the follicle bulges from the ovarian surface.'],
     [0.56, 'Ovulation', 'A surge of luteinising hormone triggers completion of meiosis I and, about a day and a half later, rupture of the follicle. The secondary oocyte, surrounded by the corona radiata, is released and swept into the uterine tube by the fimbriae.'],
-    [0.74, 'Corpus luteum', 'The remaining granulosa and theca cells form the corpus luteum, which secretes progesterone and oestrogen to prepare the endometrium. If pregnancy occurs, hCG from the trophoblast maintains it; otherwise it degenerates after about 14 days into the corpus albicans.'],
+    [0.74, 'Corpus luteum', 'The remaining granulosa and theca cells form the corpus luteum, which secretes progesterone and oestrogen to prepare the endometrium. If pregnancy occurs, hCG from the trophoblast maintains it; otherwise it degenerates 10 to 12 days after ovulation into the corpus albicans.'],
   ],
   build(S) {
     const g = S.root, D = 46;

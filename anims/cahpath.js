@@ -1,18 +1,18 @@
 /* ---------- 394. The blocked pathway in congenital adrenal hyperplasia */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e61';
-import { grow, dots, R } from './_kit.js?v=e61';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e61';
-import { finger, closed } from './_hsec.js?v=e61';
-import { pathTube, tipR } from './_gut.js?v=e61';
-import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO, pelvis, testis, WAY } from './_gonad.js?v=e61';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e62';
+import { grow, dots, R } from './_kit.js?v=e62';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e62';
+import { finger, closed } from './_hsec.js?v=e62';
+import { pathTube, tipR } from './_gut.js?v=e62';
+import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO, pelvis, testis, WAY } from './_gonad.js?v=e62';
 
 export default {
   id: 'cahpath', look: 'real', title: 'Congenital adrenal hyperplasia: a blocked pathway and a loop that cannot stop', ch: 'Clinical embryology', sys: 'Genital system', dur: 82, poster: 0.55,
   cam: [0, 0, 6, 0, 0, 0], view: holdCam([[0, 0.1, 0.3, 8.0, 0, 0.3, 0], [0.2, 0.1, 0.3, 8.0, 0, 0.3, 0], [0.4, 0.1, 0.3, 8.0, 0, 0.3, 0], [0.62, 0.1, 0.3, 8.0, 0, 0.3, 0], [0.82, 0.1, 0.3, 8.0, 0, 0.3, 0], [1, 0.1, 0.3, 8.0, 0, 0.3, 0]]),
   steps: [
     [0, 'The normal pathway', 'The cortex of the suprarenal gland makes three kinds of hormones from one source, cholesterol. Two of the ways, to aldosterone and to cortisol, need the enzyme 21-hydroxylase, shown as a gate. The third way, to the androgens, does not need it. Cortisol tells the pituitary gland when it is enough.'],
-    [0.2, 'The gate is closed', 'In ninety percent of the cases of congenital adrenal hyperplasia this enzyme is missing. The disease is recessive. The gate is closed, and very little cortisol and aldosterone is made. The material piles up in front of the gate.'],
+    [0.2, 'The gate is closed', 'In more than ninety percent of the cases of congenital adrenal hyperplasia this enzyme is missing. The disease is recessive. The gate is closed, and very little cortisol and aldosterone is made. The material piles up in front of the gate.'],
     [0.4, 'The loop cannot stop', 'Without cortisol the pituitary gland gets no signal to stop. It makes more and more ACTH. The suprarenal gland grows large, and all the material goes the only open way, to the androgens. This begins already in the fetus, before the outer genital organs are complete.'],
     [0.62, 'Two consequences', 'In a girl the androgens make the clitoris large and join the labia. But the uterus and the ovaries are normal, because there is no anti-Müllerian hormone. In both sexes the lack of aldosterone causes loss of salt, with vomiting and shock in the first to third week. A boy looks normal at birth, so in him the danger is easily missed.'],
     [0.82, 'Treatment closes the loop', 'If cortisol is given as a medicine, the pituitary gland gets its signal again. ACTH falls, and the androgens become normal. A hormone that keeps salt is given as well. Many countries test all newborns with a drop of blood, so that treatment can begin before the salt crisis.'],

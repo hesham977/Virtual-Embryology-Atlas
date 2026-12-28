@@ -1,13 +1,13 @@
 /* ---------- 216. Congenital pulmonary airway malformation */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e61';
-import { R, dots } from './_kit.js?v=e61';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e62';
+import { R, dots } from './_kit.js?v=e62';
 
 export default {
   id: 'ccam', look: 'real', title: 'Congenital pulmonary airway malformation', ch: 'Clinical embryology', sys: 'Respiratory system', dur: 44, poster: 0.55,
   cam: [0.4, 0.6, 6.8, 0, 0, 0], view: keyCam([[0, 0.4, 0.6, 6.8, 0, 0, 0], [0.24, 1.6, 0.2, 4.6, 0.9, -0.3, 0], [0.5, 0.2, 0.8, 6.4, 0, 0, 0], [0.74, -1.2, 0.4, 5.6, 0.2, -0.2, 0], [1, 0.4, 0.6, 6.8, 0, 0, 0]]),
   steps: [
-    [0, 'Branching of the airways', 'The lung buds branch repeatedly into bronchi and bronchioles during the pseudoglandular period, from the fifth to the sixteenth week. Branching is controlled by signals between the endoderm of the bud and the surrounding mesenchyme.'],
+    [0, 'Branching of the airways', 'The lung buds branch repeatedly into bronchi and bronchioles during the pseudoglandular period, from the fifth to the seventeenth week. Branching is controlled by signals between the endoderm of the bud and the surrounding mesenchyme.'],
     [0.24, 'Overgrowth of bronchioles', 'In a congenital pulmonary airway malformation a part of a lobe is replaced by an overgrowth of terminal bronchiole-like tissue. It forms cysts of varying size, which connect to the airway, while normal alveoli are missing in that area. It usually affects one lobe.'],
     [0.5, 'Effects before birth', 'Most are found on the routine mid-pregnancy scan. Many shrink later in pregnancy, but a large lesion pushes the heart and mediastinum to the other side, compresses the oesophagus causing polyhydramnios, and can cause fetal hydrops. Its volume relative to head size predicts this risk.'],
     [0.74, 'After birth', 'Large lesions cause breathing difficulty at birth; others are silent but can become infected and carry a small risk of malignancy. Most are removed by lobectomy in infancy. A feeding artery from the aorta suggests a sequestration instead.'],

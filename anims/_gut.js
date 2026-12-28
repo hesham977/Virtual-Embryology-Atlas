@@ -1,7 +1,7 @@
 /* The adult course of the midgut and hindgut, seen from in front (the patient right is the viewer left), shared by the lecture animations 363-372. */
 import * as THREE from 'three';
-import { V } from '../anim.js?v=e61';
-import { vtube } from './_repro.js?v=e61';
+import { V } from '../anim.js?v=e62';
+import { vtube } from './_repro.js?v=e62';
 export const ADULT = {
   duo: [[-0.7, 0.75, 0], [-0.98, 0.3, 0], [-0.75, -0.2, 0], [-0.15, -0.28, 0], [0.3, 0.12, 0.05]],
   jej: [[0.3, 0.12, 0.05], [0.65, 0.22, 0.25], [1.15, 0.28, 0.25], [1.15, 0.03, 0.3], [0.5, -0.02, 0.3], [0.45, -0.25, 0.3], [1.15, -0.24, 0.25], [1.15, -0.5, 0.25], [0.45, -0.5, 0.3], [0.3, -0.72, 0.25]],

@@ -1,11 +1,11 @@
 /* ---------- 425. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e61';
-import { grow, dots, R } from './_kit.js?v=e61';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e61';
-import { finger, closed } from './_hsec.js?v=e61';
-import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e61';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow, RX, RC } from './_brain.js?v=e61';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e62';
+import { grow, dots, R } from './_kit.js?v=e62';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e62';
+import { finger, closed } from './_hsec.js?v=e62';
+import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e62';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow, RX, RC } from './_brain.js?v=e62';
 
 const FC = { cap: 0xf4ecd8, perm: 0xf0c040, fet: 0xe07848, med: 0x9a3050, glo: 0xf8dc70, fas: 0xf0b030, ret: 0xc87838 };
 export default {

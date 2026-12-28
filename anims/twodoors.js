@@ -1,13 +1,13 @@
 /* ---------- 489. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e61';
-import { grow, dots, R } from './_kit.js?v=e61';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e61';
-import { finger, closed } from './_hsec.js?v=e61';
-import { NC, star, spark, wire } from './_cord.js?v=e61';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e61';
-import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e61';
-import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e61';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e62';
+import { grow, dots, R } from './_kit.js?v=e62';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e62';
+import { finger, closed } from './_hsec.js?v=e62';
+import { NC, star, spark, wire } from './_cord.js?v=e62';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e62';
+import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e62';
+import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e62';
 
 export default {
   id: 'twodoors', look: 'real', title: 'Two closed doors: how mouth and anus open', ch: 'General embryology', sys: 'Digestive system', dur: 90, poster: 0.34,
@@ -16,7 +16,7 @@ export default {
     [0, 'A tube closed at both ends', 'This is a long cut through an embryo of the fourth week, with the head on the left. The gut tube is formed, but it is closed at both ends. In front the oropharyngeal membrane closes the foregut. Behind, the cloacal membrane closes the hindgut. Only the midgut is open, to the yolk sac.'],
     [0.2, 'The mouth pit', 'Now we go close to the head. Between the bulging brain above and the heart below lies a pit of ectoderm, the stomodeum. This is the future mouth. At its bottom lies the oropharyngeal membrane. It has only two layers, ectoderm outside and endoderm inside, without mesoderm.'],
     [0.4, 'The first door opens', 'About day twenty-six the membrane gets holes and breaks down. Now the mouth pit and the foregut are one space, and the fluid of the amniotic cavity can flow in. Later the fetus will swallow this fluid.'],
-    [0.6, 'The second door opens', 'At the tail end it takes longer. First a wedge of mesoderm, the urorectal septum, divides the cloaca into the urogenital sinus in front and the rectum behind. At the end of the seventh week the cloacal membrane breaks down. There are now two openings, one urogenital and one anal.'],
+    [0.6, 'The second door opens', 'At the tail end it takes longer. First a wedge of mesoderm, the urorectal septum, divides the cloaca into the urogenital sinus in front and the rectum behind. By the end of the eighth week the cloacal membrane breaks down; some books say the seventh. There are now two openings, one urogenital and one anal.'],
     [0.8, 'Why it matters', 'The place of the membranes stays important. In front of the first one the lining of the mouth comes from ectoderm, and behind it from endoderm. In the anal canal the upper part comes from endoderm and the lower part from ectoderm. If the anal membrane does not break, the newborn has a closed anus.'],
   ],
   build(S) {

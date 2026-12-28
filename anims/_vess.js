@@ -1,7 +1,7 @@
 /* Vessel systems that change from the embryonic to the adult pattern (seen from in front: the patient's right is the viewer's left).
    Each segment: four embryonic points, four adult points (null = the segment disappears), radii and a colour. */
 import * as THREE from 'three';
-import { V, lerp, tissue, crv, setOp } from '../anim.js?v=e61';
+import { V, lerp, tissue, crv, setOp } from '../anim.js?v=e62';
 const G4 = (P) => { const c = crv(P.map(p => V(p[0], p[1], p[2] ?? 0))); return Array.from({ length: 7 }, (_, i) => c.getPointAt(i / 6)); };
 export class Vess {
   constructor(g, defs) { this.s = {}; this.g = g; for (const [n, E, A, re, ra, c] of defs) { const mat = tissue(c, { fade: true, rough: 0.35 }), m = new THREE.Mesh(new THREE.BufferGeometry(), mat); g.add(m); const e = G4(E); this.s[n] = { m, mat, e, a: A ? G4(A) : e, gone: !A, re, ra: ra ?? re, c, k: '', base: new THREE.Color(c), p: e.map(q => q.clone()) }; } }

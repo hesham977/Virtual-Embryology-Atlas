@@ -1,10 +1,10 @@
 /* ---------- 372. Anorectal anomalies in boys and girls (sagittal section, front on the viewer left) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, setOp } from '../anim.js?v=e61';
-import { grow, dots, R } from './_kit.js?v=e61';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e61';
-import { finger, closed } from './_hsec.js?v=e61';
-import { ADULT, GC, pathTube, tipR } from './_gut.js?v=e61';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, setOp } from '../anim.js?v=e62';
+import { grow, dots, R } from './_kit.js?v=e62';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e62';
+import { finger, closed } from './_hsec.js?v=e62';
+import { ADULT, GC, pathTube, tipR } from './_gut.js?v=e62';
 
 export default {
   id: 'arfistula', look: 'real', title: 'Anorectal anomalies: where the rectum ends in boys and in girls', ch: 'Clinical embryology', sys: 'Digestive system', dur: 82, poster: 0.3,
@@ -13,7 +13,7 @@ export default {
     [0, 'Normal boy', 'This is a section along the midline of the pelvis of a newborn boy, with the front on the left. The bladder and the urethra lie in front, and the rectum behind. The anal canal opens on the skin, and the muscles of continence surround it.'],
     [0.2, 'Boys: into the urethra', 'If the cloaca is not divided correctly, the rectum ends blindly and too far forward. In boys it usually opens by a narrow fistula into the urethra. There is no anus, and stool or gas appears in the urine. The higher the rectum ends, the weaker the muscles usually are.'],
     [0.4, 'Girls: into the vestibule', 'In girls the uterus and the vagina lie between bladder and rectum. The fistula therefore ends most often in the vestibule, just behind the opening of the vagina, and only rarely in the vagina itself. It is easily overlooked, because the baby does pass stool.'],
-    [0.62, 'Low forms', 'In the low forms the rectum has passed through the muscles. It opens by a small fistula on the skin in front of the normal place, or only a thin membrane closes the anus. This is the imperforate anus in the strict sense. The anal membrane did not break in the seventh week. These children have the best results.'],
+    [0.62, 'Low forms', 'In the low forms the rectum has passed through the muscles. It opens by a small fistula on the skin in front of the normal place, or only a thin membrane closes the anus. This is the imperforate anus in the strict sense. The anal membrane, which should break by the end of the eighth week, did not open. These children have the best results.'],
     [0.82, 'Look at every newborn', 'About one in five thousand newborns has an anorectal anomaly. The diagnosis is made by looking, not by a machine. Then the urine is checked for stool, and the baby is examined for the other defects of the VACTERL group: vertebrae, heart, trachea and oesophagus, kidneys and limbs.'],
   ],
   build(S) {

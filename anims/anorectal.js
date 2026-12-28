@@ -1,12 +1,12 @@
 /* ---------- 55. Anorectal malformations */
 import * as THREE from 'three';
-import { Flow, M, V, ellip, keyCam, setOp, ss, win, tube } from '../anim.js?v=e61';
+import { Flow, M, V, ellip, keyCam, setOp, ss, win, tube } from '../anim.js?v=e62';
 
 export default {
   id: 'anorectal', look: 'real', title: 'Anorectal malformations (imperforate anus)', ch: 'Clinical embryology', sys: 'Digestive system', dur: 44, poster: 0.5,
   cam: [5.6, 0.2, 3.0, 0, -0.6, 0], view: keyCam([[0, 5.8, 0.4, 3.4, 0, -0.4, 0], [0.2, 4.6, -1.0, 2.6, 0, -1.6, 0], [0.4, 5.6, 0.0, 3.0, 0, -0.8, 0], [0.62, 4.8, -0.8, 2.4, 0, -1.4, 0], [0.82, 5.6, 0.4, 3.6, 0, -0.6, 0], [1, 5.8, 0.4, 3.4, 0, -0.4, 0]]),
   steps: [
-    [0, 'The normal anorectal canal', 'The urorectal septum divides the cloaca into the urogenital sinus in front and the anorectal canal behind. The upper two thirds of the anal canal come from the hindgut; the lower third from the anal pit of ectoderm. The anal membrane between them breaks down in week 8.'],
+    [0, 'The normal anorectal canal', 'The urorectal septum divides the cloaca into the urogenital sinus in front and the anorectal canal behind. The upper two thirds of the anal canal come from the hindgut; the lower third from the anal pit of ectoderm. The anal membrane between them breaks down by the end of week 8.'],
     [0.2, 'Imperforate anus', 'If the anal membrane fails to perforate, a thin membrane closes the anus. More often the canal itself fails to form properly. Anorectal malformations affect about 1 in 5,000 newborns and are often part of the VACTERL association.'],
     [0.4, 'High anomalies', 'In anorectal agenesis the rectum ends above the puborectalis sling, usually with a fistula: to the urethra or bladder in boys, or to the vestibule or vagina in girls. It results from abnormal development of the urorectal septum. Meconium may appear in the urine.'],
     [0.62, 'Low anomalies', 'In low anomalies the rectum passes through the puborectalis sling but opens in the wrong place, for example by a perineal fistula in front of the normal site, or through a narrow anal stenosis.'],

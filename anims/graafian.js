@@ -1,13 +1,13 @@
 /* ---------- 476. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e61';
-import { grow, dots, R } from './_kit.js?v=e61';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e61';
-import { finger, closed } from './_hsec.js?v=e61';
-import { NC, star, spark, wire } from './_cord.js?v=e61';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e61';
-import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e61';
-import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e61';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e62';
+import { grow, dots, R } from './_kit.js?v=e62';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e62';
+import { finger, closed } from './_hsec.js?v=e62';
+import { NC, star, spark, wire } from './_cord.js?v=e62';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e62';
+import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e62';
+import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e62';
 
 export default {
   id: 'graafian', look: 'real', title: 'From primary to mature follicle: zona, antrum, theca and corona', ch: 'General embryology', sys: 'Genital system', dur: 86, poster: 0.72,

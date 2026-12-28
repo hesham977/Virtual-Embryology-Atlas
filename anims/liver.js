@@ -1,6 +1,6 @@
 /* ---------- 141. Development of the liver */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, SPHs } from '../anim.js?v=e61';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube, SPHs } from '../anim.js?v=e62';
 
 export default {
   id: 'liver', look: 'real', title: 'Development of the liver: hepatic bud, sinusoids and fetal blood formation', ch: 'Systemic embryology', sys: 'Digestive system', dur: 46, poster: 0.62,

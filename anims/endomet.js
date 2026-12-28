@@ -1,8 +1,8 @@
 /* ---------- 317. The endometrium through one menstrual cycle */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, ball, ss, setOp, lerp, tissue, win } from '../anim.js?v=e61';
-import { R, dots } from './_kit.js?v=e61';
-import { matte, holdCam } from './_repro.js?v=e61';
+import { V, M, ellip, tube, reTube, ball, ss, setOp, lerp, tissue, win } from '../anim.js?v=e62';
+import { R, dots } from './_kit.js?v=e62';
+import { matte, holdCam } from './_repro.js?v=e62';
 
 export default {
   id: 'endomet', look: 'real', title: 'The endometrium: menstrual, proliferative and secretory phases', ch: 'General embryology', sys: 'Genital system', dur: 80, poster: 0.72,
@@ -12,7 +12,7 @@ export default {
     [0.24, 'Menstrual phase', 'When the corpus luteum fails, progesterone and oestrogen fall. The spiral arteries contract, the functional layer loses its blood supply, dies and is shed. This takes about five days, with a blood loss of twenty to eighty millilitres. The first day of bleeding is day one of the cycle.'],
     [0.46, 'Proliferative phase', 'Oestrogen from the growing follicles now rebuilds the lining. The surface heals from the stumps of the glands, straight glands grow up, and by day fourteen the endometrium is two to three times thicker. Around ovulation the cervical mucus becomes thin and lets sperm pass.'],
     [0.68, 'Secretory phase', 'After ovulation the corpus luteum makes progesterone. The glands become coiled and pour out glycogen and mucus, the spiral arteries grow almost to the surface, and the stroma swells with fluid. About the sixth day of this phase, day twenty or twenty-one, a blastocyst can implant.'],
-    [0.9, 'Pregnancy or a new cycle', 'If a blastocyst implants, its hCG keeps the corpus luteum alive, progesterone stays high, and the endometrium becomes the decidua. If not, the corpus luteum fades after about fourteen days, the hormones fall, and the cycle starts again.'],
+    [0.9, 'Pregnancy or a new cycle', 'If a blastocyst implants, its hCG keeps the corpus luteum alive, progesterone stays high, and the endometrium becomes the decidua. If not, the corpus luteum fades after ten to twelve days, the hormones fall, and the cycle starts again.'],
   ],
   build(S) {
     const g = S.root, D = 80, W = 4.4, Z = 1.0, Y0 = -1.3, B = 0.45;

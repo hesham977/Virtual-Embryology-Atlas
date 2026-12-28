@@ -1,6 +1,6 @@
 /* ---------- 21. Limb development */
 import * as THREE from 'three';
-import { Blobs, M, V, ellip, keyCam, lerp, mixC, setOp, ss, win, tube, reTube } from '../anim.js?v=e61';
+import { Blobs, M, V, ellip, keyCam, lerp, mixC, setOp, ss, win, tube, reTube } from '../anim.js?v=e62';
 
 export default {
   id: 'limb', look: 'real', title: 'Limb development: bud, AER, digits and rotation', ch: 'Systemic embryology', dur: 50, poster: 0.62,
@@ -11,7 +11,7 @@ export default {
     [0.36, 'Hand and foot plates (week 6)', 'The distal end flattens into a hand plate, and the limb divides into segments: arm, forearm and hand. Condensations of mesenchyme form the digital rays.'],
     [0.5, 'Separating the digits (weeks 6–8)', 'Programmed cell death removes the tissue between the rays, and the fingers and toes separate. The mesenchyme condenses into hyaline cartilage models of the bones, which later ossify.'],
     [0.66, 'Rotation of the limbs (week 7)', 'The limbs rotate in opposite directions. The upper limb turns 90 degrees laterally, so the elbow points back and the thumb lies laterally. The lower limb turns about 90 degrees medially, so the knee points forward and the big toe lies medially. This explains the spiral pattern of the dermatomes.'],
-    [0.84, 'Clinical correlations', 'Thalidomide in weeks 4 to 7 caused amelia and phocomelia. Failure of interdigital cell death gives syndactyly; an extra ray gives polydactyly. Abnormal SHH signalling also causes polydactyly, and amniotic bands can amputate digits.'],
+    [0.84, 'Clinical correlations', 'Thalidomide between about days 24 and 36 caused amelia and phocomelia. Failure of interdigital cell death gives syndactyly; an extra ray gives polydactyly. Abnormal SHH signalling also causes polydactyly, and amniotic bands can amputate digits.'],
   ],
   build(S) {
     const g = S.root, SK = 0xf0b9a4, BUD = 0xe99a86, RAY = 0xc9667a, DARK = 0xb5576d;

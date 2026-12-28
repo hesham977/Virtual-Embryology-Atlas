@@ -247,3 +247,11 @@ body.mbig #e3dBar,body.mbig #e3dChips{padding:6px 8px} body.mbig #e3d #e3dMain{f
 #aSeek{min-height:24px} #qbExit{min-height:24px} #e3dSc{width:24px;height:24px;vertical-align:middle}
 #e3dInfo .note{margin:10px 0;padding:8px 12px;border-inline-start:3px solid var(--gold);font-size:13.5px;line-height:1.6}
 @media (min-width:901px){ #e3dChips{max-height:112px;overflow-y:auto} }
+/* stages 1-8: pictures */
+#e3dWrap.early>:not(#e3dPh){visibility:hidden} #e3dPh{position:absolute;inset:0;overflow:auto;padding:14px 16px;z-index:3} #e3dPh[hidden]{display:none} #e3dPh .lead{margin:0 0 10px;font-size:13.5px;color:var(--mut)}
+.fg{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))} .fg figure{margin:0;border:1px solid var(--line2);border-radius:14px;overflow:hidden} .fg button{all:unset;display:block;width:100%;cursor:zoom-in;background:#0b0c0f} .fg button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px} .fg img{display:block;width:100%;height:230px;object-fit:contain}
+.fg figcaption{padding:8px 11px 10px;font-size:13px;line-height:1.45} .fg figcaption b{display:block;font-size:11.5px;color:var(--gold)} :root[data-theme=light] .fg figcaption b{color:#7a4f0c} .fg small{display:block;font-size:11.5px;color:var(--mut);margin-top:3px} .fg .ks figcaption b{color:inherit;opacity:.85} .fg a{color:inherit}
+#e3dPh .n1,#e3dPh .n2{grid-template-columns:repeat(auto-fit,minmax(260px,420px));justify-content:center} #e3dPh .n1 img,#e3dPh .n2 img{height:300px}
+.phs{margin:12px 0} .phs .fg{grid-template-columns:1fr 1fr;gap:8px;margin-top:6px} .phs .fg img{height:96px}
+#e3dStages .ph:not(.on){border-style:dashed;opacity:.9} @media (min-width:901px){#e3dStages{overflow-x:auto;scrollbar-width:thin} #e3dStages button{min-width:36px;font-size:11.5px;padding:4px 1px 3px}}
+#e3dBar[hidden]{display:none}

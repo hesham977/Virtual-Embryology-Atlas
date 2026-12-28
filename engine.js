@@ -1,5 +1,5 @@
 /* The 3D engine (three.js, about 700 KB) is fetched when the first animation or 3D embryo is opened, or quietly afterwards; the first page does not wait for it. */
-const V = 'e61';
+const V = 'e62';
 export const ANIMS = await fetch(`anims/index.json?v=${V}`).then(r => r.json()).catch(() => []);
 let A = null, E = null;
 const anim = async () => A || (A = await import(`./anim.js?v=${V}`)), emb = async () => E || (E = await import(`./embryo3d.js?v=${V}`));

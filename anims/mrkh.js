@@ -1,12 +1,12 @@
 /* ---------- 224. Müllerian agenesis (MRKH syndrome) */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e61';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e62';
 
 export default {
   id: 'mrkh', look: 'real', title: 'Müllerian agenesis (Mayer-Rokitansky-Küster-Hauser syndrome)', ch: 'Clinical embryology', sys: 'Genital system', dur: 44, poster: 0.62,
   cam: [0.4, 0.4, 6.8, 0, -0.2, 0], view: keyCam([[0, 0.4, 0.4, 6.8, 0, -0.2, 0], [0.24, 0.6, 0.6, 5.2, 0, -0.4, 0], [0.5, 1.6, 0.4, 5.6, 0, -0.4, 0], [0.74, 0.4, -0.4, 5.8, 0, -1.0, 0], [1, 0.4, 0.4, 6.8, 0, -0.2, 0]]),
   steps: [
-    [0, 'The paramesonephric ducts', 'In a female fetus, without anti-Müllerian hormone, the paramesonephric ducts persist. Their upper ends stay separate as the uterine tubes, and from the eighth week their lower ends fuse in the midline to form the uterus and the upper part of the vagina.'],
+    [0, 'The paramesonephric ducts', 'In a female fetus, without anti-Müllerian hormone, the paramesonephric ducts persist. Their upper ends stay separate as the uterine tubes, and in the eighth to ninth week their lower ends fuse in the midline to form the uterus and the upper part of the vagina.'],
     [0.24, 'Meeting the urogenital sinus', 'The fused ducts reach the back of the urogenital sinus, where the sinovaginal bulbs form a solid vaginal plate. The plate canalises by the fifth month to form the lower vagina.'],
     [0.5, 'Agenesis of the ducts', 'In Mayer-Rokitansky-Küster-Hauser syndrome the paramesonephric ducts fail to develop in a 46,XX individual. The uterus and upper vagina are absent or present only as small rudiments. The ovaries come from the gonadal ridge, not these ducts, so they are normal, and puberty and breast development are normal.'],
     [0.74, 'Presentation and care', 'It presents with primary amenorrhoea in a girl with normal secondary sexual characteristics and a short, blind vagina. Kidney anomalies, including a single kidney, and skeletal anomalies are common. A neovagina can be created by dilators or surgery; motherhood is possible through surrogacy and, increasingly, uterus transplantation.'],
