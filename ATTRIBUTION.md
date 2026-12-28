@@ -4,7 +4,15 @@ The Virtual Embryology Atlas is a free, non-commercial teaching resource by Prof
 
 ## Images
 
-All images except the MRI sections and the HDBR photographs of the last part of this page come from [Wikimedia Commons](https://commons.wikimedia.org) and were chosen only when their licence allows reuse: public domain, CC0, CC BY or CC BY-SA. Each image is shown unchanged apart from resizing and conversion to WebP; every image in the atlas also shows its author, licence and a link to its source page. The titles and descriptions were written for this atlas. Images under a CC BY-SA licence remain under that licence.
+All images except the MRI sections and the HDBR photographs of the last part of this page, and six pictures of early embryos (listed below), come from [Wikimedia Commons](https://commons.wikimedia.org) and were chosen only when their licence allows reuse: public domain, CC0, CC BY or CC BY-SA. Each image is shown unchanged apart from resizing and conversion to WebP; every image in the atlas also shows its author, licence and a link to its source page. The titles and descriptions were written for this atlas. Images under a CC BY-SA licence remain under that licence.
+
+### Six pictures of early human embryos from open-access articles
+
+| Images | Source | Licence | Changes |
+|---|---|---|---|
+| `e4101`, `e4102` | Nicoli A, Capodanno F, Moscato L, Rondini I, Villani MT, Tuzio A, La Sala GB. *Reprod Biol Endocrinol* 2010;8:77, figure 2, panels C and D. doi [10.1186/1477-7827-8-77](https://doi.org/10.1186/1477-7827-8-77) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | panels cut out |
+| `e4103`, `e4104` | Ruane PT, Garner T, Parsons L, Babbington PA, Kimber SJ, Stevens A, Westwood M, Brison DR, Aplin JD. *Hum Reprod* 2022;37:777–792, figure 1A and four frames of supplementary movie S1. doi [10.1093/humrep/deac008](https://doi.org/10.1093/humrep/deac008) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | panel cut out and enlarged; frames joined and numbered |
+| `e4105`, `e4106` | Molè MA, Coorens THH, Shahbazi MN, Weberling A, Weatherbee BAT, et al. *Nat Commun* 2021;12:3679, figures 4d and 3c. doi [10.1038/s41467-021-23758-w](https://doi.org/10.1038/s41467-021-23758-w) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | panels cut out and joined |
 
 ## 3D embryos
 

@@ -1,8 +1,8 @@
 /* ---------- 309. Basal nuclei and internal capsule (coronal section of the forebrain) */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, setOp, lerp, slabGeom, Slab, tissue } from '../anim.js?v=e62';
-import { grow, dots, R } from './_kit.js?v=e62';
-import { vtube } from './_repro.js?v=e62';
+import { V, M, ellip, tube, keyCam, ss, setOp, lerp, slabGeom, Slab, tissue } from '../anim.js?v=e63';
+import { grow, dots, R } from './_kit.js?v=e63';
+import { vtube } from './_repro.js?v=e63';
 
 // The left half is a mirror image: the outline is flipped and re-ordered so that its surfaces still face outward.
 class MSlab extends Slab { constructor(m, s) { super(m); this.s = s; } set(loop, a, b) { super.set(this.s > 0 ? loop : loop.map(p => [-p[0], p[1]]).reverse(), a, b); } }

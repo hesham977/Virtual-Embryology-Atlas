@@ -1,7 +1,7 @@
 /* ---------- 304. Primary, secondary and tertiary chorionic villi (cut-away) */
 import * as THREE from 'three';
-import { V, keyCam, ss, setOp, lerp, tube, Flow, tissue, RBC, M } from '../anim.js?v=e62';
-import { grow, dots, R } from './_kit.js?v=e62';
+import { V, keyCam, ss, setOp, lerp, tube, Flow, tissue, RBC, M } from '../anim.js?v=e63';
+import { grow, dots, R } from './_kit.js?v=e63';
 
 export default {
   id: 'villi', look: 'real', title: 'Chorionic villi: primary, secondary and tertiary', ch: 'General embryology', sys: 'Placenta and membranes', dur: 80, poster: 0.68,

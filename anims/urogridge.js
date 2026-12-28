@@ -1,10 +1,10 @@
 /* ---------- 373. Intermediate mesoderm and the urogenital ridge (cross-section, back at the top) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e62';
-import { grow, dots, R } from './_kit.js?v=e62';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e62';
-import { finger, closed } from './_hsec.js?v=e62';
-import { pathTube, tipR } from './_gut.js?v=e62';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e63';
+import { grow, dots, R } from './_kit.js?v=e63';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e63';
+import { finger, closed } from './_hsec.js?v=e63';
+import { pathTube, tipR } from './_gut.js?v=e63';
 
 export default {
   id: 'urogridge', look: 'real', title: 'Intermediate mesoderm and the urogenital ridge', ch: 'Systemic embryology', sys: 'Urinary system', dur: 80, poster: 0.5,

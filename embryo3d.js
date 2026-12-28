@@ -5,12 +5,12 @@
    All models lie in one frame: x = left of the embryo, y = cranial, z = ventral. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, lang } from './i18n.js?v=e62';
-import { STAGES as CS, NAMES, SRC, HEART, BLOOD, nameOf } from './stages.js?v=e62';
-import { EARLY, PHOTOS, KIND, OUT } from './early.js?v=e62';
+import { t, lang } from './i18n.js?v=e63';
+import { STAGES as CS, NAMES, SRC, HEART, BLOOD, nameOf } from './stages.js?v=e63';
+import { EARLY, PHOTOS, KIND, OUT } from './early.js?v=e63';
 
 const $ = (s) => document.querySelector(s);
-const DIR = 'data-embryo/3d/', VER = 'e1', NV = 'e62';
+const DIR = 'data-embryo/3d/', VER = 'e1', NV = 'e63';
 const cache = {};
 /* the six NIH 3D surfaces, also used by the growth animation */
 export const STAGES = [
@@ -305,7 +305,7 @@ function early(on) {
 function showEarly() {
   const s = EARLY.find(x => x.cs === Q.early), k = ar() ? 1 : 0, p = early(true), box = $('#e3dInfo'); ++tok; Q.spin = false;
   p.dir = box.dir = k ? 'rtl' : 'ltr'; p.setAttribute('aria-label', L('Pictures of this stage', 'صور هذه المرحلة'));
-  p.innerHTML = `<p class="lead">${s.none ? L('No openly licensed picture of a real human embryo of this stage was found, so only schemes are shown.', 'لم نجد صورة مرخّصة لجنين بشري حقيقي في هذه المرحلة، لذلك تظهر رسوم توضيحية فقط.') : s.cs === 1 ? L('A scheme, not a photograph of a real specimen. Press it to enlarge it.', 'رسم توضيحي وليس صورة لعينة حقيقية. اضغط على الرسم لتكبيره.') : L('Pictures, not a 3D model. Press a picture to enlarge it.', 'صور وليست نموذجًا ثلاثي الأبعاد. اضغط على الصورة لتكبيرها.')}</p><div class="fg n${PHOTOS[s.cs].length}">${figs(s.cs)}</div>`; wire(p); p.scrollTop = 0;
+  p.innerHTML = `<p class="lead">${s.lab ? L('In the uterus this stage cannot be photographed alive. The first two pictures show real human embryos in the laboratory; the others are schemes. Press a picture to enlarge it.', 'لا يمكن تصوير هذه المرحلة حية داخل الرحم. أول صورتين لأجنة بشرية حقيقية في المعمل، والباقي رسوم توضيحية. اضغط على الصورة لتكبيرها.') : L('Pictures, not a 3D model. Press a picture to enlarge it.', 'صور وليست نموذجًا ثلاثي الأبعاد. اضغط على الصورة لتكبيرها.')}</p><div class="fg n${PHOTOS[s.cs].length}">${figs(s.cs)}</div>`; wire(p); p.scrollTop = 0;
   const row = (h, v) => `<tr><th scope="row">${h}</th><td>${v}</td></tr>`;
   box.innerHTML = `<div class="hd"><button data-go="-1" class="icon" aria-label="${L('Previous stage', 'المرحلة السابقة')}"${s.cs === 1 ? ' disabled' : ''}>‹</button><div><small>${esc(t('e_cs', s.cs))}</small><h3>${esc(s.t[k])}</h3></div><button data-go="1" class="icon" aria-label="${L('Next stage', 'المرحلة التالية')}">›</button></div>
     <table>${row(L('Age (days after fertilization)', 'العمر (أيام بعد الإخصاب)'), `<bdi dir="ltr">${s.day}</bdi><small>${L('revised 2010', 'مراجعة 2010')}: <bdi dir="ltr">≈ ${s.rev}</bdi></small>`)}${row(L('Size', 'الحجم'), `<bdi dir="ltr">${s.len} mm</bdi>`)}${row(L('Features', 'العلامات'), `<ul>${s.f[k].map(x => `<li>${esc(x)}</li>`).join('')}</ul>`)}</table>
