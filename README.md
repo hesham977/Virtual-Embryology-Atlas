@@ -16,7 +16,7 @@ Free, non-commercial embryology atlas by Prof. Hesham N. Mustafa, covering **gen
   kept only in the reader's browser. Every image, animation, stage and case has its own link.
 - **65 structures** with one identifier each: images, animations and embryos of a structure on one page, with direct links to the same structure
   in the anatomy, histology and radiology atlases.
-- Written narration for every animation; Arabic text for 120 animations so far.
+- Written narration for every animation; Arabic text for 250 animations so far.
 - Interface in 10 languages; content in English.
 
 Live site: https://hesham977.github.io/Virtual-Embryology-Atlas/  

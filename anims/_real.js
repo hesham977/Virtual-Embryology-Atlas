@@ -1,6 +1,6 @@
 /* Real human embryos of the 3D section (HDBR Atlas and MRI collection, CC BY-NC-SA 4.0, see ATTRIBUTION.md) as actors of an animation. */
 import * as THREE from 'three';
-import { loadPack } from '../embryo3d.js?v=e58';
+import { loadPack } from '../embryo3d.js?v=e59';
 const HUE = { ntube: 0xe6c34a, somites: 0xe9e4d8, crest: 0xffb347, drg: 0xff9f3f, nerves: 0xffe6a0, eyes: 0x4a78e0, otic: 0x2fb1cc, heart: 0xc4161f, vessels: 0xc23b6b, lungs: 0xf08ca6, liver: 0x5a2413, stomach: 0x58b39a, gut: 0x67bd78, pancreas: 0xd9c26a, suprarenals: 0xf08a2c, meso: 0xa87be0, kidneys: 0x9a58cc };
 /* acts: [{src, cs, a, b, size, show: [organs in full colour], body: opacity}] ; returns update(t) and where(i, organ) for labels */
 export function cast(S, acts, turn = () => Math.PI / 2) {

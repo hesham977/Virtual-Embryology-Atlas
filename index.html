@@ -9,8 +9,8 @@
 <script src="guard.js?v=1"></script>
 <meta name="description" content="Free virtual embryology atlas: general and systemic (special) embryology with openly licensed images, real 3D human embryos (Carnegie stages 11–23) with their organs and MRI sections and step-by-step 3D animations, in 10 languages.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161719'/%3E%3Cpath d='M9 23 23 9' stroke='%23e7c98f' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='21' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='11' cy='24' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='21' cy='8' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='24' cy='11' r='2.6' fill='%23e7c98f'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=e58">
-<link rel="stylesheet" href="site.css?v=e58">
+<link rel="stylesheet" href="style.css?v=e59">
+<link rel="stylesheet" href="site.css?v=e59">
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
 </script>
@@ -19,18 +19,18 @@
 <meta name="copyright" content="© 2026 Prof. Hesham N. Mustafa. Original scientific content: all rights reserved.">
 <meta name="tdm-reservation" content="1">
 <link rel="license" href="LICENSE">
-<link rel="stylesheet" href="protect.css?v=e58">
+<link rel="stylesheet" href="protect.css?v=e59">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Virtual Embryology Atlas", "url": "https://hesham977.github.io/Virtual-Embryology-Atlas/", "author": {"@type": "Person", "name": "Prof. Hesham N. Mustafa", "identifier": "https://orcid.org/0000-0003-1188-2187"}, "copyrightHolder": {"@type": "Person", "name": "Prof. Hesham N. Mustafa"}, "copyrightYear": 2026, "license": "https://hesham977.github.io/Virtual-Embryology-Atlas/LICENSE", "isAccessibleForFree": true}</script>
-<link rel="stylesheet" href="phone.css?v=e58">
-<link rel="preload" as="fetch" crossorigin href="data-embryo/index.json?v=e58">
-<link rel="preload" as="fetch" crossorigin href="anims/index.json?v=e58">
-<link rel="modulepreload" href="i18n.js?v=e58">
-<link rel="modulepreload" href="embryo.js?v=e58">
-<link rel="modulepreload" href="plus.js?v=e58">
-<link rel="modulepreload" href="structs.js?v=e58">
-<link rel="modulepreload" href="engine.js?v=e58">
-<link rel="modulepreload" href="stages.js?v=e58">
-<link rel="modulepreload" href="lectures.js?v=e58">
+<link rel="stylesheet" href="phone.css?v=e59">
+<link rel="preload" as="fetch" crossorigin href="data-embryo/index.json?v=e59">
+<link rel="preload" as="fetch" crossorigin href="anims/index.json?v=e59">
+<link rel="modulepreload" href="i18n.js?v=e59">
+<link rel="modulepreload" href="embryo.js?v=e59">
+<link rel="modulepreload" href="plus.js?v=e59">
+<link rel="modulepreload" href="structs.js?v=e59">
+<link rel="modulepreload" href="engine.js?v=e59">
+<link rel="modulepreload" href="stages.js?v=e59">
+<link rel="modulepreload" href="lectures.js?v=e59">
 </head>
 <body class="rad histoSite embryoSite">
 <a class="skip" href="#hGal">Skip to the atlas</a>
@@ -87,7 +87,7 @@
   </section>
   <div id="stats" hidden></div>
   <footer>
-    <p>Checked against standard reference textbooks. The four atlases (Anatomy, Histology, Embryology, Radiology) are updated continuously; our goal is a scientific accuracy of 98&nbsp;%.</p>
+    <p>Checked against standard reference textbooks. The four atlases (Anatomy, Histology, Embryology, Radiology) are updated continuously.</p>
     <p>&copy; 2026 Prof. Hesham N. Mustafa. Interface, software and the original 3D animations. Underlying images and 3D embryo models remain the property of their owners under the licences below.</p>
     <p>Images: Wikimedia Commons, each under its own open licence (public domain, CC0, CC BY or CC BY-SA), with author, licence and source shown on every image; see <a href="ATTRIBUTION.md">ATTRIBUTION</a>. Lecture pictures from the companion atlases: Digital Histology (VCU) and University of Michigan, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; 3D Anatomy Atlas models, CC BY-SA 4.0. 3D embryos: <a href="https://hdbratlas.org" target="_blank" rel="noopener">HDBR Atlas</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; Brad Smith, <a href="https://humanembryo.embryo.brsimage.com/" target="_blank" rel="noopener">Multi-dimensional Human Embryo</a>, CC BY-NC-SA 4.0; kbrowne, <a href="https://3d.nih.gov" target="_blank" rel="noopener">NIH 3D</a>, Virtual Human Embryo project (Carnegie Collection), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, adapted. Animations: original, all rights reserved; program code: MIT. Narration: original script, synthetic voice (Kokoro-82M, Apache 2.0). Part of a set with the <a href="https://hesham977.github.io/Anatomy-Atlas/">3D Anatomy Atlas</a> and the <a href="https://hesham977.github.io/Virtual-Histology-Atlas/">Virtual Histology Atlas</a>. Question bank and clinical cases: original material written for this atlas. Free, non-commercial educational use; not a diagnostic tool.</p>
     <p><b>Original scientific content: all rights reserved.</b> Free to use on this website for personal study. Any copying, re-hosting, modification, sale or AI training use needs prior written permission: <a href="mailto:hesham9770@gmail.com">hesham9770@gmail.com</a>. The program code is <a href="LICENSE">GNU AGPL 3.0</a> and third-party material keeps its own licence. See <a href="LICENSE">LICENSE</a>.</p>
@@ -160,9 +160,9 @@
 </section>
 <div id="lesMenu" hidden></div>
 
-<script type="module" src="site.js?v=e58"></script>
-<script type="module" src="qbank.js?v=e58"></script>
-<script type="module" src="stats.js?v=e58"></script>
-<script type="module" src="phone.js?v=e58"></script>
+<script type="module" src="site.js?v=e59"></script>
+<script type="module" src="qbank.js?v=e59"></script>
+<script type="module" src="stats.js?v=e59"></script>
+<script type="module" src="phone.js?v=e59"></script>
 </body>
 </html>

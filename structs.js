@@ -1,9 +1,9 @@
 /* Virtual Embryology Atlas: one identifier for a structure in the four atlases. Address: #structure=liver, the list: #structure=all.
    Data: data-embryo/structures.json (S structures with their places in the sister atlases, I images, A animations). */
-import { lang } from './i18n.js?v=e58';
-import { STAGES } from './stages.js?v=e58';
+import { lang } from './i18n.js?v=e59';
+import { STAGES } from './stages.js?v=e59';
 
-const V = 'e58', $ = (s) => document.querySelector(s), ar = () => lang() === 'ar', L = (e, a) => (ar() ? a : e);
+const V = 'e59', $ = (s) => document.querySelector(s), ar = () => lang() === 'ar', L = (e, a) => (ar() ? a : e);
 const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let D = null, wait = null; const load = () => (wait ??= fetch(`data-embryo/structures.json?v=${V}`).then(r => { if (!r.ok) throw new Error('structures'); return r.json(); }).then(d => (D = d)).catch(e => { wait = null; throw e; }));
 const HOST = 'https://hesham977.github.io/';

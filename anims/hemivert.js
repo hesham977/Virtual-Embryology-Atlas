@@ -1,12 +1,12 @@
 /* ---------- 243. Hemivertebra and congenital scoliosis */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e58';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e59';
 
 export default {
   id: 'hemivert', look: 'real', title: 'Hemivertebra and congenital scoliosis', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 44, poster: 0.6,
   cam: [0.4, 0.4, 7.4, 0, 0, 0], view: keyCam([[0, 0.4, 0.4, 7.4, 0, 0, 0], [0.24, 1.6, 0.4, 4.2, 0, 0.2, 0], [0.5, 0.4, 0.4, 7.0, 0, 0, 0], [0.74, 0.4, 0.4, 7.4, 0, 0, 0], [1, 0.4, 0.4, 7.4, 0, 0, 0]]),
   steps: [
-    [0, 'Paired chondrification centres', 'Each vertebral body develops from paired chondrification centres, one on each side, which fuse in the midline in the sixth week. Each half is later ossified from a single primary centre.'],
+    [0, 'Paired chondrification centres', 'Each vertebral body develops from paired chondrification centres, one on each side, which fuse in the midline in the sixth week. The body is later ossified from a single primary centre.'],
     [0.24, 'Failure of formation', 'If one centre fails to form, only half a vertebral body develops: a hemivertebra. It is a wedge, tall on one side and missing on the other. A butterfly vertebra results when the two halves fail to join in the midline.'],
     [0.5, 'Failure of segmentation', 'A bar of bone can also join adjacent vertebrae on one side only, from a failure of segmentation, and stops growth on that side. The worst combination is a unilateral bar with hemivertebrae on the opposite side, which progresses rapidly.'],
     [0.74, 'Congenital scoliosis', 'The asymmetric growth produces a curve that worsens with spinal growth. Children need screening for associated anomalies of the kidneys and heart, as in VACTERL association, and MRI of the spinal cord for tethering or a split cord. Progressive curves are treated surgically early, by removing the hemivertebra or fusing a short segment.'],

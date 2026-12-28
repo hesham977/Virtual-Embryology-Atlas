@@ -1,7 +1,7 @@
 /* ---------- 191. Dental anomalies */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e58';
-import { R, dots } from './_kit.js?v=e58';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e59';
+import { R, dots } from './_kit.js?v=e59';
 
 export default {
   id: 'teethanom', look: 'real', title: 'Anomalies of the teeth: missing, extra and defective teeth', ch: 'Clinical embryology', sys: 'Head and neck', dur: 44, poster: 0.62,

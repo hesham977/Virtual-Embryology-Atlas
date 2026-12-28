@@ -1,8 +1,8 @@
 /* ---------- 330. The muscular interventricular septum */
 import * as THREE from 'three';
-import { V, M, ss, lerp, win, Flow, RBC } from '../anim.js?v=e58';
-import { holdCam } from './_repro.js?v=e58';
-import { HSec } from './_hsec.js?v=e58';
+import { V, M, ss, lerp, win, Flow, RBC } from '../anim.js?v=e59';
+import { holdCam } from './_repro.js?v=e59';
+import { HSec } from './_hsec.js?v=e59';
 
 export default {
   id: 'muscseptum', look: 'real', title: 'The muscular interventricular septum', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 76, poster: 0.5,

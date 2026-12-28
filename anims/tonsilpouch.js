@@ -1,13 +1,13 @@
 /* ---------- 498. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e58';
-import { grow, dots, R } from './_kit.js?v=e58';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e58';
-import { finger, closed } from './_hsec.js?v=e58';
-import { NC, star, spark, wire } from './_cord.js?v=e58';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e58';
-import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e58';
-import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e58';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e59';
+import { grow, dots, R } from './_kit.js?v=e59';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e59';
+import { finger, closed } from './_hsec.js?v=e59';
+import { NC, star, spark, wire } from './_cord.js?v=e59';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e59';
+import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e59';
+import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e59';
 
 export default {
   id: 'tonsilpouch', look: 'real', title: 'The second pouch and the palatine tonsil', ch: 'Systemic embryology', sys: 'Head and neck', dur: 88, poster: 0.72,

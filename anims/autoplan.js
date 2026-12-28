@@ -1,11 +1,11 @@
 /* ---------- 422. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e58';
-import { grow, dots, R } from './_kit.js?v=e58';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e58';
-import { finger, closed } from './_hsec.js?v=e58';
-import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e58';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow, RX, RC } from './_brain.js?v=e58';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e59';
+import { grow, dots, R } from './_kit.js?v=e59';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e59';
+import { finger, closed } from './_hsec.js?v=e59';
+import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e59';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow, RX, RC } from './_brain.js?v=e59';
 
 export default {
   id: 'autoplan', look: 'real', title: 'The plan of the autonomic system: two neurons, two divisions', ch: 'Systemic embryology', sys: 'Nervous system', dur: 82, poster: 0.95,
