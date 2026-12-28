@@ -1,8 +1,8 @@
 /* ---------- 313. Male genital system (seen from the left side, front of the body toward the viewer's left) */
 import * as THREE from 'three';
-import { V, M, ellip, tube, ss, setOp, lerp, tissue, Flow, win, Blobs } from '../anim.js?v=e59';
-import { grow, R } from './_kit.js?v=e59';
-import { vtube, holdCam, matte, slab, oval, ring } from './_repro.js?v=e59';
+import { V, M, ellip, tube, ss, setOp, lerp, tissue, Flow, win, Blobs } from '../anim.js?v=e60';
+import { grow, R } from './_kit.js?v=e60';
+import { vtube, holdCam, matte, slab, oval, ring } from './_repro.js?v=e60';
 
 export default {
   id: 'malesys', look: 'real', title: 'The male genital system and the path of the sperm', ch: 'General embryology', sys: 'Genital system', dur: 86, poster: 0.5,

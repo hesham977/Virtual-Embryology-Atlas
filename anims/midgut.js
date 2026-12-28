@@ -1,16 +1,16 @@
 /* ---------- 9. Midgut: herniation and rotation */
 import * as THREE from 'three';
-import { C, M, V, VarTube, ball, lerp, setOp, ss, win } from '../anim.js?v=e59';
+import { C, M, V, VarTube, ball, lerp, setOp, ss, win } from '../anim.js?v=e60';
 
 export default {
   id: 'midgut', look: 'real', title: 'Digestive system: midgut herniation and rotation', ch: 'Systemic embryology', dur: 44, poster: 0.4,
   cam: [5, 0.6, 3.6, 0, 0, 0.9], view: (t) => { const a = lerp(1.0, 0.12, ss(t, 0.36, 0.8)); const r = lerp(6.6, 6.0, t); return [Math.sin(a) * r, lerp(0.7, 0.25, t), Math.cos(a) * r, 0, 0, lerp(1.0, 0.1, ss(t, 0.5, 0.85))]; },
   steps: [
-    [0, 'Midgut loop (week 5)', 'The midgut elongates into a U-shaped loop. Its cranial limb (yellow) becomes most of the small intestine; its caudal limb (green) becomes the lower ileum, cecum, appendix, ascending colon and proximal two thirds of the transverse colon. The superior mesenteric artery runs along the axis of the loop, and the apex joins the yolk sac by the vitelline duct.'],
+    [0, 'Midgut loop (week 5)', 'The midgut elongates into a U-shaped loop. Its cranial limb (yellow) becomes most of the small intestine; its caudal limb (green) becomes the lower ileum, caecum, appendix, ascending colon and proximal two thirds of the transverse colon. The superior mesenteric artery runs along the axis of the loop, and the apex joins the yolk sac by the vitelline duct.'],
     [0.14, 'Physiological umbilical herniation (week 6)', 'The loop grows faster than the abdomen, which is crowded by the large liver and the mesonephric kidneys, so it herniates into the extraembryonic coelom of the umbilical cord.'],
-    [0.28, 'First rotation: 90° counterclockwise', 'Seen from the front, the loop rotates 90° counterclockwise around the superior mesenteric artery. The cranial limb comes to lie on the right and the caudal limb on the left. The cecal bud appears on the caudal limb. The cranial limb lengthens and coils into jejunal and ileal loops.'],
+    [0.28, 'First rotation: 90° counterclockwise', 'Seen from the front, the loop rotates 90° counterclockwise around the superior mesenteric artery. The cranial limb comes to lie on the right and the caudal limb on the left. The caecal bud appears on the caudal limb. The cranial limb lengthens and coils into jejunal and ileal loops.'],
     [0.5, 'Return to the abdomen (week 10)', 'The loops return as the abdomen enlarges and the liver and kidneys grow relatively smaller. The proximal jejunum returns first and lies on the left; the gut rotates a further 180° counterclockwise, 270° in all.'],
-    [0.72, 'Fixation and descent of the cecum', 'The cecum returns last and lies at first below the liver in the right upper quadrant; it then descends to the right iliac fossa, drawing out the ascending colon and hepatic flexure. The transverse colon crosses in front of the duodenum.'],
+    [0.72, 'Fixation and descent of the caecum', 'The caecum returns last and lies at first below the liver in the right upper quadrant; it then descends to the right iliac fossa, drawing out the ascending colon and hepatic flexure. The transverse colon crosses in front of the duodenum.'],
     [0.9, 'Clinical correlations', 'Failure of return: omphalocele (covered by amnion). Malrotation can twist the gut around the artery (volvulus). A persisting part of the vitelline duct forms a Meckel diverticulum on the ileum.'],
   ],
   build(S) {
@@ -43,14 +43,14 @@ export default {
     const DUO = new THREE.CatmullRomCurve3([V(0, 1.7, -0.2), V(0.35, 1.2, 0.2), V(0.15, 0.8, 0.45)]);
     const st = { apex: V(), cec: V() };
     S.lab('Cranial limb (→ jejunum, ileum)', () => curve.getPointAt(0.22), 0.0, 0.7, [-36, -24]);
-    S.lab('Caudal limb (→ cecum, colon)', () => curve.getPointAt(0.8), 0.0, 0.7, [36, 24]);
+    S.lab('Caudal limb (→ caecum, colon)', () => curve.getPointAt(0.8), 0.0, 0.7, [36, 24]);
     S.lab('Superior mesenteric artery', () => V(0, 0, 0.45), 0, 0.85, [40, -34]);
     S.lab('Vitelline duct', () => st.apex, 0.0, 0.48, [30, -30]);
     S.lab('Umbilical cord', V(0.7, 0.55, 3.2), 0.12, 0.6, [30, -24]);
-    S.lab('Cecal bud', () => st.cec, 0.3, 0.7, [34, 30]);
+    S.lab('Caecal bud', () => st.cec, 0.3, 0.7, [34, 30]);
     S.lab('Liver', () => liver.position.clone().add(V(-0.8, 0.2, 0.5)), 0.0, 1, [-30, -24]);
     S.lab('Dorsal aorta', V(0, -1.6, -0.7), 0, 0.4, [-30, 20]);
-    S.lab('Cecum and appendix', () => st.cec, 0.72, 1, [-36, 26]);
+    S.lab('Caecum and appendix', () => st.cec, 0.72, 1, [-36, 26]);
     S.lab('Ascending colon', () => COL.getPointAt(0.12), 0.78, 1, [-36, 0]);
     S.lab('Transverse colon', () => COL.getPointAt(0.42), 0.78, 1, [0, -34]);
     S.lab('Descending colon', () => COL.getPointAt(0.68), 0.78, 1, [36, 0]);

@@ -1,13 +1,13 @@
 /* ---------- 152. Development of the cranial nerves */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e59';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e60';
 
 export default {
   id: 'cranialn', look: 'real', title: 'Development of the cranial nerves and their ganglia', ch: 'Systemic embryology', sys: 'Nervous system', dur: 46, poster: 0.62,
   cam: [4.6, 0.6, 2.0, 0, 0, 0], view: keyCam([[0, 4.6, 0.6, 2.0, 0, 0, 0], [0.22, 4.0, 0.4, 1.0, 0, 0.6, 0], [0.44, 4.2, 0.2, 1.6, 0, -0.4, 0], [0.66, 4.0, 0.6, 2.4, 0, 0, 0], [1, 4.6, 0.6, 2.0, 0, 0, 0]]),
   steps: [
     [0, 'Twelve pairs', 'Cranial nerves appear during weeks 5 and 6. All except the olfactory and optic nerves arise from the brainstem. The olfactory nerve grows from the olfactory placode and the optic nerve is a tract of the brain grown out with the optic cup.'],
-    [0.22, 'Somatic efferent nerves', 'The oculomotor, trochlear, abducent and hypoglossal nerves supply muscles derived from the head somitomeres and occipital somites: the extraocular muscles and the tongue.'],
+    [0.22, 'Somatic efferent nerves', 'The oculomotor, trochlear, abducens and hypoglossal nerves supply muscles derived from the head somitomeres and occipital somites: the extraocular muscles and the tongue.'],
     [0.44, 'Pharyngeal arch nerves', 'The trigeminal, facial, glossopharyngeal and vagus nerves supply the first, second, third and fourth to sixth arches respectively, carrying motor fibres to arch muscles and sensory fibres from the arch tissues.'],
     [0.66, 'Sensory ganglia', 'Their sensory ganglia come partly from neural crest and partly from ectodermal placodes, thickenings of the surface ectoderm. Placodes give the sensory neurons of the vestibulocochlear nerve and many of those of the trigeminal, facial, glossopharyngeal and vagus ganglia.'],
     [0.84, 'Parasympathetic ganglia', 'Neural crest cells also form the parasympathetic ganglia of the head: ciliary, pterygopalatine, submandibular and otic, which relay fibres from the oculomotor, facial and glossopharyngeal nerves.'],

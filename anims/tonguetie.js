@@ -1,7 +1,7 @@
 /* ---------- 272. Ankyloglossia (tongue-tie) */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e59';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e59';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e60';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e60';
 
 export default {
   id: 'tonguetie', look: 'real', title: 'Ankyloglossia (tongue-tie)', ch: 'Clinical embryology', sys: 'Head and neck', dur: 44, poster: 0.6,

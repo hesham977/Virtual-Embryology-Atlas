@@ -1,13 +1,13 @@
 /* ---------- 1. Week 1: fertilization to blastocyst */
 import * as THREE from 'three';
-import { C, M, UP, V, ball, fib, lerp, rnd, setOp, ss, tube, win } from '../anim.js?v=e59';
+import { C, M, UP, V, ball, fib, lerp, rnd, setOp, ss, tube, win } from '../anim.js?v=e60';
 
 export default {
-  id: 'week1', look: 'real', title: 'Week 1: from fertilization to blastocyst', ch: 'General embryology', dur: 46, poster: 0.78,
+  id: 'week1', look: 'real', title: 'Week 1: from fertilisation to blastocyst', ch: 'General embryology', dur: 46, poster: 0.78,
   cam: [0, 0.7, 4.8, 0, 0, 0], view: (t) => { const a = -0.5 + t * 1.6; return [Math.sin(a) * 4.8, 0.7 + 0.5 * Math.sin(t * 3), Math.cos(a) * 4.8, 0, t > 0.86 ? 0.4 * ss(t, 0.86, 0.98) : 0, 0]; },
   steps: [
     [0, 'Sperm reach the oocyte', 'In the ampulla of the uterine tube, capacitated sperm pass between the cells of the corona radiata. The acrosome reaction releases enzymes that let a sperm penetrate the zona pellucida. The oocyte is arrested in metaphase of meiosis II, with the first polar body beside it.'],
-    [0.12, 'Fertilization', 'One sperm fuses with the oocyte membrane. The cortical (zona) reaction changes the zona pellucida so no other sperm can enter (block to polyspermy). The oocyte completes meiosis II and releases the second polar body.'],
+    [0.12, 'Fertilisation', 'One sperm fuses with the oocyte membrane. The cortical (zona) reaction changes the zona pellucida so no other sperm can enter (block to polyspermy). The oocyte completes meiosis II and releases the second polar body.'],
     [0.18, 'Pronuclei and zygote', 'The male and female pronuclei, each haploid (23 chromosomes), move together. Their chromosomes replicate and combine on the first mitotic spindle: the zygote is diploid (46 chromosomes) and its sex is now determined.'],
     [0.3, 'Cleavage: 2-cell stage (≈30 hours)', 'The zygote divides by mitosis into two blastomeres. The cells do not grow between divisions, so they get smaller each time while the conceptus stays the same size inside the zona pellucida.'],
     [0.4, '4-cell and 8-cell stages (days 2–3)', 'Divisions continue as the conceptus is moved along the uterine tube. After the 8-cell stage the blastomeres flatten against each other and form tight junctions: compaction.'],

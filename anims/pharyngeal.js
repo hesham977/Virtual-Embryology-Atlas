@@ -1,6 +1,6 @@
 /* ---------- 15. Pharyngeal apparatus */
 import * as THREE from 'three';
-import { Blobs, C, M, V, ball, ellip, keyCam, lerp, reTube, setOp, ss, tube, win } from '../anim.js?v=e59';
+import { Blobs, C, M, V, ball, ellip, keyCam, lerp, reTube, setOp, ss, tube, win } from '../anim.js?v=e60';
 
 export default {
   id: 'pharyngeal', look: 'real', title: 'Pharyngeal arches, pouches and clefts', ch: 'Systemic embryology', dur: 52, poster: 0.2,
@@ -12,7 +12,7 @@ export default {
     [0.4, 'Clefts and the cervical sinus', 'The first cleft becomes the external acoustic meatus. The second arch overgrows the others and buries clefts two to four in a temporary cervical sinus, which normally disappears. A remnant gives a lateral cervical cyst or fistula along the front of sternocleidomastoid.'],
     [0.52, 'First and second pouches', 'The first pouch forms the tubotympanic recess: the middle ear cavity and the auditory tube. Where it meets the first cleft, the tympanic membrane forms. The second pouch forms the epithelium and crypts of the palatine tonsil.'],
     [0.64, 'Third and fourth pouches', 'The third pouch gives the thymus and the inferior parathyroid glands, which migrate down together, so the inferior parathyroids end up below the superior ones. The fourth pouch gives the superior parathyroids and the ultimobranchial body, which brings calcitonin-secreting C cells into the thyroid.'],
-    [0.78, 'Descent of the thyroid', 'The thyroid starts as a diverticulum at the foramen cecum of the tongue and descends in front of the pharynx, attached by the thyroglossal duct, to lie below the larynx. The duct normally disappears; a remnant forms a midline thyroglossal duct cyst.'],
+    [0.78, 'Descent of the thyroid', 'The thyroid starts as a diverticulum at the foramen caecum of the tongue and descends in front of the pharynx, attached by the thyroglossal duct, to lie below the larynx. The duct normally disappears; a remnant forms a midline thyroglossal duct cyst.'],
     [0.9, 'Clinical correlations', 'DiGeorge syndrome, a 22q11 deletion, affects the third and fourth pouches: absent thymus and parathyroids, with T-cell deficiency and low calcium, plus heart defects. First-arch syndromes such as Treacher Collins and Pierre Robin affect the jaw, ear and palate.'],
   ],
   build(S) {
@@ -45,7 +45,7 @@ export default {
     S.lab('Inferior parathyroid (pouch 3)', () => D[1].ipt.position, 0.68, 1, [44, 20]);
     S.lab('Superior parathyroid (pouch 4)', () => D[1].spt.position, 0.68, 1, [44, -10]);
     S.lab('Ultimobranchial body (C cells)', () => D[0].ub.position, 0.68, 0.86, [-44, 10]);
-    S.lab('Foramen cecum', V(0, 0.88, 0.5), 0.78, 1, [-30, -26]);
+    S.lab('Foramen caecum', V(0, 0.88, 0.5), 0.78, 1, [-30, -26]);
     S.lab('Thyroglossal duct', V(0, 0.2, 0.5), 0.8, 0.92, [-36, 0]);
     S.lab('Thyroid gland', () => D[0].lobe.position, 0.86, 1, [-40, 20]);
     let last = -1;

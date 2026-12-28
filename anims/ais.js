@@ -1,6 +1,6 @@
 /* ---------- 221. Androgen insensitivity syndrome */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e59';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e60';
 
 export default {
   id: 'ais', look: 'real', title: 'Androgen insensitivity syndrome', ch: 'Clinical embryology', sys: 'Genital system', dur: 44, poster: 0.55,
@@ -8,7 +8,7 @@ export default {
   steps: [
     [0, 'Testes form normally', 'In a 46,XY fetus the SRY gene turns the gonads into testes. Sertoli cells secrete anti-Müllerian hormone, and Leydig cells secrete testosterone, which is converted to dihydrotestosterone in the genital tissues.'],
     [0.24, 'Hormones without a receptor', 'Testosterone and dihydrotestosterone act through the androgen receptor, encoded on the X chromosome. In complete androgen insensitivity the receptor does not work, so the tissues cannot respond although hormone levels are normal or high.'],
-    [0.5, 'What develops', 'Without androgen action the mesonephric ducts regress and the external genitalia develop as female. Anti-Müllerian hormone still works, so the paramesonephric ducts also regress: there is no uterus or fallopian tubes, and the vagina is short and blind-ending.'],
+    [0.5, 'What develops', 'Without androgen action the mesonephric ducts regress and the external genitalia develop as female. Anti-Müllerian hormone still works, so the paramesonephric ducts also regress: there is no uterus or uterine tubes, and the vagina is short and blind-ending.'],
     [0.74, 'Presentation', 'Girls with complete insensitivity may present with an inguinal hernia containing a testis, or at puberty with primary amenorrhoea and normal breast development, from oestrogen made from testosterone, but scant pubic and axillary hair. Partial forms cause ambiguous genitalia. Care involves psychological support and decisions on the timing of gonadectomy.'],
   ],
   build(S) {

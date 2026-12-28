@@ -12,9 +12,9 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
-import { t as tr, lang } from './i18n.js?v=e59';
-import { STAGES, loadStage } from './embryo3d.js?v=e59';
-import { script, scriptAt, toggleText, arabic, wantArabic } from './plus.js?v=e59';
+import { t as tr, lang } from './i18n.js?v=e60';
+import { STAGES, loadStage } from './embryo3d.js?v=e60';
+import { script, scriptAt, toggleText, arabic, wantArabic } from './plus.js?v=e60';
 
 const $ = (s) => document.querySelector(s);
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -360,7 +360,7 @@ function RoundedBox(w, h, d, r = 0.12) {
 
 /* ================================================================ the animations
    Each animation lives in anims/<id>.js and is loaded only when opened; anims/index.json lists them for the gallery. */
-import { ANIMS } from './engine.js?v=e59';
+import { ANIMS } from './engine.js?v=e60';
 export { ANIMS };
 const FULL = {};
 
@@ -485,12 +485,12 @@ let lastStep = -1;
 /* narration: one recorded clip per step; the timeline waits at the end of a step until its clip has finished */
 const VO = { on: true, man: null, a: null, k: -1, done: true };
 try { VO.on = localStorage.getItem('embryo.voice') !== '0'; } catch { /* storage blocked */ }
-fetch('data-embryo/voice/index.json?v=e59').then(r => r.ok ? r.json() : null).then(m => { VO.man = m; }).catch(() => {});
+fetch('data-embryo/voice/index.json?v=e60').then(r => r.ok ? r.json() : null).then(m => { VO.man = m; }).catch(() => {});
 function voStop() { if (VO.a) { VO.a.pause(); VO.a = null; } VO.k = -1; VO.done = true; }
 function voPlay(k) {
   voStop();
   if (!VO.on || !VO.man || !VO.man[cur.id] || !VO.man[cur.id][k]) return;   // 0 = step without a recorded clip
-  const a = new Audio(`data-embryo/voice/${cur.id}-${k}.mp3?v=e59`); a.playbackRate = speed;
+  const a = new Audio(`data-embryo/voice/${cur.id}-${k}.mp3?v=e60`); a.playbackRate = speed;
   VO.a = a; VO.k = k; VO.done = false;
   a.onended = () => { if (VO.a === a) { VO.done = true; kick(); } };
   a.play().catch(() => { VO.done = true; });
@@ -526,7 +526,7 @@ export const lesVoice = () => $('#aVoice').click();
 export async function openAnim(id, opts = {}) {
   init();
   const meta = ANIMS.find(x => x.id === id) || ANIMS[0]; id = meta.id;
-  if (!FULL[id]) FULL[id] = (await import(`./anims/${id}.js?v=e59`)).default;
+  if (!FULL[id]) FULL[id] = (await import(`./anims/${id}.js?v=e60`)).default;
   const a = FULL[id];
   les = null;
   if (opts.les) {                                                          // [id, step, moment in the step 0-1]
@@ -540,6 +540,7 @@ export async function openAnim(id, opts = {}) {
   applyLook(a.look || '');
   upd = a.build(S);
   if (a.look === 'real') wetify(root);
+  paintKey();
   fitShadows();
   cam.position.set(a.cam[0], a.cam[1], a.cam[2]); ctl.target.set(a.cam[3], a.cam[4], a.cam[5]); cam.lookAt(ctl.target);
   autoCam = true; $('#aCam').classList.add('on');
@@ -562,6 +563,10 @@ function wetify(r) {
     if (TISSUE && !m.normalMap && !m.flatShading) m.normalMap = TISSUE; if (m.normalMap) m.normalScale.set(0.55, 0.55);
     m.needsUpdate = true; } });
 }
+/* colour key: only for the scenes that show the germ layers in their fixed colours; elsewhere the text names the colours */
+const KEY = { gastrulation: ['ecto', 'meso', 'endo', 'noto'], neurulation: ['ecto', 'neuro', 'crest', 'meso', 'endo', 'noto'], folding: ['ecto', 'neuro', 'meso', 'endo', 'noto'], eyesources: ['ecto', 'neuro', 'crest', 'meso'] };
+const TK = [['ecto', 'Surface ectoderm', 'الإكتوديرم السطحي (surface ectoderm)'], ['neuro', 'Neuroectoderm', 'الإكتوديرم العصبي (neuroectoderm)'], ['crest', 'Neural crest', 'العرف العصبي (neural crest)'], ['meso', 'Mesoderm', 'الميزوديرم (mesoderm)'], ['endo', 'Endoderm', 'الإندوديرم (endoderm)'], ['noto', 'Notochord', 'الحبل الظهري (notochord)']];
+function paintKey() { const b = $('#aKey'); if (!b) return; const ar = lang() === 'ar', K = KEY[cur.id] || []; b.innerHTML = TK.filter(k => K.includes(k[0])).map(k => `<span><i style="--c:#${C[k[0]].toString(16)}"></i>${ar ? k[2] : k[1]}</span>`).join(''); }
 function fitShadows() {
   const L = LIGHTS.k; if (!L) return;
   root.traverse(o => { if (o.isMesh || o.isInstancedMesh) { const ms = [].concat(o.material || []); const op = ms.every(m => !m.transparent || (m.userData.op ?? 1) >= 0.85); o.castShadow = op && !o.userData.noShadow; o.receiveShadow = true; } });
@@ -581,7 +586,7 @@ function applyLook(l) {
   $('#aCv').classList.toggle('real', r);
 }
 export function stopAnim() { play(false); voStop(); }
-export function animLang() { lastStep = -1; if (cur) { $('#aSpeed').textContent = `${speed}×`; kick(); } }
+export function animLang() { lastStep = -1; if (cur) { paintKey(); $('#aSpeed').textContent = `${speed}×`; kick(); } }
 if (typeof window !== 'undefined') window.__anim = { open: openAnim, seek: (x) => { T = x; render(); }, list: () => ANIMS.map(a => a.id), poster: (id) => (ANIMS.find(a => a.id === id) || {}).poster, labels: (on) => { showLabels = on; }, root: () => root };
 
 export { $, Blobs, C, CYL, keep, Flow, Labels, M, MarchingCubes, ORG, RoundedBox, SPH, SPHs, STAGES, Slab, TISSUE, UP, V, VarTube, ball, cl, crv, ellip, fib, keyCam, lerp, loadStage, makeTree, mixC, orgGeo, reTube, recolor, ribbonGeom, rnd, setOp, sheetGeom, slabGeom, splitDirs, ss, stripLoop, tube, tubeG, win, RBC, tissue };

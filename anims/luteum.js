@@ -1,20 +1,20 @@
 /* ---------- 479. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e59';
-import { grow, dots, R } from './_kit.js?v=e59';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e59';
-import { finger, closed } from './_hsec.js?v=e59';
-import { NC, star, spark, wire } from './_cord.js?v=e59';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e59';
-import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e59';
-import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e59';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e60';
+import { grow, dots, R } from './_kit.js?v=e60';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e60';
+import { finger, closed } from './_hsec.js?v=e60';
+import { NC, star, spark, wire } from './_cord.js?v=e60';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e60';
+import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e60';
+import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e60';
 
 export default {
   id: 'luteum', look: 'real', title: 'The corpus luteum: its birth, its work and its two fates', ch: 'General embryology', sys: 'Genital system', dur: 88, poster: 0.35,
   cam: [0, 0, 6, 0, 0, 0], view: still(6.9),
   steps: [
     [0, 'An empty follicle', 'The oocyte has just left the ovary. The wall of the empty follicle collapses and falls into folds. Small vessels tear, and some blood fills the cavity. At this moment it is called the corpus haemorrhagicum. The granulosa and theca cells remain in the wall, and they have a new task.'],
-    [0.2, 'The yellow body', 'Under LH these cells become large and fill with a yellow pigment and fat. They are now lutein cells, and the whole body is the corpus luteum, which means yellow body. Vessels grow into the granulosa for the first time. It makes progesterone and some estrogen, and is largest about nine days after ovulation.'],
+    [0.2, 'The yellow body', 'Under LH these cells become large and fill with a yellow pigment and fat. They are now lutein cells, and the whole body is the corpus luteum, which means yellow body. Vessels grow into the granulosa for the first time. It makes progesterone and some oestrogen, and is largest about nine days after ovulation.'],
     [0.4, 'No pregnancy: a white scar', 'If no embryo arrives, the corpus luteum lives only ten to twelve days. Then its cells degenerate, and fibrous tissue takes their place. A small white scar remains, the corpus albicans. Progesterone falls, and with it the support of the lining. A few days later the bleeding begins.'],
     [0.6, 'Pregnancy: hCG saves it', 'If an embryo implants, its outer layer, the syncytiotrophoblast, sends the hormone hCG into the blood. This hormone acts like LH. The corpus luteum does not die but grows further. By the end of the third month it can fill one third to one half of the ovary. Its progesterone protects the pregnancy.'],
     [0.8, 'The placenta takes over', 'The placenta makes more and more progesterone itself. After about the fourth month this is enough, and the corpus luteum slowly shrinks. If the corpus luteum is removed too early, before the placenta is ready, the pregnancy is usually lost. Later it is no longer needed.'],

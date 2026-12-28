@@ -16,8 +16,10 @@ Free, non-commercial embryology atlas by Prof. Hesham N. Mustafa, covering **gen
   kept only in the reader's browser. Every image, animation, stage and case has its own link.
 - **65 structures** with one identifier each: images, animations and embryos of a structure on one page, with direct links to the same structure
   in the anatomy, histology and radiology atlases.
-- Written narration for every animation; Arabic text for 250 animations so far.
-- Interface in 10 languages; content in English.
+- Written narration for every animation, in English and in Arabic, shown step by step with the voice.
+- One colour for each germ layer in the scenes that show them: ectoderm blue, neuroectoderm violet, neural crest green, mesoderm red, endoderm yellow,
+  notochord pink. Where other colours are used, the text of the animation names them.
+- Interface in 10 languages; content in English, narration text also in Arabic.
 
 Live site: https://hesham977.github.io/Virtual-Embryology-Atlas/  
 Companion sites: [3D Anatomy Atlas](https://hesham977.github.io/Anatomy-Atlas/) · [Virtual Histology Atlas](https://hesham977.github.io/Virtual-Histology-Atlas/)

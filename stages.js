@@ -5,7 +5,7 @@ export const NAMES = {
   body: ['Body surface', 'السطح الخارجي', 0xeab9a3], ntube: ['Brain and spinal cord', 'المخ والحبل الشوكي', 0xf2d36b], somites: ['Somites', 'السوميتات (الفلقات)', 0xe9e4d8],
   crest: ['Cranial neural crest', 'العرف العصبي القحفي', 0xffb347], drg: ['Dorsal root ganglia', 'عقد الجذور الظهرية', 0xff9f3f], nerves: ['Cranial and spinal nerves', 'الأعصاب القحفية والشوكية', 0xffe6a0],
   eyes: ['Eyes', 'العينان', 0x5b7fd6], otic: ['Inner ears', 'الأذنان الداخليتان', 0x49b3c9], heart: ['Heart', 'القلب', 0xe0473f], vessels: ['Dorsal aorta and veins', 'الأبهر الظهري والأوردة', 0xc23b6b],
-  lungs: ['Trachea and lungs', 'القصبة الهوائية والرئتان', 0xf29bb0], liver: ['Liver', 'الكبد', 0x9a4630], stomach: ['Esophagus and stomach', 'المريء والمعدة', 0x6fb7a0], gut: ['Gut tube', 'الأنبوب المعوي', 0x7fc08a],
+  lungs: ['Trachea and lungs', 'القصبة الهوائية والرئتان', 0xf29bb0], liver: ['Liver', 'الكبد', 0x9a4630], stomach: ['Oesophagus and stomach', 'المريء والمعدة', 0x6fb7a0], gut: ['Gut tube', 'الأنبوب المعوي', 0x7fc08a],
   pancreas: ['Pancreas', 'البنكرياس', 0xd9c26a], suprarenals: ['Suprarenal glands', 'الغدتان الكظريتان', 0xf08a2c], meso: ['Mesonephros', 'الكلية المتوسطة', 0xb28ae0], kidneys: ['Kidneys (metanephros)', 'الكليتان (الكلية التالية)', 0xa86bd0],
 };
 // a structure has another name in the first stages

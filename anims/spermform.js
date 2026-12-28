@@ -1,8 +1,8 @@
 /* ---------- 315. The mature sperm and the semen analysis */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, ss, setOp, lerp, tissue, win } from '../anim.js?v=e59';
-import { R, sperm } from './_kit.js?v=e59';
-import { vtube, holdCam } from './_repro.js?v=e59';
+import { V, M, ellip, tube, reTube, ss, setOp, lerp, tissue, win } from '../anim.js?v=e60';
+import { R, sperm } from './_kit.js?v=e60';
+import { vtube, holdCam } from './_repro.js?v=e60';
 
 export default {
   id: 'spermform', look: 'real', title: 'Structure of a sperm, abnormal forms and semen analysis', ch: 'General embryology', sys: 'Genital system', dur: 80, poster: 0.35,

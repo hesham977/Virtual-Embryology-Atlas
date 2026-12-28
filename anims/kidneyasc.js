@@ -1,7 +1,7 @@
 /* ---------- 46. Ascent of the kidneys: pelvic and horseshoe kidney */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e59';
-import { kidneyE, adrE } from './_kit.js?v=e59';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e60';
+import { kidneyE, adrE } from './_kit.js?v=e60';
 
 export default {
   id: 'kidneyasc', look: 'real', title: 'Ascent of the kidneys: pelvic and horseshoe kidney', ch: 'Clinical embryology', sys: 'Urinary system', dur: 46, poster: 0.84,

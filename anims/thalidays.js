@@ -1,20 +1,20 @@
 /* ---------- 457. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e59';
-import { grow, dots, R } from './_kit.js?v=e59';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e59';
-import { finger, closed } from './_hsec.js?v=e59';
-import { NC, star, spark, wire } from './_cord.js?v=e59';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e59';
-import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e59';
-import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e59';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e60';
+import { grow, dots, R } from './_kit.js?v=e60';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e60';
+import { finger, closed } from './_hsec.js?v=e60';
+import { NC, star, spark, wire } from './_cord.js?v=e60';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e60';
+import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e60';
+import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e60';
 
 export default {
   id: 'thalidays', look: 'real', title: 'Thalidomide: a few days that decide', ch: 'Clinical embryology', sys: 'Early development', dur: 84, poster: 0.72,
   cam: [0, 0, 6, 0, 0, 0], view: still(6.8),
   steps: [
     [0, 'A sleeping pill', 'From 1957 to 1961 thalidomide was sold as a safe medicine for sleep and for morning sickness. It had been tested in animals, but not in pregnant women. About twelve thousand children were born with defects, most of them of the limbs.'],
-    [0.2, 'The window', 'The bar shows the days after fertilization. The limb buds are sensitive from about day 24 to day 36. Before and after this window the limbs are usually spared. A single tablet inside the window could be enough.'],
+    [0.2, 'The window', 'The bar shows the days after fertilisation. The limb buds are sensitive from about day 24 to day 36. Before and after this window the limbs are usually spared. A single tablet inside the window could be enough.'],
     [0.4, 'Arms first, then legs', 'The arms are sensitive from about day 24 to day 32, the legs a little later, from about day 27 to day 34. In between both can be hurt. The outer ear is sensitive even earlier, from about day 20. Heart and inner organs could be affected as well.'],
     [0.6, 'Phocomelia and amelia', 'On the left the long bones did not grow. The hand sits close to the shoulder. This is phocomelia. On the right the whole limb is missing. This is amelia. The intelligence of these children is normal.'],
     [0.8, 'The lesson', 'In 1961 two doctors, Lenz in Germany and McBride in Australia, saw the same thing. A very rare defect was suddenly common. This always points to a new cause. Since then new medicines are tested for harm to the embryo. Thalidomide is still used today in some blood diseases, but never in pregnancy.'],

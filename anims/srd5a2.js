@@ -1,13 +1,13 @@
 /* ---------- 268. 5-alpha-reductase deficiency */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e59';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e59';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e60';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e60';
 
 export default {
   id: 'srd5a2', look: 'real', title: '5-alpha-reductase deficiency', ch: 'Clinical embryology', sys: 'Genital system', dur: 44, poster: 0.6,
   cam: [0.44, -0.75, 7.6, 0.0, -1.05, 0.0], view: keyCam([[0.0, 0.44, -0.75, 7.6, 0.0, -1.05, 0.0], [0.24, 1.6, -0.15, 5.4, 0.6, -0.55, 0.0], [0.5, 0.3, -1.75, 5.8, 0.0, -1.75, 0.0], [0.74, 0.44, -0.75, 7.2, 0.0, -1.05, 0.0], [1.0, 0.44, -0.75, 7.6, 0.0, -1.05, 0.0]]),
   steps: [
-    [0, 'Two androgens, two jobs', 'Testosterone itself maintains the mesonephric ducts, forming the epididymis, vas deferens and seminal vesicles. But the external genitalia and prostate respond to dihydrotestosterone, a stronger androgen made from testosterone by the enzyme 5-alpha-reductase type 2 in those tissues.'],
+    [0, 'Two androgens, two jobs', 'Testosterone itself maintains the mesonephric ducts, forming the epididymis, ductus deferens and seminal vesicles. But the external genitalia and prostate respond to dihydrotestosterone, a stronger androgen made from testosterone by the enzyme 5-alpha-reductase type 2 in those tissues.'],
     [0.24, 'No conversion to DHT', 'In 5-alpha-reductase type 2 deficiency, an autosomal recessive condition caused by SRD5A2 mutations, a 46,XY fetus with normal testes cannot make enough dihydrotestosterone in the genital tissues. Anti-Müllerian hormone acts normally, so there is no uterus.'],
     [0.5, 'Undervirilised at birth', 'The internal ducts are male, but the external genitalia are poorly masculinised: a small phallus, perineoscrotal hypospadias, a bifid scrotum and a blind vaginal pouch, and the prostate stays small. Many babies appear female at birth.'],
     [0.74, 'Virilisation at puberty', 'At puberty the large rise in testosterone, partly acting through the androgen receptor directly and partly converted by the type 1 enzyme, causes marked virilisation: the phallus grows, the voice deepens and muscles develop, while facial hair stays sparse. In some communities with many cases, people who were raised as girls have changed to a male gender identity at puberty.'],

@@ -1,17 +1,17 @@
 /* ---------- 384. The balance of genes that decides between testis and ovary */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e59';
-import { grow, dots, R } from './_kit.js?v=e59';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e59';
-import { finger, closed } from './_hsec.js?v=e59';
-import { pathTube, tipR } from './_gut.js?v=e59';
-import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO } from './_gonad.js?v=e59';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e60';
+import { grow, dots, R } from './_kit.js?v=e60';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e60';
+import { finger, closed } from './_hsec.js?v=e60';
+import { pathTube, tipR } from './_gut.js?v=e60';
+import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO } from './_gonad.js?v=e60';
 
 export default {
   id: 'sexgenes', look: 'real', title: 'Testis or ovary: a balance of genes', ch: 'Systemic embryology', sys: 'Genital system', dur: 82, poster: 0.32,
   cam: [0, 0, 6, 0, 0, 0], view: holdCam([[0, 0.2, 0.2, 6.2, 0, 0, 0], [0.2, 0.2, 0.4, 6.8, 0, 0.1, 0], [0.42, 0.2, 0.4, 6.8, 0, 0.1, 0], [0.62, 0.1, 0, 7.2, 0, -0.2, 0], [0.82, 0.2, 0.2, 6.4, 0, 0, 0], [1, 0.2, 0.2, 6.4, 0, 0, 0]]),
   steps: [
-    [0, 'Fixed at fertilization', 'The genetic sex is fixed at fertilization. An egg always brings an X chromosome. The sperm brings an X or a Y. The Y chromosome is small, but on its short arm it carries one decisive gene, SRY, the sex-determining region of Y.'],
+    [0, 'Fixed at fertilisation', 'The genetic sex is fixed at fertilisation. An egg always brings an X chromosome. The sperm brings an X or a Y. The Y chromosome is small, but on its short arm it carries one decisive gene, SRY, the sex-determining region of Y.'],
     [0.2, 'With SRY', 'We can think of the young gonad as a balance. In the seventh week SRY is active for a short time. It switches on SOX9, and SOX9 then keeps itself active. The balance falls to the side of the testis, and SOX9 holds the genes of the ovary back.'],
     [0.42, 'Without SRY', 'Without SRY the other side becomes heavier. WNT4 and RSPO1 keep the protein beta-catenin active, and this holds SOX9 back. The ovary is therefore not simply what is left over. It has its own active genes.'],
     [0.62, 'From gene to hormone', 'From here on hormones take over. SOX9, together with SF1, makes the Sertoli cells produce the anti-Müllerian hormone. SF1 also helps the Leydig cells to make testosterone. An enzyme, five alpha-reductase, changes a part of it into dihydrotestosterone, which is stronger.'],

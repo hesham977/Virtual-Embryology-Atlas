@@ -1,17 +1,17 @@
 /* ---------- 44. Esophageal atresia and tracheoesophageal fistula */
 import * as THREE from 'three';
-import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e59';
+import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e60';
 
 export default {
-  id: 'tef', look: 'real', title: 'Esophageal atresia and tracheoesophageal fistula', ch: 'Clinical embryology', sys: 'Respiratory system', dur: 48, poster: 0.42,
+  id: 'tef', look: 'real', title: 'Oesophageal atresia and tracheoesophageal fistula', ch: 'Clinical embryology', sys: 'Respiratory system', dur: 48, poster: 0.42,
   cam: [6.0, 1.0, 5.0, 0, 0.2, 0], view: keyCam([[0, 4.6, 1.4, 6.4, 0, 0.5, 0], [0.18, 6.4, 1.0, 3.6, 0, 0.6, 0], [0.3, 6.6, 0.6, 3.4, 0, 0.6, 0], [0.42, 6.2, 0.4, 4.6, 0, -0.2, 0], [0.54, 6.6, 0.4, 3.6, 0, 0.0, 0], [0.7, 6.0, 0.8, 3.4, 0, 1.0, 0], [0.86, 6.4, 1.0, 3.2, 0, 1.0, 0], [1, 5.0, 1.2, 6.0, 0, 0.3, 0]]),
   steps: [
-    [0, 'Separating the trachea from the esophagus', 'In week 4 the respiratory diverticulum grows from the ventral wall of the foregut. Tracheoesophageal folds grow in from each side and fuse into the tracheoesophageal septum, dividing the foregut into the ventral trachea and lung buds and the dorsal esophagus.'],
-    [0.22, 'Esophageal atresia with a distal fistula', 'If the septum deviates, or the foregut fails to grow, the esophagus ends in a blind upper pouch. In the commonest type, about 85 percent of cases, the lower esophagus opens into the trachea near the carina.'],
+    [0, 'Separating the trachea from the oesophagus', 'In week 4 the respiratory diverticulum grows from the ventral wall of the foregut. Tracheoesophageal folds grow in from each side and fuse into the tracheoesophageal septum, dividing the foregut into the ventral trachea and lung buds and the dorsal oesophagus.'],
+    [0.22, 'Oesophageal atresia with a distal fistula', 'If the septum deviates, or the foregut fails to grow, the oesophagus ends in a blind upper pouch. In the commonest type, about 85 percent of cases, the lower oesophagus opens into the trachea near the carina.'],
     [0.36, 'What happens after birth', 'The fetus cannot swallow amniotic fluid, so polyhydramnios is common. After birth saliva and milk fill the pouch and spill into the larynx, causing frothing, coughing and choking at the first feed. Air passes through the fistula and distends the stomach, and gastric acid can reflux into the lungs.'],
-    [0.52, 'Atresia without a fistula', 'In pure esophageal atresia, about 8 percent of cases, neither segment joins the trachea. No air reaches the gut, so the abdomen is gasless on X-ray, and the gap between the two ends is often long.'],
-    [0.68, 'H-type fistula', 'In about 4 percent the esophagus is complete but joined to the trachea by a fistula. Symptoms are subtle, coughing with feeds and repeated chest infections, so the diagnosis may be late.'],
-    [0.84, 'Diagnosis and associations', 'A feeding tube cannot be passed into the stomach and coils in the upper pouch on X-ray. Look for the VACTERL association: vertebral, anal, cardiac, tracheoesophageal, renal and limb anomalies. The fistula is divided and the esophagus joined surgically.'],
+    [0.52, 'Atresia without a fistula', 'In pure oesophageal atresia, about 8 percent of cases, neither segment joins the trachea. No air reaches the gut, so the abdomen is gasless on X-ray, and the gap between the two ends is often long.'],
+    [0.68, 'H-type fistula', 'In about 4 percent the oesophagus is complete but joined to the trachea by a fistula. Symptoms are subtle, coughing with feeds and repeated chest infections, so the diagnosis may be late.'],
+    [0.84, 'Diagnosis and associations', 'A feeding tube cannot be passed into the stomach and coils in the upper pouch on X-ray. Look for the VACTERL association: vertebral, anal, cardiac, tracheoesophageal, renal and limb anomalies. The fistula is divided and the oesophagus joined surgically.'],
   ],
   build(S) {
     const g = S.root, D = 48;
@@ -36,7 +36,7 @@ export default {
     S.lab('Foregut', V(0, 1.6, 0.0), 0.0, 0.06, [40, -10]);
     S.lab('Tracheoesophageal septum', V(0, 1.2, 0.0), 0.04, 0.2, [40, 0]);
     S.lab('Trachea (ventral)', V(0, 1.7, 0.32), 0.12, 0.5, [40, -20]);
-    S.lab('Esophagus (dorsal)', V(0, 0.0, -0.28), 0.12, 0.2, [-40, 10]);
+    S.lab('Oesophagus (dorsal)', V(0, 0.0, -0.28), 0.12, 0.2, [-40, 10]);
     S.lab('Lung buds', V(1.0, -0.8, 0.4), 0.06, 0.2, [40, 10]);
     S.lab('Blind upper pouch', V(0, 1.05, -0.3), 0.24, 0.66, [-44, 0]);
     S.lab('Distal fistula near the carina', V(0, 0.2, 0.02), 0.26, 0.52, [40, 20]);

@@ -1,10 +1,10 @@
 /* ---------- 376. From the ureteric bud to pelvis, calyces and collecting ducts */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e59';
-import { grow, dots, R } from './_kit.js?v=e59';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e59';
-import { finger, closed } from './_hsec.js?v=e59';
-import { pathTube, tipR } from './_gut.js?v=e59';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e60';
+import { grow, dots, R } from './_kit.js?v=e60';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e60';
+import { finger, closed } from './_hsec.js?v=e60';
+import { pathTube, tipR } from './_gut.js?v=e60';
 
 export default {
   id: 'budbranch', look: 'real', title: 'The ureteric bud branches: pelvis, calyces and collecting ducts', ch: 'Systemic embryology', sys: 'Urinary system', dur: 80, poster: 0.68,

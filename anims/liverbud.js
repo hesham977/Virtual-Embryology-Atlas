@@ -1,9 +1,9 @@
 /* ---------- 359. The liver bud (side view, front on the viewer left) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e59';
-import { grow, dots, R } from './_kit.js?v=e59';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e59';
-import { finger, closed } from './_hsec.js?v=e59';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e60';
+import { grow, dots, R } from './_kit.js?v=e60';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e60';
+import { finger, closed } from './_hsec.js?v=e60';
 
 export default {
   id: 'liverbud', look: 'real', title: 'The liver bud: signals, cords and sinusoids', ch: 'Systemic embryology', sys: 'Digestive system', dur: 80, poster: 0.5,

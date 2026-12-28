@@ -1,11 +1,11 @@
 /* ---------- 388. Three hormones and what each one makes */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e59';
-import { grow, dots, R } from './_kit.js?v=e59';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e59';
-import { finger, closed } from './_hsec.js?v=e59';
-import { pathTube, tipR } from './_gut.js?v=e59';
-import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO } from './_gonad.js?v=e59';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e60';
+import { grow, dots, R } from './_kit.js?v=e60';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e60';
+import { finger, closed } from './_hsec.js?v=e60';
+import { pathTube, tipR } from './_gut.js?v=e60';
+import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO } from './_gonad.js?v=e60';
 
 export default {
   id: 'hormonemap', look: 'real', title: 'Three hormones and what each of them makes', ch: 'Systemic embryology', sys: 'Genital system', dur: 80, poster: 0.55,
@@ -14,7 +14,7 @@ export default {
     [0, 'Testosterone', 'On the left is the fetal testis. On the right are three targets, one below the other. Testosterone from the Leydig cells acts on the first one, the mesonephric duct. It makes the epididymis, the ductus deferens and the seminal vesicle.'],
     [0.2, 'Dihydrotestosterone', 'For the second target testosterone alone is too weak. The cells there have the enzyme five alpha-reductase and change it into dihydrotestosterone. This makes the penis, the scrotum and the prostate.'],
     [0.4, 'Anti-Müllerian hormone', 'The third hormone comes from the Sertoli cells. The anti-Müllerian hormone does not build anything. It removes the paramesonephric ducts, so no uterus and no tubes are formed.'],
-    [0.6, 'None of them', 'If none of the three hormones acts, the mesonephric duct disappears, the outer organs take the female form, and the uterus and the tubes develop. This happens in a normal girl. The estrogens of the mother and of the placenta then help these organs to grow.'],
+    [0.6, 'None of them', 'If none of the three hormones acts, the mesonephric duct disappears, the outer organs take the female form, and the uterus and the tubes develop. This happens in a normal girl. The oestrogens of the mother and of the placenta then help these organs to grow.'],
     [0.8, 'One rule for many syndromes', 'With this map many disorders can be understood. If the receptor for androgens does not work, the first two targets fail, but the uterus is still removed. If only the enzyme is missing, only the second target fails. If only the anti-Müllerian hormone is missing, a man has a uterus and tubes.'],
   ],
   build(S) {

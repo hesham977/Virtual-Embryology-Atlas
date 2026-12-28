@@ -1,13 +1,13 @@
 /* ---------- 267. Swyer syndrome: 46,XY complete gonadal dysgenesis */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e59';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e59';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e60';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e60';
 
 export default {
   id: 'swyer', look: 'real', title: 'Swyer syndrome: 46,XY complete gonadal dysgenesis', ch: 'Clinical embryology', sys: 'Genital system', dur: 44, poster: 0.6,
   cam: [0.44, -0.75, 7.6, 0.0, -1.05, 0.0], view: keyCam([[0.0, 0.44, -0.75, 7.6, 0.0, -1.05, 0.0], [0.24, 1.6, -0.15, 5.4, 0.6, -0.55, 0.0], [0.5, 0.3, -1.75, 5.8, 0.0, -1.75, 0.0], [0.74, 0.44, -0.75, 7.2, 0.0, -1.05, 0.0], [1.0, 0.44, -0.75, 7.6, 0.0, -1.05, 0.0]]),
   steps: [
-    [0, 'SRY tips the gonad toward a testis', 'The gonad starts out bipotential. In an XY embryo, SRY on the Y chromosome switches on SOX9 in supporting cells around the sixth week, which makes them Sertoli cells and the gonad a testis.'],
+    [0, 'SRY tips the gonad toward a testis', 'The gonad starts out bipotential. In an XY embryo, SRY on the Y chromosome switches on SOX9 in supporting cells in the seventh week, which makes them Sertoli cells and the gonad a testis.'],
     [0.24, 'The switch fails', 'In Swyer syndrome, about 15 percent from SRY mutations and others from genes such as MAP3K1 and NR5A1, the gonads never become testes. They are left as streaks of fibrous tissue that make neither testosterone nor anti-Müllerian hormone.'],
     [0.5, 'Female development by default', 'Without anti-Müllerian hormone the paramesonephric ducts form a uterus, tubes and upper vagina; without testosterone the mesonephric ducts regress and the external genitalia are female. The person is a 46,XY woman with a normal uterus.'],
     [0.74, 'Presentation and care', 'It usually presents at adolescence with absent puberty and primary amenorrhoea, with high gonadotrophins. The streak gonads carry a high risk of gonadoblastoma and dysgerminoma, so they are removed. Oestrogen and progesterone induce puberty, and pregnancy is possible with a donated egg because the uterus is normal.'],

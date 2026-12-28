@@ -1,23 +1,23 @@
 /* ---------- 475. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e59';
-import { grow, dots, R } from './_kit.js?v=e59';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e59';
-import { finger, closed } from './_hsec.js?v=e59';
-import { NC, star, spark, wire } from './_cord.js?v=e59';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e59';
-import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e59';
-import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e59';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e60';
+import { grow, dots, R } from './_kit.js?v=e60';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e60';
+import { finger, closed } from './_hsec.js?v=e60';
+import { NC, star, spark, wire } from './_cord.js?v=e60';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e60';
+import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e60';
+import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e60';
 
 export default {
-  id: 'twocell', look: 'real', title: 'Two cells, two hormones: how the follicle makes estrogen', ch: 'General embryology', sys: 'Genital system', dur: 88, poster: 0.55,
+  id: 'twocell', look: 'real', title: 'Two cells, two hormones: how the follicle makes oestrogen', ch: 'General embryology', sys: 'Genital system', dur: 88, poster: 0.55,
   cam: [0, 0, 6, 0, 0, 0], view: still(6.9),
   steps: [
     [0, 'FSH calls a group of follicles', 'At the beginning of each cycle the pituitary sends more FSH, the follicle-stimulating hormone. Under FSH a group of about fifteen to twenty small follicles begins to grow. All of them take part in the same race, but usually only one will win.'],
-    [0.2, 'Theca interna and LH', 'This is the wall of a growing follicle under high magnification. Above lies the theca interna, with many blood vessels. LH from the blood binds to its cells. They take cholesterol and make androgens from it. But they are not able to make much estrogen themselves.'],
-    [0.4, 'Granulosa and FSH', 'The androgens pass through the basement membrane to the granulosa cells. These cells have no blood vessels of their own. Under FSH they contain the enzyme aromatase, which turns androgens into estrogen. So two cells and two hormones are needed for one product.'],
-    [0.6, 'One follicle wins', 'The growing follicles send estrogen and inhibin to the pituitary, and the FSH in the blood falls again. Most follicles now get too little FSH, and they die. The largest one has the most receptors for FSH, so it goes on growing. It is the dominant follicle.'],
-    [0.8, 'What estrogen does', 'The dominant follicle makes more and more estrogen. The lining of the uterus becomes thick. The mucus of the cervix becomes thin and lets sperm pass. And when the level stays high for about two days, the pituitary answers with a sudden wave of LH. This wave brings on ovulation.'],
+    [0.2, 'Theca interna and LH', 'This is the wall of a growing follicle under high magnification. Above lies the theca interna, with many blood vessels. LH from the blood binds to its cells. They take cholesterol and make androgens from it. But they are not able to make much oestrogen themselves.'],
+    [0.4, 'Granulosa and FSH', 'The androgens pass through the basement membrane to the granulosa cells. These cells have no blood vessels of their own. Under FSH they contain the enzyme aromatase, which turns androgens into oestrogen. So two cells and two hormones are needed for one product.'],
+    [0.6, 'One follicle wins', 'The growing follicles send oestrogen and inhibin to the pituitary, and the FSH in the blood falls again. Most follicles now get too little FSH, and they die. The largest one has the most receptors for FSH, so it goes on growing. It is the dominant follicle.'],
+    [0.8, 'What oestrogen does', 'The dominant follicle makes more and more oestrogen. The lining of the uterus becomes thick. The mucus of the cervix becomes thin and lets sperm pass. And when the level stays high for about two days, the pituitary answers with a sudden wave of LH. This wave brings on ovulation.'],
   ],
   build(S) {
     const G = Array.from({ length: 3 }, () => { const e = new THREE.Group(); S.root.add(e); return e; }), [A, B, C] = G, cF = 0x58a8f0, cL = 0xf0c040, cA = 0x58c078, cE = 0xf06898;
@@ -31,9 +31,9 @@ export default {
     const df = new THREE.Group(); df.position.set(-1.9, -0.2, 0); C.add(df); K(df, 0xe89868, oval(0, 0, 0.75, 0.75, 0, 80), -0.2, 0); K(df, 0xa8d8e8, oval(0.1, 0, 0.53, 0.53, 0, 70), -0.1, 0.02); K(df, 0xe89868, oval(-0.38, 0, 0.25, 0.25, 0, 50), -0.1, 0.05); ball(df, 0xfff0b0, -0.36, 0, 0.1, 0.13);
     const ut = dyn(C, 0xf0a0a0); K(C, 0xb85858, box(0.15, -0.35, 1.05, -0.1), -0.2, 0.05); const mu = Array.from({ length: 7 }, (_, i) => wire(C, matte(0xc8e8f0), pv([[0.1 + 0.16 * i, -1.55, 0.05], [0.14 + 0.16 * i, -1.2, 0.05], [0.1 + 0.16 * i, -0.85, 0.05]]), 0.03, 20)), sp = [0, 1, 2].map(i => ball(C, 0x5080d0, 0, 0, 0.12, 0.07, 1.3, 0.8)); pit(C, 0.6, 1.2, 0.72); K(C, 0x586070, box(1.45, 0.82, 2.75, 0.86), -0.1, 0.05); const lh = dyn(C, cL), ae = [[[-1.1, 0.2], [-0.1, 1.0]], [[-1.0, -0.1], [-0.05, 0.05]], [[-1.1, -0.5], [-0.15, -1.1]]].map(([a, b]) => arrow(C, cE, a, b, 0.15, 0.035));
     S.lab('Pituitary', V(-2.2, 1.15, 0.1), 0.02, 0.2, [-30, 90]); S.lab('FSH', V(-1.35, 0.72, 0.15), 0.05, 0.2, [-40, 150]); S.lab('Growing follicles', () => fo[2].G.position.clone(), 0.09, 0.2, [80, -90]); S.lab('Ovary', V(2.3, -0.4, -0.2), 0.03, 0.2, [50, 70]);
-    S.lab('Blood vessel', V(2.0, 1.35, 0), 0.21, 0.6, [40, -60]); S.lab('LH', V(-1.32, 1.02, 0.16), 0.23, 0.4, [-90, -100]); S.lab('Theca interna', V(2.2, 0.72, 0), 0.22, 0.6, [60, -20]); S.lab('Androgens', V(-0.44, 0.24, 0.16), 0.3, 0.6, [-190, 20]); S.lab('Granulosa cells', V(2.35, -0.84, 0), 0.41, 0.6, [40, 60]); S.lab('Basement membrane', V(1.75, 0.06, 0.1), 0.24, 0.6, [90, 40]); S.lab('FSH', V(-2.0, -0.05, 0.16), 0.43, 0.6, [-60, 90]); S.lab('Estrogen', V(0.34, -1.4, 0.16), 0.5, 0.6, [-120, 40]);
+    S.lab('Blood vessel', V(2.0, 1.35, 0), 0.21, 0.6, [40, -60]); S.lab('LH', V(-1.32, 1.02, 0.16), 0.23, 0.4, [-90, -100]); S.lab('Theca interna', V(2.2, 0.72, 0), 0.22, 0.6, [60, -20]); S.lab('Androgens', V(-0.44, 0.24, 0.16), 0.3, 0.6, [-190, 20]); S.lab('Granulosa cells', V(2.35, -0.84, 0), 0.41, 0.6, [40, 60]); S.lab('Basement membrane', V(1.75, 0.06, 0.1), 0.24, 0.6, [90, 40]); S.lab('FSH', V(-2.0, -0.05, 0.16), 0.43, 0.6, [-60, 90]); S.lab('Oestrogen', V(0.34, -1.4, 0.16), 0.5, 0.6, [-120, 40]);
     S.lab('Less FSH', V(-1.5, 0.75, 0.15), 0.67, 0.8, [-50, 160]); S.lab('Dominant follicle', () => fo[2].G.position.clone(), 0.69, 0.8, [110, -100]); S.lab('The others die', () => fo[12].G.position.clone(), 0.71, 0.8, [120, 80]);
-    S.lab('Estrogen', V(-0.7, 0.52, 0.15), 0.82, 1, [-90, -90]); S.lab('Wave of LH', V(2.1, 1.5, 0.05), 0.9, 1, [40, -30]); S.lab('Thick lining', V(1.0, 0.15, 0.05), 0.86, 1, [130, 10]); S.lab('Thin mucus lets sperm pass', V(0.9, -1.2, 0.1), 0.88, 1, [130, 40]);
+    S.lab('Oestrogen', V(-0.7, 0.52, 0.15), 0.82, 1, [-90, -90]); S.lab('Wave of LH', V(2.1, 1.5, 0.05), 0.9, 1, [40, -30]); S.lab('Thick lining', V(1.0, 0.15, 0.05), 0.86, 1, [130, 10]); S.lab('Thin mucus lets sperm pass', V(0.9, -1.2, 0.1), 0.88, 1, [130, 40]);
     return (t) => { const i = Math.min(4, Math.floor(t * 5 + 1e-6)), k = [0, 1, 1, 0, 2][i]; G.forEach((e, j) => { e.visible = j === k; }); if (k === 0) { const a = i ? 1 : ss(t, 0.06, 0.14), d = i ? ss(t, 0.65, 0.73) : 0; fo.forEach((f, j) => { const w = j === 2; const s = lerp(0.45, 1 - 0.15 * R(j), a) * (w ? 1 + 1.3 * d : 1 - 0.35 * d); f.G.scale.set(s, s, 1); f.G.position.z = w ? 0.2 : 0; f.m.color.set(0xe89868); if (!w) f.m.color.lerp(new THREE.Color(0x787078), d); }); for (let j = 0; j < 40; j++) { const u = (t * 9 + R(j)) % 1, on = j < lerp(40, 9, d), q = FO[j % 16]; put(fl, j, lerp(-2.25, q[0], u), lerp(0.95, q[1], u) + 0.25 * Math.sin(u * 3.14), on ? 0.045 : 0, 0.25); } for (let j = 0; j < 24; j++) { const u = (t * 9 + R(j + 60)) % 1; put(fb, j, lerp(-0.6, -1.75, u), lerp(1.0, 1.35, u) + 0.1 * (R(j) - 0.5) + 0.35 * Math.sin(u * 3.14), i === 3 && t > 0.62 ? 0.045 : 0, 0.25); } }
       if (k === 1) { const X6 = [-2.2, -1.32, -0.44, 0.44, 1.32, 2.2], a = ss(t, 0.21, 0.24), b = ss(t, 0.27, 0.3), c = ss(t, 0.42, 0.45), d = ss(t, 0.47, 0.5); for (let j = 0; j < nM; j++) { const x = X6[j % 6] + (R(j) - 0.5) * 0.35, u = (t * 12 + R(j + 20)) % 1; put(sLH, j, x, lerp(1.25, 0.82, Math.min(1, u * 1.5)), 0.05 * a * (i === 2 ? 0.8 : 1)); put(sA, j, x + 0.1, lerp(0.5, i === 1 ? 0.18 : -0.25, u), 0.05 * b); put(sF, j, x + 0.2, lerp(0.98, -0.1, u), 0.05 * c); put(sE, j, x - 0.1, lerp(-0.6, -1.6, u), 0.055 * d); } }
       if (k === 2) { const a = ss(t, 0.82, 0.88), l = ss(t, 0.87, 0.92); ae.forEach((e, j) => { e.visible = t > 0.81 + 0.015 * j; }); ut.set(box(0.15, -0.1, 1.05, lerp(0.02, 0.38, a)), -0.2, 0.08); mu.forEach((m, j) => { m.visible = j % 2 === 0 || a < 0.6; }); sp.forEach((e, j) => { e.visible = a > 0.6; e.position.set(0.18 + 0.32 * j, lerp(-1.65, -0.75, (t * 10 + j / 3) % 1), 0.12); }); const P = [[1.45, 0.86]]; for (let j = 0; j <= 40; j++) { const u = j / 40; if (u > Math.max(0.06, l)) break; P.push([1.45 + 1.3 * u, 0.94 + 0.62 * Math.exp(-Math.pow((u - 0.6) / 0.11, 2))]); } P.push([P[P.length - 1][0], 0.86]); lh.set(P, -0.05, 0.08); } };

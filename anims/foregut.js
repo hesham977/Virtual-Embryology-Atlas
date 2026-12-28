@@ -1,12 +1,12 @@
 /* ---------- 19. Foregut: stomach, liver and pancreas */
 import * as THREE from 'three';
-import { C, M, V, VarTube, cl, crv, ellip, keyCam, lerp, mixC, reTube, ribbonGeom, setOp, ss } from '../anim.js?v=e59';
+import { C, M, V, VarTube, cl, crv, ellip, keyCam, lerp, mixC, reTube, ribbonGeom, setOp, ss } from '../anim.js?v=e60';
 
 export default {
   id: 'foregut', look: 'real', title: 'Foregut: stomach rotation, liver and pancreas', ch: 'Systemic embryology', dur: 52, poster: 0.74,
   cam: [4.4, 0.6, 7.2, 0, 0.4, 0], view: keyCam([[0, 4.4, 0.6, 7.2, 0, 0.4, 0], [0.14, 0.8, 7.2, 3.6, 0, 0.5, 0], [0.3, 0.4, 0.6, 8.2, 0, 0.3, 0], [0.46, -2.0, 0.4, 7.6, -0.3, 0.1, 0], [0.6, -3.0, -0.8, 5.8, -0.3, -0.3, -0.2], [0.78, 1.6, 0.4, 8.2, 0, -0.1, 0], [1, 3.0, 1.0, 7.8, 0, 0.1, 0]]),
   steps: [
-    [0, 'Foregut and stomach (week 4)', 'Below the esophagus the foregut dilates into a spindle-shaped stomach. Its dorsal border grows faster than its ventral border and becomes the greater curvature. A dorsal mesogastrium ties it to the back wall and a ventral mesogastrium to the septum transversum.'],
+    [0, 'Foregut and stomach (week 4)', 'Below the oesophagus the foregut dilates into a spindle-shaped stomach. Its dorsal border grows faster than its ventral border and becomes the greater curvature. A dorsal mesogastrium ties it to the back wall and a ventral mesogastrium to the septum transversum.'],
     [0.14, 'Rotation around the long axis', 'The stomach turns 90 degrees clockwise, seen from above. The greater curvature, originally dorsal, moves to the left, and the original left side comes to face forward. This is why the left vagus supplies the front of the stomach and the right vagus the back.'],
     [0.3, 'Rotation around the anteroposterior axis', 'The pyloric end moves to the right and up, and the cardiac end to the left and slightly down, giving the adult position. The rotation swings the dorsal mesogastrium to the left and creates the lesser sac, the omental bursa, behind the stomach.'],
     [0.44, 'Duodenum, liver and gallbladder', 'The duodenum swings into a C-shaped loop to the right and becomes retroperitoneal. The liver bud grows from the endoderm at the end of the foregut into the septum transversum; its stalk becomes the bile duct, and a smaller outgrowth gives the gallbladder and cystic duct.'],
@@ -44,7 +44,7 @@ export default {
     const Dm = DC.getPointAt(0.45), Dh = DC.getPointAt(0.35);
     const st = { gc: V(), lc: V(), pyl: V() };
     const nrmAt = (u, t) => { const v = V(0, 0, -1).applyAxisAngle(V(0, 1, 0), -(Math.PI / 2) * ss(t, 0.14, 0.3) * ss(u, 0.2, 0.3)); return v; };
-    S.lab('Esophagus', () => pt(0.12, S.t), 0, 1, [-36, -16]);
+    S.lab('Oesophagus', () => pt(0.12, S.t), 0, 1, [-36, -16]);
     S.lab('Stomach', () => pt(0.44, S.t), 0, 0.14, [36, -20]);
     S.lab('Greater curvature', () => st.gc, 0.06, 0.6, [36, 10]);
     S.lab('Lesser curvature', () => st.lc, 0.18, 0.5, [-36, 0]);

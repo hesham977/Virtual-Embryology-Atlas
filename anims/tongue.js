@@ -1,6 +1,6 @@
 /* ---------- 29. Tongue */
 import * as THREE from 'three';
-import { Blobs, M, V, keyCam, lerp, setOp, ss, tube, reTube } from '../anim.js?v=e59';
+import { Blobs, M, V, keyCam, lerp, setOp, ss, tube, reTube } from '../anim.js?v=e60';
 
 export default {
   id: 'tongue', look: 'real', title: 'Development of the tongue', ch: 'Systemic embryology', dur: 46, poster: 0.7,
@@ -9,9 +9,9 @@ export default {
     [0, 'Floor of the pharynx (week 4)', 'Looking down on the floor of the pharynx, swellings appear on the inner ends of the pharyngeal arches. They will build the tongue.'],
     [0.14, 'Anterior two thirds: first arch', 'From the first arch come two lateral lingual swellings and a small median tuberculum impar. The lateral swellings overgrow the tuberculum and fuse to form the anterior two thirds, the body of the tongue.'],
     [0.32, 'Posterior third: copula and hypopharyngeal eminence', 'Behind them, the copula from the second arch is overgrown by the hypopharyngeal eminence from the third and fourth arches. The third-arch part forms the root, the posterior third. The epiglottic swelling, from the fourth arch, lies behind it.'],
-    [0.5, 'Terminal sulcus and foramen cecum', 'The V-shaped terminal sulcus marks the junction of the two parts. At its apex lies the foramen cecum, where the thyroid diverticulum began.'],
+    [0.5, 'Terminal sulcus and foramen caecum', 'The V-shaped terminal sulcus marks the junction of the two parts. At its apex lies the foramen caecum, where the thyroid diverticulum began.'],
     [0.66, 'Nerve supply follows the arches', 'General sensation of the anterior two thirds: lingual nerve of the mandibular division of the trigeminal, the first-arch nerve. Taste of the anterior two thirds: chorda tympani of the facial. Posterior third: glossopharyngeal, the third-arch nerve, which overgrew the second. The root near the epiglottis: vagus. The tongue muscles come from occipital myotomes and are supplied by the hypoglossal nerve, except palatoglossus, which is supplied by the vagus.'],
-    [0.84, 'Clinical correlations', 'A short lingual frenulum gives ankyloglossia, tongue-tie. Failure of the lateral swellings to fuse leaves a bifid tongue. A thyroid that fails to descend can remain as a lingual thyroid at the foramen cecum.'],
+    [0.84, 'Clinical correlations', 'A short lingual frenulum gives ankyloglossia, tongue-tie. Failure of the lateral swellings to fuse leaves a bifid tongue. A thyroid that fails to descend can remain as a lingual thyroid at the foramen caecum.'],
   ],
   build(S) {
     const g = S.root, A1 = 0xe8705f, A2 = 0x5aa6e0, A3 = 0x6cc07a, A4 = 0xb68ad8, FLOOR = 0xf3d79a;
@@ -29,7 +29,7 @@ export default {
     S.lab('Anterior two thirds (body)', V(-0.5, 0.35, 0.8), 0.5, 1, [-40, -20]);
     S.lab('Posterior third (root)', V(0.55, 0.35, -0.55), 0.5, 1, [40, 0]);
     S.lab('Terminal sulcus', V(0.45, 0.38, 0.05), 0.5, 0.66, [40, -10]);
-    S.lab('Foramen cecum', V(0, 0.35, -0.2), 0.52, 0.86, [-36, -24]);
+    S.lab('Foramen caecum', V(0, 0.35, -0.2), 0.52, 0.86, [-36, -24]);
     S.lab('Lingual nerve (V3): touch', V(-0.55, 0.45, 0.9), 0.68, 0.84, [-40, -24]);
     S.lab('Chorda tympani (VII): taste', V(0.55, 0.45, 0.9), 0.7, 0.84, [40, -24]);
     S.lab('Glossopharyngeal (IX)', V(0.5, 0.45, -0.55), 0.72, 0.84, [40, 0]);

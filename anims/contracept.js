@@ -1,8 +1,8 @@
 /* ---------- 318. Methods of contraception */
 import * as THREE from 'three';
-import { V, M, ellip, tube, ball, ss, setOp, lerp, tissue, win } from '../anim.js?v=e59';
-import { R, dots, sperm } from './_kit.js?v=e59';
-import { vtube, matte, holdCam, uterusFront } from './_repro.js?v=e59';
+import { V, M, ellip, tube, ball, ss, setOp, lerp, tissue, win } from '../anim.js?v=e60';
+import { R, dots, sperm } from './_kit.js?v=e60';
+import { vtube, matte, holdCam, uterusFront } from './_repro.js?v=e60';
 
 export default {
   id: 'contracept', look: 'real', title: 'Contraception: where each method acts', ch: 'General embryology', sys: 'Genital system', dur: 82, poster: 0.62,
@@ -10,7 +10,7 @@ export default {
   steps: [
     [0, 'Barrier methods', 'Barrier methods stop sperm from reaching the cervix. They include the male condom, the female condom that lines the vagina, and the diaphragm, cervical cap and sponge, which are used with a spermicide. A diaphragm is shown here covering the cervix. Only condoms also protect against sexually transmitted infections.'],
     [0.24, 'Injection and implant', 'These give a progestin without oestrogen. The injection of depot medroxyprogesterone lasts three months, and the implant, a small rod under the skin of the arm, lasts three to five years. They stop ovulation, make the cervical mucus thick, and keep the endometrium thin. Fertility comes back after stopping, more slowly after the injection.'],
-    [0.5, 'Intrauterine device', 'An intrauterine device lies in the cavity of the uterus and works for years, but can be taken out at any time. The copper device releases copper ions that harm sperm and oocytes and prevent fertilization. The hormonal device releases levonorgestrel, which thickens the cervical mucus and thins the endometrium.'],
+    [0.5, 'Intrauterine device', 'An intrauterine device lies in the cavity of the uterus and works for years, but can be taken out at any time. The copper device releases copper ions that harm sperm and oocytes and prevent fertilisation. The hormonal device releases levonorgestrel, which thickens the cervical mucus and thins the endometrium.'],
     [0.74, 'Sterilization', 'In tubal sterilization the uterine tubes are cut, clipped or removed, so that sperm and oocyte cannot meet. In the man, vasectomy cuts the ductus deferens. Sperm already past the cut remain for some time, so the semen is checked after about three months. Both operations are meant to be permanent.'],
   ],
   build(S) {

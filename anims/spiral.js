@@ -1,13 +1,13 @@
 /* ---------- 239. Spiral artery remodelling and pre-eclampsia */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e59';
-import { R, dots } from './_kit.js?v=e59';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e60';
+import { R, dots } from './_kit.js?v=e60';
 
 export default {
   id: 'spiral', look: 'real', title: 'Spiral artery remodelling and pre-eclampsia', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 46, poster: 0.42,
   cam: [3.2, 0.6, 4.8, 0, 0.2, 0], view: keyCam([[0, 3.2, 0.6, 4.8, 0, 0.2, 0], [0.24, 2.4, 0.2, 3.6, 0, 0.0, 0], [0.5, 3.2, 0.6, 4.6, 0, 0.2, 0], [0.74, 3.6, 1.4, 5.0, 0, 0.6, 0], [1, 3.2, 0.6, 4.8, 0, 0.2, 0]]),
   steps: [
-    [0, 'Narrow, muscular spiral arteries', 'Maternal blood reaches the intervillous space through 30 to 60 spiral arteries. Before pregnancy they are narrow, coiled and muscular, able to constrict and limit flow.'],
+    [0, 'Narrow, muscular spiral arteries', 'Maternal blood reaches the intervillous space through 80 to 100 spiral arteries. Before pregnancy they are narrow, coiled and muscular, able to constrict and limit flow.'],
     [0.24, 'Trophoblast invades the arteries', 'From the first trimester, extravillous trophoblast cells invade the decidua and move into the spiral arteries, both along their walls and down their lumens. Between about 8 and 18 weeks this invasion extends into the inner third of the myometrium.'],
     [0.5, 'Wide, low-resistance vessels', 'The trophoblast replaces the smooth muscle and elastic tissue of the wall with fibrinoid. The arteries become wide, flaccid channels that can no longer constrict, delivering a large, steady, slow flow of blood to the placenta.'],
     [0.74, 'When remodelling fails', 'If invasion is shallow, the arteries stay narrow and the placenta is poorly perfused. The stressed placenta releases factors such as soluble fms-like tyrosine kinase-1 that damage maternal endothelium, causing pre-eclampsia: hypertension and proteinuria after 20 weeks, with risk of eclampsia, HELLP syndrome and fetal growth restriction. Low-dose aspirin from early pregnancy reduces the risk in women at high risk.'],

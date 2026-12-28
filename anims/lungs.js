@@ -1,13 +1,13 @@
 /* ---------- 8. Lungs: from lung bud to bronchial tree */
 import * as THREE from 'three';
-import { M, V, ball, lerp, makeTree, rnd, setOp, splitDirs, ss } from '../anim.js?v=e59';
+import { M, V, ball, lerp, makeTree, rnd, setOp, splitDirs, ss } from '../anim.js?v=e60';
 
 export default {
   id: 'lungs', look: 'real', title: 'Respiratory system: lung bud to bronchial tree', ch: 'Systemic embryology', dur: 42, poster: 0.9,
   cam: [0.6, 0.0, 5.2, 0, -0.5, 0], view: (t) => { const a = -0.3 + t * 1.1; return [Math.sin(a) * 5.2, lerp(0.4, 0, t), Math.cos(a) * 5.2, 0, lerp(0.1, -0.7, ss(t, 0.2, 0.6)), 0]; },
   steps: [
     [0, 'Respiratory diverticulum (week 4)', 'A groove in the ventral wall of the foregut deepens into the respiratory (laryngotracheal) diverticulum, or lung bud. Its endoderm forms the epithelium of the larynx, trachea, bronchi and alveoli; the surrounding splanchnic mesoderm forms cartilage, muscle and connective tissue.'],
-    [0.14, 'Tracheoesophageal septum', 'Tracheoesophageal folds fuse into a septum that separates the dorsal esophagus from the ventral trachea and lung buds. Incomplete separation causes esophageal atresia with tracheoesophageal fistula.'],
+    [0.14, 'Tracheoesophageal septum', 'Tracheoesophageal folds fuse into a septum that separates the dorsal oesophagus from the ventral trachea and lung buds. Incomplete separation causes oesophageal atresia with tracheoesophageal fistula.'],
     [0.26, 'Bronchial buds (week 5)', 'The end of the trachea divides into two bronchial buds, the future main bronchi. The right one is larger and more vertical, which is why inhaled objects usually enter the right main bronchus.'],
     [0.4, 'Lobar bronchi: three on the right, two on the left', 'The right bud forms three secondary (lobar) bronchi and the left bud two, matching the lobes of each lung. The lungs grow into the pericardioperitoneal canals, the future pleural cavities.'],
     [0.54, 'Segmental bronchi (week 7)', 'Each lobar bronchus branches into tertiary (segmental) bronchi: ten on the right and eight to ten on the left, the basis of the bronchopulmonary segments.'],
@@ -46,7 +46,7 @@ export default {
     const br = tree.br;
     S.lab('Foregut (pharynx)', () => ph.position.clone().add(V(0.4, 0.1, 0)), 0, 0.3, [30, -24]);
     S.lab('Respiratory diverticulum (lung bud)', () => tree.end(br[0], ss(S.t, 0.02, 0.2)), 0.02, 0.24, [30, 20]);
-    S.lab('Esophagus', () => V(0.15, -0.6, -0.35), 0.14, 1, [-34, 30]);
+    S.lab('Oesophagus', () => V(0.15, -0.6, -0.35), 0.14, 1, [-34, 30]);
     S.lab('Trachea', () => V(0, 0.9, 0.12), 0.16, 1, [30, -20]);
     S.lab('Tracheoesophageal septum', () => sep.position.clone(), 0.14, 0.4, [-30, -26]);
     S.lab('Bronchial buds', () => tree.end(br[1], 0.8), 0.27, 0.4, [-34, 0]);

@@ -1,11 +1,11 @@
 /* ---------- 421. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e59';
-import { grow, dots, R } from './_kit.js?v=e59';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e59';
-import { finger, closed } from './_hsec.js?v=e59';
-import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e59';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow, RX, RC } from './_brain.js?v=e59';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e60';
+import { grow, dots, R } from './_kit.js?v=e60';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e60';
+import { finger, closed } from './_hsec.js?v=e60';
+import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e60';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow, RX, RC } from './_brain.js?v=e60';
 
 const GP = [['V', -2.6, 0.5, 0.5], ['VII', -1.0, 0.15, 0.85], ['VIII', 0.2, 0, 1], ['IX', 1.4, 0.5, 0.5], ['X', 2.8, 0.5, 0.5]];
 export default {

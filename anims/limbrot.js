@@ -1,13 +1,13 @@
 /* ---------- 284. Rotation of the limbs and the twisted dermatomes */
 import * as THREE from 'three';
-import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e59';
-import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e59';
+import { V, M, ellip, tube, reTube, keyCam, ss, win, setOp, lerp, Flow, crv, RBC } from '../anim.js?v=e60';
+import { R, grow, dots, face, torso, torsoPt, torsoR, skinMat } from './_kit.js?v=e60';
 
 export default {
   id: 'limbrot', look: 'real', title: 'Rotation of the limbs and the twisted dermatomes', ch: 'Systemic embryology', sys: 'Musculoskeletal system', dur: 44, poster: 0.6,
   cam: [0.4, 0.6, 7.6, 0, 0, 0], view: keyCam([[0, 0.4, 0.6, 7.6, 0, 0, 0], [0.24, 2.4, 1.0, 5.6, 0.8, 0.6, 0], [0.5, 1.8, -1.0, 6.2, 0.3, -1.9, 0], [0.74, 0.4, -0.4, 8.6, 0, -1.0, 0], [1, 0.4, 0.2, 9.0, 0, -0.8, 0]]),
   steps: [
-    [0, 'Limb buds point sideways', 'The limb buds appear in the fifth week projecting laterally, with flexor surfaces facing forward and thumbs and big toes on the cranial, or preaxial, border. Spinal nerves enter each bud in segmental order, giving a dermatome pattern that runs around the limb.'],
+    [0, 'Limb buds point sideways', 'The limb buds appear at the end of the fourth week, projecting laterally, with flexor surfaces facing forward and thumbs and big toes on the cranial, or preaxial, border. Spinal nerves enter each bud in segmental order, giving a dermatome pattern that runs around the limb.'],
     [0.24, 'The upper limb rotates laterally', 'In the seventh week the upper limb rotates 90 degrees laterally. The elbow comes to point backward, the extensor muscles lie on the back and the thumb ends up lateral.'],
     [0.5, 'The lower limb rotates medially', 'The lower limb rotates almost 90 degrees medially. The knee points forward, the extensors lie on the front, and the big toe ends up medial. This explains why the extensor compartment of the leg faces forward while that of the arm faces back.'],
     [0.74, 'A twisted dermatome map', 'The rotation drags the dermatomes with it: in the lower limb they spiral around the limb, with L4 over the medial leg and S1 over the lateral foot, while the upper limb shows C5 to C7 laterally and C8 and T1 medially. Abnormal torsion contributes to in-toeing and out-toeing in children.'],

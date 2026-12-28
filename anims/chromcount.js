@@ -1,13 +1,13 @@
 /* ---------- 471. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e59';
-import { grow, dots, R } from './_kit.js?v=e59';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e59';
-import { finger, closed } from './_hsec.js?v=e59';
-import { NC, star, spark, wire } from './_cord.js?v=e59';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e59';
-import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e59';
-import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e59';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e60';
+import { grow, dots, R } from './_kit.js?v=e60';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e60';
+import { finger, closed } from './_hsec.js?v=e60';
+import { NC, star, spark, wire } from './_cord.js?v=e60';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e60';
+import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e60';
+import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e60';
 
 export default {
   id: 'chromcount', look: 'real', title: 'Counting chromosomes and DNA in mitosis and meiosis', ch: 'General embryology', sys: 'Early development', dur: 88, poster: 0.35,
@@ -17,7 +17,7 @@ export default {
     [0.2, 'After copying: 46 and 92', 'Before a division the DNA is copied. Now every chromosome has two chromatids, but still one centromere. So the number of chromosomes stays forty-six, while the DNA has doubled to ninety-two pieces. This is the point that students most often get wrong.'],
     [0.4, 'Mitosis: 46 and 46', 'In mitosis the centromeres split, and each chromatid becomes a chromosome of its own. Each daughter cell receives forty-six chromosomes with one chromatid each. So the number is the same as at the beginning. Such a cell is called diploid.'],
     [0.6, 'Meiosis one: 23 and 46', 'In the first division of meiosis the centromeres do not split. The two partners of each pair separate. Each daughter cell has only twenty-three chromosomes, but each of them still has two chromatids. So it holds forty-six pieces of DNA. The number of chromosomes is halved here.'],
-    [0.8, 'Meiosis two: 23 and 23', 'In the second division the centromeres split. Each gamete now has twenty-three chromosomes with one chromatid each. It is haploid. At fertilization twenty-three and twenty-three come together, and the zygote has forty-six again.'],
+    [0.8, 'Meiosis two: 23 and 23', 'In the second division the centromeres split. Each gamete now has twenty-three chromosomes with one chromatid each. It is haploid. At fertilisation twenty-three and twenty-three come together, and the zygote has forty-six again.'],
   ],
   build(S) {
     const g = S.root, FA = 0x4a90e0, MO = 0xe05878; const CR = (G, x, y, len, c, two, s = 1) => { const E = new THREE.Group(); E.position.set(x, y, 0.1); E.scale.setScalar(s); G.add(E); const m = matte(c), L = len, w = 0.085, mk = () => { const q = new THREE.Group(); E.add(q); return q; }, a = mk(), b = mk(); const arm = [a, b].map(q => [[[0, 0.0], [0, L * 0.45]], [[0, 0.0], [0, -L * 0.55]]].map(P => { const e = new THREE.Group(); q.add(e); K(e, m, rodP(P, w), -0.05, 0.08); return e; })); const n1 = ball(E, 0xffe860, 0, 0, 0.1, 0.075); const set = (k) => { a.position.x = -0.05 * k; b.position.x = 0.05 * k; arm.forEach((q, j) => { const s = j ? -1 : 1; q[0].rotation.z = 0.2 * s * k; q[1].rotation.z = -0.2 * s * k; }); b.visible = k > 0.02; }; set(two); return { E, set, n1 }; };

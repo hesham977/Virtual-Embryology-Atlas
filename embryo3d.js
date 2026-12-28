@@ -4,11 +4,11 @@
    All models lie in one frame: x = left of the embryo, y = cranial, z = ventral. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, lang } from './i18n.js?v=e59';
-import { STAGES as CS, NAMES, SRC, nameOf } from './stages.js?v=e59';
+import { t, lang } from './i18n.js?v=e60';
+import { STAGES as CS, NAMES, SRC, nameOf } from './stages.js?v=e60';
 
 const $ = (s) => document.querySelector(s);
-const DIR = 'data-embryo/3d/', VER = 'e1', NV = 'e59';
+const DIR = 'data-embryo/3d/', VER = 'e1', NV = 'e60';
 const cache = {};
 /* the six NIH 3D surfaces, also used by the growth animation */
 export const STAGES = [
@@ -188,17 +188,22 @@ const viewOf = { x: () => [Q.flip ? 1 : -1, 0, 0], y: () => [-0.0001, Q.flip ? -
 /* ---------------------------------------------------------------- names */
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
 function touchAt(e) {
-  if (!A || half() || Q.mode !== 'organs') { hot(null); return; }
-  const r = $('#e3dCv').getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mouse, cam);
-  const h = ray.intersectObjects(Object.values(A.M).filter(m => m.visible && m.name !== 'body'), false)[0]; hot(h ? h.object.name : null);
+  if (!A || Q.mode !== 'organs') { hot(null); return; }
+  const r = $('#e3dCv').getBoundingClientRect(), two = half(), W = two ? r.width / 2 : r.width, X0 = e.clientX - r.left, i = two && X0 > W ? 1 : 0, X = i ? B : A; if (!X) return;
+  mouse.set((X0 - i * W) / W * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mouse, cam);
+  const h = ray.intersectObjects(Object.values(X.M).filter(m => m.visible && m.name !== 'body'), false)[0]; hot(h ? h.object.name : null);
 }
 function hot(n) { if (Q.hot === n) return; Q.hot = n; for (const c of document.querySelectorAll('#e3dChips button')) c.classList.toggle('hot', c.dataset.n === n); dress(); }
 const V3 = new THREE.Vector3();
 function tags(w, h) {
-  const box = $('#e3dNm'), sv = $('#e3dLn'); if (!A || half() || Q.mode !== 'organs') { box.innerHTML = ''; sv.innerHTML = ''; return; }
+  const box = $('#e3dNm'), sv = $('#e3dLn'); if (!A || Q.mode !== 'organs' || (half() && !Q.hot)) { box.innerHTML = ''; sv.innerHTML = ''; return; }
+  if (half()) {
+    sv.innerHTML = ''; const n = Q.hot, c = NAMES[n][2].toString(16).padStart(6, '0');
+    box.innerHTML = [A, B].map((x, i) => { if (!x || !x.p.at[n] || !x.M[n].visible) return ''; V3.copy(x.p.at[n]).multiplyScalar(x.g.scale.x).project(cam); return `<span class="two" style="left:${((V3.x + 1) / 4 + i / 2) * w}px;top:${(1 - V3.y) / 2 * h}px;--c:#${c}">${esc(nameOf(n, x.p.cs, x.p.src, ar()))}</span>`; }).join(''); return;
+  }
   const P = []; for (const n in A.p.at) { if (!A.M[n].visible || !(Q.names || Q.hot === n)) continue; V3.copy(A.p.at[n]).project(cam); P.push({ n, x: (V3.x + 1) / 2 * w, y: (1 - V3.y) / 2 * h }); }
   const S = [P.filter(p => p.x < w / 2), P.filter(p => p.x >= w / 2)]; if (P.length > 5) while (Math.abs(S[0].length - S[1].length) > 2) { const k = S[0].length > S[1].length ? 0 : 1; S[k].sort((a, b) => Math.abs(a.x - w / 2) - Math.abs(b.x - w / 2)); S[1 - k].push(S[k].shift()); }
-  let H = '', G = ''; const gap = 25;
+  let H = '', G = ''; const gap = 31;
   S.forEach((l, k) => { l.sort((a, b) => a.y - b.y); let y = 0; l.forEach((p) => { p.ty = Math.max(p.y, y); y = p.ty + gap; }); let over = y - gap - (h - 26); for (let i = l.length - 1; i >= 0 && over > 0; i--) { const lim = i === l.length - 1 ? h - 26 : l[i + 1].ty - gap; if (l[i].ty > lim) l[i].ty = lim; }
     for (const p of l) { const tx = k ? w - 14 : 14, m = NAMES[p.n][2].toString(16).padStart(6, '0'); H += `<span data-n="${p.n}" class="${k ? 'r' : 'l'}${Q.hot === p.n ? ' hot' : ''}" style="top:${p.ty}px;--c:#${m}">${esc(nameOf(p.n, A.p.cs, A.p.src, ar()))}</span>`; G += `<path d="M${tx} ${p.ty}L${k ? w - 150 : 150} ${p.ty}L${p.x} ${p.y}"/><circle cx="${p.x}" cy="${p.y}" r="3.2"/>`; } });
   box.innerHTML = H; sv.innerHTML = G;

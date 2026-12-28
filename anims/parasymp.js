@@ -1,11 +1,11 @@
 /* ---------- 424. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e59';
-import { grow, dots, R } from './_kit.js?v=e59';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e59';
-import { finger, closed } from './_hsec.js?v=e59';
-import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e59';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow, RX, RC } from './_brain.js?v=e59';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e60';
+import { grow, dots, R } from './_kit.js?v=e60';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e60';
+import { finger, closed } from './_hsec.js?v=e60';
+import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e60';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow, RX, RC } from './_brain.js?v=e60';
 
 const PR = [['III', 1.5, 0.55, 'Ciliary ganglion', 'Pupil and lens', 0.03], ['VII', 0.98, 0.55, 'Pterygopalatine ganglion', 'Tears and nose', 0.21], ['VII', 0.5, 0.55, 'Submandibular ganglion', 'Two salivary glands', 0.27], ['IX', 0.02, 0.55, 'Otic ganglion', 'Parotid gland', 0.33], ['X', -0.62, 2.35, 'Ganglia in the wall', 'Heart, lungs and gut', 0.42], ['S2 to S4', -1.45, 2.35, 'Ganglia in the wall', 'Hindgut, bladder, genital organs', 0.62]];
 export default {

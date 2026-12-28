@@ -1,7 +1,7 @@
 /* ---------- 213. Formation of the heart valves */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e59';
-import { R, dots } from './_kit.js?v=e59';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e60';
+import { R, dots } from './_kit.js?v=e60';
 
 export default {
   id: 'valves', look: 'real', title: 'Formation of the heart valves', ch: 'Systemic embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.6,

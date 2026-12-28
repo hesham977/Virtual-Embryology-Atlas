@@ -1,6 +1,6 @@
 /* ---------- 225. Remnants of the genital ducts */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e59';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e60';
 
 export default {
   id: 'gartner', look: 'real', title: 'Remnants of the genital ducts: Gartner duct cysts and appendages', ch: 'Clinical embryology', sys: 'Genital system', dur: 44, poster: 0.55,
@@ -9,7 +9,7 @@ export default {
     [0, 'Two pairs of ducts', 'Every embryo has two pairs of genital ducts: the mesonephric ducts and the paramesonephric ducts. In the female the paramesonephric ducts become the uterine tubes, uterus and upper vagina, and the mesonephric ducts regress, but not always completely.'],
     [0.24, 'Remnants beside the ovary', 'Mesonephric tubules and the duct leave small structures in the broad ligament: the epoophoron near the ovary and the paroophoron nearer the uterus. They can form cysts beside the ovary, called paraovarian cysts. A small cyst at the fimbrial end of the tube, the hydatid of Morgagni, is a paramesonephric remnant.'],
     [0.5, 'Gartner duct cysts', 'Remnants of the mesonephric duct along the side of the uterus and vagina can swell into Gartner duct cysts, found in the anterolateral wall of the upper vagina. Most are small and cause no symptoms; large ones may cause pain, difficulty with intercourse or tampon use, and are excised or marsupialised. They are associated with ectopic ureters and kidney anomalies.'],
-    [0.74, 'The male counterparts', 'In the male the reverse happens. The mesonephric duct becomes the epididymis, vas deferens and seminal vesicle, while the paramesonephric duct leaves the appendix testis at the top of the testis and the prostatic utricle. The appendix epididymis is a mesonephric remnant. Torsion of an appendix causes acute scrotal pain that mimics testicular torsion.'],
+    [0.74, 'The male counterparts', 'In the male the reverse happens. The mesonephric duct becomes the epididymis, ductus deferens and seminal vesicle, while the paramesonephric duct leaves the appendix testis at the top of the testis and the prostatic utricle. The appendix epididymis is a mesonephric remnant. Torsion of an appendix causes acute scrotal pain that mimics testicular torsion.'],
   ],
   build(S) {
     const g = S.root, D = 44;

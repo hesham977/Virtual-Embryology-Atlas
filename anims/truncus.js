@@ -1,6 +1,6 @@
 /* ---------- 111. Persistent truncus arteriosus */
 import * as THREE from 'three';
-import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e59';
+import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube } from '../anim.js?v=e60';
 
 export default {
   id: 'truncus', look: 'real', title: 'Persistent truncus arteriosus', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 44, poster: 0.5,

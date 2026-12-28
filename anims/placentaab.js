@@ -1,16 +1,16 @@
 /* ---------- 69. Placenta previa and placenta accreta */
 import * as THREE from 'three';
-import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e59';
+import { Flow, M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e60';
 
 export default {
-  id: 'placentaab', look: 'real', title: 'Abnormal placentation: placenta previa and the accreta spectrum', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 46, poster: 0.62,
+  id: 'placentaab', look: 'real', title: 'Abnormal placentation: placenta praevia and the accreta spectrum', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 46, poster: 0.62,
   cam: [6.6, 0.4, 4.4, 0, 0, 0], view: keyCam([[0, 6.8, 0.8, 4.4, 0, 0.2, 0], [0.18, 7.2, 0.6, 4.8, 0, 0.3, 0], [0.28, 6.4, -0.4, 4.2, 0, -0.6, 0], [0.4, 5.8, -1.4, 3.6, 0, -1.6, 0], [0.6, 5.6, 0.0, 4.0, 0, -0.6, 0.6], [0.8, 5.2, -0.4, 3.6, 0, -0.8, 0.6], [1, 6.8, 0.8, 4.4, 0, 0.2, 0]]),
   steps: [
     [0, 'Normal implantation', 'The blastocyst normally implants in the upper part of the uterus, on the posterior or anterior wall. The placenta develops there, and its villi are anchored in the decidua basalis, separated from the myometrium by a layer of fibrinoid that allows it to separate cleanly after birth.'],
-    [0.2, 'Placenta previa', 'If the blastocyst implants low, near the internal os of the cervix, the placenta partly or completely covers the os. As the lower uterine segment stretches in late pregnancy, the placenta separates and bleeds.'],
-    [0.4, 'Painless bleeding', 'Placenta previa typically causes painless bright red vaginal bleeding in the third trimester. Vaginal examination is avoided until ultrasound has located the placenta, and a complete previa requires delivery by caesarean section.'],
+    [0.2, 'Placenta praevia', 'If the blastocyst implants low, near the internal os of the cervix, the placenta partly or completely covers the os. As the lower uterine segment stretches in late pregnancy, the placenta separates and bleeds.'],
+    [0.4, 'Painless bleeding', 'Placenta praevia typically causes painless bright red vaginal bleeding in the third trimester. Vaginal examination is avoided until ultrasound has located the placenta, and a complete praevia requires delivery by caesarean section.'],
     [0.6, 'Placenta accreta spectrum', 'Where the decidua basalis is deficient, often over a previous caesarean scar, the villi attach directly to the myometrium (accreta), invade into it (increta), or penetrate through it to the serosa or bladder (percreta).'],
-    [0.8, 'Why it matters', 'The placenta cannot separate after delivery, causing massive haemorrhage. Placenta previa over a previous caesarean scar carries the highest risk, so these pregnancies are planned with a specialist team, often with caesarean hysterectomy.'],
+    [0.8, 'Why it matters', 'The placenta cannot separate after delivery, causing massive haemorrhage. Placenta praevia over a previous caesarean scar carries the highest risk, so these pregnancies are planned with a specialist team, often with caesarean hysterectomy.'],
   ],
   build(S) {
     const g = S.root, D = 46;

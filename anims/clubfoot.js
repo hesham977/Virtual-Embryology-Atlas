@@ -1,7 +1,7 @@
 /* ---------- 129. Congenital talipes equinovarus (clubfoot) */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e59';
-import { skinMat, foot as footKit } from './_kit.js?v=e59';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e60';
+import { skinMat, foot as footKit } from './_kit.js?v=e60';
 
 export default {
   id: 'clubfoot', look: 'real', title: 'Clubfoot: congenital talipes equinovarus', ch: 'Clinical embryology', sys: 'Musculoskeletal system', dur: 42, poster: 0.42,

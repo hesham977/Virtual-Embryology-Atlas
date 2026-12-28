@@ -1,11 +1,11 @@
 /* ---------- 383. From the indifferent gonad to the ovary (section) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e59';
-import { grow, dots, R } from './_kit.js?v=e59';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e59';
-import { finger, closed } from './_hsec.js?v=e59';
-import { pathTube, tipR } from './_gut.js?v=e59';
-import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO } from './_gonad.js?v=e59';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e60';
+import { grow, dots, R } from './_kit.js?v=e60';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e60';
+import { finger, closed } from './_hsec.js?v=e60';
+import { pathTube, tipR } from './_gut.js?v=e60';
+import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO } from './_gonad.js?v=e60';
 
 export default {
   id: 'ovarycord', look: 'real', title: 'The ovary: cortical cords become follicles', ch: 'Systemic embryology', sys: 'Genital system', dur: 80, poster: 0.55,
@@ -14,7 +14,7 @@ export default {
     [0, 'The first cords disappear', 'In an embryo with two X chromosomes there is no SRY. The genes WNT4 and RSPO1 lead the way to the ovary. The primitive cords in the medulla break up into small groups and disappear. Blood vessels and connective tissue take their place.'],
     [0.2, 'A second generation', 'In the seventh week the surface epithelium grows inward for a second time. These cords are short and stay near the surface. They are the cortical cords, and they take in the germ cells, which are now called oogonia.'],
     [0.42, 'The cords split', 'In the third and fourth month the cortical cords break up into many small groups. In the middle of each group lies one germ cell, and the flat cells around it come from the surface epithelium. Each group is a primordial follicle.'],
-    [0.62, 'A store for the whole life', 'This is one primordial follicle in detail. The oocyte has begun its first meiotic division and stops in prophase. The follicular cells around it are flat. Their number is greatest in the fifth month, about seven million. Most of them die, and at birth fewer than one million are left.'],
+    [0.62, 'A store for the whole life', 'This is one primordial follicle in detail. The oocyte has begun its first meiotic division and stops in prophase. The follicular cells around it are flat. Their number is greatest in the fifth month, about seven million. Most of them die, and at birth between about six hundred thousand and two million are left.'],
     [0.82, 'What is different from the testis', 'In the ovary the cortex is the important part, in the testis the medulla. The ovary has only a thin capsule, and it does not join the mesonephric tubules. So the egg has no duct of its own: it is released to the surface and caught by the tube. Without germ cells no follicles form, and only a streak of tissue is left.'],
   ],
   build(S) {
