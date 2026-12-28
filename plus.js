@@ -1,8 +1,8 @@
 /* Virtual Embryology Atlas: direct links, search, learning goals and paths, progress on this device, written narration. */
-import { t, lang } from './i18n.js?v=e54';
-import { STAGES } from './stages.js?v=e54';
+import { t, lang } from './i18n.js?v=e56';
+import { STAGES } from './stages.js?v=e56';
 
-const $ = (s) => document.querySelector(s), V = 'e54';
+const $ = (s) => document.querySelector(s), V = 'e56';
 const ar = () => lang() === 'ar', L = (e, a) => (ar() ? a : e);
 export const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const once = (f) => { let p = null; return () => p || (p = f().catch((e) => { p = null; throw e; })); };
@@ -90,11 +90,11 @@ export async function chapterHead(c, ANIMS, mk) {
   const nq = Q ? Q.sets.filter(s => G.q.includes(s.id)).reduce((a, s) => a + s.n, 0) : 0, dq = Object.keys(P.q).filter(k => G.q.includes(k.split('-')[1])).length;
   const d = document.createElement('div'); d.className = 'goals'; d.dir = ar() ? 'rtl' : 'ltr';
   d.innerHTML = `<details open><summary>${L('After this chapter you can', 'بعد هذا الفصل تستطيع أن')}</summary><ul>${G[ar() ? 'ar' : 'en'].map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>
-   <ol class="path" aria-label="${L('Learning path', 'مسار التعلم')}"><li><button data-k="i"><b>1</b> ${L('Images', 'الصور')} <small>${ni} / ${c.n}</small>${bar(ni, c.n, 'images')}</button></li><li><button data-k="a"><b>2</b> ${L('Animations', 'الأنيميشن')} <small>${na} / ${A.length}</small>${bar(na, A.length, 'animations')}</button></li><li><button data-k="e"><b>3</b> ${L('Real embryos in 3D', 'أجنة حقيقية ثلاثية الأبعاد')}</button></li><li><button data-k="q"><b>4</b> ${L('Questions', 'الأسئلة')} <small>${dq} / ${nq}</small>${bar(dq, nq, 'questions')}</button></li></ol>`;
+   <ol class="path" aria-label="${L('Learning path', 'مسار التعلم')}"><li><button data-k="i"><b>1</b> ${L('Images', 'الصور')} <small>${ni} / ${c.n}</small>${bar(ni, c.n, 'images')}</button></li><li><button data-k="a"><b>2</b> ${L('Animations', 'الأنيميشن')} <small>${na} / ${A.length}</small>${bar(na, A.length, 'animations')}</button></li><li><button data-k="e"><b>3</b> ${L('Real embryos in 3D', 'أجنة حقيقية ثلاثية الأبعاد')}</button></li>${nq ? `<li><button data-k="q"><b>4</b> ${L('Questions', 'الأسئلة')} <small>${dq} / ${nq}</small>${bar(dq, nq, 'questions')}</button></li>` : ''}</ol>`;
   head.after(d);
   d.querySelector('[data-k=i]').onclick = () => { const k = c.ids.findIndex(x => !seen('i', x)); api.openImage(c.id, Math.max(0, k)); };
   d.querySelector('[data-k=a]').onclick = () => $('#chAnims')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  d.querySelector('[data-k=e]').onclick = () => api.open3d(); d.querySelector('[data-k=q]').onclick = () => openSets(G.q);
+  d.querySelector('[data-k=e]').onclick = () => api.open3d(); if (nq) d.querySelector('[data-k=q]').onclick = () => openSets(G.q);
   if (A.length) { const h = document.createElement('h3'); h.id = 'chAnims'; h.textContent = `${t('e_anims')} · ${A.length}`; const w = document.createElement('div'); w.className = 'hGrid big aGrid'; A.forEach(a => w.appendChild(mk.anim(a))); g.append(h, w); }
 }
 export async function homeCard(IDX, ANIMS) {

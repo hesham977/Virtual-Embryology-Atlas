@@ -1,12 +1,12 @@
 /* ---------- 448. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e54';
-import { grow, dots, R } from './_kit.js?v=e54';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e54';
-import { finger, closed } from './_hsec.js?v=e54';
-import { NC, star, spark, wire } from './_cord.js?v=e54';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e54';
-import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e54';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e56';
+import { grow, dots, R } from './_kit.js?v=e56';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e56';
+import { finger, closed } from './_hsec.js?v=e56';
+import { NC, star, spark, wire } from './_cord.js?v=e56';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e56';
+import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e56';
 
 export default {
   id: 'sinusgrow', look: 'real', title: 'The growth of the four sinuses, from the newborn to the adult', ch: 'Systemic embryology', sys: 'Head and neck', dur: 86, poster: 0.72,

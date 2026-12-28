@@ -4,11 +4,11 @@
    All models lie in one frame: x = left of the embryo, y = cranial, z = ventral. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, lang } from './i18n.js?v=e54';
-import { STAGES as CS, NAMES, SRC, nameOf } from './stages.js?v=e54';
+import { t, lang } from './i18n.js?v=e56';
+import { STAGES as CS, NAMES, SRC, nameOf } from './stages.js?v=e56';
 
 const $ = (s) => document.querySelector(s);
-const DIR = 'data-embryo/3d/', VER = 'e1', NV = 'e54';
+const DIR = 'data-embryo/3d/', VER = 'e1', NV = 'e56';
 const cache = {};
 /* the six NIH 3D surfaces, also used by the growth animation */
 export const STAGES = [
@@ -46,6 +46,7 @@ async function gun(r) {
   let buf = await r.arrayBuffer(); const u = new Uint8Array(buf);
   return u[0] === 0x1f && u[1] === 0x8b ? new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : buf;
 }
+export const loadPack = (src, cs) => pack(src, cs);
 async function pack(src, cs) {
   const id = src + cs; if (packs[id]) return packs[id];
   if (src === 'n3') {
@@ -284,7 +285,7 @@ export async function show3d(cs, opt = {}) {
     $('#e3dSnap').onclick = snap;
     if (calm) Q.spin = false;
   }
-  const first = !A; if (cs) Q.cs = Math.min(23, Math.max(11, +cs)); if (opt.with) Q.b = +opt.with; if (opt.view) Q.mode = opt.view;
+  const first = !A; if (cs) Q.cs = Math.min(23, Math.max(11, +cs)); if ('with' in opt) { Q.b = +opt.with || null; Q.mode = opt.view || 'body'; } else if (opt.view) Q.mode = opt.view;
   await refresh(first);
 }
 function snap() {   // the saved picture carries its source and licence

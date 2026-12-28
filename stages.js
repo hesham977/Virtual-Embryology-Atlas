@@ -22,13 +22,13 @@ export const nameOf = (n, cs, src, ar) => {
 export const STAGES = [
   { cs: 11, src: ['hd'], day: '24–25', rev: 29, len: [2.5, 4.5], som: '13–20', t: ['The rostral neuropore closes', 'يقفل الفتحة العصبية الأمامية'],
     f: [['Embryo curved by the head and tail folds', 'Rostral neuropore closing', 'Optic vesicles formed, otic placodes present', 'No limb buds yet'], ['الجنين منحنٍ بفعل الطية الرأسية والطية الذيلية', 'الفتحة العصبية الأمامية (rostral neuropore) في طور الانغلاق', 'تكوّنت الحويصلات البصرية (optic vesicles) وظهرت اللوحات السمعية (otic placodes)', 'لا توجد براعم أطراف بعد']],
-    rel: ['folding', 'neurulation', 'looping', 'npfail', 'somites'] },
+    rel: ['realorgans', 'criticalreal', 'folding', 'neurulation', 'looping', 'somites'] },
   { cs: 12, src: ['hd', 'n3'], day: '26–27', rev: 30, len: [3, 5], som: '21–29', t: ['Upper limb buds appear', 'ظهور برعمي الطرفين العلويين'],
     f: [['Upper limb buds appear', 'Rostral neuropore closed, caudal neuropore closing', 'Three pairs of pharyngeal arches', 'Heart prominence distinct, otic pits present'], ['ظهور برعمي الطرفين العلويين (upper limb buds)', 'انغلاق الفتحة العصبية الأمامية، والخلفية (caudal neuropore) في طور الانغلاق', 'ثلاثة أزواج من الأقواس البلعومية (pharyngeal arches)', 'بروز القلب واضح، والحفر السمعية (otic pits) موجودة']],
     rel: ['pharyngeal', 'npfail', 'ear', 'lungbud', 'heart'] },
   { cs: 13, src: ['hd', 'mr'], day: '28–30', rev: 32, len: [4, 6], som: '30–35', t: ['Four limb buds', 'أربعة براعم للأطراف'],
     f: [['C-shaped curve', 'Caudal neuropore closed', 'Four pairs of pharyngeal arches', 'Lower limb buds appear', 'Otic vesicles present, lens placodes distinct', 'Tail-like caudal eminence'], ['انحناء على شكل حرف C', 'انغلاق الفتحة العصبية الخلفية', 'أربعة أزواج من الأقواس البلعومية', 'ظهور برعمي الطرفين السفليين (lower limb buds)', 'الحويصلات السمعية (otic vesicles) موجودة، ولوحات العدسة (lens placodes) واضحة', 'بروز ذيلي (caudal eminence)']],
-    rel: ['growth', 'limb', 'foregut', 'atrial', 'archarteries'] },
+    rel: ['criticalreal', 'growth', 'limb', 'foregut', 'atrial', 'archarteries'] },
   { cs: 14, src: ['mr', 'hd', 'n3'], day: '31–32', rev: 34, len: [5, 7], t: ['Lens pits and nasal pits', 'حفر العدسة وحفر الأنف'],
     f: [['Lens pits and nasal pits visible', 'Optic cups present', 'Upper limb buds lengthen and taper'], ['ظهور حفر العدسة (lens pits) وحفر الأنف (nasal pits)', 'تكوّن الكأس البصرية (optic cup)', 'يستطيل برعما الطرفين العلويين ويستدقان']],
     rel: ['eye', 'nasalcav', 'brain', 'kidney', 'spinalcord'] },
@@ -58,7 +58,7 @@ export const STAGES = [
     rel: ['extear', 'eyelids', 'kidneyasc', 'pancreas', 'tooth'] },
   { cs: 23, src: ['hd', 'mr', 'n3'], day: '56', rev: 56, len: [27, 31], t: ['End of the embryonic period', 'نهاية الفترة المضغية (embryonic period)'],
     f: [['Head more rounded, with human characteristics', 'External genitalia still indistinct', 'Bulge of the herniated gut in the umbilical cord', 'The tail has disappeared'], ['الرأس أكثر استدارة وله ملامح بشرية', 'الأعضاء التناسلية الخارجية ما زالت غير متمايزة', 'انتفاخ في الحبل السري بسبب المعي المنفتق', 'اختفاء الذيل']],
-    rel: ['bodyprop', 'fetalperiod', 'extgenitalia', 'limbmap', 'teratogens'] },
+    rel: ['realorgans', 'criticalreal', 'bodyprop', 'fetalperiod', 'extgenitalia', 'limbmap', 'teratogens'] },
 ];
 export const SRC = {
   hd: { n: ['HDBR Atlas', 'أطلس HDBR'], how: ['Optical projection tomography, high-resolution episcopic microscopy or micro-CT of a real embryo; organs outlined by the HDBR team', 'تصوير ثلاثي الأبعاد لجنين حقيقي (OPT أو HREM أو micro-CT)، والأعضاء حدّدها فريق HDBR'],

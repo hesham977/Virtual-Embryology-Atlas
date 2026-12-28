@@ -1,11 +1,11 @@
 /* ---------- 394. The blocked pathway in congenital adrenal hyperplasia */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e54';
-import { grow, dots, R } from './_kit.js?v=e54';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e54';
-import { finger, closed } from './_hsec.js?v=e54';
-import { pathTube, tipR } from './_gut.js?v=e54';
-import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO, pelvis, testis, WAY } from './_gonad.js?v=e54';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e56';
+import { grow, dots, R } from './_kit.js?v=e56';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e56';
+import { finger, closed } from './_hsec.js?v=e56';
+import { pathTube, tipR } from './_gut.js?v=e56';
+import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO, pelvis, testis, WAY } from './_gonad.js?v=e56';
 
 export default {
   id: 'cahpath', look: 'real', title: 'Congenital adrenal hyperplasia: a blocked pathway and a loop that cannot stop', ch: 'Clinical embryology', sys: 'Genital system', dur: 82, poster: 0.55,

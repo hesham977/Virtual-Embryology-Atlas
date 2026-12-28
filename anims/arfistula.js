@@ -1,10 +1,10 @@
 /* ---------- 372. Anorectal anomalies in boys and girls (sagittal section, front on the viewer left) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, setOp } from '../anim.js?v=e54';
-import { grow, dots, R } from './_kit.js?v=e54';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e54';
-import { finger, closed } from './_hsec.js?v=e54';
-import { ADULT, GC, pathTube, tipR } from './_gut.js?v=e54';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, setOp } from '../anim.js?v=e56';
+import { grow, dots, R } from './_kit.js?v=e56';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e56';
+import { finger, closed } from './_hsec.js?v=e56';
+import { ADULT, GC, pathTube, tipR } from './_gut.js?v=e56';
 
 export default {
   id: 'arfistula', look: 'real', title: 'Anorectal anomalies: where the rectum ends in boys and in girls', ch: 'Clinical embryology', sys: 'Digestive system', dur: 82, poster: 0.3,

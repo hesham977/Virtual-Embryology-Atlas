@@ -1,8 +1,8 @@
 /* ---------- 341. Variations of the great veins below the heart */
-import { V, ss, lerp, tissue, win, ellip, tube } from '../anim.js?v=e54';
-import { holdCam, matte } from './_repro.js?v=e54';
-import { kidneyE } from './_kit.js?v=e54';
-import { Vess, veinDefs, VC } from './_vess.js?v=e54';
+import { V, ss, lerp, tissue, win, ellip, tube } from '../anim.js?v=e56';
+import { holdCam, matte } from './_repro.js?v=e56';
+import { kidneyE } from './_kit.js?v=e56';
+import { Vess, veinDefs, VC } from './_vess.js?v=e56';
 
 export default {
   id: 'doubleivc', look: 'real', title: 'Variations of the inferior vena cava: double, left-sided, interrupted, retrocaval ureter', ch: 'Clinical embryology', sys: 'Cardiovascular system', dur: 80, poster: 0.34,

@@ -48,7 +48,11 @@ The Content is for education only. It is not a diagnostic tool and comes without
 Keeps the licence of its owner. Nothing in this file limits the rights those licences give you.
 - Images (data-embryo/img, data-embryo/thumb): Wikimedia Commons, each under its own licence (public domain, CC0, CC BY
   or CC BY-SA), listed image by image in ATTRIBUTION.md
+- Sections of real embryos (data-embryo/img/m*.webp): Brad Smith, Multi-dimensional Human Embryo - CC BY-NC-SA 4.0
+- Photographs of embryos (data-embryo/img/h*.webp): HDBR Atlas - CC BY-NC-SA 4.0
 - 3D embryos (data-embryo/3d/cs*.bin.gz): kbrowne, NIH 3D (3DPX-016950 to 016955), Virtual Human Embryo project,
   Carnegie Collection - CC BY 4.0, adapted
+- 3D embryos and MRI volumes (data-embryo/3d/hd*, mr*, mv*) and question pictures made from them (data-qbank/pic):
+  HDBR Atlas; Brad Smith, Multi-dimensional Human Embryo - CC BY-NC-SA 4.0, adapted
 - three.js (vendor/) - MIT, see vendor/LICENSE-three.txt
 Full credits and the list of changes are in ATTRIBUTION.md.

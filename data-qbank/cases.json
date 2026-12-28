@@ -1,2146 +1,4954 @@
 {
- "cases": [
-  {
-   "region": "gameto",
-   "title": "An older mother's prenatal screening",
-   "scenario": "A 41-year-old woman at 12 weeks has screening showing increased nuchal translucency, high hCG and low PAPP-A. Chorionic villus sampling shows 47 chromosomes.",
-   "questions": [
-    {
-     "stem": "The most likely karyotype is:",
-     "options": [
-      "47,XXY",
-      "47,XX,+21",
-      "45,X",
-      "47,XX,+18",
-      "69,XXX"
-     ],
-     "answer": 1,
-     "explanation": "These markers suggest Down syndrome.",
-     "links": [],
-     "id": "C01a"
-    },
-    {
-     "stem": "The commonest mechanism is:",
-     "options": [
-      "Robertsonian translocation",
-      "Maternal non-disjunction in meiosis I",
-      "Paternal mosaicism",
-      "Mitotic error after fertilisation",
-      "Uniparental disomy"
-     ],
-     "answer": 1,
-     "explanation": "Oocytes arrested for decades are prone to non-disjunction.",
-     "links": [],
-     "id": "C01b"
-    },
-    {
-     "stem": "Which heart defect is most typical?",
-     "options": [
-      "Coarctation",
-      "Atrioventricular septal defect",
-      "Transposition",
-      "Ebstein anomaly",
-      "Truncus arteriosus"
-     ],
-     "answer": 1,
-     "explanation": "Endocardial cushion defects are common in Down syndrome.",
-     "links": [],
-     "id": "C01c"
-    }
-   ],
-   "key": "Maternal age raises the risk of meiotic non-disjunction; trisomy 21 causes cushion defects, duodenal atresia and intellectual disability.",
-   "id": "C01"
-  },
-  {
-   "region": "gameto",
-   "title": "Bleeding and a very large uterus",
-   "scenario": "A 25-year-old at 11 weeks has vaginal bleeding, a uterus larger than dates and severe vomiting. hCG is extremely high. Ultrasound shows a snowstorm pattern with no fetus.",
-   "questions": [
-    {
-     "stem": "The diagnosis is:",
-     "options": [
-      "Ectopic pregnancy",
-      "Complete hydatidiform mole",
-      "Twin pregnancy",
-      "Placenta praevia",
-      "Missed abortion"
-     ],
-     "answer": 1,
-     "explanation": "Swollen villi and no fetal tissue.",
-     "links": [],
-     "id": "C02a"
-    },
-    {
-     "stem": "Its karyotype is usually:",
-     "options": [
-      "46,XX entirely paternal",
-      "69,XXY",
-      "47,XX,+21",
-      "45,X",
-      "46,XY maternal"
-     ],
-     "answer": 0,
-     "explanation": "An empty egg fertilised by one sperm that duplicates.",
-     "links": [],
-     "id": "C02b"
-    },
-    {
-     "stem": "After evacuation, hCG is monitored because of the risk of:",
-     "options": [
-      "Diabetes",
-      "Choriocarcinoma or persistent trophoblastic disease",
-      "Pre-eclampsia only",
-      "Infertility",
-      "Ovarian cancer"
-     ],
-     "answer": 1,
-     "explanation": "Trophoblast can persist or become malignant.",
-     "links": [],
-     "id": "C02c"
-    }
-   ],
-   "key": "Complete moles are diploid paternal with no fetus and very high hCG; follow-up hCG detects persistent or malignant trophoblastic disease.",
-   "id": "C02"
-  },
-  {
-   "region": "early",
-   "title": "Sudden pain at 7 weeks",
-   "scenario": "A 28-year-old with a history of pelvic inflammatory disease has a missed period, positive pregnancy test and sudden left lower abdominal pain with collapse. Ultrasound shows an empty uterus and blood in the pelvis.",
-   "questions": [
-    {
-     "stem": "The most likely site of implantation is:",
-     "options": [
-      "Uterine fundus",
-      "Ampulla of the uterine tube",
-      "Cervix",
-      "Ovary",
-      "Abdominal cavity"
-     ],
-     "answer": 1,
-     "explanation": "Most ectopic pregnancies are tubal.",
-     "links": [],
-     "id": "C03a"
-    },
-    {
-     "stem": "Previous infection predisposes by:",
-     "options": [
-      "Increasing hCG",
-      "Damaging tubal cilia and causing adhesions that delay transport",
-      "Thinning the endometrium",
-      "Blocking ovulation",
-      "Causing twins"
-     ],
-     "answer": 1,
-     "explanation": "The embryo implants before reaching the uterus.",
-     "links": [],
-     "id": "C03b"
-    },
-    {
-     "stem": "The endometrium in this case shows:",
-     "options": [
-      "No change",
-      "A decidual reaction",
-      "Menstrual shedding only",
-      "Atrophy",
-      "Malignancy"
-     ],
-     "answer": 1,
-     "explanation": "Hormones of pregnancy decidualise the endometrium even without implantation there.",
-     "links": [],
-     "id": "C03c"
-    }
-   ],
-   "key": "Tubal ectopic pregnancy follows tubal damage; rupture causes haemorrhage and is an emergency.",
-   "id": "C03"
-  },
-  {
-   "region": "early",
-   "title": "Two babies, one placenta",
-   "scenario": "Monochorionic diamniotic twins are seen on ultrasound at 18 weeks. One twin is larger with polyhydramnios; the other is small with oligohydramnios.",
-   "questions": [
-    {
-     "stem": "When did the embryo split?",
-     "options": [
-      "Before day 3",
-      "Between days 4 and 8, after the inner cell mass formed",
-      "After day 13",
-      "At fertilisation",
-      "Twins are dizygotic"
-     ],
-     "answer": 1,
-     "explanation": "One chorion but two amnions.",
-     "links": [],
-     "id": "C04a"
-    },
-    {
-     "stem": "The complication is:",
-     "options": [
-      "Rh disease",
-      "Twin-twin transfusion syndrome",
-      "Placental abruption",
-      "Ectopic pregnancy",
-      "Molar pregnancy"
-     ],
-     "answer": 1,
-     "explanation": "Vascular anastomoses shunt blood from donor to recipient.",
-     "links": [],
-     "id": "C04b"
-    },
-    {
-     "stem": "Splitting after day 13 risks:",
-     "options": [
-      "Dizygotic twins",
-      "Conjoined twins",
-      "Triplets",
-      "Mole",
-      "Ectopic"
-     ],
-     "answer": 1,
-     "explanation": "The primitive streak has already formed.",
-     "links": [],
-     "id": "C04c"
-    }
-   ],
-   "key": "Timing of splitting determines placentation in monozygotic twins; monochorionic twins risk twin-twin transfusion.",
-   "id": "C04"
-  },
-  {
-   "region": "gastru",
-   "title": "A mass at the baby's lower back",
-   "scenario": "A newborn girl has a large mass protruding from the sacrococcygeal region. It contains hair, teeth and cartilage on imaging.",
-   "questions": [
-    {
-     "stem": "The tumour arises from remnants of the:",
-     "options": [
-      "Notochord",
-      "Primitive streak",
-      "Neural tube",
-      "Allantois",
-      "Yolk sac only"
-     ],
-     "answer": 1,
-     "explanation": "Primitive streak cells are pluripotent.",
-     "links": [],
-     "id": "C05a"
-    },
-    {
-     "stem": "It contains tissues from:",
-     "options": [
-      "One germ layer",
-      "All three germ layers",
-      "Only mesoderm",
-      "Only ectoderm",
-      "No germ layer"
-     ],
-     "answer": 1,
-     "explanation": "Teratomas contain derivatives of all three layers.",
-     "links": [],
-     "id": "C05b"
-    },
-    {
-     "stem": "A tumour of notochord remnants is called:",
-     "options": [
-      "Teratoma",
-      "Chordoma",
-      "Neuroblastoma",
-      "Wilms",
-      "Hamartoma"
-     ],
-     "answer": 1,
-     "explanation": "Chordomas arise at the clivus or sacrum.",
-     "links": [],
-     "id": "C05c"
-    }
-   ],
-   "key": "Sacrococcygeal teratoma, from primitive streak remnants, is the commonest tumour in newborns.",
-   "id": "C05"
-  },
-  {
-   "region": "gastru",
-   "title": "Mother with diabetes",
-   "scenario": "An infant born to a mother with poorly controlled type 1 diabetes has absent sacrum, fused lower limbs and abnormal kidneys.",
-   "questions": [
-    {
-     "stem": "This condition is called:",
-     "options": [
-      "Spina bifida",
-      "Caudal regression (dysgenesis)",
-      "Potter sequence",
-      "VACTERL",
-      "Achondroplasia"
-     ],
-     "answer": 1,
-     "explanation": "Severe forms include sirenomelia.",
-     "links": [],
-     "id": "C06a"
-    },
-    {
-     "stem": "It results from deficient:",
-     "options": [
-      "Neural crest",
-      "Caudal mesoderm formation during gastrulation",
-      "Endoderm",
-      "Notochord only",
-      "Trophoblast"
-     ],
-     "answer": 1,
-     "explanation": "Mesoderm in the caudal region is insufficient.",
-     "links": [],
-     "id": "C06b"
-    },
-    {
-     "stem": "Which heart lesion is also more common in infants of diabetic mothers?",
-     "options": [
-      "Ebstein anomaly",
-      "Transposition of the great arteries",
-      "Coarctation",
-      "Ostium secundum ASD only",
-      "Dextrocardia"
-     ],
-     "answer": 1,
-     "explanation": "Hyperglycaemia is teratogenic in early pregnancy.",
-     "links": [],
-     "id": "C06c"
-    }
-   ],
-   "key": "Maternal hyperglycaemia during gastrulation can cause caudal regression, heart and neural tube defects; preconception control reduces risk.",
-   "id": "C06"
-  },
-  {
-   "region": "fold",
-   "title": "Breathless newborn with a scaphoid abdomen",
-   "scenario": "A newborn is cyanosed with a flat (scaphoid) abdomen. Breath sounds are absent on the left and bowel sounds are heard in the chest. X-ray shows bowel loops in the left thorax.",
-   "questions": [
-    {
-     "stem": "The defect is in the:",
-     "options": [
-      "Central tendon",
-      "Left pleuroperitoneal membrane (Bochdalek hernia)",
-      "Oesophageal hiatus",
-      "Retrosternal (Morgagni) area",
-      "Phrenic nerve"
-     ],
-     "answer": 1,
-     "explanation": "Posterolateral hernia, usually left.",
-     "links": [],
-     "id": "C07a"
-    },
-    {
-     "stem": "The main cause of death is:",
-     "options": [
-      "Bowel obstruction",
-      "Pulmonary hypoplasia and pulmonary hypertension",
-      "Infection",
-      "Heart failure from a VSD",
-      "Bleeding"
-     ],
-     "answer": 1,
-     "explanation": "Herniated viscera limit lung growth.",
-     "links": [],
-     "id": "C07b"
-    },
-    {
-     "stem": "Diaphragm muscle derives from cervical somites, which is why it is supplied by:",
-     "options": [
-      "The vagus",
-      "The phrenic nerve C3 to C5",
-      "Intercostal nerves only",
-      "The accessory nerve",
-      "T12"
-     ],
-     "answer": 1,
-     "explanation": "Myoblasts migrate from cervical levels.",
-     "links": [],
-     "id": "C07c"
-    }
-   ],
-   "key": "Congenital diaphragmatic hernia: failure of the pleuroperitoneal membrane lets abdominal viscera into the chest, causing lung hypoplasia.",
-   "id": "C07"
-  },
-  {
-   "region": "fold",
-   "title": "Bowel outside the abdomen",
-   "scenario": "At birth, loops of bowel protrude through a defect to the right of the umbilical cord, with no covering membrane. Chromosomes are normal.",
-   "questions": [
-    {
-     "stem": "The diagnosis is:",
-     "options": [
-      "Omphalocele",
-      "Gastroschisis",
-      "Umbilical hernia",
-      "Bladder exstrophy",
-      "Patent urachus"
-     ],
-     "answer": 1,
-     "explanation": "No sac and lateral to the cord.",
-     "links": [],
-     "id": "C08a"
-    },
-    {
-     "stem": "Omphalocele differs in that it:",
-     "options": [
-      "Has no sac",
-      "Is covered by amnion and peritoneum and often has associated anomalies",
-      "Lies to the left",
-      "Never contains liver",
-      "Is always small"
-     ],
-     "answer": 1,
-     "explanation": "Omphalocele is linked to trisomies and Beckwith-Wiedemann syndrome.",
-     "links": [],
-     "id": "C08b"
-    },
-    {
-     "stem": "Gastroschisis results from:",
-     "options": [
-      "Failure of midgut return",
-      "A defect in the ventral body wall formation during folding",
-      "A patent vitelline duct",
-      "Diaphragm failure",
-      "Neural tube defect"
-     ],
-     "answer": 1,
-     "explanation": "Lateral body wall folds fail to close properly.",
-     "links": [],
-     "id": "C08c"
-    }
-   ],
-   "key": "Gastroschisis is a body wall defect beside the cord without a sac; omphalocele is failure of midgut return with a membranous sac.",
-   "id": "C08"
-  },
-  {
-   "region": "placenta",
-   "title": "Small fetus and little fluid",
-   "scenario": "At 24 weeks, ultrasound shows severe oligohydramnios. The fetus has no visible kidneys or bladder.",
-   "questions": [
-    {
-     "stem": "The cause is:",
-     "options": [
-      "Oesophageal atresia",
-      "Bilateral renal agenesis",
-      "Anencephaly",
-      "Duodenal atresia",
-      "Maternal diabetes"
-     ],
-     "answer": 1,
-     "explanation": "Fetal urine forms most amniotic fluid after 16 weeks.",
-     "links": [],
-     "id": "C09a"
-    },
-    {
-     "stem": "The baby will have:",
-     "options": [
-      "Polyhydramnios",
-      "Potter facies, limb deformities and pulmonary hypoplasia",
-      "Macrosomia",
-      "Hydrocephalus",
-      "Normal lungs"
-     ],
-     "answer": 1,
-     "explanation": "Compression and lack of fluid restrict growth.",
-     "links": [],
-     "id": "C09b"
-    },
-    {
-     "stem": "Renal agenesis results from failure of the:",
-     "options": [
-      "Mesonephros",
-      "Ureteric bud",
-      "Cloaca",
-      "Allantois",
-      "Bladder"
-     ],
-     "answer": 1,
-     "explanation": "Without the bud, the metanephric mesenchyme does not develop.",
-     "links": [],
-     "id": "C09c"
-    }
-   ],
-   "key": "Potter sequence: severe oligohydramnios from absent fetal urine causes characteristic facies, limb deformities and fatal pulmonary hypoplasia.",
-   "id": "C09"
-  },
-  {
-   "region": "placenta",
-   "title": "Second baby with jaundice and swelling",
-   "scenario": "An Rh-negative woman, whose first baby was Rh-positive, did not receive anti-D. Her second fetus develops anaemia, hydrops and heart failure.",
-   "questions": [
-    {
-     "stem": "The antibodies that cross the placenta are:",
-     "options": [
-      "IgM",
-      "IgG",
-      "IgA",
-      "IgE",
-      "IgD"
-     ],
-     "answer": 1,
-     "explanation": "IgG is actively transported.",
-     "links": [],
-     "id": "C10a"
-    },
-    {
-     "stem": "Sensitisation occurred when:",
-     "options": [
-      "The first pregnancy started",
-      "Fetal red cells entered the mother's blood at delivery",
-      "The mother had a transfusion of Rh-negative blood",
-      "During IVF",
-      "It is genetic"
-     ],
-     "answer": 1,
-     "explanation": "Feto-maternal haemorrhage at birth sensitises the mother.",
-     "links": [],
-     "id": "C10b"
-    },
-    {
-     "stem": "Prevention is:",
-     "options": [
-      "Antibiotics",
-      "Anti-D immunoglobulin after delivery and at sensitising events",
-      "Steroids",
-      "Iron",
-      "Folic acid"
-     ],
-     "answer": 1,
-     "explanation": "Anti-D destroys fetal cells before the mother responds.",
-     "links": [],
-     "id": "C10c"
-    }
-   ],
-   "key": "Haemolytic disease of the newborn: maternal anti-D IgG destroys Rh-positive fetal red cells; anti-D prophylaxis prevents it.",
-   "id": "C10"
-  },
-  {
-   "region": "placenta",
-   "title": "Heavy bleeding after delivery",
-   "scenario": "After her third caesarean delivery, a woman's placenta will not separate and she bleeds heavily. Hysterectomy is needed. Histology shows villi attached directly to myometrium.",
-   "questions": [
-    {
-     "stem": "The diagnosis is:",
-     "options": [
-      "Placenta praevia",
-      "Placenta accreta",
-      "Abruption",
-      "Mole",
-      "Choriocarcinoma"
-     ],
-     "answer": 1,
-     "explanation": "Decidua basalis is deficient.",
-     "links": [],
-     "id": "C11a"
-    },
-    {
-     "stem": "The main risk factor is:",
-     "options": [
-      "Primigravida",
-      "Previous caesarean scar, especially with placenta praevia",
-      "Twins",
-      "Diabetes",
-      "Smoking"
-     ],
-     "answer": 1,
-     "explanation": "Scars lack normal decidua.",
-     "links": [],
-     "id": "C11b"
-    },
-    {
-     "stem": "Normally the boundary between villi and myometrium is the:",
-     "options": [
-      "Amnion",
-      "Decidua basalis",
-      "Chorion laeve",
-      "Umbilical cord",
-      "Decidua capsularis"
-     ],
-     "answer": 1,
-     "explanation": "It limits trophoblast invasion.",
-     "links": [],
-     "id": "C11c"
-    }
-   ],
-   "key": "Placenta accreta: villi attach to myometrium because decidua is deficient, usually over a scar; it causes life-threatening haemorrhage.",
-   "id": "C11"
-  },
-  {
-   "region": "cns",
-   "title": "A sac on the lower back",
-   "scenario": "A newborn has a fluid-filled sac in the lumbosacral region containing neural tissue. The legs are weak and the head is enlarging. Maternal AFP was high.",
-   "questions": [
-    {
-     "stem": "The defect is:",
-     "options": [
-      "Spina bifida occulta",
-      "Myelomeningocele",
-      "Meningocele without neural tissue",
-      "Anencephaly",
-      "Encephalocele"
-     ],
-     "answer": 1,
-     "explanation": "The sac contains spinal cord and meninges.",
-     "links": [],
-     "id": "C12a"
-    },
-    {
-     "stem": "The enlarging head is due to:",
-     "options": [
-      "Bleeding",
-      "Hydrocephalus with Arnold-Chiari II malformation",
-      "Bone overgrowth",
-      "Tumour",
-      "Infection"
-     ],
-     "answer": 1,
-     "explanation": "Herniation through the foramen magnum blocks CSF.",
-     "links": [],
-     "id": "C12b"
-    },
-    {
-     "stem": "Risk could have been reduced by:",
-     "options": [
-      "Iron",
-      "Folic acid before conception",
-      "Vitamin C",
-      "Calcium",
-      "Bed rest"
-     ],
-     "answer": 1,
-     "explanation": "Folate reduces neural tube defects.",
-     "links": [],
-     "id": "C12c"
-    }
-   ],
-   "key": "Myelomeningocele results from failed closure of the caudal neuropore; associated with Chiari II and hydrocephalus; folate prevents many cases.",
-   "id": "C12"
-  },
-  {
-   "region": "cns",
-   "title": "Constipation since birth",
-   "scenario": "A 3-week-old boy did not pass meconium for 3 days after birth and has had constipation and abdominal distension. Rectal examination produces an explosive gush of stool.",
-   "questions": [
-    {
-     "stem": "The diagnosis is:",
-     "options": [
-      "Pyloric stenosis",
-      "Hirschsprung disease",
-      "Duodenal atresia",
-      "Meckel diverticulum",
-      "Imperforate anus"
-     ],
-     "answer": 1,
-     "explanation": "Aganglionic distal colon.",
-     "links": [],
-     "id": "C13a"
-    },
-    {
-     "stem": "The cells that failed to migrate come from the:",
-     "options": [
-      "Endoderm",
-      "Neural crest",
-      "Mesoderm",
-      "Notochord",
-      "Somites"
-     ],
-     "answer": 1,
-     "explanation": "Vagal neural crest forms enteric ganglia.",
-     "links": [],
-     "id": "C13b"
-    },
-    {
-     "stem": "Diagnosis is confirmed by:",
-     "options": [
-      "Blood test",
-      "Rectal suction biopsy showing absent ganglion cells",
-      "X-ray only",
-      "Stool culture",
-      "Ultrasound"
-     ],
-     "answer": 1,
-     "explanation": "Hypertrophied nerve trunks are also seen.",
-     "links": [],
-     "id": "C13c"
-    }
-   ],
-   "key": "Hirschsprung disease: neural crest cells fail to reach the distal colon, leaving an aganglionic segment that cannot relax.",
-   "id": "C13"
-  },
-  {
-   "region": "cns",
-   "title": "A baby without a skull vault",
-   "scenario": "Ultrasound at 14 weeks shows absence of the skull vault and forebrain. Maternal AFP is very high and polyhydramnios develops.",
-   "questions": [
-    {
-     "stem": "The defect is:",
-     "options": [
-      "Spina bifida",
-      "Anencephaly",
-      "Hydrocephalus",
-      "Microcephaly",
-      "Encephalocele"
-     ],
-     "answer": 1,
-     "explanation": "Failure of the cranial neuropore to close.",
-     "links": [],
-     "id": "C14a"
-    },
-    {
-     "stem": "The cranial neuropore normally closes at about:",
-     "options": [
-      "Day 14",
-      "Day 25",
-      "Day 40",
-      "Week 10",
-      "Week 20"
-     ],
-     "answer": 1,
-     "explanation": "Before most women know they are pregnant.",
-     "links": [],
-     "id": "C14b"
-    },
-    {
-     "stem": "Polyhydramnios occurs because:",
-     "options": [
-      "Too much urine",
-      "The fetus cannot swallow normally",
-      "Placental disease",
-      "Twins",
-      "Infection"
-     ],
-     "answer": 1,
-     "explanation": "Brainstem control of swallowing is impaired.",
-     "links": [],
-     "id": "C14c"
-    }
-   ],
-   "key": "Anencephaly is failure of the cranial neuropore to close; it is fatal and associated with raised AFP and polyhydramnios.",
-   "id": "C14"
-  },
-  {
-   "region": "face",
-   "title": "A lump in the side of the neck",
-   "scenario": "A 20-year-old has a smooth swelling at the anterior border of the sternocleidomastoid that enlarges with colds. It does not move on swallowing.",
-   "questions": [
-    {
-     "stem": "The diagnosis is:",
-     "options": [
-      "Thyroglossal cyst",
-      "Branchial (lateral cervical) cyst",
-      "Lymphoma",
-      "Lipoma",
-      "Goitre"
-     ],
-     "answer": 1,
-     "explanation": "It is a remnant of the cervical sinus and lies lateral, at the front border of the sternocleidomastoid.",
-     "links": [],
-     "id": "C15a"
-    },
-    {
-     "stem": "It derives from the:",
-     "options": [
-      "First pouch",
-      "Second pharyngeal cleft and cervical sinus",
-      "Thyroid diverticulum",
-      "Third pouch",
-      "Neural crest"
-     ],
-     "answer": 1,
-     "explanation": "Normally the cervical sinus is obliterated.",
-     "links": [],
-     "id": "C15b"
-    },
-    {
-     "stem": "A fistula from it may open internally into the:",
-     "options": [
-      "Mouth floor",
-      "Tonsillar fossa",
-      "Larynx",
-      "Ear canal",
-      "Oesophagus"
-     ],
-     "answer": 1,
-     "explanation": "The second pouch forms the tonsillar fossa.",
-     "links": [],
-     "id": "C15c"
-    }
-   ],
-   "key": "Branchial cysts are remnants of the second cleft and cervical sinus lying lateral at the anterior sternocleidomastoid border.",
-   "id": "C15"
-  },
-  {
-   "region": "face",
-   "title": "Midline neck swelling in a child",
-   "scenario": "A 6-year-old has a midline swelling just below the hyoid that moves up when she sticks out her tongue.",
-   "questions": [
-    {
-     "stem": "The diagnosis is:",
-     "options": [
-      "Branchial cyst",
-      "Thyroglossal duct cyst",
-      "Dermoid",
-      "Lymph node",
-      "Thymic cyst"
-     ],
-     "answer": 1,
-     "explanation": "It is attached to the tongue base.",
-     "links": [],
-     "id": "C16a"
-    },
-    {
-     "stem": "The thyroid originates at the:",
-     "options": [
-      "Third pouch",
-      "Foramen caecum of the tongue",
-      "Larynx",
-      "Neural crest",
-      "Rathke pouch"
-     ],
-     "answer": 1,
-     "explanation": "It descends anterior to the hyoid.",
-     "links": [],
-     "id": "C16b"
-    },
-    {
-     "stem": "Before surgery, imaging confirms:",
-     "options": [
-      "Lung function",
-      "A normal thyroid gland in the neck",
-      "Heart anatomy",
-      "Kidney function",
-      "Bone age"
-     ],
-     "answer": 1,
-     "explanation": "The cyst may contain the only thyroid tissue.",
-     "links": [],
-     "id": "C16c"
-    }
-   ],
-   "key": "Thyroglossal cysts lie in the midline along the descent path of the thyroid and move with tongue protrusion.",
-   "id": "C16"
-  },
-  {
-   "region": "face",
-   "title": "Baby with a split upper lip",
-   "scenario": "A baby is born with a cleft of the left upper lip extending into the nostril, and a cleft of the palate.",
-   "questions": [
-    {
-     "stem": "The cleft lip results from failure of fusion of the:",
-     "options": [
-      "Two medial nasal prominences",
-      "Maxillary prominence and medial nasal prominence",
-      "Mandibular prominences",
-      "Palatine shelves",
-      "Lateral nasal prominences"
-     ],
-     "answer": 1,
-     "explanation": "Usually lateral to the philtrum.",
-     "links": [],
-     "id": "C17a"
-    },
-    {
-     "stem": "The secondary palate forms from:",
-     "options": [
-      "Medial nasal prominence",
-      "Palatine shelves of the maxillary prominences",
-      "Tongue",
-      "Mandible",
-      "Nasal septum only"
-     ],
-     "answer": 1,
-     "explanation": "They fuse in weeks 7 to 10.",
-     "links": [],
-     "id": "C17b"
-    },
-    {
-     "stem": "Which drug increases the risk of clefts?",
-     "options": [
-      "Paracetamol",
-      "Phenytoin",
-      "Insulin",
-      "Penicillin",
-      "Iron"
-     ],
-     "answer": 1,
-     "explanation": "Anticonvulsants and smoking are risk factors.",
-     "links": [],
-     "id": "C17c"
-    }
-   ],
-   "key": "Cleft lip: failure of maxillary and medial nasal prominences to fuse; cleft palate: failure of the palatine shelves to fuse.",
-   "id": "C17"
-  },
-  {
-   "region": "face",
-   "title": "Seizures, infections and a heart defect",
-   "scenario": "A newborn with a truncus arteriosus has low calcium seizures. Later he has frequent viral infections. FISH shows a 22q11.2 deletion.",
-   "questions": [
-    {
-     "stem": "Which pouches failed?",
-     "options": [
-      "First and second",
-      "Third and fourth",
-      "Second only",
-      "Fourth and sixth arches",
-      "Clefts only"
-     ],
-     "answer": 1,
-     "explanation": "Thymus and parathyroids are absent.",
-     "links": [],
-     "id": "C18a"
-    },
-    {
-     "stem": "The heart defect is due to abnormal migration of:",
-     "options": [
-      "Endoderm",
-      "Cardiac neural crest",
-      "Somites",
-      "Mesonephros",
-      "Notochord"
-     ],
-     "answer": 1,
-     "explanation": "Neural crest forms the aorticopulmonary septum.",
-     "links": [],
-     "id": "C18b"
-    },
-    {
-     "stem": "Which immune cells are deficient?",
-     "options": [
-      "B cells",
-      "T cells",
-      "Neutrophils",
-      "Eosinophils",
-      "Platelets"
-     ],
-     "answer": 1,
-     "explanation": "No thymus means no T cell maturation.",
-     "links": [],
-     "id": "C18c"
-    }
-   ],
-   "key": "DiGeorge (22q11.2) syndrome: third and fourth pouch failure plus neural crest outflow defects: CATCH-22.",
-   "id": "C18"
-  },
-  {
-   "region": "heart",
-   "title": "A blue baby with squatting spells",
-   "scenario": "An 18-month-old becomes cyanosed when crying and squats after running. There is an ejection systolic murmur. X-ray shows a boot-shaped heart.",
-   "questions": [
-    {
-     "stem": "The diagnosis is:",
-     "options": [
-      "Transposition",
-      "Tetralogy of Fallot",
-      "ASD",
-      "PDA",
-      "Coarctation"
-     ],
-     "answer": 1,
-     "explanation": "The commonest cyanotic heart disease after infancy.",
-     "links": [],
-     "id": "C19a"
-    },
-    {
-     "stem": "The four features result from displacement of the:",
-     "options": [
-      "Septum primum",
-      "Infundibular (outflow) septum anteriorly",
-      "Mitral valve",
-      "Sinus venosus",
-      "AV cushions"
-     ],
-     "answer": 1,
-     "explanation": "One error gives pulmonary stenosis, VSD, overriding aorta and RV hypertrophy.",
-     "links": [],
-     "id": "C19b"
-    },
-    {
-     "stem": "Squatting helps because it:",
-     "options": [
-      "Lowers systemic resistance",
-      "Raises systemic vascular resistance, reducing right-to-left shunting",
-      "Increases heart rate",
-      "Dilates pulmonary veins",
-      "Opens the ductus"
-     ],
-     "answer": 1,
-     "explanation": "More blood goes to the lungs.",
-     "links": [],
-     "id": "C19c"
-    }
-   ],
-   "key": "Tetralogy of Fallot: anterior displacement of the infundibular septum causes pulmonary stenosis, VSD, overriding aorta and RV hypertrophy.",
-   "id": "C19"
-  },
-  {
-   "region": "heart",
-   "title": "Cyanosis on day one",
-   "scenario": "A large baby born to a diabetic mother becomes deeply cyanosed hours after birth. Oxygen does not help. Echo shows the aorta arising from the right ventricle and the pulmonary artery from the left.",
-   "questions": [
-    {
-     "stem": "The diagnosis is:",
-     "options": [
-      "Tetralogy of Fallot",
-      "Transposition of the great arteries",
-      "Truncus arteriosus",
-      "Tricuspid atresia",
-      "Ebstein anomaly"
-     ],
-     "answer": 1,
-     "explanation": "The aorta leaves the right ventricle and the pulmonary artery the left, so two separate circulations run in parallel.",
-     "links": [],
-     "id": "C20a"
-    },
-    {
-     "stem": "It results from:",
-     "options": [
-      "Septum primum defect",
-      "Failure of the aorticopulmonary septum to spiral",
-      "Ductus closure",
-      "Coarctation",
-      "VSD alone"
-     ],
-     "answer": 1,
-     "explanation": "Neural crest septation error.",
-     "links": [],
-     "id": "C20b"
-    },
-    {
-     "stem": "Immediate life-saving treatment is:",
-     "options": [
-      "Indomethacin",
-      "Prostaglandin E1 to keep the ductus open, then balloon septostomy",
-      "Oxygen only",
-      "Diuretics",
-      "Antibiotics"
-     ],
-     "answer": 1,
-     "explanation": "Mixing through shunts is needed until the arterial switch operation.",
-     "links": [],
-     "id": "C20c"
-    }
-   ],
-   "key": "Transposition: non-spiral septation gives parallel circulations; survival depends on mixing through the ductus, foramen ovale or VSD.",
-   "id": "C20"
-  },
-  {
-   "region": "heart",
-   "title": "A murmur found at school entry",
-   "scenario": "A 5-year-old has a systolic ejection murmur at the upper left sternal border and a fixed widely split second heart sound.",
-   "questions": [
-    {
-     "stem": "The diagnosis is:",
-     "options": [
-      "VSD",
-      "Atrial septal defect",
-      "PDA",
-      "Coarctation",
-      "Aortic stenosis"
-     ],
-     "answer": 1,
-     "explanation": "Fixed splitting is typical.",
-     "links": [],
-     "id": "C21a"
-    },
-    {
-     "stem": "The commonest type is:",
-     "options": [
-      "Ostium primum",
-      "Ostium secundum",
-      "Sinus venosus",
-      "Coronary sinus",
-      "Common atrium"
-     ],
-     "answer": 1,
-     "explanation": "Septum primum or secundum is deficient.",
-     "links": [],
-     "id": "C21b"
-    },
-    {
-     "stem": "The murmur is caused by:",
-     "options": [
-      "Blood crossing the defect",
-      "Increased flow across the pulmonary valve",
-      "Mitral regurgitation",
-      "Aortic flow",
-      "The ductus"
-     ],
-     "answer": 1,
-     "explanation": "The ASD itself has low pressure difference.",
-     "links": [],
-     "id": "C21c"
-    }
-   ],
-   "key": "Secundum ASD: left-to-right atrial shunt, pulmonary flow murmur and fixed split S2; paradoxical emboli and Eisenmenger can occur later.",
-   "id": "C21"
-  },
-  {
-   "region": "vessels",
-   "title": "A premature baby with a continuous murmur",
-   "scenario": "A baby born at 28 weeks has a continuous machinery murmur, bounding pulses and increasing oxygen needs.",
-   "questions": [
-    {
-     "stem": "The diagnosis is:",
-     "options": [
-      "VSD",
-      "Patent ductus arteriosus",
-      "ASD",
-      "Coarctation",
-      "Tetralogy"
-     ],
-     "answer": 1,
-     "explanation": "Common in prematurity.",
-     "links": [],
-     "id": "C22a"
-    },
-    {
-     "stem": "Drug treatment to close it is:",
-     "options": [
-      "Prostaglandin E1",
-      "Indomethacin or ibuprofen",
-      "Digoxin",
-      "Adenosine",
-      "Steroids"
-     ],
-     "answer": 1,
-     "explanation": "They inhibit prostaglandin synthesis.",
-     "links": [],
-     "id": "C22b"
-    },
-    {
-     "stem": "The ductus derives from the:",
-     "options": [
-      "Third arch",
-      "Left sixth aortic arch",
-      "Fourth arch",
-      "Dorsal aorta",
-      "Umbilical artery"
-     ],
-     "answer": 1,
-     "explanation": "It connects the pulmonary trunk to the aorta.",
-     "links": [],
-     "id": "C22c"
-    }
-   ],
-   "key": "PDA persists in premature infants; NSAIDs close it, while prostaglandin E1 keeps it open in duct-dependent lesions.",
-   "id": "C22"
-  },
-  {
-   "region": "vessels",
-   "title": "High blood pressure in a teenager",
-   "scenario": "A 14-year-old girl of short stature with a webbed neck has blood pressure of 160/90 in the arms and weak femoral pulses. X-ray shows notching of the ribs.",
-   "questions": [
-    {
-     "stem": "The diagnosis is:",
-     "options": [
-      "Renal artery stenosis",
-      "Coarctation of the aorta",
-      "PDA",
-      "Aortic stenosis",
-      "Phaeochromocytoma"
-     ],
-     "answer": 1,
-     "explanation": "Narrowing near the ductus.",
-     "links": [],
-     "id": "C23a"
-    },
-    {
-     "stem": "Rib notching is due to:",
-     "options": [
-      "Bone tumour",
-      "Enlarged intercostal arteries carrying collateral flow",
-      "Fractures",
-      "Rickets",
-      "Infection"
-     ],
-     "answer": 1,
-     "explanation": "Collaterals bypass the coarctation.",
-     "links": [],
-     "id": "C23b"
-    },
-    {
-     "stem": "Her karyotype is likely:",
-     "options": [
-      "47,XXY",
-      "45,X",
-      "47,XX,+21",
-      "46,XY",
-      "47,XXX"
-     ],
-     "answer": 1,
-     "explanation": "Turner syndrome (45,X): short stature and webbed neck with coarctation of the aorta.",
-     "links": [],
-     "id": "C23c"
-    }
-   ],
-   "key": "Coarctation causes upper-limb hypertension, weak femoral pulses and rib notching; associated with Turner syndrome and bicuspid aortic valve.",
-   "id": "C23"
-  },
-  {
-   "region": "resp",
-   "title": "Drooling and choking at first feed",
-   "scenario": "A newborn has excessive frothy saliva and chokes and turns blue at the first feed. A nasogastric tube cannot be passed beyond 10 cm. The abdomen is full of air on X-ray. The mother had polyhydramnios.",
-   "questions": [
-    {
-     "stem": "The diagnosis is:",
-     "options": [
-      "Duodenal atresia",
-      "Oesophageal atresia with distal tracheoesophageal fistula",
-      "Pyloric stenosis",
-      "H-type fistula",
-      "Diaphragmatic hernia"
-     ],
-     "answer": 1,
-     "explanation": "The commonest type.",
-     "links": [],
-     "id": "C24a"
-    },
-    {
-     "stem": "Air in the abdomen indicates:",
-     "options": [
-      "Perforation",
-      "A fistula between the trachea and the distal oesophagus",
-      "Swallowed air through the mouth",
-      "Pneumothorax",
-      "Normal finding"
-     ],
-     "answer": 1,
-     "explanation": "Air passes from trachea to stomach.",
-     "links": [],
-     "id": "C24b"
-    },
-    {
-     "stem": "The defect results from abnormal formation of the:",
-     "options": [
-      "Diaphragm",
-      "Tracheoesophageal septum",
-      "Pharyngeal pouches",
-      "Lung buds",
-      "Larynx"
-     ],
-     "answer": 1,
-     "explanation": "Separation of foregut into trachea and oesophagus fails.",
-     "links": [],
-     "id": "C24c"
-    }
-   ],
-   "key": "Oesophageal atresia with distal TEF causes polyhydramnios, drooling and choking; look for VACTERL associations.",
-   "id": "C24"
-  },
-  {
-   "region": "resp",
-   "title": "A 26-week baby on a ventilator",
-   "scenario": "A baby born at 26 weeks needs ventilation. The mother received no steroids. Survival is uncertain.",
-   "questions": [
-    {
-     "stem": "At 26 weeks the lungs are in the:",
-     "options": [
-      "Embryonic period",
-      "Pseudoglandular period",
-      "Late canalicular to early saccular period",
-      "Alveolar period",
-      "Mature stage"
-     ],
-     "answer": 2,
-     "explanation": "Gas exchange is just possible.",
-     "links": [],
-     "id": "C25a"
-    },
-    {
-     "stem": "The main problem is lack of:",
-     "options": [
-      "Cilia",
-      "Surfactant from type II pneumocytes",
-      "Cartilage",
-      "Bronchi",
-      "Diaphragm"
-     ],
-     "answer": 1,
-     "explanation": "Alveoli collapse.",
-     "links": [],
-     "id": "C25b"
-    },
-    {
-     "stem": "Exogenous surfactant is given:",
-     "options": [
-      "Orally",
-      "Into the trachea",
-      "Intravenously",
-      "Intramuscularly",
-      "Inhaled by the mother"
-     ],
-     "answer": 1,
-     "explanation": "It improves compliance.",
-     "links": [],
-     "id": "C25c"
-    }
-   ],
-   "key": "Lung maturity determines survival of preterm babies; surfactant deficiency causes respiratory distress syndrome.",
-   "id": "C25"
-  },
-  {
-   "region": "gut",
-   "title": "Projectile vomiting at 5 weeks",
-   "scenario": "A 5-week-old firstborn boy has forceful non-bilious vomiting after every feed and seems hungry afterwards. An olive-shaped mass is felt in the epigastrium.",
-   "questions": [
-    {
-     "stem": "The diagnosis is:",
-     "options": [
-      "Duodenal atresia",
-      "Hypertrophic pyloric stenosis",
-      "Malrotation",
-      "Hirschsprung",
-      "Gastroenteritis"
-     ],
-     "answer": 1,
-     "explanation": "Hypertrophy of the pyloric circular muscle.",
-     "links": [],
-     "id": "C26a"
-    },
-    {
-     "stem": "The blood test shows:",
-     "options": [
-      "Metabolic acidosis",
-      "Hypochloraemic hypokalaemic metabolic alkalosis",
-      "Hyperkalaemia",
-      "Hypernatraemia only",
-      "Normal results"
-     ],
-     "answer": 1,
-     "explanation": "Loss of gastric acid.",
-     "links": [],
-     "id": "C26b"
-    },
-    {
-     "stem": "Treatment is:",
-     "options": [
-      "Antibiotics",
-      "Pyloromyotomy after correcting fluids",
-      "Steroids",
-      "Gastrostomy",
-      "Bowel resection"
-     ],
-     "answer": 1,
-     "explanation": "The muscle is split longitudinally.",
-     "links": [],
-     "id": "C26c"
-    }
-   ],
-   "key": "Infantile pyloric stenosis: non-bilious projectile vomiting at 2 to 8 weeks, palpable olive and metabolic alkalosis; pyloromyotomy cures.",
-   "id": "C26"
-  },
-  {
-   "region": "gut",
-   "title": "Green vomiting on day two",
-   "scenario": "A 2-day-old has sudden bilious vomiting and becomes unwell. Contrast study shows the duodenojejunal junction on the right and a corkscrew duodenum.",
-   "questions": [
-    {
-     "stem": "The diagnosis is:",
-     "options": [
-      "Pyloric stenosis",
-      "Malrotation with midgut volvulus",
-      "Hirschsprung",
-      "Meckel",
-      "Gastroschisis"
-     ],
-     "answer": 1,
-     "explanation": "Incomplete rotation of the midgut.",
-     "links": [],
-     "id": "C27a"
-    },
-    {
-     "stem": "The midgut normally rotates around the:",
-     "options": [
-      "Coeliac trunk",
-      "Superior mesenteric artery",
-      "IMA",
-      "Portal vein",
-      "Vitelline duct"
-     ],
-     "answer": 1,
-     "explanation": "270 degrees counterclockwise.",
-     "links": [],
-     "id": "C27b"
-    },
-    {
-     "stem": "This is an emergency because:",
-     "options": [
-      "Of dehydration only",
-      "Volvulus can cut off the blood supply to the whole midgut",
-      "Of infection",
-      "Of aspiration",
-      "Of jaundice"
-     ],
-     "answer": 1,
-     "explanation": "Necrosis of the midgut can be fatal.",
-     "links": [],
-     "id": "C27c"
-    }
-   ],
-   "key": "Bilious vomiting in a newborn is malrotation with volvulus until proven otherwise; urgent surgery saves the midgut.",
-   "id": "C27"
-  },
-  {
-   "region": "gut",
-   "title": "Painless rectal bleeding in a toddler",
-   "scenario": "A 2-year-old boy has a large painless rectal bleed. A technetium scan shows a focus in the right lower abdomen.",
-   "questions": [
-    {
-     "stem": "The most likely cause is:",
-     "options": [
-      "Haemorrhoids",
-      "Meckel diverticulum",
-      "Appendicitis",
-      "Intussusception",
-      "Polyp"
-     ],
-     "answer": 1,
-     "explanation": "It is the commonest cause of painless, heavy rectal bleeding in a toddler; remember the rule of twos.",
-     "links": [],
-     "id": "C28a"
-    },
-    {
-     "stem": "The scan detects:",
-     "options": [
-      "Bleeding vessels",
-      "Ectopic gastric mucosa",
-      "Lymph nodes",
-      "Bone",
-      "Pancreatic tissue"
-     ],
-     "answer": 1,
-     "explanation": "Technetium is taken up by gastric mucosa.",
-     "links": [],
-     "id": "C28b"
-    },
-    {
-     "stem": "It is a remnant of the:",
-     "options": [
-      "Urachus",
-      "Vitelline duct",
-      "Allantois",
-      "Ductus venosus",
-      "Cloaca"
-     ],
-     "answer": 1,
-     "explanation": "It lies on the antimesenteric border of the ileum.",
-     "links": [],
-     "id": "C28c"
-    }
-   ],
-   "key": "Meckel diverticulum is a vitelline duct remnant that can bleed from ectopic gastric mucosa.",
-   "id": "C28"
-  },
-  {
-   "region": "gut",
-   "title": "Double bubble",
-   "scenario": "A newborn with Down syndrome has bilious vomiting within hours of birth. X-ray shows a double bubble with no distal gas.",
-   "questions": [
-    {
-     "stem": "The diagnosis is:",
-     "options": [
-      "Pyloric stenosis",
-      "Duodenal atresia",
-      "Malrotation",
-      "Oesophageal atresia",
-      "Hirschsprung"
-     ],
-     "answer": 1,
-     "explanation": "Distal to the ampulla.",
-     "links": [],
-     "id": "C29a"
-    },
-    {
-     "stem": "It results from failure of:",
-     "options": [
-      "Rotation",
-      "Recanalisation of the duodenal lumen",
-      "Neural crest",
-      "Body wall closure",
-      "Septation"
-     ],
-     "answer": 1,
-     "explanation": "The duodenum is solid early on.",
-     "links": [],
-     "id": "C29b"
-    },
-    {
-     "stem": "Pregnancy was complicated by:",
-     "options": [
-      "Oligohydramnios",
-      "Polyhydramnios",
-      "Pre-eclampsia",
-      "Placenta praevia",
-      "Diabetes"
-     ],
-     "answer": 1,
-     "explanation": "Swallowed fluid cannot pass.",
-     "links": [],
-     "id": "C29c"
-    }
-   ],
-   "key": "Duodenal atresia follows failure of recanalisation; double bubble, polyhydramnios and association with trisomy 21.",
-   "id": "C29"
-  },
-  {
-   "region": "uro",
-   "title": "Urine from the belly button",
-   "scenario": "A newborn's umbilicus keeps leaking clear fluid that tests positive for urea.",
-   "questions": [
-    {
-     "stem": "The diagnosis is:",
-     "options": [
-      "Vitelline fistula",
-      "Patent urachus",
-      "Omphalocele",
-      "Umbilical hernia",
-      "Gastroschisis"
-     ],
-     "answer": 1,
-     "explanation": "A connection between bladder and umbilicus.",
-     "links": [],
-     "id": "C30a"
-    },
-    {
-     "stem": "The urachus derives from the:",
-     "options": [
-      "Vitelline duct",
-      "Allantois",
-      "Mesonephric duct",
-      "Cloaca",
-      "Ureteric bud"
-     ],
-     "answer": 1,
-     "explanation": "It normally becomes the median umbilical ligament.",
-     "links": [],
-     "id": "C30b"
-    },
-    {
-     "stem": "A vitelline fistula would discharge:",
-     "options": [
-      "Urine",
-      "Faecal material",
-      "Blood",
-      "Pus only",
-      "Milk"
-     ],
-     "answer": 1,
-     "explanation": "It connects ileum to umbilicus.",
-     "links": [],
-     "id": "C30c"
-    }
-   ],
-   "key": "A patent urachus (allantois remnant) leaks urine at the umbilicus; a vitelline fistula leaks bowel contents.",
-   "id": "C30"
-  },
-  {
-   "region": "uro",
-   "title": "A kidney low in the abdomen",
-   "scenario": "A CT scan for abdominal pain in a woman with Turner syndrome shows the kidneys fused at their lower poles and lying lower than normal.",
-   "questions": [
-    {
-     "stem": "The anomaly is:",
-     "options": [
-      "Pelvic kidney",
-      "Horseshoe kidney",
-      "Renal agenesis",
-      "Polycystic kidney",
-      "Duplex kidney"
-     ],
-     "answer": 1,
-     "explanation": "Fusion of lower poles.",
-     "links": [],
-     "id": "C31a"
-    },
-    {
-     "stem": "Its ascent was blocked by the:",
-     "options": [
-      "SMA",
-      "Inferior mesenteric artery",
-      "Coeliac",
-      "Renal vein",
-      "Aorta"
-     ],
-     "answer": 1,
-     "explanation": "The isthmus catches under the IMA.",
-     "links": [],
-     "id": "C31b"
-    },
-    {
-     "stem": "Complications include:",
-     "options": [
-      "Heart defects",
-      "Obstruction, infection and stones",
-      "Liver failure",
-      "Infertility",
-      "Deafness"
-     ],
-     "answer": 1,
-     "explanation": "Ureters pass over the isthmus.",
-     "links": [],
-     "id": "C31c"
-    }
-   ],
-   "key": "Horseshoe kidney is fused lower poles trapped under the IMA; associated with Turner syndrome.",
-   "id": "C31"
-  },
-  {
-   "region": "uro",
-   "title": "A boy with a poor urine stream",
-   "scenario": "A newborn boy has a distended bladder, poor stream and bilateral hydronephrosis. There was oligohydramnios.",
-   "questions": [
-    {
-     "stem": "The likely cause is:",
-     "options": [
-      "Vesicoureteric reflux",
-      "Posterior urethral valves",
-      "UPJ obstruction",
-      "Renal agenesis",
-      "Wilms tumour"
-     ],
-     "answer": 1,
-     "explanation": "Obstructing folds in the posterior urethra.",
-     "links": [],
-     "id": "C32a"
-    },
-    {
-     "stem": "Oligohydramnios occurred because:",
-     "options": [
-      "Of placental failure",
-      "Fetal urine could not leave the bladder",
-      "Of infection",
-      "Of maternal dehydration",
-      "Of twins"
-     ],
-     "answer": 1,
-     "explanation": "Urine is the main source of fluid later in pregnancy.",
-     "links": [],
-     "id": "C32b"
-    },
-    {
-     "stem": "Long-term risk includes:",
-     "options": [
-      "Liver failure",
-      "Chronic kidney damage",
-      "Heart failure",
-      "Bone fractures",
-      "Blindness"
-     ],
-     "answer": 1,
-     "explanation": "Back pressure damages developing kidneys.",
-     "links": [],
-     "id": "C32c"
-    }
-   ],
-   "key": "Posterior urethral valves in boys cause bladder outlet obstruction, hydronephrosis and oligohydramnios with possible lung hypoplasia.",
-   "id": "C32"
-  },
-  {
-   "region": "genital",
-   "title": "Ambiguous genitalia in a newborn",
-   "scenario": "A newborn has enlarged clitoris and fused labioscrotal folds. Karyotype is 46,XX. Ultrasound shows a uterus and ovaries. Sodium is low and potassium high on day 10.",
-   "questions": [
-    {
-     "stem": "The diagnosis is:",
-     "options": [
-      "Androgen insensitivity",
-      "Congenital adrenal hyperplasia (21-hydroxylase deficiency)",
-      "Turner syndrome",
-      "5-alpha-reductase deficiency",
-      "Klinefelter"
-     ],
-     "answer": 1,
-     "explanation": "Excess adrenal androgens virilise.",
-     "links": [],
-     "id": "C33a"
-    },
-    {
-     "stem": "Internal ducts are normal female because:",
-     "options": [
-      "AMH is absent and Wolffian ducts need local testosterone",
-      "Of oestrogen",
-      "Of SRY",
-      "Of cortisol",
-      "Of progesterone"
-     ],
-     "answer": 0,
-     "explanation": "No testis means no AMH, so Müllerian ducts persist.",
-     "links": [],
-     "id": "C33b"
-    },
-    {
-     "stem": "The electrolyte disturbance reflects lack of:",
-     "options": [
-      "Cortisol only",
-      "Aldosterone",
-      "Insulin",
-      "ADH",
-      "PTH"
-     ],
-     "answer": 1,
-     "explanation": "Salt-wasting crisis needs urgent treatment.",
-     "links": [],
-     "id": "C33c"
-    }
-   ],
-   "key": "CAH in 46,XX infants causes virilised external genitalia with normal internal organs; salt wasting can be life-threatening.",
-   "id": "C33"
-  },
-  {
-   "region": "genital",
-   "title": "Primary amenorrhoea in a tall girl",
-   "scenario": "A 16-year-old girl with normal breast development has not menstruated. She has scant pubic hair. Examination shows a short blind vagina and inguinal masses. Karyotype is 46,XY.",
-   "questions": [
-    {
-     "stem": "The diagnosis is:",
-     "options": [
-      "Turner syndrome",
-      "Complete androgen insensitivity",
-      "CAH",
-      "MRKH syndrome",
-      "Klinefelter"
-     ],
-     "answer": 1,
-     "explanation": "Testes present, androgen receptors non-functional.",
-     "links": [],
-     "id": "C34a"
-    },
-    {
-     "stem": "Why is there no uterus?",
-     "options": [
-      "Oestrogen deficiency",
-      "Testes secreted AMH, so Müllerian ducts regressed",
-      "Testosterone acted",
-      "SRY absent",
-      "Infection"
-     ],
-     "answer": 1,
-     "explanation": "AMH acts normally.",
-     "links": [],
-     "id": "C34b"
-    },
-    {
-     "stem": "Breasts develop because:",
-     "options": [
-      "Of progesterone",
-      "Testosterone is converted to oestrogen",
-      "Of prolactin",
-      "Of growth hormone",
-      "Of ovaries"
-     ],
-     "answer": 1,
-     "explanation": "Aromatisation of testosterone.",
-     "links": [],
-     "id": "C34c"
-    }
-   ],
-   "key": "Complete androgen insensitivity: 46,XY with testes, female external genitalia and no uterus; gonads carry tumour risk.",
-   "id": "C34"
-  },
-  {
-   "region": "genital",
-   "title": "Urinary opening on the underside",
-   "scenario": "A newborn boy's urethral opening is on the ventral surface of the penis near the corona, with a downward curvature.",
-   "questions": [
-    {
-     "stem": "The anomaly is:",
-     "options": [
-      "Epispadias",
-      "Hypospadias",
-      "Micropenis",
-      "Phimosis",
-      "Cryptorchidism"
-     ],
-     "answer": 1,
-     "explanation": "In hypospadias the opening is on the ventral surface; in epispadias it is on the dorsum.",
-     "links": [],
-     "id": "C35a"
-    },
-    {
-     "stem": "It results from failure of fusion of the:",
-     "options": [
-      "Labioscrotal folds",
-      "Urethral folds",
-      "Genital tubercle",
-      "Mesonephric ducts",
-      "Paramesonephric ducts"
-     ],
-     "answer": 1,
-     "explanation": "Urethral folds close the penile urethra.",
-     "links": [],
-     "id": "C35b"
-    },
-    {
-     "stem": "Circumcision is avoided before repair because:",
-     "options": [
-      "Of infection risk",
-      "Foreskin is used in surgical reconstruction",
-      "It is painful",
-      "Of bleeding",
-      "Of religion"
-     ],
-     "answer": 1,
-     "explanation": "The prepuce provides tissue.",
-     "links": [],
-     "id": "C35c"
-    }
-   ],
-   "key": "Hypospadias is failure of urethral fold fusion; foreskin is preserved for repair.",
-   "id": "C35"
-  },
-  {
-   "region": "genital",
-   "title": "Empty scrotum",
-   "scenario": "A 1-year-old boy's right testis is not in the scrotum and cannot be brought down; it is felt in the inguinal canal.",
-   "questions": [
-    {
-     "stem": "Testicular descent is guided by the:",
-     "options": [
-      "Processus vaginalis only",
-      "Gubernaculum",
-      "Spermatic cord",
-      "Cremaster",
-      "Vas deferens"
-     ],
-     "answer": 1,
-     "explanation": "It anchors the testis to the scrotum.",
-     "links": [],
-     "id": "C36a"
-    },
-    {
-     "stem": "Untreated, the risks include:",
-     "options": [
-      "Kidney failure",
-      "Infertility and testicular cancer",
-      "Hernia only",
-      "Hydrocele",
-      "Prostate cancer"
-     ],
-     "answer": 1,
-     "explanation": "Higher temperature harms spermatogenesis.",
-     "links": [],
-     "id": "C36b"
-    },
-    {
-     "stem": "The usual treatment is:",
-     "options": [
-      "Hormones only",
-      "Orchidopexy before 18 months",
-      "Waiting until puberty",
-      "Removal",
-      "Nothing"
-     ],
-     "answer": 1,
-     "explanation": "Early surgery preserves function.",
-     "links": [],
-     "id": "C36c"
-    }
-   ],
-   "key": "Cryptorchidism: failure of descent guided by the gubernaculum; orchidopexy reduces infertility and helps detect cancer.",
-   "id": "C36"
-  },
-  {
-   "region": "limbs",
-   "title": "Short limbs and a large head",
-   "scenario": "A newborn has short arms and legs, a large head with frontal bossing and a normal-length trunk. Both parents are of average height.",
-   "questions": [
-    {
-     "stem": "The diagnosis is:",
-     "options": [
-      "Osteogenesis imperfecta",
-      "Achondroplasia",
-      "Turner syndrome",
-      "Marfan syndrome",
-      "Rickets"
-     ],
-     "answer": 1,
-     "explanation": "Most cases are new mutations.",
-     "links": [],
-     "id": "C37a"
-    },
-    {
-     "stem": "The mutation activates:",
-     "options": [
-      "Collagen",
-      "FGFR3",
-      "Fibrillin",
-      "SOX9",
-      "RUNX2"
-     ],
-     "answer": 1,
-     "explanation": "Growth plate proliferation is inhibited.",
-     "links": [],
-     "id": "C37b"
-    },
-    {
-     "stem": "Inheritance when passed on is:",
-     "options": [
-      "Autosomal recessive",
-      "Autosomal dominant",
-      "X-linked",
-      "Mitochondrial",
-      "Polygenic"
-     ],
-     "answer": 1,
-     "explanation": "Paternal age is a risk factor for new mutations.",
-     "links": [],
-     "id": "C37c"
-    }
-   ],
-   "key": "Achondroplasia: activating FGFR3 mutation slows endochondral bone growth; autosomal dominant, often de novo.",
-   "id": "C37"
-  },
-  {
-   "region": "limbs",
-   "title": "A baby's hip clicks",
-   "scenario": "On newborn examination, a firstborn girl delivered by breech has a clunk when the hip is abducted and pushed forward.",
-   "questions": [
-    {
-     "stem": "The condition is:",
-     "options": [
-      "Clubfoot",
-      "Developmental dysplasia of the hip",
-      "Perthes disease",
-      "Fracture",
-      "Infection"
-     ],
-     "answer": 1,
-     "explanation": "The hip is unstable.",
-     "links": [],
-     "id": "C38a"
-    },
-    {
-     "stem": "Which test was positive?",
-     "options": [
-      "Trendelenburg",
-      "Ortolani (relocation of a dislocated hip)",
-      "Lachman",
-      "McMurray",
-      "Thomas"
-     ],
-     "answer": 1,
-     "explanation": "Barlow tests for dislocatability.",
-     "links": [],
-     "id": "C38b"
-    },
-    {
-     "stem": "Diagnosis is confirmed by:",
-     "options": [
-      "X-ray at birth",
-      "Hip ultrasound",
-      "Blood tests",
-      "MRI always",
-      "CT"
-     ],
-     "answer": 1,
-     "explanation": "The femoral head is cartilaginous at birth.",
-     "links": [],
-     "id": "C38c"
-    }
-   ],
-   "key": "Developmental dysplasia of the hip is commoner in girls, breech births and firstborns; ultrasound confirms and a harness treats.",
-   "id": "C38"
-  },
-  {
-   "region": "limbs",
-   "title": "Limb defects after a drug",
-   "scenario": "A baby is born with hands arising directly from the shoulders. The mother took a sedative for morning sickness in weeks 4 to 6.",
-   "questions": [
-    {
-     "stem": "This limb defect is called:",
-     "options": [
-      "Amelia",
-      "Phocomelia",
-      "Syndactyly",
-      "Polydactyly",
-      "Brachydactyly"
-     ],
-     "answer": 1,
-     "explanation": "Long bones are missing.",
-     "links": [],
-     "id": "C39a"
-    },
-    {
-     "stem": "The drug was most likely:",
-     "options": [
-      "Paracetamol",
-      "Thalidomide",
-      "Folic acid",
-      "Insulin",
-      "Penicillin"
-     ],
-     "answer": 1,
-     "explanation": "A classic teratogen.",
-     "links": [],
-     "id": "C39b"
-    },
-    {
-     "stem": "Why does timing matter?",
-     "options": [
-      "The drug was stronger",
-      "Weeks 4 to 6 are the critical period of limb development",
-      "Placenta absent",
-      "Limbs form after birth",
-      "Kidneys were affected"
-     ],
-     "answer": 1,
-     "explanation": "Teratogens act during organogenesis.",
-     "links": [],
-     "id": "C39c"
-    }
-   ],
-   "key": "Thalidomide in weeks 4 to 6 causes phocomelia, illustrating critical periods in organogenesis.",
-   "id": "C39"
-  },
-  {
-   "region": "terat",
-   "title": "A baby with cataracts and deafness",
-   "scenario": "A newborn has cataracts, a continuous murmur and fails hearing screening. The mother had a rash with fever at 8 weeks of pregnancy and was not vaccinated.",
-   "questions": [
-    {
-     "stem": "The infection was:",
-     "options": [
-      "Toxoplasmosis",
-      "Rubella",
-      "CMV",
-      "Syphilis",
-      "Herpes"
-     ],
-     "answer": 1,
-     "explanation": "Cataract, deafness and patent ductus arteriosus form the classic triad of congenital rubella.",
-     "links": [],
-     "id": "C40a"
-    },
-    {
-     "stem": "The murmur is due to:",
-     "options": [
-      "VSD",
-      "Patent ductus arteriosus",
-      "ASD",
-      "Coarctation",
-      "Tetralogy"
-     ],
-     "answer": 1,
-     "explanation": "PDA and pulmonary stenosis are typical.",
-     "links": [],
-     "id": "C40b"
-    },
-    {
-     "stem": "Prevention is:",
-     "options": [
-      "Antibiotics in pregnancy",
-      "MMR vaccination before pregnancy",
-      "Avoid cats",
-      "Cook meat well",
-      "Folic acid"
-     ],
-     "answer": 1,
-     "explanation": "Live vaccine is given before conception.",
-     "links": [],
-     "id": "C40c"
-    }
-   ],
-   "key": "Congenital rubella: cataracts, deafness and PDA, worst in the first trimester; prevented by vaccination.",
-   "id": "C40"
-  },
-  {
-   "region": "terat",
-   "title": "A small baby with a thin upper lip",
-   "scenario": "A child with poor growth, learning difficulties and hyperactivity has short palpebral fissures, a smooth philtrum and thin upper lip. The mother drank heavily during pregnancy.",
-   "questions": [
-    {
-     "stem": "The diagnosis is:",
-     "options": [
-      "Down syndrome",
-      "Fetal alcohol syndrome",
-      "Fragile X",
-      "Turner",
-      "DiGeorge"
-     ],
-     "answer": 1,
-     "explanation": "Characteristic facial features.",
-     "links": [],
-     "id": "C41a"
-    },
-    {
-     "stem": "Alcohol harms the embryo partly by affecting:",
-     "options": [
-      "Kidneys only",
-      "Neural crest cell migration and brain development",
-      "Placental hormones only",
-      "Limb buds only",
-      "Lung surfactant"
-     ],
-     "answer": 1,
-     "explanation": "Midline facial structures and brain are affected.",
-     "links": [],
-     "id": "C41b"
-    },
-    {
-     "stem": "Advice for pregnancy is:",
-     "options": [
-      "One drink a day is safe",
-      "No safe amount of alcohol is known",
-      "Only spirits are harmful",
-      "Only the third trimester matters",
-      "Wine is protective"
-     ],
-     "answer": 1,
-     "explanation": "Avoid alcohol entirely.",
-     "links": [],
-     "id": "C41c"
-    }
-   ],
-   "key": "Fetal alcohol syndrome is a preventable cause of intellectual disability with typical facial features and growth restriction.",
-   "id": "C41"
-  },
-  {
-   "region": "terat",
-   "title": "Epilepsy and pregnancy",
-   "scenario": "A woman with epilepsy on sodium valproate plans pregnancy and asks about risks.",
-   "questions": [
-    {
-     "stem": "Valproate most increases the risk of:",
-     "options": [
-      "Cataracts",
-      "Neural tube defects and developmental delay",
-      "Deafness",
-      "Renal agenesis",
-      "Cleft lip only"
-     ],
-     "answer": 1,
-     "explanation": "It is among the most teratogenic anticonvulsants.",
-     "links": [],
-     "id": "C42a"
-    },
-    {
-     "stem": "Recommended before conception:",
-     "options": [
-      "Stop all drugs suddenly",
-      "Review medication with a specialist and take high-dose folic acid",
-      "Increase valproate",
-      "Avoid pregnancy forever",
-      "Take vitamin A"
-     ],
-     "answer": 1,
-     "explanation": "Switching to safer drugs may be possible.",
-     "links": [],
-     "id": "C42b"
-    },
-    {
-     "stem": "The neural tube closes by:",
-     "options": [
-      "Week 2",
-      "End of week 4",
-      "Week 12",
-      "Week 20",
-      "Birth"
-     ],
-     "answer": 1,
-     "explanation": "Exposure in the first month matters most.",
-     "links": [],
-     "id": "C42c"
-    }
-   ],
-   "key": "Valproate is highly teratogenic; pre-pregnancy review and folic acid reduce neural tube defect risk.",
-   "id": "C42"
-  }
- ]
+"cases": [
+{
+"region": "gameto",
+"title": "An older mother's prenatal screening",
+"scenario": "A 41-year-old woman at 12 weeks has screening showing increased nuchal translucency, high hCG and low PAPP-A. Chorionic villus sampling shows 47 chromosomes.",
+"questions": [
+{
+"stem": "The most likely karyotype is:",
+"options": [
+"47,XXY",
+"47,XX,+21",
+"45,X",
+"47,XX,+18",
+"69,XXX"
+],
+"answer": 1,
+"explanation": "These markers suggest Down syndrome.",
+"links": [],
+"id": "C01a"
+},
+{
+"stem": "The commonest mechanism is:",
+"options": [
+"Robertsonian translocation",
+"Maternal non-disjunction in meiosis I",
+"Paternal mosaicism",
+"Mitotic error after fertilisation",
+"Uniparental disomy"
+],
+"answer": 1,
+"explanation": "Oocytes arrested for decades are prone to non-disjunction.",
+"links": [],
+"id": "C01b"
+},
+{
+"stem": "Which heart defect is most typical?",
+"options": [
+"Coarctation",
+"Atrioventricular septal defect",
+"Transposition",
+"Ebstein anomaly",
+"Truncus arteriosus"
+],
+"answer": 1,
+"explanation": "Endocardial cushion defects are common in Down syndrome.",
+"links": [],
+"id": "C01c"
+}
+],
+"key": "Maternal age raises the risk of meiotic non-disjunction; trisomy 21 causes cushion defects, duodenal atresia and intellectual disability.",
+"id": "C01",
+"see": [
+"a:trisomy21",
+"a:nondisj"
+]
+},
+{
+"region": "gameto",
+"title": "Bleeding and a very large uterus",
+"scenario": "A 25-year-old at 11 weeks has vaginal bleeding, a uterus larger than dates and severe vomiting. hCG is extremely high. Ultrasound shows a snowstorm pattern with no fetus.",
+"questions": [
+{
+"stem": "The diagnosis is:",
+"options": [
+"Ectopic pregnancy",
+"Complete hydatidiform mole",
+"Twin pregnancy",
+"Placenta praevia",
+"Missed abortion"
+],
+"answer": 1,
+"explanation": "Swollen villi and no fetal tissue.",
+"links": [],
+"id": "C02a"
+},
+{
+"stem": "Its karyotype is usually:",
+"options": [
+"46,XX entirely paternal",
+"69,XXY",
+"47,XX,+21",
+"45,X",
+"46,XY maternal"
+],
+"answer": 0,
+"explanation": "An empty egg fertilised by one sperm that duplicates.",
+"links": [],
+"id": "C02b"
+},
+{
+"stem": "After evacuation, hCG is monitored because of the risk of:",
+"options": [
+"Diabetes",
+"Choriocarcinoma or persistent trophoblastic disease",
+"Pre-eclampsia only",
+"Infertility",
+"Ovarian cancer"
+],
+"answer": 1,
+"explanation": "Trophoblast can persist or become malignant.",
+"links": [],
+"id": "C02c"
+}
+],
+"key": "Complete moles are diploid paternal with no fetus and very high hCG; follow-up hCG detects persistent or malignant trophoblastic disease.",
+"id": "C02",
+"see": [
+"a:mole"
+]
+},
+{
+"region": "gameto",
+"title": "A couple with no children",
+"scenario": "A man of 32 and his wife have tried to conceive for three years. He is tall, with small firm testes and some breast enlargement. Semen analysis shows no sperm.",
+"questions": [
+{
+"stem": "The most likely karyotype is:",
+"options": [
+"45,X",
+"47,XYY",
+"47,XXY",
+"46,XX with SRY"
+],
+"answer": 2,
+"explanation": "Klinefelter syndrome.",
+"why": [
+"Turner syndrome occurs in females.",
+"Fertility is usually normal.",
+"Klinefelter syndrome.",
+"It is possible but much rarer."
+],
+"links": [],
+"id": "C43a"
+},
+{
+"stem": "His FSH is high because:",
+"options": [
+"The pituitary has a tumour",
+"Seminiferous tubules no longer make inhibin",
+"The hypothalamus is silent",
+"Leydig cells make too much testosterone"
+],
+"answer": 1,
+"explanation": "The pituitary loses its brake.",
+"why": [
+"FSH-secreting tumours are rare.",
+"The pituitary loses its brake.",
+"FSH would be low.",
+"It is low or low-normal."
+],
+"links": [],
+"id": "C43b"
+},
+{
+"stem": "Which error can produce this karyotype?",
+"options": [
+"Non-disjunction in the father's meiosis I",
+"Non-disjunction in the father's meiosis II",
+"A deletion of the short arm of Y",
+"Fertilization by two sperm"
+],
+"answer": 0,
+"explanation": "An XY sperm fertilizes an X oocyte.",
+"why": [
+"An XY sperm fertilizes an X oocyte.",
+"It gives XX or YY sperm.",
+"The number stays 46.",
+"It gives triploidy."
+],
+"links": [],
+"id": "C43c"
+}
+],
+"key": "Klinefelter syndrome is a common genetic cause of azoospermia; the extra X comes from either parent about equally often.",
+"id": "C43",
+"see": [
+"a:klinefelter",
+"a:nondisj"
+]
+},
+{
+"region": "gameto",
+"title": "A short girl without puberty",
+"scenario": "A girl of 15 is 138 cm tall and has no breast development. She has a wide neck and widely spaced nipples. As a newborn she had swollen feet.",
+"questions": [
+{
+"stem": "Which karyotype is expected?",
+"options": [
+"45,X",
+"47,XXX",
+"46,XY",
+"47,XX,+21"
+],
+"answer": 0,
+"explanation": "Turner syndrome.",
+"why": [
+"Turner syndrome.",
+"Height and puberty are usually normal.",
+"It is possible in Swyer syndrome, but height is normal.",
+"It has other features."
+],
+"links": [],
+"id": "C44a"
+},
+{
+"stem": "Her gonads most probably consist of:",
+"options": [
+"Testes",
+"Normal ovaries",
+"Ovotestes",
+"Fibrous streaks"
+],
+"answer": 3,
+"explanation": "Oocytes were lost before birth or in childhood.",
+"why": [
+"There is no Y chromosome.",
+"Puberty would have begun.",
+"They are not typical.",
+"Oocytes were lost before birth or in childhood."
+],
+"links": [],
+"id": "C44b"
+},
+{
+"stem": "Which organ must be examined with special care?",
+"options": [
+"Pancreas",
+"Lungs",
+"Heart and aorta",
+"Spleen"
+],
+"answer": 2,
+"explanation": "Bicuspid valve and coarctation are common, and the aorta can dissect.",
+"why": [
+"It is not typically malformed.",
+"They are normal.",
+"Bicuspid valve and coarctation are common, and the aorta can dissect.",
+"It is normal."
+],
+"links": [],
+"id": "C44c"
+}
+],
+"key": "Swollen feet at birth, short stature and streak ovaries point to 45,X; echocardiography and renal ultrasound are part of the first examination.",
+"id": "C44",
+"see": [
+"a:turner",
+"a:hygroma"
+]
+},
+{
+"region": "early",
+"title": "Sudden pain at 7 weeks",
+"scenario": "A 28-year-old with a history of pelvic inflammatory disease has a missed period, positive pregnancy test and sudden left lower abdominal pain with collapse. Ultrasound shows an empty uterus and blood in the pelvis.",
+"questions": [
+{
+"stem": "The most likely site of implantation is:",
+"options": [
+"Uterine fundus",
+"Ampulla of the uterine tube",
+"Cervix",
+"Ovary",
+"Abdominal cavity"
+],
+"answer": 1,
+"explanation": "Most ectopic pregnancies are tubal.",
+"links": [],
+"id": "C03a"
+},
+{
+"stem": "Previous infection predisposes by:",
+"options": [
+"Increasing hCG",
+"Damaging tubal cilia and causing adhesions that delay transport",
+"Thinning the endometrium",
+"Blocking ovulation",
+"Causing twins"
+],
+"answer": 1,
+"explanation": "The embryo implants before reaching the uterus.",
+"links": [],
+"id": "C03b"
+},
+{
+"stem": "The endometrium in this case shows:",
+"options": [
+"No change",
+"A decidual reaction",
+"Menstrual shedding only",
+"Atrophy",
+"Malignancy"
+],
+"answer": 1,
+"explanation": "Hormones of pregnancy decidualise the endometrium even without implantation there.",
+"links": [],
+"id": "C03c"
+}
+],
+"key": "Tubal ectopic pregnancy follows tubal damage; rupture causes haemorrhage and is an emergency.",
+"id": "C03",
+"see": [
+"a:ectopic"
+]
+},
+{
+"region": "early",
+"title": "Two babies, one placenta",
+"scenario": "Monochorionic diamniotic twins are seen on ultrasound at 18 weeks. One twin is larger with polyhydramnios; the other is small with oligohydramnios.",
+"questions": [
+{
+"stem": "When did the embryo split?",
+"options": [
+"Before day 3",
+"Between days 4 and 8, after the inner cell mass formed",
+"After day 13",
+"At fertilisation",
+"Twins are dizygotic"
+],
+"answer": 1,
+"explanation": "One chorion but two amnions.",
+"links": [],
+"id": "C04a"
+},
+{
+"stem": "The complication is:",
+"options": [
+"Rh disease",
+"Twin-twin transfusion syndrome",
+"Placental abruption",
+"Ectopic pregnancy",
+"Molar pregnancy"
+],
+"answer": 1,
+"explanation": "Vascular anastomoses shunt blood from donor to recipient.",
+"links": [],
+"id": "C04b"
+},
+{
+"stem": "Splitting after day 13 risks:",
+"options": [
+"Dizygotic twins",
+"Conjoined twins",
+"Triplets",
+"Mole",
+"Ectopic"
+],
+"answer": 1,
+"explanation": "The primitive streak has already formed.",
+"links": [],
+"id": "C04c"
+}
+],
+"key": "Timing of splitting determines placentation in monozygotic twins; monochorionic twins risk twin-twin transfusion.",
+"id": "C04",
+"see": [
+"a:twins"
+]
+},
+{
+"region": "early",
+"title": "Pain on the left, heart on the right",
+"scenario": "A student of 20 has had sinusitis and a wet cough since childhood. He now has pain in the left iliac fossa. The heart sounds are loudest on the right.",
+"questions": [
+{
+"stem": "The cause of the pain is probably:",
+"options": [
+"Diverticulitis",
+"A Meckel diverticulum in the usual place",
+"Appendicitis with reversed organs",
+"Renal colic on the left"
+],
+"answer": 2,
+"explanation": "The appendix lies on the left in situs inversus.",
+"why": [
+"It is unusual at this age.",
+"It lies near the midline or right.",
+"The appendix lies on the left in situs inversus.",
+"It is possible, but does not fit the heart."
+],
+"links": [],
+"id": "C45a"
+},
+{
+"stem": "The fault first acted in:",
+"options": [
+"Week 1",
+"Week 3",
+"Week 8",
+"Month 5"
+],
+"answer": 1,
+"explanation": "The node sets left and right during gastrulation.",
+"why": [
+"There are no axes yet.",
+"The node sets left and right during gastrulation.",
+"The heart has already looped.",
+"All organs have their place."
+],
+"links": [],
+"id": "C45b"
+},
+{
+"stem": "The defective protein is part of the:",
+"options": [
+"Dynein arms of cilia",
+"Myosin of the heart",
+"Collagen of the gut wall",
+"Fibrillin of the aorta"
+],
+"answer": 0,
+"explanation": "They bend the cilium.",
+"why": [
+"They bend the cilium.",
+"It does not set the side.",
+"It has no such role.",
+"It is altered in Marfan syndrome."
+],
+"links": [],
+"id": "C45c"
+}
+],
+"key": "Primary ciliary dyskinesia with situs inversus is Kartagener syndrome; about half of patients have reversed organs, because chance then decides the side.",
+"id": "C45",
+"see": [
+"a:situs",
+"a:gastrulation"
+]
+},
+{
+"region": "gastru",
+"title": "A mass at the baby's lower back",
+"scenario": "A newborn girl has a large mass protruding from the sacrococcygeal region. It contains hair, teeth and cartilage on imaging.",
+"questions": [
+{
+"stem": "The tumour arises from remnants of the:",
+"options": [
+"Notochord",
+"Primitive streak",
+"Neural tube",
+"Allantois",
+"Yolk sac only"
+],
+"answer": 1,
+"explanation": "Primitive streak cells are pluripotent.",
+"links": [],
+"id": "C05a"
+},
+{
+"stem": "It contains tissues from:",
+"options": [
+"One germ layer",
+"All three germ layers",
+"Only mesoderm",
+"Only ectoderm",
+"No germ layer"
+],
+"answer": 1,
+"explanation": "Teratomas contain derivatives of all three layers.",
+"links": [],
+"id": "C05b"
+},
+{
+"stem": "A tumour of notochord remnants is called:",
+"options": [
+"Teratoma",
+"Chordoma",
+"Neuroblastoma",
+"Wilms",
+"Hamartoma"
+],
+"answer": 1,
+"explanation": "Chordomas arise at the clivus or sacrum.",
+"links": [],
+"id": "C05c"
+}
+],
+"key": "Sacrococcygeal teratoma, from primitive streak remnants, is the commonest tumour in newborns.",
+"id": "C05",
+"see": [
+"a:sacro"
+]
+},
+{
+"region": "gastru",
+"title": "Mother with diabetes",
+"scenario": "An infant born to a mother with poorly controlled type 1 diabetes has absent sacrum, fused lower limbs and abnormal kidneys.",
+"questions": [
+{
+"stem": "This condition is called:",
+"options": [
+"Spina bifida",
+"Caudal regression (dysgenesis)",
+"Potter sequence",
+"VACTERL",
+"Achondroplasia"
+],
+"answer": 1,
+"explanation": "Severe forms include sirenomelia.",
+"links": [],
+"id": "C06a"
+},
+{
+"stem": "It results from deficient:",
+"options": [
+"Neural crest",
+"Caudal mesoderm formation during gastrulation",
+"Endoderm",
+"Notochord only",
+"Trophoblast"
+],
+"answer": 1,
+"explanation": "Mesoderm in the caudal region is insufficient.",
+"links": [],
+"id": "C06b"
+},
+{
+"stem": "Which heart lesion is also more common in infants of diabetic mothers?",
+"options": [
+"Ebstein anomaly",
+"Transposition of the great arteries",
+"Coarctation",
+"Ostium secundum ASD only",
+"Dextrocardia"
+],
+"answer": 1,
+"explanation": "Hyperglycaemia is teratogenic in early pregnancy.",
+"links": [],
+"id": "C06c"
+}
+],
+"key": "Maternal hyperglycaemia during gastrulation can cause caudal regression, heart and neural tube defects; preconception control reduces risk.",
+"id": "C06",
+"see": [
+"a:caudalreg",
+"a:diabetes"
+]
+},
+{
+"region": "gastru",
+"title": "A baby with fused legs",
+"scenario": "A newborn of a mother with insulin-treated diabetes has one fused lower limb, no anus and no external genitalia. No urine is passed.",
+"questions": [
+{
+"stem": "This condition is called:",
+"options": [
+"Sirenomelia",
+"Amelia",
+"Phocomelia",
+"Arthrogryposis"
+],
+"answer": 0,
+"explanation": "It is the severe end of caudal dysgenesis.",
+"why": [
+"It is the severe end of caudal dysgenesis.",
+"The limb is absent.",
+"The hands or feet join the trunk.",
+"The joints are stiff."
+],
+"links": [],
+"id": "C46a"
+},
+{
+"stem": "The basic problem is too little:",
+"options": [
+"Neural crest at the head",
+"Endoderm of the foregut",
+"Amniotic fluid as the first event",
+"Caudal mesoderm"
+],
+"answer": 3,
+"explanation": "Lower limbs, kidneys and vertebrae depend on it.",
+"why": [
+"The face would be affected.",
+"The lungs and oesophagus would be affected.",
+"It is low because the kidneys are absent.",
+"Lower limbs, kidneys and vertebrae depend on it."
+],
+"links": [],
+"id": "C46b"
+},
+{
+"stem": "The lungs of this baby are small because:",
+"options": [
+"The diaphragm is open",
+"The mother had diabetes",
+"There was hardly any amniotic fluid",
+"The ribs are absent"
+],
+"answer": 2,
+"explanation": "Kidneys are absent.",
+"why": [
+"It is usually intact.",
+"High sugar delays surfactant, but does not do this.",
+"Kidneys are absent.",
+"They are present."
+],
+"links": [],
+"id": "C46c"
+}
+],
+"key": "Good control of diabetes before conception lowers the risk of caudal dysgenesis and heart defects.",
+"id": "C46",
+"see": [
+"a:caudalreg",
+"a:gastrulation",
+"e:13"
+]
+},
+{
+"region": "fold",
+"title": "Breathless newborn with a scaphoid abdomen",
+"scenario": "A newborn is cyanosed with a flat (scaphoid) abdomen. Breath sounds are absent on the left and bowel sounds are heard in the chest. X-ray shows bowel loops in the left thorax.",
+"questions": [
+{
+"stem": "The defect is in the:",
+"options": [
+"Central tendon",
+"Left pleuroperitoneal membrane (Bochdalek hernia)",
+"Oesophageal hiatus",
+"Retrosternal (Morgagni) area",
+"Phrenic nerve"
+],
+"answer": 1,
+"explanation": "Posterolateral hernia, usually left.",
+"links": [],
+"id": "C07a"
+},
+{
+"stem": "The main cause of death is:",
+"options": [
+"Bowel obstruction",
+"Pulmonary hypoplasia and pulmonary hypertension",
+"Infection",
+"Heart failure from a VSD",
+"Bleeding"
+],
+"answer": 1,
+"explanation": "Herniated viscera limit lung growth.",
+"links": [],
+"id": "C07b"
+},
+{
+"stem": "Diaphragm muscle derives from cervical somites, which is why it is supplied by:",
+"options": [
+"The vagus",
+"The phrenic nerve C3 to C5",
+"Intercostal nerves only",
+"The accessory nerve",
+"T12"
+],
+"answer": 1,
+"explanation": "Myoblasts migrate from cervical levels.",
+"links": [],
+"id": "C07c"
+}
+],
+"key": "Congenital diaphragmatic hernia: failure of the pleuroperitoneal membrane lets abdominal viscera into the chest, causing lung hypoplasia.",
+"id": "C07",
+"see": [
+"a:cdh",
+"a:diaphhern"
+]
+},
+{
+"region": "fold",
+"title": "Bowel outside the abdomen",
+"scenario": "At birth, loops of bowel protrude through a defect to the right of the umbilical cord, with no covering membrane. Chromosomes are normal.",
+"questions": [
+{
+"stem": "The diagnosis is:",
+"options": [
+"Omphalocele",
+"Gastroschisis",
+"Umbilical hernia",
+"Bladder exstrophy",
+"Patent urachus"
+],
+"answer": 1,
+"explanation": "No sac and lateral to the cord.",
+"links": [],
+"id": "C08a"
+},
+{
+"stem": "Omphalocele differs in that it:",
+"options": [
+"Has no sac",
+"Is covered by amnion and peritoneum and often has associated anomalies",
+"Lies to the left",
+"Never contains liver",
+"Is always small"
+],
+"answer": 1,
+"explanation": "Omphalocele is linked to trisomies and Beckwith-Wiedemann syndrome.",
+"links": [],
+"id": "C08b"
+},
+{
+"stem": "Gastroschisis results from:",
+"options": [
+"Failure of midgut return",
+"A defect in the ventral body wall formation during folding",
+"A patent vitelline duct",
+"Diaphragm failure",
+"Neural tube defect"
+],
+"answer": 1,
+"explanation": "Lateral body wall folds fail to close properly.",
+"links": [],
+"id": "C08c"
+}
+],
+"key": "Gastroschisis is a body wall defect beside the cord without a sac; omphalocele is failure of midgut return with a membranous sac.",
+"id": "C08",
+"see": [
+"a:wallsec",
+"a:abdwall"
+]
+},
+{
+"region": "fold",
+"title": "Baby with VACTERL features",
+"scenario": "A newborn drools and chokes on feeding. He has no anal opening, a short right forearm and a heart murmur.",
+"questions": [
+{
+"stem": "Which test shows the upper defect first?",
+"options": [
+"Barium swallow with much contrast",
+"Ultrasound of the neck",
+"Passing a stomach tube and taking a film",
+"Biopsy of the rectum"
+],
+"answer": 2,
+"explanation": "It coils in the upper pouch.",
+"why": [
+"It can be aspirated.",
+"It does not show it well.",
+"It coils in the upper pouch.",
+"It is a test for ganglion cells."
+],
+"links": [],
+"id": "C47a"
+},
+{
+"stem": "The group of defects is an association, which means that they:",
+"options": [
+"Always have one gene",
+"Occur together more often than by chance",
+"Follow one from another",
+"Are caused by outside pressure"
+],
+"answer": 1,
+"explanation": "No single cause is known.",
+"why": [
+"It would be a syndrome.",
+"No single cause is known.",
+"It would be a sequence.",
+"It would be a deformation."
+],
+"links": [],
+"id": "C47b"
+},
+{
+"stem": "Which other organs must be imaged?",
+"options": [
+"Kidneys and spine",
+"Thyroid and thymus",
+"Eyes",
+"Pancreas"
+],
+"answer": 0,
+"explanation": "Renal and vertebral defects belong to VACTERL.",
+"why": [
+"Renal and vertebral defects belong to VACTERL.",
+"They are not part of it.",
+"They belong to CHARGE.",
+"It is not part of it."
+],
+"links": [],
+"id": "C47c"
+}
+],
+"key": "VACTERL: vertebral, anal, cardiac, tracheo-oesophageal, renal and limb defects; three or more suggest it.",
+"id": "C47",
+"see": [
+"a:vacterl",
+"a:tef",
+"a:anorectal"
+]
+},
+{
+"region": "placenta",
+"title": "Small fetus and little fluid",
+"scenario": "At 24 weeks, ultrasound shows severe oligohydramnios. The fetus has no visible kidneys or bladder.",
+"questions": [
+{
+"stem": "The cause is:",
+"options": [
+"Oesophageal atresia",
+"Bilateral renal agenesis",
+"Anencephaly",
+"Duodenal atresia",
+"Maternal diabetes"
+],
+"answer": 1,
+"explanation": "Fetal urine forms most amniotic fluid after 16 weeks.",
+"links": [],
+"id": "C09a"
+},
+{
+"stem": "The baby will have:",
+"options": [
+"Polyhydramnios",
+"Potter facies, limb deformities and pulmonary hypoplasia",
+"Macrosomia",
+"Hydrocephalus",
+"Normal lungs"
+],
+"answer": 1,
+"explanation": "Compression and lack of fluid restrict growth.",
+"links": [],
+"id": "C09b"
+},
+{
+"stem": "Renal agenesis results from failure of the:",
+"options": [
+"Mesonephros",
+"Ureteric bud",
+"Cloaca",
+"Allantois",
+"Bladder"
+],
+"answer": 1,
+"explanation": "Without the bud, the metanephric mesenchyme does not develop.",
+"links": [],
+"id": "C09c"
+}
+],
+"key": "Potter sequence: severe oligohydramnios from absent fetal urine causes characteristic facies, limb deformities and fatal pulmonary hypoplasia.",
+"id": "C09",
+"see": [
+"a:potter",
+"a:lunghypo"
+]
+},
+{
+"region": "placenta",
+"title": "Second baby with jaundice and swelling",
+"scenario": "An Rh-negative woman, whose first baby was Rh-positive, did not receive anti-D. Her second fetus develops anaemia, hydrops and heart failure.",
+"questions": [
+{
+"stem": "The antibodies that cross the placenta are:",
+"options": [
+"IgM",
+"IgG",
+"IgA",
+"IgE",
+"IgD"
+],
+"answer": 1,
+"explanation": "IgG is actively transported.",
+"links": [],
+"id": "C10a"
+},
+{
+"stem": "Sensitisation occurred when:",
+"options": [
+"The first pregnancy started",
+"Fetal red cells entered the mother's blood at delivery",
+"The mother had a transfusion of Rh-negative blood",
+"During IVF",
+"It is genetic"
+],
+"answer": 1,
+"explanation": "Feto-maternal haemorrhage at birth sensitises the mother.",
+"links": [],
+"id": "C10b"
+},
+{
+"stem": "Prevention is:",
+"options": [
+"Antibiotics",
+"Anti-D immunoglobulin after delivery and at sensitising events",
+"Steroids",
+"Iron",
+"Folic acid"
+],
+"answer": 1,
+"explanation": "Anti-D destroys fetal cells before the mother responds.",
+"links": [],
+"id": "C10c"
+}
+],
+"key": "Haemolytic disease of the newborn: maternal anti-D IgG destroys Rh-positive fetal red cells; anti-D prophylaxis prevents it.",
+"id": "C10",
+"see": [
+"a:rhd"
+]
+},
+{
+"region": "placenta",
+"title": "Heavy bleeding after delivery",
+"scenario": "After her third caesarean delivery, a woman's placenta will not separate and she bleeds heavily. Hysterectomy is needed. Histology shows villi attached directly to myometrium.",
+"questions": [
+{
+"stem": "The diagnosis is:",
+"options": [
+"Placenta praevia",
+"Placenta accreta",
+"Abruption",
+"Mole",
+"Choriocarcinoma"
+],
+"answer": 1,
+"explanation": "Decidua basalis is deficient.",
+"links": [],
+"id": "C11a"
+},
+{
+"stem": "The main risk factor is:",
+"options": [
+"Primigravida",
+"Previous caesarean scar, especially with placenta praevia",
+"Twins",
+"Diabetes",
+"Smoking"
+],
+"answer": 1,
+"explanation": "Scars lack normal decidua.",
+"links": [],
+"id": "C11b"
+},
+{
+"stem": "Normally the boundary between villi and myometrium is the:",
+"options": [
+"Amnion",
+"Decidua basalis",
+"Chorion laeve",
+"Umbilical cord",
+"Decidua capsularis"
+],
+"answer": 1,
+"explanation": "It limits trophoblast invasion.",
+"links": [],
+"id": "C11c"
+}
+],
+"key": "Placenta accreta: villi attach to myometrium because decidua is deficient, usually over a scar; it causes life-threatening haemorrhage.",
+"id": "C11",
+"see": [
+"a:accreta"
+]
+},
+{
+"region": "placenta",
+"title": "Fingers cut by a thread",
+"scenario": "A baby has rings of constriction on two fingers and a missing toe. The other hand is normal. The family history is clear.",
+"questions": [
+{
+"stem": "The most likely cause is:",
+"options": [
+"Strands of torn amnion",
+"A mutation of HOXD13",
+"Failure of the apical ridge",
+"Thalidomide"
+],
+"answer": 0,
+"explanation": "They tie off parts that had formed normally.",
+"why": [
+"They tie off parts that had formed normally.",
+"Both hands would be affected in a pattern.",
+"The limb would end early on one level.",
+"It gives short long bones on both sides."
+],
+"links": [],
+"id": "C48a"
+},
+{
+"stem": "This is an example of a:",
+"options": [
+"Malformation",
+"Dysplasia",
+"Deformation",
+"Disruption"
+],
+"answer": 3,
+"explanation": "Normal tissue is destroyed.",
+"why": [
+"The plan would be faulty.",
+"The tissue structure would be faulty.",
+"Shape is changed without destruction.",
+"Normal tissue is destroyed."
+],
+"links": [],
+"id": "C48b"
+},
+{
+"stem": "The parents ask about the next child. The risk is:",
+"options": [
+"25 %",
+"50 %",
+"Very low",
+"100 % in boys"
+],
+"answer": 2,
+"explanation": "Most cases are sporadic.",
+"why": [
+"It would be recessive.",
+"It would be dominant.",
+"Most cases are sporadic.",
+"It has no such pattern."
+],
+"links": [],
+"id": "C48c"
+}
+],
+"key": "Asymmetric defects with constriction rings suggest amniotic bands; the genetic risk is low.",
+"id": "C48",
+"see": [
+"a:amnioband"
+]
+},
+{
+"region": "placenta",
+"title": "One twin large, one small",
+"scenario": "A woman of 20 weeks carries twins with one placenta. One sac has much fluid and a full bladder is seen in this fetus; in the other sac there is almost no fluid.",
+"questions": [
+{
+"stem": "The twins are most probably:",
+"options": [
+"Dichorionic",
+"Monoamniotic",
+"Monochorionic and diamniotic",
+"Dizygotic with fused placentas"
+],
+"answer": 2,
+"explanation": "There is one placenta and two sacs.",
+"why": [
+"There would be two placentas or a thick membrane.",
+"There would be one sac.",
+"There is one placenta and two sacs.",
+"Vessel connections are then very rare."
+],
+"links": [],
+"id": "C49a"
+},
+{
+"stem": "The large twin is at risk of:",
+"options": [
+"Anaemia",
+"Heart failure",
+"Growth restriction",
+"Oligohydramnios"
+],
+"answer": 1,
+"explanation": "It receives too much blood.",
+"why": [
+"This is the donor's problem.",
+"It receives too much blood.",
+"This is the donor's problem.",
+"It has polyhydramnios."
+],
+"links": [],
+"id": "C49b"
+},
+{
+"stem": "The treatment that acts on the cause is:",
+"options": [
+"Laser closure of the connecting vessels",
+"Rest in bed",
+"Antibiotics",
+"Folic acid"
+],
+"answer": 0,
+"explanation": "It separates the two circulations.",
+"why": [
+"It separates the two circulations.",
+"It does not change the flow.",
+"There is no infection.",
+"It has no effect here."
+],
+"links": [],
+"id": "C49c"
+}
+],
+"key": "Twin-twin transfusion occurs in monochorionic twins; they are therefore scanned every two weeks from week 16.",
+"id": "C49",
+"see": [
+"a:ttts",
+"a:twins"
+]
+},
+{
+"region": "placenta",
+"title": "A test that stays positive",
+"scenario": "A woman of 24 had a molar pregnancy removed three months ago. Her hCG fell at first, but has now risen for three weeks. She coughs a little blood. A scan of the uterus shows no pregnancy.",
+"questions": [
+{
+"stem": "The most serious possibility is:",
+"options": [
+"Choriocarcinoma",
+"A new normal pregnancy",
+"Endometriosis",
+"A fibroid"
+],
+"answer": 0,
+"explanation": "A malignant tumour of trophoblast that spreads early to the lungs.",
+"why": [
+"A malignant tumour of trophoblast that spreads early to the lungs.",
+"The scan is empty and she coughs blood.",
+"hCG is normal.",
+"hCG is normal."
+],
+"links": [],
+"id": "C50a"
+},
+{
+"stem": "The hormone is produced by tumour cells that resemble:",
+"options": [
+"Decidual cells",
+"Amnioblasts",
+"Granulosa cells",
+"Syncytiotrophoblast"
+],
+"answer": 3,
+"explanation": "It is the normal source of hCG.",
+"why": [
+"They make prolactin.",
+"They line the amnion.",
+"They make estrogen and inhibin.",
+"It is the normal source of hCG."
+],
+"links": [],
+"id": "C50b"
+},
+{
+"stem": "The tumour reaches the lungs so early because trophoblast normally:",
+"options": [
+"Moves along nerves",
+"Floats in the amniotic fluid",
+"Enters blood vessels",
+"Has cilia"
+],
+"answer": 2,
+"explanation": "It opens the maternal vessels in the placenta.",
+"why": [
+"It does not.",
+"The tumour lies in the uterine wall.",
+"It opens the maternal vessels in the placenta.",
+"It has none."
+],
+"links": [],
+"id": "C50c"
+}
+],
+"key": "After a mole, hCG is measured until it has been normal for months, and pregnancy is avoided during this time; the tumour responds very well to chemotherapy.",
+"id": "C50",
+"see": [
+"a:mole",
+"a:hcg"
+]
+},
+{
+"region": "placenta",
+"title": "Swollen fetus at 24 weeks",
+"scenario": "A school teacher had a mild rash and joint pain at 18 weeks. At 24 weeks the fetus has ascites, a large heart and thick skin. Rh group is positive.",
+"questions": [
+{
+"stem": "The infection is probably:",
+"options": [
+"Rubella",
+"Influenza",
+"Parvovirus B19",
+"Hepatitis B"
+],
+"answer": 2,
+"explanation": "It is common in schools.",
+"why": [
+"Harm is mainly in the first 16 weeks and hydrops is unusual.",
+"It does not cause fetal anaemia.",
+"It is common in schools.",
+"It is passed on mainly at birth."
+],
+"links": [],
+"id": "C51a"
+},
+{
+"stem": "Fluid gathers because the virus attacks:",
+"options": [
+"Liver cells only",
+"Red cell precursors",
+"Kidney tubules",
+"The placenta only"
+],
+"answer": 1,
+"explanation": "Anaemia leads to heart failure.",
+"why": [
+"Albumin falls later.",
+"Anaemia leads to heart failure.",
+"Urine output is not the cause.",
+"Fetal marrow and liver are the targets."
+],
+"links": [],
+"id": "C51b"
+},
+{
+"stem": "Which test shows the anaemia without a needle?",
+"options": [
+"Peak flow in the middle cerebral artery",
+"Crown-rump length",
+"Nuchal translucency",
+"Maternal haemoglobin"
+],
+"answer": 0,
+"explanation": "Thin blood flows faster.",
+"why": [
+"Thin blood flows faster.",
+"It is a dating measure.",
+"It belongs to weeks 11 to 13.",
+"It says nothing about the fetus."
+],
+"links": [],
+"id": "C51c"
+}
+],
+"key": "Fetal anaemia can be treated by transfusion through the umbilical vein.",
+"id": "C51",
+"see": [
+"a:hydrops",
+"a:villi"
+]
+},
+{
+"region": "cns",
+"title": "A sac on the lower back",
+"scenario": "A newborn has a fluid-filled sac in the lumbosacral region containing neural tissue. The legs are weak and the head is enlarging. Maternal AFP was high.",
+"questions": [
+{
+"stem": "The defect is:",
+"options": [
+"Spina bifida occulta",
+"Myelomeningocele",
+"Meningocele without neural tissue",
+"Anencephaly",
+"Encephalocele"
+],
+"answer": 1,
+"explanation": "The sac contains spinal cord and meninges.",
+"links": [],
+"id": "C12a"
+},
+{
+"stem": "The enlarging head is due to:",
+"options": [
+"Bleeding",
+"Hydrocephalus with Arnold-Chiari II malformation",
+"Bone overgrowth",
+"Tumour",
+"Infection"
+],
+"answer": 1,
+"explanation": "Herniation through the foramen magnum blocks CSF.",
+"links": [],
+"id": "C12b"
+},
+{
+"stem": "Risk could have been reduced by:",
+"options": [
+"Iron",
+"Folic acid before conception",
+"Vitamin C",
+"Calcium",
+"Bed rest"
+],
+"answer": 1,
+"explanation": "Folate reduces neural tube defects.",
+"links": [],
+"id": "C12c"
+}
+],
+"key": "Myelomeningocele results from failed closure of the caudal neuropore; associated with Chiari II and hydrocephalus; folate prevents many cases.",
+"id": "C12",
+"see": [
+"a:ntd",
+"a:mmcrepair"
+]
+},
+{
+"region": "cns",
+"title": "Constipation since birth",
+"scenario": "A 3-week-old boy did not pass meconium for 3 days after birth and has had constipation and abdominal distension. Rectal examination produces an explosive gush of stool.",
+"questions": [
+{
+"stem": "The diagnosis is:",
+"options": [
+"Pyloric stenosis",
+"Hirschsprung disease",
+"Duodenal atresia",
+"Meckel diverticulum",
+"Imperforate anus"
+],
+"answer": 1,
+"explanation": "Aganglionic distal colon.",
+"links": [],
+"id": "C13a"
+},
+{
+"stem": "The cells that failed to migrate come from the:",
+"options": [
+"Endoderm",
+"Neural crest",
+"Mesoderm",
+"Notochord",
+"Somites"
+],
+"answer": 1,
+"explanation": "Vagal neural crest forms enteric ganglia.",
+"links": [],
+"id": "C13b"
+},
+{
+"stem": "Diagnosis is confirmed by:",
+"options": [
+"Blood test",
+"Rectal suction biopsy showing absent ganglion cells",
+"X-ray only",
+"Stool culture",
+"Ultrasound"
+],
+"answer": 1,
+"explanation": "Hypertrophied nerve trunks are also seen.",
+"links": [],
+"id": "C13c"
+}
+],
+"key": "Hirschsprung disease: neural crest cells fail to reach the distal colon, leaving an aganglionic segment that cannot relax.",
+"id": "C13",
+"see": [
+"a:hirsch"
+]
+},
+{
+"region": "cns",
+"title": "A baby without a skull vault",
+"scenario": "Ultrasound at 14 weeks shows absence of the skull vault and forebrain. Maternal AFP is very high and polyhydramnios develops.",
+"questions": [
+{
+"stem": "The defect is:",
+"options": [
+"Spina bifida",
+"Anencephaly",
+"Hydrocephalus",
+"Microcephaly",
+"Encephalocele"
+],
+"answer": 1,
+"explanation": "Failure of the cranial neuropore to close.",
+"links": [],
+"id": "C14a"
+},
+{
+"stem": "The cranial neuropore normally closes at about:",
+"options": [
+"Day 14",
+"Day 25",
+"Day 40",
+"Week 10",
+"Week 20"
+],
+"answer": 1,
+"explanation": "Before most women know they are pregnant.",
+"links": [],
+"id": "C14b"
+},
+{
+"stem": "Polyhydramnios occurs because:",
+"options": [
+"Too much urine",
+"The fetus cannot swallow normally",
+"Placental disease",
+"Twins",
+"Infection"
+],
+"answer": 1,
+"explanation": "Brainstem control of swallowing is impaired.",
+"links": [],
+"id": "C14c"
+}
+],
+"key": "Anencephaly is failure of the cranial neuropore to close; it is fatal and associated with raised AFP and polyhydramnios.",
+"id": "C14",
+"see": [
+"a:anenceph",
+"e:11"
+]
+},
+{
+"region": "cns",
+"title": "One nostril, one ventricle",
+"scenario": "An ultrasound at 20 weeks shows a single ventricle in the front of the brain, close-set eyes and a midline cleft lip. The mother is 39.",
+"questions": [
+{
+"stem": "The brain defect is:",
+"options": [
+"Holoprosencephaly",
+"Hydranencephaly",
+"Schizencephaly",
+"Dandy-Walker malformation"
+],
+"answer": 0,
+"explanation": "The forebrain did not divide.",
+"why": [
+"The forebrain did not divide.",
+"The hemispheres were destroyed later; the face is normal.",
+"There is a cleft through the wall.",
+"It lies in the posterior fossa."
+],
+"links": [],
+"id": "C52a"
+},
+{
+"stem": "The most common chromosome finding is:",
+"options": [
+"Trisomy 21",
+"45,X",
+"47,XXY",
+"Trisomy 13"
+],
+"answer": 3,
+"explanation": "Extra fingers and heart defects may be added.",
+"why": [
+"It rarely causes this.",
+"It does not cause this.",
+"It does not cause this.",
+"Extra fingers and heart defects may be added."
+],
+"links": [],
+"id": "C52b"
+},
+{
+"stem": "The signal that normally splits the forebrain comes from the:",
+"options": [
+"Otic vesicle",
+"Heart",
+"Prechordal plate",
+"Limb bud"
+],
+"answer": 2,
+"explanation": "It secretes sonic hedgehog.",
+"why": [
+"It lies at the hindbrain.",
+"It has no such role.",
+"It secretes sonic hedgehog.",
+"It uses the same signal for fingers."
+],
+"links": [],
+"id": "C52c"
+}
+],
+"key": "The face predicts the brain: midline facial defects call for a careful look at the forebrain.",
+"id": "C52",
+"see": [
+"a:holopros",
+"a:trisomy1813"
+]
+},
+{
+"region": "cns",
+"title": "A sleepy baby with a large tongue",
+"scenario": "A baby of 5 weeks is constipated, sleeps much and has a large tongue and an umbilical hernia. The screening card was lost.",
+"questions": [
+{
+"stem": "The most useful test is:",
+"options": [
+"Sweat chloride",
+"Ammonia",
+"TSH and free T4",
+"Cortisol only"
+],
+"answer": 2,
+"explanation": "Congenital hypothyroidism is likely.",
+"why": [
+"It is for cystic fibrosis.",
+"It is for urea cycle defects.",
+"Congenital hypothyroidism is likely.",
+"It does not explain the picture."
+],
+"links": [],
+"id": "C53a"
+},
+{
+"stem": "The commonest cause worldwide where iodine is sufficient is:",
+"options": [
+"Antibodies of the mother",
+"Abnormal formation or descent of the thyroid",
+"A tumour of the pituitary",
+"Lack of iodine"
+],
+"answer": 1,
+"explanation": "Absent, small or lingual gland.",
+"why": [
+"They are rarer and pass away.",
+"Absent, small or lingual gland.",
+"It is rare.",
+"It is common only in deficient regions."
+],
+"links": [],
+"id": "C53b"
+},
+{
+"stem": "If treatment begins after 3 months, the main loss is:",
+"options": [
+"Intellectual development",
+"Hearing only",
+"Fertility",
+"Height only"
+],
+"answer": 0,
+"explanation": "The brain needs thyroid hormone early.",
+"why": [
+"The brain needs thyroid hormone early.",
+"It can be affected, but is not the main loss.",
+"It is not the main loss.",
+"It can catch up in part."
+],
+"links": [],
+"id": "C53c"
+}
+],
+"key": "Every newborn should be screened, because signs appear late and early treatment gives normal development.",
+"id": "C53",
+"see": [
+"a:thyroid",
+"a:pituitary"
+]
+},
+{
+"region": "face",
+"title": "A lump in the side of the neck",
+"scenario": "A 20-year-old has a smooth swelling at the anterior border of the sternocleidomastoid that enlarges with colds. It does not move on swallowing.",
+"questions": [
+{
+"stem": "The diagnosis is:",
+"options": [
+"Thyroglossal cyst",
+"Branchial (lateral cervical) cyst",
+"Lymphoma",
+"Lipoma",
+"Goitre"
+],
+"answer": 1,
+"explanation": "It is a remnant of the cervical sinus and lies lateral, at the front border of the sternocleidomastoid.",
+"links": [],
+"id": "C15a"
+},
+{
+"stem": "It derives from the:",
+"options": [
+"First pouch",
+"Second pharyngeal cleft and cervical sinus",
+"Thyroid diverticulum",
+"Third pouch",
+"Neural crest"
+],
+"answer": 1,
+"explanation": "Normally the cervical sinus is obliterated.",
+"links": [],
+"id": "C15b"
+},
+{
+"stem": "A fistula from it may open internally into the:",
+"options": [
+"Mouth floor",
+"Tonsillar fossa",
+"Larynx",
+"Ear canal",
+"Oesophagus"
+],
+"answer": 1,
+"explanation": "The second pouch forms the tonsillar fossa.",
+"links": [],
+"id": "C15c"
+}
+],
+"key": "Branchial cysts are remnants of the second cleft and cervical sinus lying lateral at the anterior sternocleidomastoid border.",
+"id": "C15",
+"see": [
+"a:branchial"
+]
+},
+{
+"region": "face",
+"title": "Midline neck swelling in a child",
+"scenario": "A 6-year-old has a midline swelling just below the hyoid that moves up when she sticks out her tongue.",
+"questions": [
+{
+"stem": "The diagnosis is:",
+"options": [
+"Branchial cyst",
+"Thyroglossal duct cyst",
+"Dermoid",
+"Lymph node",
+"Thymic cyst"
+],
+"answer": 1,
+"explanation": "It is attached to the tongue base.",
+"links": [],
+"id": "C16a"
+},
+{
+"stem": "The thyroid originates at the:",
+"options": [
+"Third pouch",
+"Foramen caecum of the tongue",
+"Larynx",
+"Neural crest",
+"Rathke pouch"
+],
+"answer": 1,
+"explanation": "It descends anterior to the hyoid.",
+"links": [],
+"id": "C16b"
+},
+{
+"stem": "Before surgery, imaging confirms:",
+"options": [
+"Lung function",
+"A normal thyroid gland in the neck",
+"Heart anatomy",
+"Kidney function",
+"Bone age"
+],
+"answer": 1,
+"explanation": "The cyst may contain the only thyroid tissue.",
+"links": [],
+"id": "C16c"
+}
+],
+"key": "Thyroglossal cysts lie in the midline along the descent path of the thyroid and move with tongue protrusion.",
+"id": "C16",
+"see": [
+"a:thyroid"
+]
+},
+{
+"region": "face",
+"title": "Baby with a split upper lip",
+"scenario": "A baby is born with a cleft of the left upper lip extending into the nostril, and a cleft of the palate.",
+"questions": [
+{
+"stem": "The cleft lip results from failure of fusion of the:",
+"options": [
+"Two medial nasal prominences",
+"Maxillary prominence and medial nasal prominence",
+"Mandibular prominences",
+"Palatine shelves",
+"Lateral nasal prominences"
+],
+"answer": 1,
+"explanation": "Usually lateral to the philtrum.",
+"links": [],
+"id": "C17a"
+},
+{
+"stem": "The secondary palate forms from:",
+"options": [
+"Medial nasal prominence",
+"Palatine shelves of the maxillary prominences",
+"Tongue",
+"Mandible",
+"Nasal septum only"
+],
+"answer": 1,
+"explanation": "They fuse in weeks 7 to 10.",
+"links": [],
+"id": "C17b"
+},
+{
+"stem": "Which drug increases the risk of clefts?",
+"options": [
+"Paracetamol",
+"Phenytoin",
+"Insulin",
+"Penicillin",
+"Iron"
+],
+"answer": 1,
+"explanation": "Anticonvulsants and smoking are risk factors.",
+"links": [],
+"id": "C17c"
+}
+],
+"key": "Cleft lip: failure of maxillary and medial nasal prominences to fuse; cleft palate: failure of the palatine shelves to fuse.",
+"id": "C17",
+"see": [
+"a:cleft",
+"a:face",
+"e:16"
+]
+},
+{
+"region": "face",
+"title": "Seizures, infections and a heart defect",
+"scenario": "A newborn with a truncus arteriosus has low calcium seizures. Later he has frequent viral infections. FISH shows a 22q11.2 deletion.",
+"questions": [
+{
+"stem": "Which pouches failed?",
+"options": [
+"First and second",
+"Third and fourth",
+"Second only",
+"Fourth and sixth arches",
+"Clefts only"
+],
+"answer": 1,
+"explanation": "Thymus and parathyroids are absent.",
+"links": [],
+"id": "C18a"
+},
+{
+"stem": "The heart defect is due to abnormal migration of:",
+"options": [
+"Endoderm",
+"Cardiac neural crest",
+"Somites",
+"Mesonephros",
+"Notochord"
+],
+"answer": 1,
+"explanation": "Neural crest forms the aorticopulmonary septum.",
+"links": [],
+"id": "C18b"
+},
+{
+"stem": "Which immune cells are deficient?",
+"options": [
+"B cells",
+"T cells",
+"Neutrophils",
+"Eosinophils",
+"Platelets"
+],
+"answer": 1,
+"explanation": "No thymus means no T cell maturation.",
+"links": [],
+"id": "C18c"
+}
+],
+"key": "DiGeorge (22q11.2) syndrome: third and fourth pouch failure plus neural crest outflow defects: CATCH-22.",
+"id": "C18",
+"see": [
+"a:digeorge"
+]
+},
+{
+"region": "face",
+"title": "Pink when crying, blue at rest",
+"scenario": "A newborn turns blue during feeding and recovers when she cries. A thin catheter stops 3 cm behind the nostril on both sides. She also has a gap in the iris.",
+"questions": [
+{
+"stem": "The diagnosis is bilateral:",
+"options": [
+"Choanal atresia",
+"Vocal cord palsy",
+"Tracheomalacia",
+"Cleft palate"
+],
+"answer": 0,
+"explanation": "The posterior nasal openings are closed.",
+"why": [
+"The posterior nasal openings are closed.",
+"It gives stridor and weak cry.",
+"It gives noisy breathing out.",
+"Milk comes through the nose."
+],
+"links": [],
+"id": "C54a"
+},
+{
+"stem": "The first help is:",
+"options": [
+"A nasal tube",
+"Feeding by bottle",
+"Surfactant",
+"An oral airway"
+],
+"answer": 3,
+"explanation": "She must breathe through the mouth.",
+"why": [
+"It cannot pass.",
+"It worsens the cyanosis.",
+"The lungs are normal.",
+"She must breathe through the mouth."
+],
+"links": [],
+"id": "C54b"
+},
+{
+"stem": "The gap in the iris and the ear anomalies suggest a mutation in:",
+"options": [
+"FGFR3",
+"TCOF1",
+"CHD7",
+"PAX3"
+],
+"answer": 2,
+"explanation": "CHARGE syndrome.",
+"why": [
+"Achondroplasia.",
+"Treacher Collins syndrome.",
+"CHARGE syndrome.",
+"Waardenburg syndrome."
+],
+"links": [],
+"id": "C54c"
+}
+],
+"key": "Newborns breathe through the nose; bilateral choanal atresia is therefore an emergency.",
+"id": "C54",
+"see": [
+"a:choanal",
+"a:charge"
+]
+},
+{
+"region": "face",
+"title": "Small jaw and noisy breathing",
+"scenario": "A newborn has a very small lower jaw. He breathes noisily on his back and better on his belly. The palate has a wide U-shaped cleft.",
+"questions": [
+{
+"stem": "The cleft is caused by the:",
+"options": [
+"Failure of the medial nasal prominences",
+"Rupture of a closed palate",
+"Tongue lying between the shelves",
+"Missing neural crest at the heart"
+],
+"answer": 2,
+"explanation": "It could not drop, because the jaw was small.",
+"why": [
+"They form lip and primary palate.",
+"It never closed.",
+"It could not drop, because the jaw was small.",
+"It is another defect."
+],
+"links": [],
+"id": "C55a"
+},
+{
+"stem": "Lying on the belly helps because the:",
+"options": [
+"Lungs make more surfactant",
+"Tongue falls forward",
+"Stomach empties faster",
+"Cleft closes"
+],
+"answer": 1,
+"explanation": "The airway opens.",
+"why": [
+"Position does not do this.",
+"The airway opens.",
+"It is not the reason.",
+"It stays open."
+],
+"links": [],
+"id": "C55b"
+},
+{
+"stem": "A chain of effects that begins with one defect is called a:",
+"options": [
+"Sequence",
+"Syndrome",
+"Association",
+"Disruption"
+],
+"answer": 0,
+"explanation": "Small jaw, high tongue, cleft.",
+"why": [
+"Small jaw, high tongue, cleft.",
+"Several primary defects have one cause.",
+"The cause of the link is unknown.",
+"Normal tissue is destroyed."
+],
+"links": [],
+"id": "C55c"
+}
+],
+"key": "Pierre Robin sequence: treat the airway and feeding first, the palate later.",
+"id": "C55",
+"see": [
+"a:robin",
+"a:cleft"
+]
+},
+{
+"region": "face",
+"title": "Lump at the back of the tongue",
+"scenario": "A girl of 12 has trouble swallowing. A round red mass is seen at the junction of the anterior two thirds and posterior third of the tongue. No thyroid is felt in the neck.",
+"questions": [
+{
+"stem": "The best next step is:",
+"options": [
+"Thyroid scan and hormone tests",
+"Immediate removal",
+"Antibiotics",
+"Biopsy with a wide needle"
+],
+"answer": 0,
+"explanation": "The mass may be all her thyroid tissue.",
+"why": [
+"The mass may be all her thyroid tissue.",
+"She may be left without thyroid.",
+"It is not an infection.",
+"It may bleed much."
+],
+"links": [],
+"id": "C56a"
+},
+{
+"stem": "The mass lies at the:",
+"options": [
+"Vallecula",
+"Frenulum",
+"Piriform fossa",
+"Foramen caecum"
+],
+"answer": 3,
+"explanation": "The thyroid began here.",
+"why": [
+"It lies behind the tongue root.",
+"It lies under the tip.",
+"It lies beside the larynx.",
+"The thyroid began here."
+],
+"links": [],
+"id": "C56b"
+},
+{
+"stem": "The anterior two thirds of the tongue feel touch through the lingual nerve because they come from the:",
+"options": [
+"Third arch",
+"Fourth arch",
+"First arch",
+"Occipital somites"
+],
+"answer": 2,
+"explanation": "Its nerve is the trigeminal.",
+"why": [
+"It supplies the posterior third.",
+"It supplies the root near the epiglottis.",
+"Its nerve is the trigeminal.",
+"They give the muscles."
+],
+"links": [],
+"id": "C56c"
+}
+],
+"key": "Never remove a midline neck or tongue mass before the normal thyroid has been found.",
+"id": "C56",
+"see": [
+"a:thyroid",
+"a:tongue"
+]
+},
+{
+"region": "face",
+"title": "Child with a keyhole pupil",
+"scenario": "A boy of 2 has a pupil shaped like a keyhole on both sides. Vision is reduced. The gap lies below, toward the nose.",
+"questions": [
+{
+"stem": "The gap marks the line of the:",
+"options": [
+"Pupillary membrane",
+"Eyelid fusion",
+"Optic fissure",
+"Lens stalk"
+],
+"answer": 2,
+"explanation": "It should close in week 7.",
+"why": [
+"It covers the pupil in front.",
+"The lids open in months 5 to 7.",
+"It should close in week 7.",
+"It parts in week 5."
+],
+"links": [],
+"id": "C57a"
+},
+{
+"stem": "Which vessel ran in this groove?",
+"options": [
+"Facial artery",
+"Hyaloid artery",
+"Middle meningeal artery",
+"Anterior cerebral artery"
+],
+"answer": 1,
+"explanation": "Its proximal part becomes the central artery of the retina.",
+"why": [
+"It lies in the face.",
+"Its proximal part becomes the central artery of the retina.",
+"It lies in the skull.",
+"It lies in the brain."
+],
+"links": [],
+"id": "C57b"
+},
+{
+"stem": "Which part behind the iris must be checked?",
+"options": [
+"Retina, choroid and optic nerve",
+"Eyelashes",
+"Lacrimal gland",
+"Eye muscles"
+],
+"answer": 0,
+"explanation": "The cleft may reach the disc and reduce vision.",
+"why": [
+"The cleft may reach the disc and reduce vision.",
+"They are not part of the cup.",
+"It is a separate bud.",
+"They are usually normal."
+],
+"links": [],
+"id": "C57c"
+}
+],
+"key": "Coloboma is a failure of closure of the optic fissure; it may be isolated or part of CHARGE syndrome.",
+"id": "C57",
+"see": [
+"a:coloboma",
+"a:eye",
+"e:16"
+]
+},
+{
+"region": "heart",
+"title": "A blue baby with squatting spells",
+"scenario": "An 18-month-old becomes cyanosed when crying and squats after running. There is an ejection systolic murmur. X-ray shows a boot-shaped heart.",
+"questions": [
+{
+"stem": "The diagnosis is:",
+"options": [
+"Transposition",
+"Tetralogy of Fallot",
+"ASD",
+"PDA",
+"Coarctation"
+],
+"answer": 1,
+"explanation": "The commonest cyanotic heart disease after infancy.",
+"links": [],
+"id": "C19a"
+},
+{
+"stem": "The four features result from displacement of the:",
+"options": [
+"Septum primum",
+"Infundibular (outflow) septum anteriorly",
+"Mitral valve",
+"Sinus venosus",
+"AV cushions"
+],
+"answer": 1,
+"explanation": "One error gives pulmonary stenosis, VSD, overriding aorta and RV hypertrophy.",
+"links": [],
+"id": "C19b"
+},
+{
+"stem": "Squatting helps because it:",
+"options": [
+"Lowers systemic resistance",
+"Raises systemic vascular resistance, reducing right-to-left shunting",
+"Increases heart rate",
+"Dilates pulmonary veins",
+"Opens the ductus"
+],
+"answer": 1,
+"explanation": "More blood goes to the lungs.",
+"links": [],
+"id": "C19c"
+}
+],
+"key": "Tetralogy of Fallot: anterior displacement of the infundibular septum causes pulmonary stenosis, VSD, overriding aorta and RV hypertrophy.",
+"id": "C19",
+"see": [
+"a:tof"
+]
+},
+{
+"region": "heart",
+"title": "Cyanosis on day one",
+"scenario": "A large baby born to a diabetic mother becomes deeply cyanosed hours after birth. Oxygen does not help. Echo shows the aorta arising from the right ventricle and the pulmonary artery from the left.",
+"questions": [
+{
+"stem": "The diagnosis is:",
+"options": [
+"Tetralogy of Fallot",
+"Transposition of the great arteries",
+"Truncus arteriosus",
+"Tricuspid atresia",
+"Ebstein anomaly"
+],
+"answer": 1,
+"explanation": "The aorta leaves the right ventricle and the pulmonary artery the left, so two separate circulations run in parallel.",
+"links": [],
+"id": "C20a"
+},
+{
+"stem": "It results from:",
+"options": [
+"Septum primum defect",
+"Failure of the aorticopulmonary septum to spiral",
+"Ductus closure",
+"Coarctation",
+"VSD alone"
+],
+"answer": 1,
+"explanation": "Neural crest septation error.",
+"links": [],
+"id": "C20b"
+},
+{
+"stem": "Immediate life-saving treatment is:",
+"options": [
+"Indomethacin",
+"Prostaglandin E1 to keep the ductus open, then balloon septostomy",
+"Oxygen only",
+"Diuretics",
+"Antibiotics"
+],
+"answer": 1,
+"explanation": "Mixing through shunts is needed until the arterial switch operation.",
+"links": [],
+"id": "C20c"
+}
+],
+"key": "Transposition: non-spiral septation gives parallel circulations; survival depends on mixing through the ductus, foramen ovale or VSD.",
+"id": "C20",
+"see": [
+"a:tga"
+]
+},
+{
+"region": "heart",
+"title": "A murmur found at school entry",
+"scenario": "A 5-year-old has a systolic ejection murmur at the upper left sternal border and a fixed widely split second heart sound.",
+"questions": [
+{
+"stem": "The diagnosis is:",
+"options": [
+"VSD",
+"Atrial septal defect",
+"PDA",
+"Coarctation",
+"Aortic stenosis"
+],
+"answer": 1,
+"explanation": "Fixed splitting is typical.",
+"links": [],
+"id": "C21a"
+},
+{
+"stem": "The commonest type is:",
+"options": [
+"Ostium primum",
+"Ostium secundum",
+"Sinus venosus",
+"Coronary sinus",
+"Common atrium"
+],
+"answer": 1,
+"explanation": "Septum primum or secundum is deficient.",
+"links": [],
+"id": "C21b"
+},
+{
+"stem": "The murmur is caused by:",
+"options": [
+"Blood crossing the defect",
+"Increased flow across the pulmonary valve",
+"Mitral regurgitation",
+"Aortic flow",
+"The ductus"
+],
+"answer": 1,
+"explanation": "The ASD itself has low pressure difference.",
+"links": [],
+"id": "C21c"
+}
+],
+"key": "Secundum ASD: left-to-right atrial shunt, pulmonary flow murmur and fixed split S2; paradoxical emboli and Eisenmenger can occur later.",
+"id": "C21",
+"see": [
+"a:asd"
+]
+},
+{
+"region": "heart",
+"title": "Grey baby on day 3",
+"scenario": "A baby who seemed well becomes grey and cold on day 3. All pulses are weak. The echo shows a very small left ventricle and a thread-like ascending aorta.",
+"questions": [
+{
+"stem": "Before collapse the body was supplied through the:",
+"options": [
+"Ductus arteriosus",
+"Foramen ovale directly",
+"Ductus venosus",
+"Bronchial arteries"
+],
+"answer": 0,
+"explanation": "The right ventricle did all the work.",
+"why": [
+"The right ventricle did all the work.",
+"It brings pulmonary venous blood back to the right.",
+"It is a vein.",
+"They supply the lung."
+],
+"links": [],
+"id": "C58a"
+},
+{
+"stem": "The drug given at once is:",
+"options": [
+"Indometacin",
+"Pure oxygen for hours",
+"Digoxin alone",
+"Prostaglandin E1"
+],
+"answer": 3,
+"explanation": "It opens the ductus again.",
+"why": [
+"It closes the ductus.",
+"It lowers lung resistance and robs the body.",
+"It cannot open the vessel.",
+"It opens the ductus again."
+],
+"links": [],
+"id": "C58b"
+},
+{
+"stem": "The coronary arteries are filled:",
+"options": [
+"From the pulmonary veins",
+"From the left ventricle",
+"Backward from the arch",
+"From the superior vena cava"
+],
+"answer": 2,
+"explanation": "Flow in the tiny aorta is reversed.",
+"why": [
+"They carry blood to the heart.",
+"It hardly ejects.",
+"Flow in the tiny aorta is reversed.",
+"It is a vein."
+],
+"links": [],
+"id": "C58c"
+}
+],
+"key": "In hypoplastic left heart syndrome life depends on the ductus and on an open foramen ovale.",
+"id": "C58",
+"see": [
+"a:hlhs",
+"a:fetalcirc"
+]
+},
+{
+"region": "heart",
+"title": "Baby with Down syndrome who does not grow",
+"scenario": "A boy with trisomy 21 is 10 weeks old, breathes fast and sweats while feeding. Echo shows one valve between atria and ventricles.",
+"questions": [
+{
+"stem": "Which embryonic tissue failed?",
+"options": [
+"Truncal ridges",
+"Sinus venosus",
+"Endocardial cushions",
+"Epicardium"
+],
+"answer": 2,
+"explanation": "They should divide the canal and complete both septa.",
+"why": [
+"They divide the outflow.",
+"It gives the smooth right atrium.",
+"They should divide the canal and complete both septa.",
+"It covers the heart."
+],
+"links": [],
+"id": "C59a"
+},
+{
+"stem": "Failure appears now and not at birth because:",
+"options": [
+"The defect has grown",
+"Lung resistance has fallen",
+"The ductus has opened",
+"Haemoglobin has doubled"
+],
+"answer": 1,
+"explanation": "More blood flows from left to right.",
+"why": [
+"It has the same size.",
+"More blood flows from left to right.",
+"It has closed.",
+"It falls after birth."
+],
+"links": [],
+"id": "C59b"
+},
+{
+"stem": "Repair is done in the first half year to prevent:",
+"options": [
+"Permanent damage to lung vessels",
+"Coarctation",
+"Aortic aneurysm",
+"Heart block"
+],
+"answer": 0,
+"explanation": "Eisenmenger reaction.",
+"why": [
+"Eisenmenger reaction.",
+"It is not a result.",
+"It is not a result.",
+"It is a risk of surgery, not its reason."
+],
+"links": [],
+"id": "C59c"
+}
+],
+"key": "Every newborn with trisomy 21 needs an echocardiogram, even without a murmur.",
+"id": "C59",
+"see": [
+"a:avsd",
+"a:trisomy21"
+]
+},
+{
+"region": "heart",
+"title": "All pulmonary veins to the wrong side",
+"scenario": "A newborn is blue and breathes fast. The film shows congested lungs with a small heart. All pulmonary veins join a vessel that passes below the diaphragm.",
+"questions": [
+{
+"stem": "Which connection failed to form?",
+"options": [
+"Common pulmonary vein to left atrium",
+"Superior vena cava to right atrium",
+"Ductus to aorta",
+"Portal vein to liver"
+],
+"answer": 0,
+"explanation": "The veins kept their early drainage.",
+"why": [
+"The veins kept their early drainage.",
+"It is normal.",
+"It is normal.",
+"It receives this blood."
+],
+"links": [],
+"id": "C60a"
+},
+{
+"stem": "The early drainage of the lung bud goes to the:",
+"options": [
+"Umbilical arteries",
+"Coronary arteries",
+"Left ventricle",
+"Cardinal and vitelline veins"
+],
+"answer": 3,
+"explanation": "One of them persists.",
+"why": [
+"They are arteries.",
+"They come later.",
+"It receives none directly.",
+"One of them persists."
+],
+"links": [],
+"id": "C60b"
+},
+{
+"stem": "The baby can live only if there is an open:",
+"options": [
+"Urachus",
+"Processus vaginalis",
+"Connection between the atria",
+"Bronchus to the oesophagus"
+],
+"answer": 2,
+"explanation": "Mixed blood must reach the left side.",
+"why": [
+"It has no role.",
+"It has no role.",
+"Mixed blood must reach the left side.",
+"It is a defect."
+],
+"links": [],
+"id": "C60c"
+}
+],
+"key": "Obstructed total anomalous drainage is a surgical emergency and does not improve with prostaglandin alone.",
+"id": "C60",
+"see": [
+"a:tapvr",
+"a:cortri"
+]
+},
+{
+"region": "vessels",
+"title": "A premature baby with a continuous murmur",
+"scenario": "A baby born at 28 weeks has a continuous machinery murmur, bounding pulses and increasing oxygen needs.",
+"questions": [
+{
+"stem": "The diagnosis is:",
+"options": [
+"VSD",
+"Patent ductus arteriosus",
+"ASD",
+"Coarctation",
+"Tetralogy"
+],
+"answer": 1,
+"explanation": "Common in prematurity.",
+"links": [],
+"id": "C22a"
+},
+{
+"stem": "Drug treatment to close it is:",
+"options": [
+"Prostaglandin E1",
+"Indomethacin or ibuprofen",
+"Digoxin",
+"Adenosine",
+"Steroids"
+],
+"answer": 1,
+"explanation": "They inhibit prostaglandin synthesis.",
+"links": [],
+"id": "C22b"
+},
+{
+"stem": "The ductus derives from the:",
+"options": [
+"Third arch",
+"Left sixth aortic arch",
+"Fourth arch",
+"Dorsal aorta",
+"Umbilical artery"
+],
+"answer": 1,
+"explanation": "It connects the pulmonary trunk to the aorta.",
+"links": [],
+"id": "C22c"
+}
+],
+"key": "PDA persists in premature infants; NSAIDs close it, while prostaglandin E1 keeps it open in duct-dependent lesions.",
+"id": "C22",
+"see": [
+"a:pda"
+]
+},
+{
+"region": "vessels",
+"title": "High blood pressure in a teenager",
+"scenario": "A 14-year-old girl of short stature with a webbed neck has blood pressure of 160/90 in the arms and weak femoral pulses. X-ray shows notching of the ribs.",
+"questions": [
+{
+"stem": "The diagnosis is:",
+"options": [
+"Renal artery stenosis",
+"Coarctation of the aorta",
+"PDA",
+"Aortic stenosis",
+"Phaeochromocytoma"
+],
+"answer": 1,
+"explanation": "Narrowing near the ductus.",
+"links": [],
+"id": "C23a"
+},
+{
+"stem": "Rib notching is due to:",
+"options": [
+"Bone tumour",
+"Enlarged intercostal arteries carrying collateral flow",
+"Fractures",
+"Rickets",
+"Infection"
+],
+"answer": 1,
+"explanation": "Collaterals bypass the coarctation.",
+"links": [],
+"id": "C23b"
+},
+{
+"stem": "Her karyotype is likely:",
+"options": [
+"47,XXY",
+"45,X",
+"47,XX,+21",
+"46,XY",
+"47,XXX"
+],
+"answer": 1,
+"explanation": "Turner syndrome (45,X): short stature and webbed neck with coarctation of the aorta.",
+"links": [],
+"id": "C23c"
+}
+],
+"key": "Coarctation causes upper-limb hypertension, weak femoral pulses and rib notching; associated with Turner syndrome and bicuspid aortic valve.",
+"id": "C23",
+"see": [
+"a:coarct"
+]
+},
+{
+"region": "vessels",
+"title": "Noisy breathing since birth",
+"scenario": "A child of 8 months has stridor that worsens with feeding. He holds his head back. Contrast study shows the oesophagus pressed from behind and on both sides.",
+"questions": [
+{
+"stem": "The most likely cause is:",
+"options": [
+"Patent ductus",
+"Coarctation",
+"Double aortic arch",
+"Left superior vena cava"
+],
+"answer": 2,
+"explanation": "Both fourth arches and dorsal aortae persist.",
+"why": [
+"It does not surround the trachea.",
+"It does not press on the airway.",
+"Both fourth arches and dorsal aortae persist.",
+"It lies in front of the hilum."
+],
+"links": [],
+"id": "C61a"
+},
+{
+"stem": "Normally the part that disappears is the:",
+"options": [
+"Left fourth arch",
+"Right dorsal aorta below the subclavian artery",
+"Right third arch",
+"Left sixth arch before birth"
+],
+"answer": 1,
+"explanation": "Then the arch is on the left only.",
+"why": [
+"It becomes the arch of the aorta.",
+"Then the arch is on the left only.",
+"It becomes the carotid artery.",
+"It is the ductus."
+],
+"links": [],
+"id": "C61b"
+},
+{
+"stem": "Treatment is:",
+"options": [
+"Division of the smaller arch",
+"Stent in the oesophagus",
+"Steroids",
+"Waiting for growth"
+],
+"answer": 0,
+"explanation": "The ring is opened.",
+"why": [
+"The ring is opened.",
+"It can erode the vessel.",
+"They do not change vessels.",
+"The ring does not grow enough."
+],
+"links": [],
+"id": "C61c"
+}
+],
+"key": "Stridor with difficult swallowing in an infant suggests a vascular ring.",
+"id": "C61",
+"see": [
+"a:vascring",
+"a:arch4"
+]
+},
+{
+"region": "vessels",
+"title": "Soft swelling in the neck",
+"scenario": "A baby of 2 months has a soft, painless swelling at the left side of the neck. Light shines through it. It became larger after a cold.",
+"questions": [
+{
+"stem": "It consists of:",
+"options": [
+"Dilated lymph spaces",
+"Thyroid tissue",
+"Fat",
+"Blood vessels of high flow"
+],
+"answer": 0,
+"explanation": "Cystic lymphatic malformation.",
+"why": [
+"Cystic lymphatic malformation.",
+"It lies in the midline and moves with swallowing.",
+"Light does not shine through so well.",
+"A thrill would be felt."
+],
+"links": [],
+"id": "C62a"
+},
+{
+"stem": "The first lymph sacs to appear are the:",
+"options": [
+"Iliac sacs",
+"Retroperitoneal sac",
+"Cisterna chyli",
+"Jugular sacs"
+],
+"answer": 3,
+"explanation": "They arise in week 6.",
+"why": [
+"They follow.",
+"It follows.",
+"It follows.",
+"They arise in week 6."
+],
+"links": [],
+"id": "C62b"
+},
+{
+"stem": "When such a swelling is seen before birth, one offers:",
+"options": [
+"Early delivery at 28 weeks",
+"Antiviral drugs",
+"Chromosome analysis",
+"Nothing"
+],
+"answer": 2,
+"explanation": "Turner syndrome and trisomies are frequent.",
+"why": [
+"It is not indicated by itself.",
+"It is not an infection.",
+"Turner syndrome and trisomies are frequent.",
+"The association matters."
+],
+"links": [],
+"id": "C62c"
+}
+],
+"key": "A nuchal cystic hygroma of the fetus is strongly linked with 45,X.",
+"id": "C62",
+"see": [
+"a:hygroma",
+"a:lymphnodes"
+]
+},
+{
+"region": "resp",
+"title": "Drooling and choking at first feed",
+"scenario": "A newborn has excessive frothy saliva and chokes and turns blue at the first feed. A nasogastric tube cannot be passed beyond 10 cm. The abdomen is full of air on X-ray. The mother had polyhydramnios.",
+"questions": [
+{
+"stem": "The diagnosis is:",
+"options": [
+"Duodenal atresia",
+"Oesophageal atresia with distal tracheoesophageal fistula",
+"Pyloric stenosis",
+"H-type fistula",
+"Diaphragmatic hernia"
+],
+"answer": 1,
+"explanation": "The commonest type.",
+"links": [],
+"id": "C24a"
+},
+{
+"stem": "Air in the abdomen indicates:",
+"options": [
+"Perforation",
+"A fistula between the trachea and the distal oesophagus",
+"Swallowed air through the mouth",
+"Pneumothorax",
+"Normal finding"
+],
+"answer": 1,
+"explanation": "Air passes from trachea to stomach.",
+"links": [],
+"id": "C24b"
+},
+{
+"stem": "The defect results from abnormal formation of the:",
+"options": [
+"Diaphragm",
+"Tracheoesophageal septum",
+"Pharyngeal pouches",
+"Lung buds",
+"Larynx"
+],
+"answer": 1,
+"explanation": "Separation of foregut into trachea and oesophagus fails.",
+"links": [],
+"id": "C24c"
+}
+],
+"key": "Oesophageal atresia with distal TEF causes polyhydramnios, drooling and choking; look for VACTERL associations.",
+"id": "C24",
+"see": [
+"a:tef",
+"a:tefsigns"
+]
+},
+{
+"region": "resp",
+"title": "A 26-week baby on a ventilator",
+"scenario": "A baby born at 26 weeks needs ventilation. The mother received no steroids. Survival is uncertain.",
+"questions": [
+{
+"stem": "At 26 weeks the lungs are in the:",
+"options": [
+"Embryonic period",
+"Pseudoglandular period",
+"Late canalicular to early saccular period",
+"Alveolar period",
+"Mature stage"
+],
+"answer": 2,
+"explanation": "Gas exchange is just possible.",
+"links": [],
+"id": "C25a"
+},
+{
+"stem": "The main problem is lack of:",
+"options": [
+"Cilia",
+"Surfactant from type II pneumocytes",
+"Cartilage",
+"Bronchi",
+"Diaphragm"
+],
+"answer": 1,
+"explanation": "Alveoli collapse.",
+"links": [],
+"id": "C25b"
+},
+{
+"stem": "Exogenous surfactant is given:",
+"options": [
+"Orally",
+"Into the trachea",
+"Intravenously",
+"Intramuscularly",
+"Inhaled by the mother"
+],
+"answer": 1,
+"explanation": "It improves compliance.",
+"links": [],
+"id": "C25c"
+}
+],
+"key": "Lung maturity determines survival of preterm babies; surfactant deficiency causes respiratory distress syndrome.",
+"id": "C25",
+"see": [
+"a:rds",
+"a:surfact"
+]
+},
+{
+"region": "resp",
+"title": "A cyst in one lung",
+"scenario": "At 21 weeks a fetus has several cysts in the left lower lobe, and the heart is pushed to the right. The abdomen is normal.",
+"questions": [
+{
+"stem": "Which finding excludes a diaphragmatic hernia?",
+"options": [
+"Normal amniotic fluid",
+"Two umbilical arteries",
+"Stomach in its normal place",
+"A normal brain"
+],
+"answer": 2,
+"explanation": "The abdominal organs are below the diaphragm.",
+"why": [
+"It can be normal in both.",
+"It is normal.",
+"The abdominal organs are below the diaphragm.",
+"It is normal in both."
+],
+"links": [],
+"id": "C63a"
+},
+{
+"stem": "The arterial supply comes from the pulmonary artery, so the lesion is a:",
+"options": [
+"Pulmonary sequestration",
+"Congenital pulmonary airway malformation",
+"Bronchial atresia with no artery",
+"Teratoma"
+],
+"answer": 1,
+"explanation": "Sequestration has a systemic artery.",
+"why": [
+"It is supplied by the aorta.",
+"Sequestration has a systemic artery.",
+"It has a normal supply.",
+"It lies in the mediastinum."
+],
+"links": [],
+"id": "C63b"
+},
+{
+"stem": "Fluid in the skin and abdomen of the fetus would mean:",
+"options": [
+"Heart failure from pressure",
+"Normal growth",
+"Renal agenesis",
+"A twin pregnancy"
+],
+"answer": 0,
+"explanation": "It calls for treatment before birth.",
+"why": [
+"It calls for treatment before birth.",
+"It is abnormal.",
+"It gives no such fluid.",
+"It is not related."
+],
+"links": [],
+"id": "C63c"
+}
+],
+"key": "Many of these lesions become smaller during the third trimester, but they are followed up after birth.",
+"id": "C63",
+"see": [
+"a:ccam",
+"a:sequestration"
+]
+},
+{
+"region": "resp",
+"title": "A child with pneumonia in one place",
+"scenario": "A boy of 6 has his fourth pneumonia in the left lower lobe. Between episodes he is well. CT shows an artery that leaves the aorta and enters the lobe.",
+"questions": [
+{
+"stem": "The abnormal tissue:",
+"options": [
+"Has no normal link with the bronchi",
+"Is a normal lobe",
+"Is a tumour",
+"Lies in the abdomen in most cases"
+],
+"answer": 0,
+"explanation": "It cannot be cleared and gets infected.",
+"why": [
+"It cannot be cleared and gets infected.",
+"Its supply is abnormal.",
+"It is a malformation.",
+"Most lie in the left lower lobe."
+],
+"links": [],
+"id": "C64a"
+},
+{
+"stem": "It arises from an:",
+"options": [
+"Unfused pleural fold",
+"Extra pharyngeal pouch",
+"Ectopic pancreas",
+"Extra lung bud below the normal one"
+],
+"answer": 3,
+"explanation": "It takes its supply from the aorta.",
+"why": [
+"It gives a hernia.",
+"It gives neck structures.",
+"It lies in the gut wall.",
+"It takes its supply from the aorta."
+],
+"links": [],
+"id": "C64b"
+},
+{
+"stem": "Before surgery the surgeon must know:",
+"options": [
+"The Carnegie stage",
+"The mother's blood group",
+"The course of the systemic artery",
+"The position of the thymus"
+],
+"answer": 2,
+"explanation": "It can bleed heavily.",
+"why": [
+"It is of historical interest.",
+"It is not relevant.",
+"It can bleed heavily.",
+"It is not relevant."
+],
+"links": [],
+"id": "C64c"
+}
+],
+"key": "Repeated infection at the same site needs imaging, not only antibiotics.",
+"id": "C64",
+"see": [
+"a:sequestration",
+"a:lungbud"
+]
+},
+{
+"region": "gut",
+"title": "Projectile vomiting at 5 weeks",
+"scenario": "A 5-week-old firstborn boy has forceful non-bilious vomiting after every feed and seems hungry afterwards. An olive-shaped mass is felt in the epigastrium.",
+"questions": [
+{
+"stem": "The diagnosis is:",
+"options": [
+"Duodenal atresia",
+"Hypertrophic pyloric stenosis",
+"Malrotation",
+"Hirschsprung",
+"Gastroenteritis"
+],
+"answer": 1,
+"explanation": "Hypertrophy of the pyloric circular muscle.",
+"links": [],
+"id": "C26a"
+},
+{
+"stem": "The blood test shows:",
+"options": [
+"Metabolic acidosis",
+"Hypochloraemic hypokalaemic metabolic alkalosis",
+"Hyperkalaemia",
+"Hypernatraemia only",
+"Normal results"
+],
+"answer": 1,
+"explanation": "Loss of gastric acid.",
+"links": [],
+"id": "C26b"
+},
+{
+"stem": "Treatment is:",
+"options": [
+"Antibiotics",
+"Pyloromyotomy after correcting fluids",
+"Steroids",
+"Gastrostomy",
+"Bowel resection"
+],
+"answer": 1,
+"explanation": "The muscle is split longitudinally.",
+"links": [],
+"id": "C26c"
+}
+],
+"key": "Infantile pyloric stenosis: non-bilious projectile vomiting at 2 to 8 weeks, palpable olive and metabolic alkalosis; pyloromyotomy cures.",
+"id": "C26",
+"see": [
+"a:pyloric"
+]
+},
+{
+"region": "gut",
+"title": "Green vomiting on day two",
+"scenario": "A 2-day-old has sudden bilious vomiting and becomes unwell. Contrast study shows the duodenojejunal junction on the right and a corkscrew duodenum.",
+"questions": [
+{
+"stem": "The diagnosis is:",
+"options": [
+"Pyloric stenosis",
+"Malrotation with midgut volvulus",
+"Hirschsprung",
+"Meckel",
+"Gastroschisis"
+],
+"answer": 1,
+"explanation": "Incomplete rotation of the midgut.",
+"links": [],
+"id": "C27a"
+},
+{
+"stem": "The midgut normally rotates around the:",
+"options": [
+"Coeliac trunk",
+"Superior mesenteric artery",
+"IMA",
+"Portal vein",
+"Vitelline duct"
+],
+"answer": 1,
+"explanation": "270 degrees counterclockwise.",
+"links": [],
+"id": "C27b"
+},
+{
+"stem": "This is an emergency because:",
+"options": [
+"Of dehydration only",
+"Volvulus can cut off the blood supply to the whole midgut",
+"Of infection",
+"Of aspiration",
+"Of jaundice"
+],
+"answer": 1,
+"explanation": "Necrosis of the midgut can be fatal.",
+"links": [],
+"id": "C27c"
+}
+],
+"key": "Bilious vomiting in a newborn is malrotation with volvulus until proven otherwise; urgent surgery saves the midgut.",
+"id": "C27",
+"see": [
+"a:malrot",
+"a:rotdefects"
+]
+},
+{
+"region": "gut",
+"title": "Painless rectal bleeding in a toddler",
+"scenario": "A 2-year-old boy has a large painless rectal bleed. A technetium scan shows a focus in the right lower abdomen.",
+"questions": [
+{
+"stem": "The most likely cause is:",
+"options": [
+"Haemorrhoids",
+"Meckel diverticulum",
+"Appendicitis",
+"Intussusception",
+"Polyp"
+],
+"answer": 1,
+"explanation": "It is the commonest cause of painless, heavy rectal bleeding in a toddler; remember the rule of twos.",
+"links": [],
+"id": "C28a"
+},
+{
+"stem": "The scan detects:",
+"options": [
+"Bleeding vessels",
+"Ectopic gastric mucosa",
+"Lymph nodes",
+"Bone",
+"Pancreatic tissue"
+],
+"answer": 1,
+"explanation": "Technetium is taken up by gastric mucosa.",
+"links": [],
+"id": "C28b"
+},
+{
+"stem": "It is a remnant of the:",
+"options": [
+"Urachus",
+"Vitelline duct",
+"Allantois",
+"Ductus venosus",
+"Cloaca"
+],
+"answer": 1,
+"explanation": "It lies on the antimesenteric border of the ileum.",
+"links": [],
+"id": "C28c"
+}
+],
+"key": "Meckel diverticulum is a vitelline duct remnant that can bleed from ectopic gastric mucosa.",
+"id": "C28",
+"see": [
+"a:meckel",
+"a:meckelsec"
+]
+},
+{
+"region": "gut",
+"title": "Double bubble",
+"scenario": "A newborn with Down syndrome has bilious vomiting within hours of birth. X-ray shows a double bubble with no distal gas.",
+"questions": [
+{
+"stem": "The diagnosis is:",
+"options": [
+"Pyloric stenosis",
+"Duodenal atresia",
+"Malrotation",
+"Oesophageal atresia",
+"Hirschsprung"
+],
+"answer": 1,
+"explanation": "Distal to the ampulla.",
+"links": [],
+"id": "C29a"
+},
+{
+"stem": "It results from failure of:",
+"options": [
+"Rotation",
+"Recanalisation of the duodenal lumen",
+"Neural crest",
+"Body wall closure",
+"Septation"
+],
+"answer": 1,
+"explanation": "The duodenum is solid early on.",
+"links": [],
+"id": "C29b"
+},
+{
+"stem": "Pregnancy was complicated by:",
+"options": [
+"Oligohydramnios",
+"Polyhydramnios",
+"Pre-eclampsia",
+"Placenta praevia",
+"Diabetes"
+],
+"answer": 1,
+"explanation": "Swallowed fluid cannot pass.",
+"links": [],
+"id": "C29c"
+}
+],
+"key": "Duodenal atresia follows failure of recanalisation; double bubble, polyhydramnios and association with trisomy 21.",
+"id": "C29",
+"see": [
+"a:duodatresia"
+]
+},
+{
+"region": "gut",
+"title": "A large tongue and a sac at the navel",
+"scenario": "A newborn of 4.6 kg has bowel and part of the liver in a sac at the umbilicus. The tongue is large, and there are creases in the ear lobes. One hour later he trembles.",
+"questions": [
+{
+"stem": "The blood test to do at once is:",
+"options": [
+"Bilirubin",
+"Thyroid hormone",
+"Glucose",
+"Iron"
+],
+"answer": 2,
+"explanation": "Too much insulin lowers it.",
+"why": [
+"It is not urgent at one hour.",
+"It is useful, but not the cause of the tremor.",
+"Too much insulin lowers it.",
+"It does not explain the tremor."
+],
+"links": [],
+"id": "C65a"
+},
+{
+"stem": "The syndrome is:",
+"options": [
+"Down syndrome",
+"Beckwith-Wiedemann syndrome",
+"Prader-Willi syndrome",
+"Potter sequence"
+],
+"answer": 1,
+"explanation": "Overgrowth, large tongue and omphalocele.",
+"why": [
+"The birth weight is not raised.",
+"Overgrowth, large tongue and omphalocele.",
+"The child is floppy and feeds poorly.",
+"It follows lack of fluid."
+],
+"links": [],
+"id": "C65b"
+},
+{
+"stem": "The cause lies in genes that:",
+"options": [
+"Act only from one parent's copy",
+"Lie on the X chromosome",
+"Repeat a triplet",
+"Belong to mitochondria"
+],
+"answer": 0,
+"explanation": "Imprinting at 11p15, with too much IGF2.",
+"why": [
+"Imprinting at 11p15, with too much IGF2.",
+"Both sexes are affected.",
+"This is seen in fragile X syndrome.",
+"They come only from the mother."
+],
+"links": [],
+"id": "C65c"
+}
+],
+"key": "The child needs regular ultrasound of the abdomen in the first years, because Wilms tumour and hepatoblastoma are more frequent.",
+"id": "C65",
+"see": [
+"a:bws",
+"a:abdwall",
+"e:20"
+]
+},
+{
+"region": "gut",
+"title": "Yellow baby with white stools",
+"scenario": "A baby of 6 weeks, breast-fed and growing well, is still yellow. Stools are pale like clay. Conjugated bilirubin is 110 µmol/l.",
+"questions": [
+{
+"stem": "Which sign separates this from breast milk jaundice?",
+"options": [
+"Raised conjugated bilirubin",
+"Good weight gain",
+"Age of 6 weeks",
+"Yellow skin"
+],
+"answer": 0,
+"explanation": "In breast milk jaundice it is unconjugated.",
+"why": [
+"In breast milk jaundice it is unconjugated.",
+"It is seen in both.",
+"It is possible in both.",
+"It is seen in both."
+],
+"links": [],
+"id": "C66a"
+},
+{
+"stem": "The structure that closes is the:",
+"options": [
+"Portal vein",
+"Pancreatic duct",
+"Cystic artery",
+"Extrahepatic bile duct"
+],
+"answer": 3,
+"explanation": "Inflammation destroys it around birth.",
+"why": [
+"It carries blood.",
+"It opens beside it.",
+"It supplies the gallbladder.",
+"Inflammation destroys it around birth."
+],
+"links": [],
+"id": "C66b"
+},
+{
+"stem": "The first operation joins the:",
+"options": [
+"Gallbladder to the stomach",
+"Portal vein to the vena cava",
+"Hilum of the liver to a loop of jejunum",
+"Colon to the skin"
+],
+"answer": 2,
+"explanation": "Kasai operation.",
+"why": [
+"It does not drain the liver.",
+"It lowers pressure only.",
+"Kasai operation.",
+"It is not useful."
+],
+"links": [],
+"id": "C66c"
+}
+],
+"key": "Any jaundice after two weeks needs a measurement of conjugated bilirubin and a look at the stools.",
+"id": "C66",
+"see": [
+"a:biliary",
+"a:liver"
+]
+},
+{
+"region": "gut",
+"title": "Newborn without an anus",
+"scenario": "A boy is born without an anal opening. After 20 hours meconium appears in the urine. His bottom is flat.",
+"questions": [
+{
+"stem": "The rectum opens into the:",
+"options": [
+"Ureter",
+"Seminal vesicle",
+"Prostatic or bulbar urethra",
+"Umbilicus"
+],
+"answer": 2,
+"explanation": "The usual fistula in boys.",
+"why": [
+"It is not a derivative of the cloaca.",
+"It is not the usual site.",
+"The usual fistula in boys.",
+"This is the site of a vitelline fistula."
+],
+"links": [],
+"id": "C67a"
+},
+{
+"stem": "The defect arose when the cloaca was divided by the:",
+"options": [
+"Septum transversum",
+"Urorectal septum",
+"Septum primum",
+"Pleuroperitoneal membrane"
+],
+"answer": 1,
+"explanation": "It should reach the cloacal membrane in week 7.",
+"why": [
+"It forms part of the diaphragm.",
+"It should reach the cloacal membrane in week 7.",
+"It lies in the atrium.",
+"It lies in the diaphragm."
+],
+"links": [],
+"id": "C67b"
+},
+{
+"stem": "The first operation is usually a:",
+"options": [
+"Colostomy",
+"Removal of the rectum",
+"Dilatation of the anus",
+"Pyloromyotomy"
+],
+"answer": 0,
+"explanation": "The repair follows when the anatomy is known.",
+"why": [
+"The repair follows when the anatomy is known.",
+"It must be saved.",
+"There is none.",
+"It is for the stomach."
+],
+"links": [],
+"id": "C67c"
+}
+],
+"key": "A flat bottom and meconium in the urine point to a high type; the kidneys, spine and heart are examined too.",
+"id": "C67",
+"see": [
+"a:anorectal",
+"a:arfistula",
+"a:cloaca"
+]
+},
+{
+"region": "gut",
+"title": "Double bubble in a baby of 3 days",
+"scenario": "A baby vomits soon after birth. The film shows two bubbles, and a little gas below. At operation pancreas surrounds the second part of the duodenum.",
+"questions": [
+{
+"stem": "The ring forms when the:",
+"options": [
+"Ventral bud passes round both sides",
+"Dorsal bud disappears",
+"Spleen fuses with the pancreas",
+"Midgut fails to return"
+],
+"answer": 0,
+"explanation": "Its two parts enclose the duodenum.",
+"why": [
+"Its two parts enclose the duodenum.",
+"The body and tail would be absent.",
+"It lies at the tail.",
+"It gives omphalocele."
+],
+"links": [],
+"id": "C68a"
+},
+{
+"stem": "The surgeon does not cut the ring because:",
+"options": [
+"The ring is bone",
+"It contains the aorta",
+"It will vanish later",
+"A pancreatic duct runs in it"
+],
+"answer": 3,
+"explanation": "Leakage and fistula would follow.",
+"why": [
+"It is gland tissue.",
+"The aorta lies behind.",
+"It stays.",
+"Leakage and fistula would follow."
+],
+"links": [],
+"id": "C68b"
+},
+{
+"stem": "He joins instead:",
+"options": [
+"Stomach to colon",
+"Jejunum to skin",
+"Duodenum to duodenum above and below",
+"Bile duct to stomach"
+],
+"answer": 2,
+"explanation": "The ring is bypassed.",
+"why": [
+"It would cause malabsorption.",
+"It is not needed.",
+"The ring is bypassed.",
+"It is not needed."
+],
+"links": [],
+"id": "C68c"
+}
+],
+"key": "Annular pancreas may be silent until adult life; at birth it behaves like duodenal atresia.",
+"id": "C68",
+"see": [
+"a:annpanc",
+"a:duodatresia"
+]
+},
+{
+"region": "uro",
+"title": "Urine from the belly button",
+"scenario": "A newborn's umbilicus keeps leaking clear fluid that tests positive for urea.",
+"questions": [
+{
+"stem": "The diagnosis is:",
+"options": [
+"Vitelline fistula",
+"Patent urachus",
+"Omphalocele",
+"Umbilical hernia",
+"Gastroschisis"
+],
+"answer": 1,
+"explanation": "A connection between bladder and umbilicus.",
+"links": [],
+"id": "C30a"
+},
+{
+"stem": "The urachus derives from the:",
+"options": [
+"Vitelline duct",
+"Allantois",
+"Mesonephric duct",
+"Cloaca",
+"Ureteric bud"
+],
+"answer": 1,
+"explanation": "It normally becomes the median umbilical ligament.",
+"links": [],
+"id": "C30b"
+},
+{
+"stem": "A vitelline fistula would discharge:",
+"options": [
+"Urine",
+"Faecal material",
+"Blood",
+"Pus only",
+"Milk"
+],
+"answer": 1,
+"explanation": "It connects ileum to umbilicus.",
+"links": [],
+"id": "C30c"
+}
+],
+"key": "A patent urachus (allantois remnant) leaks urine at the umbilicus; a vitelline fistula leaks bowel contents.",
+"id": "C30",
+"see": [
+"a:urachus"
+]
+},
+{
+"region": "uro",
+"title": "A kidney low in the abdomen",
+"scenario": "A CT scan for abdominal pain in a woman with Turner syndrome shows the kidneys fused at their lower poles and lying lower than normal.",
+"questions": [
+{
+"stem": "The anomaly is:",
+"options": [
+"Pelvic kidney",
+"Horseshoe kidney",
+"Renal agenesis",
+"Polycystic kidney",
+"Duplex kidney"
+],
+"answer": 1,
+"explanation": "Fusion of lower poles.",
+"links": [],
+"id": "C31a"
+},
+{
+"stem": "Its ascent was blocked by the:",
+"options": [
+"SMA",
+"Inferior mesenteric artery",
+"Coeliac",
+"Renal vein",
+"Aorta"
+],
+"answer": 1,
+"explanation": "The isthmus catches under the IMA.",
+"links": [],
+"id": "C31b"
+},
+{
+"stem": "Complications include:",
+"options": [
+"Heart defects",
+"Obstruction, infection and stones",
+"Liver failure",
+"Infertility",
+"Deafness"
+],
+"answer": 1,
+"explanation": "Ureters pass over the isthmus.",
+"links": [],
+"id": "C31c"
+}
+],
+"key": "Horseshoe kidney is fused lower poles trapped under the IMA; associated with Turner syndrome.",
+"id": "C31",
+"see": [
+"a:kidneyasc",
+"e:17"
+]
+},
+{
+"region": "uro",
+"title": "A boy with a poor urine stream",
+"scenario": "A newborn boy has a distended bladder, poor stream and bilateral hydronephrosis. There was oligohydramnios.",
+"questions": [
+{
+"stem": "The likely cause is:",
+"options": [
+"Vesicoureteric reflux",
+"Posterior urethral valves",
+"UPJ obstruction",
+"Renal agenesis",
+"Wilms tumour"
+],
+"answer": 1,
+"explanation": "Obstructing folds in the posterior urethra.",
+"links": [],
+"id": "C32a"
+},
+{
+"stem": "Oligohydramnios occurred because:",
+"options": [
+"Of placental failure",
+"Fetal urine could not leave the bladder",
+"Of infection",
+"Of maternal dehydration",
+"Of twins"
+],
+"answer": 1,
+"explanation": "Urine is the main source of fluid later in pregnancy.",
+"links": [],
+"id": "C32b"
+},
+{
+"stem": "Long-term risk includes:",
+"options": [
+"Liver failure",
+"Chronic kidney damage",
+"Heart failure",
+"Bone fractures",
+"Blindness"
+],
+"answer": 1,
+"explanation": "Back pressure damages developing kidneys.",
+"links": [],
+"id": "C32c"
+}
+],
+"key": "Posterior urethral valves in boys cause bladder outlet obstruction, hydronephrosis and oligohydramnios with possible lung hypoplasia.",
+"id": "C32",
+"see": [
+"a:puv"
+]
+},
+{
+"region": "uro",
+"title": "Swollen kidney before birth",
+"scenario": "At 30 weeks one kidney of a boy has a wide pelvis of 18 mm. The ureter cannot be seen, and the bladder is normal.",
+"questions": [
+{
+"stem": "The most common cause is obstruction at the:",
+"options": [
+"Bladder neck",
+"External urethral opening",
+"Junction of renal pelvis and ureter",
+"Renal artery"
+],
+"answer": 2,
+"explanation": "The ureter below is not wide.",
+"why": [
+"Both sides and the bladder would be affected.",
+"Both sides would be affected.",
+"The ureter below is not wide.",
+"It does not carry urine."
+],
+"links": [],
+"id": "C69a"
+},
+{
+"stem": "This junction is formed where the ureteric bud:",
+"options": [
+"Meets the paramesonephric duct",
+"Changes from solid to hollow last",
+"Enters the liver",
+"Leaves the allantois"
+],
+"answer": 1,
+"explanation": "Faulty canalization or muscle narrows it.",
+"why": [
+"They do not join.",
+"Faulty canalization or muscle narrows it.",
+"It never does.",
+"It arises from the mesonephric duct."
+],
+"links": [],
+"id": "C69b"
+},
+{
+"stem": "After birth the baby needs:",
+"options": [
+"Ultrasound and a drainage scan",
+"Removal of the kidney at once",
+"Dialysis",
+"No control"
+],
+"answer": 0,
+"explanation": "They show whether function is at risk.",
+"why": [
+"They show whether function is at risk.",
+"Most kidneys recover.",
+"The other kidney works.",
+"Function can be lost silently."
+],
+"links": [],
+"id": "C69c"
+}
+],
+"key": "Most fetal hydronephrosis improves without surgery, but it has to be followed.",
+"id": "C69",
+"see": [
+"a:pujo",
+"a:vur"
+]
+},
+{
+"region": "uro",
+"title": "Fever in a small girl",
+"scenario": "A girl of 2 has her third urinary infection with fever. A scan shows a scar in the upper pole of the right kidney.",
+"questions": [
+{
+"stem": "The first suspicion is:",
+"options": [
+"Reflux of urine from bladder to kidney",
+"Renal agenesis",
+"Wilms tumour",
+"Horseshoe kidney only"
+],
+"answer": 0,
+"explanation": "Infected urine reaches the kidney.",
+"why": [
+"Infected urine reaches the kidney.",
+"The kidney is present.",
+"It is a mass.",
+"It does not explain the scar."
+],
+"links": [],
+"id": "C70a"
+},
+{
+"stem": "The normal valve depends on the:",
+"options": [
+"Muscle of the kidney pelvis",
+"Prostate",
+"External sphincter",
+"Oblique course of the ureter in the bladder wall"
+],
+"answer": 3,
+"explanation": "It is pressed shut when the bladder fills.",
+"why": [
+"It moves urine down.",
+"She has none.",
+"It closes the urethra.",
+"It is pressed shut when the bladder fills."
+],
+"links": [],
+"id": "C70b"
+},
+{
+"stem": "The tunnel is too short when the ureteric bud arises:",
+"options": [
+"From the paramesonephric duct",
+"In week 12",
+"Too close to the cloaca",
+"From the allantois"
+],
+"answer": 2,
+"explanation": "The opening is moved too far to the side.",
+"why": [
+"It never does.",
+"It arises in week 5.",
+"The opening is moved too far to the side.",
+"It never does."
+],
+"links": [],
+"id": "C70c"
+}
+],
+"key": "Reflux often disappears with growth, as the tunnel becomes longer.",
+"id": "C70",
+"see": [
+"a:vur",
+"a:trigone"
+]
+},
+{
+"region": "uro",
+"title": "Only one kidney works",
+"scenario": "A fetus has several cysts of different size on the left, without a normal kidney outline. The right kidney is large. Amniotic fluid is normal.",
+"questions": [
+{
+"stem": "The left side is a:",
+"options": [
+"Recessive polycystic kidney",
+"Dominant polycystic kidney",
+"Multicystic dysplastic kidney",
+"Hydronephrosis"
+],
+"answer": 2,
+"explanation": "It has no function.",
+"why": [
+"Both sides are large and bright.",
+"Cysts usually appear in adult life.",
+"It has no function.",
+"The cysts would be joined."
+],
+"links": [],
+"id": "C71a"
+},
+{
+"stem": "It arises when:",
+"options": [
+"The kidney does not ascend",
+"Bud and mesenchyme do not signal properly",
+"The urachus stays open",
+"The renal artery is double"
+],
+"answer": 1,
+"explanation": "Nephrons fail to form.",
+"why": [
+"It would be normal, but low.",
+"Nephrons fail to form.",
+"It concerns the bladder.",
+"It is a common variation."
+],
+"links": [],
+"id": "C71b"
+},
+{
+"stem": "The outlook is good because:",
+"options": [
+"The other kidney grows and takes over",
+"The cysts become nephrons",
+"The child needs only half the function for one year",
+"Dialysis is started"
+],
+"answer": 0,
+"explanation": "Its reflux and drainage are checked.",
+"why": [
+"Its reflux and drainage are checked.",
+"They shrink.",
+"It needs one good kidney for life.",
+"It is not needed."
+],
+"links": [],
+"id": "C71c"
+}
+],
+"key": "Unilateral disease is mild; bilateral multicystic kidneys lead to the Potter sequence.",
+"id": "C71",
+"see": [
+"a:mcdk",
+"a:budbranch"
+]
+},
+{
+"region": "uro",
+"title": "Bladder open at birth",
+"scenario": "A boy is born with a red moist area below the umbilicus from which urine drips. The penis is short, and its upper side is open.",
+"questions": [
+{
+"stem": "The defects are:",
+"options": [
+"Bladder exstrophy with epispadias",
+"Hypospadias with a urachus",
+"Gastroschisis",
+"Prune belly syndrome"
+],
+"answer": 0,
+"explanation": "The front wall and the dorsal urethra are open.",
+"why": [
+"The front wall and the dorsal urethra are open.",
+"The opening lies below.",
+"Bowel would be seen.",
+"The skin is closed and wrinkled."
+],
+"links": [],
+"id": "C72a"
+},
+{
+"stem": "The pubic bones are:",
+"options": [
+"Fused early",
+"Absent",
+"Normal",
+"Wide apart"
+],
+"answer": 3,
+"explanation": "The lower wall did not close.",
+"why": [
+"They are not.",
+"They are present.",
+"They are separated.",
+"The lower wall did not close."
+],
+"links": [],
+"id": "C72b"
+},
+{
+"stem": "A long-term risk of the exposed mucosa is:",
+"options": [
+"Wilms tumour",
+"Testicular torsion",
+"Cancer of the bladder",
+"Leukaemia"
+],
+"answer": 2,
+"explanation": "Adenocarcinoma after chronic irritation.",
+"why": [
+"It comes from nephrogenic rests.",
+"It is not related.",
+"Adenocarcinoma after chronic irritation.",
+"It is not related."
+],
+"links": [],
+"id": "C72c"
+}
+],
+"key": "The bladder is covered and closed in the first days, and continence is built up step by step.",
+"id": "C72",
+"see": [
+"a:exstrophy",
+"a:cloaca"
+]
+},
+{
+"region": "genital",
+"title": "Ambiguous genitalia in a newborn",
+"scenario": "A newborn has enlarged clitoris and fused labioscrotal folds. Karyotype is 46,XX. Ultrasound shows a uterus and ovaries. Sodium is low and potassium high on day 10.",
+"questions": [
+{
+"stem": "The diagnosis is:",
+"options": [
+"Androgen insensitivity",
+"Congenital adrenal hyperplasia (21-hydroxylase deficiency)",
+"Turner syndrome",
+"5-alpha-reductase deficiency",
+"Klinefelter"
+],
+"answer": 1,
+"explanation": "Excess adrenal androgens virilise.",
+"links": [],
+"id": "C33a"
+},
+{
+"stem": "Internal ducts are normal female because:",
+"options": [
+"AMH is absent and Wolffian ducts need local testosterone",
+"Of oestrogen",
+"Of SRY",
+"Of cortisol",
+"Of progesterone"
+],
+"answer": 0,
+"explanation": "No testis means no AMH, so Müllerian ducts persist.",
+"links": [],
+"id": "C33b"
+},
+{
+"stem": "The electrolyte disturbance reflects lack of:",
+"options": [
+"Cortisol only",
+"Aldosterone",
+"Insulin",
+"ADH",
+"PTH"
+],
+"answer": 1,
+"explanation": "Salt-wasting crisis needs urgent treatment.",
+"links": [],
+"id": "C33c"
+}
+],
+"key": "CAH in 46,XX infants causes virilised external genitalia with normal internal organs; salt wasting can be life-threatening.",
+"id": "C33",
+"see": [
+"a:cah",
+"a:cahpath"
+]
+},
+{
+"region": "genital",
+"title": "Primary amenorrhoea in a tall girl",
+"scenario": "A 16-year-old girl with normal breast development has not menstruated. She has scant pubic hair. Examination shows a short blind vagina and inguinal masses. Karyotype is 46,XY.",
+"questions": [
+{
+"stem": "The diagnosis is:",
+"options": [
+"Turner syndrome",
+"Complete androgen insensitivity",
+"CAH",
+"MRKH syndrome",
+"Klinefelter"
+],
+"answer": 1,
+"explanation": "Testes present, androgen receptors non-functional.",
+"links": [],
+"id": "C34a"
+},
+{
+"stem": "Why is there no uterus?",
+"options": [
+"Oestrogen deficiency",
+"Testes secreted AMH, so Müllerian ducts regressed",
+"Testosterone acted",
+"SRY absent",
+"Infection"
+],
+"answer": 1,
+"explanation": "AMH acts normally.",
+"links": [],
+"id": "C34b"
+},
+{
+"stem": "Breasts develop because:",
+"options": [
+"Of progesterone",
+"Testosterone is converted to oestrogen",
+"Of prolactin",
+"Of growth hormone",
+"Of ovaries"
+],
+"answer": 1,
+"explanation": "Aromatisation of testosterone.",
+"links": [],
+"id": "C34c"
+}
+],
+"key": "Complete androgen insensitivity: 46,XY with testes, female external genitalia and no uterus; gonads carry tumour risk.",
+"id": "C34",
+"see": [
+"a:ais"
+]
+},
+{
+"region": "genital",
+"title": "Urinary opening on the underside",
+"scenario": "A newborn boy's urethral opening is on the ventral surface of the penis near the corona, with a downward curvature.",
+"questions": [
+{
+"stem": "The anomaly is:",
+"options": [
+"Epispadias",
+"Hypospadias",
+"Micropenis",
+"Phimosis",
+"Cryptorchidism"
+],
+"answer": 1,
+"explanation": "In hypospadias the opening is on the ventral surface; in epispadias it is on the dorsum.",
+"links": [],
+"id": "C35a"
+},
+{
+"stem": "It results from failure of fusion of the:",
+"options": [
+"Labioscrotal folds",
+"Urethral folds",
+"Genital tubercle",
+"Mesonephric ducts",
+"Paramesonephric ducts"
+],
+"answer": 1,
+"explanation": "Urethral folds close the penile urethra.",
+"links": [],
+"id": "C35b"
+},
+{
+"stem": "Circumcision is avoided before repair because:",
+"options": [
+"Of infection risk",
+"Foreskin is used in surgical reconstruction",
+"It is painful",
+"Of bleeding",
+"Of religion"
+],
+"answer": 1,
+"explanation": "The prepuce provides tissue.",
+"links": [],
+"id": "C35c"
+}
+],
+"key": "Hypospadias is failure of urethral fold fusion; foreskin is preserved for repair.",
+"id": "C35",
+"see": [
+"a:hypospadias"
+]
+},
+{
+"region": "genital",
+"title": "Empty scrotum",
+"scenario": "A 1-year-old boy's right testis is not in the scrotum and cannot be brought down; it is felt in the inguinal canal.",
+"questions": [
+{
+"stem": "Testicular descent is guided by the:",
+"options": [
+"Processus vaginalis only",
+"Gubernaculum",
+"Spermatic cord",
+"Cremaster",
+"Vas deferens"
+],
+"answer": 1,
+"explanation": "It anchors the testis to the scrotum.",
+"links": [],
+"id": "C36a"
+},
+{
+"stem": "Untreated, the risks include:",
+"options": [
+"Kidney failure",
+"Infertility and testicular cancer",
+"Hernia only",
+"Hydrocele",
+"Prostate cancer"
+],
+"answer": 1,
+"explanation": "Higher temperature harms spermatogenesis.",
+"links": [],
+"id": "C36b"
+},
+{
+"stem": "The usual treatment is:",
+"options": [
+"Hormones only",
+"Orchidopexy before 18 months",
+"Waiting until puberty",
+"Removal",
+"Nothing"
+],
+"answer": 1,
+"explanation": "Early surgery preserves function.",
+"links": [],
+"id": "C36c"
+}
+],
+"key": "Cryptorchidism: failure of descent guided by the gubernaculum; orchidopexy reduces infertility and helps detect cancer.",
+"id": "C36",
+"see": [
+"a:testdesc",
+"a:cryptsites"
+]
+},
+{
+"region": "genital",
+"title": "No periods at 17",
+"scenario": "A girl of 17 has normal breasts and pubic hair but no periods. The vagina is a short pouch. Hormone levels are normal and the karyotype is 46,XX.",
+"questions": [
+{
+"stem": "The most likely diagnosis is:",
+"options": [
+"Androgen insensitivity",
+"Turner syndrome",
+"Agenesis of the paramesonephric ducts",
+"Imperforate hymen"
+],
+"answer": 2,
+"explanation": "Mayer-Rokitansky-Küster-Hauser syndrome.",
+"why": [
+"The karyotype is XY and pubic hair is scant.",
+"Breasts would not develop.",
+"Mayer-Rokitansky-Küster-Hauser syndrome.",
+"There would be monthly pain and a bulge."
+],
+"links": [],
+"id": "C73a"
+},
+{
+"stem": "Her ovaries are normal because they come from the:",
+"options": [
+"Paramesonephric ducts",
+"Genital ridge and germ cells",
+"Urogenital sinus",
+"Mesonephric ducts"
+],
+"answer": 1,
+"explanation": "Their origin is separate from the ducts.",
+"why": [
+"They give tubes, uterus and upper vagina.",
+"Their origin is separate from the ducts.",
+"It gives the lower vagina.",
+"They regress."
+],
+"links": [],
+"id": "C73b"
+},
+{
+"stem": "Which organ is examined because its defects are frequent?",
+"options": [
+"Kidneys",
+"Thyroid",
+"Spleen",
+"Pancreas"
+],
+"answer": 0,
+"explanation": "About a third have one kidney missing or misplaced.",
+"why": [
+"About a third have one kidney missing or misplaced.",
+"It is not linked.",
+"It is not linked.",
+"It is not linked."
+],
+"links": [],
+"id": "C73c"
+}
+],
+"key": "A vagina can be formed by dilators or surgery when she wishes; counselling and support are as important as the operation.",
+"id": "C73",
+"see": [
+"a:mrkh",
+"a:twoducts"
+]
+},
+{
+"region": "genital",
+"title": "Pain every month without bleeding",
+"scenario": "A girl of 13 has pain low in the abdomen for a few days each month. Now she cannot pass urine. A bluish bulge is seen between the labia.",
+"questions": [
+{
+"stem": "The bulge contains:",
+"options": [
+"Old menstrual blood",
+"Urine",
+"Bowel",
+"Amniotic fluid"
+],
+"answer": 0,
+"explanation": "Haematocolpos behind a closed hymen.",
+"why": [
+"Haematocolpos behind a closed hymen.",
+"The bladder is pressed from behind.",
+"It is not there.",
+"She is not pregnant."
+],
+"links": [],
+"id": "C74a"
+},
+{
+"stem": "The hymen forms where the:",
+"options": [
+"Uterus meets the tube",
+"Ureter meets the bladder",
+"Rectum meets the anal canal",
+"Vaginal plate meets the urogenital sinus"
+],
+"answer": 3,
+"explanation": "Its centre normally breaks down.",
+"why": [
+"It lies higher.",
+"It lies in front.",
+"It lies behind.",
+"Its centre normally breaks down."
+],
+"links": [],
+"id": "C74b"
+},
+{
+"stem": "The treatment is:",
+"options": [
+"Removal of the uterus",
+"Hormones to stop puberty",
+"A small cut through the membrane",
+"Antibiotics only"
+],
+"answer": 2,
+"explanation": "Drainage relieves the pain.",
+"why": [
+"It is normal.",
+"They do not open the way.",
+"Drainage relieves the pain.",
+"There is no infection."
+],
+"links": [],
+"id": "C74c"
+}
+],
+"key": "Cyclic pain with absent periods means obstruction until it is excluded.",
+"id": "C74",
+"see": [
+"a:hymen"
+]
+},
+{
+"region": "genital",
+"title": "A uterus found in a boy",
+"scenario": "During repair of a hernia in a boy of 1 year the surgeon finds a uterus and two tubes beside the testis. The penis is normal and the karyotype is 46,XY.",
+"questions": [
+{
+"stem": "Which hormone or receptor is missing?",
+"options": [
+"Testosterone",
+"5-alpha-reductase",
+"Anti-Müllerian hormone or its receptor",
+"Aldosterone"
+],
+"answer": 2,
+"explanation": "The paramesonephric ducts stayed.",
+"why": [
+"The penis is normal.",
+"The external genitalia would be female-like.",
+"The paramesonephric ducts stayed.",
+"It regulates salt."
+],
+"links": [],
+"id": "C75a"
+},
+{
+"stem": "The hormone is normally secreted by:",
+"options": [
+"Leydig cells",
+"Sertoli cells",
+"Theca cells",
+"The placenta"
+],
+"answer": 1,
+"explanation": "From about week 7 to 8.",
+"why": [
+"They make testosterone.",
+"From about week 7 to 8.",
+"They lie in the ovary.",
+"It makes hCG."
+],
+"links": [],
+"id": "C75b"
+},
+{
+"stem": "The testes should be:",
+"options": [
+"Brought into the scrotum and watched",
+"Removed at once",
+"Left in the abdomen",
+"Replaced by implants"
+],
+"answer": 0,
+"explanation": "Fertility and tumour risk depend on it.",
+"why": [
+"Fertility and tumour risk depend on it.",
+"They can work normally.",
+"Germ cells would be lost.",
+"They are not needed."
+],
+"links": [],
+"id": "C75c"
+}
+],
+"key": "Persistent Müllerian duct syndrome is often found by chance during surgery for hernia or undescended testis.",
+"id": "C75",
+"see": [
+"a:pmds",
+"a:maleducts"
+]
+},
+{
+"region": "limbs",
+"title": "Short limbs and a large head",
+"scenario": "A newborn has short arms and legs, a large head with frontal bossing and a normal-length trunk. Both parents are of average height.",
+"questions": [
+{
+"stem": "The diagnosis is:",
+"options": [
+"Osteogenesis imperfecta",
+"Achondroplasia",
+"Turner syndrome",
+"Marfan syndrome",
+"Rickets"
+],
+"answer": 1,
+"explanation": "Most cases are new mutations.",
+"links": [],
+"id": "C37a"
+},
+{
+"stem": "The mutation activates:",
+"options": [
+"Collagen",
+"FGFR3",
+"Fibrillin",
+"SOX9",
+"RUNX2"
+],
+"answer": 1,
+"explanation": "Growth plate proliferation is inhibited.",
+"links": [],
+"id": "C37b"
+},
+{
+"stem": "Inheritance when passed on is:",
+"options": [
+"Autosomal recessive",
+"Autosomal dominant",
+"X-linked",
+"Mitochondrial",
+"Polygenic"
+],
+"answer": 1,
+"explanation": "Paternal age is a risk factor for new mutations.",
+"links": [],
+"id": "C37c"
+}
+],
+"key": "Achondroplasia: activating FGFR3 mutation slows endochondral bone growth; autosomal dominant, often de novo.",
+"id": "C37",
+"see": [
+"a:achondro"
+]
+},
+{
+"region": "limbs",
+"title": "A baby's hip clicks",
+"scenario": "On newborn examination, a firstborn girl delivered by breech has a clunk when the hip is abducted and pushed forward.",
+"questions": [
+{
+"stem": "The condition is:",
+"options": [
+"Clubfoot",
+"Developmental dysplasia of the hip",
+"Perthes disease",
+"Fracture",
+"Infection"
+],
+"answer": 1,
+"explanation": "The hip is unstable.",
+"links": [],
+"id": "C38a"
+},
+{
+"stem": "Which test was positive?",
+"options": [
+"Trendelenburg",
+"Ortolani (relocation of a dislocated hip)",
+"Lachman",
+"McMurray",
+"Thomas"
+],
+"answer": 1,
+"explanation": "Barlow tests for dislocatability.",
+"links": [],
+"id": "C38b"
+},
+{
+"stem": "Diagnosis is confirmed by:",
+"options": [
+"X-ray at birth",
+"Hip ultrasound",
+"Blood tests",
+"MRI always",
+"CT"
+],
+"answer": 1,
+"explanation": "The femoral head is cartilaginous at birth.",
+"links": [],
+"id": "C38c"
+}
+],
+"key": "Developmental dysplasia of the hip is commoner in girls, breech births and firstborns; ultrasound confirms and a harness treats.",
+"id": "C38",
+"see": [
+"a:ddh"
+]
+},
+{
+"region": "limbs",
+"title": "Limb defects after a drug",
+"scenario": "A baby is born with hands arising directly from the shoulders. The mother took a sedative for morning sickness in weeks 4 to 6.",
+"questions": [
+{
+"stem": "This limb defect is called:",
+"options": [
+"Amelia",
+"Phocomelia",
+"Syndactyly",
+"Polydactyly",
+"Brachydactyly"
+],
+"answer": 1,
+"explanation": "Long bones are missing.",
+"links": [],
+"id": "C39a"
+},
+{
+"stem": "The drug was most likely:",
+"options": [
+"Paracetamol",
+"Thalidomide",
+"Folic acid",
+"Insulin",
+"Penicillin"
+],
+"answer": 1,
+"explanation": "A classic teratogen.",
+"links": [],
+"id": "C39b"
+},
+{
+"stem": "Why does timing matter?",
+"options": [
+"The drug was stronger",
+"Weeks 4 to 6 are the critical period of limb development",
+"Placenta absent",
+"Limbs form after birth",
+"Kidneys were affected"
+],
+"answer": 1,
+"explanation": "Teratogens act during organogenesis.",
+"links": [],
+"id": "C39c"
+}
+],
+"key": "Thalidomide in weeks 4 to 6 causes phocomelia, illustrating critical periods in organogenesis.",
+"id": "C39",
+"see": [
+"a:thalidays",
+"e:13"
+]
+},
+{
+"region": "limbs",
+"title": "A head that grows long",
+"scenario": "A boy of 4 months has a long, narrow head with a ridge along the midline. He develops normally.",
+"questions": [
+{
+"stem": "Which suture closed too early?",
+"options": [
+"Sagittal",
+"Coronal on both sides",
+"Metopic",
+"Lambdoid"
+],
+"answer": 0,
+"explanation": "Growth to the sides has stopped.",
+"why": [
+"Growth to the sides has stopped.",
+"The head would be short and high.",
+"The forehead would be a triangle.",
+"The back would be flat."
+],
+"links": [],
+"id": "C76a"
+},
+{
+"stem": "The bones of the vault form by:",
+"options": [
+"Endochondral ossification",
+"Ossification of arch cartilage",
+"Fusion of somites",
+"Intramembranous ossification"
+],
+"answer": 3,
+"explanation": "They have no cartilage model.",
+"why": [
+"It forms the skull base.",
+"It gives ear bones and hyoid.",
+"It gives part of the occiput and spine.",
+"They have no cartilage model."
+],
+"links": [],
+"id": "C76b"
+},
+{
+"stem": "How can one tell it from flattening by position?",
+"options": [
+"The child cannot hear",
+"The fontanelles are absent in both",
+"A ridge is felt over the closed suture",
+"It improves with a pillow"
+],
+"answer": 2,
+"explanation": "In positional flattening the sutures are open.",
+"why": [
+"Hearing is normal in both.",
+"They are often open.",
+"In positional flattening the sutures are open.",
+"Positional flattening improves with changed position."
+],
+"links": [],
+"id": "C76c"
+}
+],
+"key": "One closed suture changes the shape of the head; several can raise the pressure and need early surgery.",
+"id": "C76",
+"see": [
+"a:cranio",
+"a:skull"
+]
+},
+{
+"region": "limbs",
+"title": "A newborn with broken bones",
+"scenario": "A baby cries when moved. The film shows several fractures and callus. The sclerae are blue and the skull is soft.",
+"questions": [
+{
+"stem": "The abnormal protein is made mainly by:",
+"options": [
+"Chondrocytes",
+"Osteoclasts",
+"Osteoblasts",
+"Schwann cells"
+],
+"answer": 2,
+"explanation": "They secrete type I collagen.",
+"why": [
+"They make type II collagen.",
+"They break bone down.",
+"They secrete type I collagen.",
+"They make myelin."
+],
+"links": [],
+"id": "C77a"
+},
+{
+"stem": "What else can appear in later childhood or adult life?",
+"options": [
+"Loss of smell",
+"Loss of hearing",
+"Cystic kidneys",
+"Early puberty"
+],
+"answer": 1,
+"explanation": "The ear bones and stapes footplate are affected.",
+"why": [
+"It is not typical.",
+"The ear bones and stapes footplate are affected.",
+"It is not typical.",
+"It is not typical."
+],
+"links": [],
+"id": "C77b"
+},
+{
+"stem": "Which diagnosis must be considered carefully in an older infant with fractures?",
+"options": [
+"Non-accidental injury",
+"Rickets in every case",
+"Achondroplasia",
+"Clubfoot"
+],
+"answer": 0,
+"explanation": "Blue sclerae, family history and gene tests help to decide.",
+"why": [
+"Blue sclerae, family history and gene tests help to decide.",
+"It has typical growth plate signs.",
+"The bones are short, not brittle.",
+"The bones are not broken."
+],
+"links": [],
+"id": "C77c"
+}
+],
+"key": "Osteogenesis imperfecta is mostly dominant; severe forms often arise as new mutations.",
+"id": "C77",
+"see": [
+"a:oi",
+"a:ossification"
+]
+},
+{
+"region": "limbs",
+"title": "A turned-in foot",
+"scenario": "A newborn boy has a right foot that points down and in, and it cannot be brought to the normal position. The rest of the examination is normal.",
+"questions": [
+{
+"stem": "This finding is:",
+"options": [
+"A true clubfoot",
+"A positional foot",
+"A flat foot",
+"A cleft foot"
+],
+"answer": 0,
+"explanation": "It is rigid.",
+"why": [
+"It is rigid.",
+"It can be corrected by hand.",
+"The arch is low.",
+"The middle rays are missing."
+],
+"links": [],
+"id": "C78a"
+},
+{
+"stem": "The first treatment is:",
+"options": [
+"Operation at 5 years",
+"Shoes only",
+"No treatment",
+"Weekly casts from the first weeks"
+],
+"answer": 3,
+"explanation": "Ponseti method.",
+"why": [
+"It is too late.",
+"They do not correct it.",
+"He would walk on the edge of the foot.",
+"Ponseti method."
+],
+"links": [],
+"id": "C78b"
+},
+{
+"stem": "Which examination must not be forgotten?",
+"options": [
+"Heart catheter",
+"Bone marrow",
+"Spine and hips",
+"Colonoscopy"
+],
+"answer": 2,
+"explanation": "Spina bifida and hip dysplasia can be present.",
+"why": [
+"It is not needed.",
+"It is not needed.",
+"Spina bifida and hip dysplasia can be present.",
+"It is not needed."
+],
+"links": [],
+"id": "C78c"
+}
+],
+"key": "Clubfoot is common, about 1 in 1000 newborns, more often in boys, and casts correct most feet.",
+"id": "C78",
+"see": [
+"a:clubfoot",
+"a:limbrot",
+"e:21"
+]
+},
+{
+"region": "terat",
+"title": "A baby with cataracts and deafness",
+"scenario": "A newborn has cataracts, a continuous murmur and fails hearing screening. The mother had a rash with fever at 8 weeks of pregnancy and was not vaccinated.",
+"questions": [
+{
+"stem": "The infection was:",
+"options": [
+"Toxoplasmosis",
+"Rubella",
+"CMV",
+"Syphilis",
+"Herpes"
+],
+"answer": 1,
+"explanation": "Cataract, deafness and patent ductus arteriosus form the classic triad of congenital rubella.",
+"links": [],
+"id": "C40a"
+},
+{
+"stem": "The murmur is due to:",
+"options": [
+"VSD",
+"Patent ductus arteriosus",
+"ASD",
+"Coarctation",
+"Tetralogy"
+],
+"answer": 1,
+"explanation": "PDA and pulmonary stenosis are typical.",
+"links": [],
+"id": "C40b"
+},
+{
+"stem": "Prevention is:",
+"options": [
+"Antibiotics in pregnancy",
+"MMR vaccination before pregnancy",
+"Avoid cats",
+"Cook meat well",
+"Folic acid"
+],
+"answer": 1,
+"explanation": "Live vaccine is given before conception.",
+"links": [],
+"id": "C40c"
+}
+],
+"key": "Congenital rubella: cataracts, deafness and PDA, worst in the first trimester; prevented by vaccination.",
+"id": "C40",
+"see": [
+"a:torch"
+]
+},
+{
+"region": "terat",
+"title": "A small baby with a thin upper lip",
+"scenario": "A child with poor growth, learning difficulties and hyperactivity has short palpebral fissures, a smooth philtrum and thin upper lip. The mother drank heavily during pregnancy.",
+"questions": [
+{
+"stem": "The diagnosis is:",
+"options": [
+"Down syndrome",
+"Fetal alcohol syndrome",
+"Fragile X",
+"Turner",
+"DiGeorge"
+],
+"answer": 1,
+"explanation": "Characteristic facial features.",
+"links": [],
+"id": "C41a"
+},
+{
+"stem": "Alcohol harms the embryo partly by affecting:",
+"options": [
+"Kidneys only",
+"Neural crest cell migration and brain development",
+"Placental hormones only",
+"Limb buds only",
+"Lung surfactant"
+],
+"answer": 1,
+"explanation": "Midline facial structures and brain are affected.",
+"links": [],
+"id": "C41b"
+},
+{
+"stem": "Advice for pregnancy is:",
+"options": [
+"One drink a day is safe",
+"No safe amount of alcohol is known",
+"Only spirits are harmful",
+"Only the third trimester matters",
+"Wine is protective"
+],
+"answer": 1,
+"explanation": "Avoid alcohol entirely.",
+"links": [],
+"id": "C41c"
+}
+],
+"key": "Fetal alcohol syndrome is a preventable cause of intellectual disability with typical facial features and growth restriction.",
+"id": "C41",
+"see": [
+"a:fas"
+]
+},
+{
+"region": "terat",
+"title": "Epilepsy and pregnancy",
+"scenario": "A woman with epilepsy on sodium valproate plans pregnancy and asks about risks.",
+"questions": [
+{
+"stem": "Valproate most increases the risk of:",
+"options": [
+"Cataracts",
+"Neural tube defects and developmental delay",
+"Deafness",
+"Renal agenesis",
+"Cleft lip only"
+],
+"answer": 1,
+"explanation": "It is among the most teratogenic anticonvulsants.",
+"links": [],
+"id": "C42a"
+},
+{
+"stem": "Recommended before conception:",
+"options": [
+"Stop all drugs suddenly",
+"Review medication with a specialist and take high-dose folic acid",
+"Increase valproate",
+"Avoid pregnancy forever",
+"Take vitamin A"
+],
+"answer": 1,
+"explanation": "Switching to safer drugs may be possible.",
+"links": [],
+"id": "C42b"
+},
+{
+"stem": "The neural tube closes by:",
+"options": [
+"Week 2",
+"End of week 4",
+"Week 12",
+"Week 20",
+"Birth"
+],
+"answer": 1,
+"explanation": "Exposure in the first month matters most.",
+"links": [],
+"id": "C42c"
+}
+],
+"key": "Valproate is highly teratogenic; pre-pregnancy review and folic acid reduce neural tube defect risk.",
+"id": "C42",
+"see": [
+"a:drugsone"
+]
+},
+{
+"region": "terat",
+"title": "Small head after a trip",
+"scenario": "A woman had fever, rash and red eyes at 9 weeks after a journey to a tropical country. At 28 weeks the head of the fetus is far below the normal range, with bright spots in the brain.",
+"questions": [
+{
+"stem": "The most likely agent is:",
+"options": [
+"Toxoplasma",
+"Parvovirus",
+"Zika virus",
+"Varicella"
+],
+"answer": 2,
+"explanation": "It destroys neural progenitor cells.",
+"why": [
+"It gives hydrocephalus more often and does not come from mosquitoes.",
+"It gives anaemia and hydrops.",
+"It destroys neural progenitor cells.",
+"It gives skin scars and short limbs."
+],
+"links": [],
+"id": "C79a"
+},
+{
+"stem": "The bright spots are:",
+"options": [
+"Bleeding only",
+"Calcifications",
+"Fat",
+"Air"
+],
+"answer": 1,
+"explanation": "They mark destroyed tissue.",
+"why": [
+"It looks different.",
+"They mark destroyed tissue.",
+"It is not seen like this.",
+"It is not present."
+],
+"links": [],
+"id": "C79b"
+},
+{
+"stem": "Advice to couples who return from such an area is to:",
+"options": [
+"Wait before conception and use condoms",
+"Take folic acid instead",
+"Take antibiotics",
+"Be vaccinated against rubella only"
+],
+"answer": 0,
+"explanation": "The virus persists in semen for months.",
+"why": [
+"The virus persists in semen for months.",
+"It does not protect against the virus.",
+"They do not act on viruses.",
+"It is another virus."
+],
+"links": [],
+"id": "C79c"
+}
+],
+"key": "Zika virus was recognized as a teratogen in 2016; there is no specific treatment, so prevention counts.",
+"id": "C79",
+"see": [
+"a:torch",
+"a:microceph"
+]
+},
+{
+"region": "terat",
+"title": "A drug taken for epilepsy and one for acne",
+"scenario": "A woman stopped a drug for severe acne two weeks before a positive test. At 20 weeks the fetus has small low ears and a common arterial trunk.",
+"questions": [
+{
+"stem": "The drug was probably:",
+"options": [
+"Isotretinoin",
+"Amoxicillin",
+"Benzoyl peroxide on the skin",
+"Folic acid"
+],
+"answer": 0,
+"explanation": "It is a vitamin A derivative.",
+"why": [
+"It is a vitamin A derivative.",
+"It is considered safe.",
+"It is hardly absorbed.",
+"It protects."
+],
+"links": [],
+"id": "C80a"
+},
+{
+"stem": "The ears and the heart are both affected because both need:",
+"options": [
+"The same artery",
+"Endoderm of the hindgut",
+"The apical ectodermal ridge",
+"Cranial and cardiac neural crest"
+],
+"answer": 3,
+"explanation": "It fills the arches and divides the outflow.",
+"why": [
+"They have different supplies.",
+"It lies far away.",
+"It belongs to the limb.",
+"It fills the arches and divides the outflow."
+],
+"links": [],
+"id": "C80b"
+},
+{
+"stem": "Safe use of this drug in women requires:",
+"options": [
+"A lower dose in pregnancy",
+"Use only in the first trimester",
+"Reliable contraception and pregnancy tests",
+"Vitamin A tablets as well"
+],
+"answer": 2,
+"explanation": "From one month before until one month after.",
+"why": [
+"No dose is safe.",
+"It is the worst time.",
+"From one month before until one month after.",
+"They add to the harm."
+],
+"links": [],
+"id": "C80c"
+}
+],
+"key": "The critical days fall before many women know that they are pregnant; prevention must begin before treatment.",
+"id": "C80",
+"see": [
+"a:drugsone",
+"a:neuralcrest",
+"e:14"
+]
+}
+]
 }

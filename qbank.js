@@ -1,10 +1,11 @@
 /* Question bank: single-best-answer MCQs and clinical cases with explanations, by topic.
    Questions are original, written for this atlas (data-qbank/, English). Self-contained: wires its own panel. */
-import { t } from './i18n.js?v=e54';
+import { t, lang } from './i18n.js?v=e56';
 
 const $ = (s) => document.querySelector(s);
-const DIR = 'data-qbank/', VER = 'q2';
+const DIR = 'data-qbank/', VER = 'q3';
 let INDEX = null, CASES = null, api = null;
+const L = (e, a) => (lang() === 'ar' ? a : e);
 const S = { list: [], i: 0, score: 0, missed: [], answered: false, order: [], case: null };
 const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -29,6 +30,8 @@ export function qbLang() {
   if (CASES) csList();
   if ($('#quizMode .on')?.dataset.m === 'case') $('#quizStart').textContent = t('cs_random');
   if (!INDEX) return;
+  { const N = { '': ['Mixed', 'مختلط متدرج'], k: ['Knowledge', 'معرفة'], i: ['Pictures', 'صور ونماذج'], c: ['Clinical', 'إكلينيكي'], a: ['Advanced', 'متقدم'], x: ['My mistakes', 'أخطائي'] }; for (const b of $('#qbKind').children) b.textContent = L(...N[b.dataset.k]); }
+  $('#goQb i').textContent = INDEX.sets.reduce((a, s) => a + s.n, 0);
   for (const b of $('#qbSets').children) { const s = INDEX.sets.find(x => x.id === b.dataset.s); b.textContent = `${t('qs_' + s.id)} (${s.n})`; }
   if ($('#qbCard') && !$('#qbCard').hidden) render();
 }
@@ -37,9 +40,13 @@ export function qbLang() {
 export async function qbStart(len) {
   const ids = [...document.querySelectorAll('#qbSets .on')].map(b => b.dataset.s);
   const sets = await Promise.all(ids.map(id => get(INDEX.sets.find(s => s.id === id).file)));
-  const all = sets.flatMap(s => s.questions);
+  const all = sets.flatMap(s => s.questions), kind = document.querySelector('#qbKind .on')?.dataset.k || '';
+  let past = {}; try { past = JSON.parse(localStorage.getItem('embryo.done') || '{}').q || {}; } catch { /* storage blocked */ }
+  let pool = kind === 'x' ? all.filter(q => past[q.id] === 0) : kind ? all.filter(q => (q.kind || 'k') === kind) : all;
+  if (!pool.length) { $('#qbNote').textContent = kind === 'x' ? L('No mistakes are stored for these sets.', 'لا توجد أخطاء محفوظة في هذه المجموعات.') : L('These sets have no questions of this type.', 'لا توجد أسئلة من هذا النوع في هذه المجموعات.'); return; } $('#qbNote').textContent = '';
   S.case = null;
-  S.list = shuffle(all).slice(0, len); S.i = 0; S.score = 0; S.missed = [];
+  const fresh = shuffle(pool.slice()).sort((a, b) => (a.id in past) - (b.id in past)).slice(0, len), rank = { k: 0, i: 1, c: 2, a: 3 };   // new questions first, then from recall to reasoning
+  S.list = fresh.sort((a, b) => rank[a.kind || 'k'] - rank[b.kind || 'k']); S.i = 0; S.score = 0; S.missed = [];
   $('#qbEnd').hidden = true; $('#qbCard').hidden = false;
   next();
 }
@@ -82,17 +89,22 @@ function render() {
   $('#qbCase').hidden = !S.case;
   if (S.case) { $('#qbCaseT').textContent = `${t('cs_case', CASES.indexOf(S.case) + 1)} · ${S.case.title}`; $('#qbCaseS').textContent = S.case.scenario; }
   $('#qbStem').textContent = q.stem;
+  const pic = $('#qbPic'); if (pic.dataset.q !== q.id) {
+    pic.dataset.q = q.id; pic.hidden = !q.pic;
+    pic.innerHTML = q.pic ? `<div><img src="${esc(q.pic.src)}?v=q3" alt="${esc(q.pic.at ? L('Picture of the question; the structure is marked with X', 'صورة السؤال، والتركيب محدد بعلامة X') : L('Picture of the question', 'صورة السؤال'))}">${q.pic.at ? `<i style="left:${q.pic.at[0]}%;top:${q.pic.at[1]}%"><b>X</b></i>` : ''}</div><small dir="ltr">${q.pic.link ? `<a href="${esc(q.pic.link)}" target="_blank" rel="noopener">${esc(q.pic.cr)}</a>` : esc(q.pic.cr)}</small>` : '';
+  }
   const box = $('#qbOpts'); box.innerHTML = '';
   S.order.forEach((k) => {
     const b = document.createElement('button'); b.textContent = q.options[k]; b.dataset.k = k;
     b.onclick = () => answer(k);
+    if (S.answered && q.why) { const w = document.createElement('small'); w.textContent = q.why[k]; b.appendChild(w); }
     if (S.answered) { b.disabled = true; if (k === q.answer) b.classList.add('ok'); else if (k === S.picked) b.classList.add('bad'); }
     box.appendChild(b);
   });
   const fb = $('#qbFb');
   if (S.answered) {
     const ok = S.picked === q.answer;
-    fb.innerHTML = `<b class="${ok ? 'ok' : 'bad'}">${esc(ok ? t('correct') : t('qb_wrong', q.options[q.answer]))}</b><p>${esc(q.explanation)}</p>`;
+    fb.innerHTML = `<b class="${ok ? 'ok' : 'bad'}">${esc(ok ? t('correct') : t('qb_wrong', q.options[q.answer]))}</b>${q.why ? '' : `<p>${esc(q.explanation)}</p>`}`;
     if (q.links && q.links.length) {
       const s3 = document.createElement('button'); s3.className = 'link'; s3.textContent = t('qb_showimg');
       s3.onclick = () => { const i = $('#hSearch'); i.value = q.links[0]; i.dispatchEvent(new Event('input')); qbClose(); };
@@ -122,8 +134,14 @@ function end() {
   }
   $('#qbRetry').hidden = !S.missed.length || !!S.case;
   $('#qbKey').hidden = !S.case; $('#qbNextCase').hidden = !S.case;
-  if (S.case) { $('#qbKeyT').textContent = S.case.key; dispatchEvent(new CustomEvent('atlas:case', { detail: S.case.id })); }
+  if (S.case) { $('#qbKeyT').textContent = S.case.key; see(S.case); dispatchEvent(new CustomEvent('atlas:case', { detail: S.case.id })); }
 }
+/* a case leads to the animation of its defect and to the real embryo of the days concerned */
+function see(c) {
+  const box = $('#qbSee'); box.innerHTML = '';
+  for (const s of c.see || []) { const [k, v] = s.split(':'), b = document.createElement('button'); b.textContent = k === 'a' ? `${L('Animation', 'أنيميشن')}: ${(TT[v] || v).split(/[:(]/)[0].trim()}` : `${L('Real embryo of this period', 'جنين حقيقي من هذه الفترة')}: CS${v}`; b.onclick = () => { qbClose(); focusQb(null); location.hash = k === 'a' ? `anim=${v}` : `embryo=cs${v}`; }; box.appendChild(b); }
+}
+let TT = {}; import('./engine.js?v=e56').then(m => { TT = Object.fromEntries(m.ANIMS.map(a => [a.id, a.title])); });
 export function qbClose() { $('#qbCard').hidden = true; $('#qbEnd').hidden = true; }
 
 /* wire the card's own buttons once */
@@ -139,12 +157,13 @@ const load = () => ready || (ready = qbInit({}).catch((e) => { ready = null; con
 function mode(m) {
   for (const b of $('#quizMode').children) b.classList.toggle('on', b.dataset.m === m);
   const cs = m === 'case';
-  $('#qbSets').hidden = $('#qbSetsH').hidden = cs; $('#quizLen').hidden = $('#quizLenH').hidden = cs;
+  $('#qbSets').hidden = $('#qbSetsH').hidden = cs; $('#quizLen').hidden = $('#quizLenH').hidden = $('#qbKind').hidden = $('#qbNote').hidden = cs;
   $('#csList').hidden = $('#csListH').hidden = !cs;
   $('#quizStart').textContent = t(cs ? 'cs_random' : 'start_quiz');
   if (cs) load().then(() => csInit());
 }
 $('#quizMode').onclick = (e) => { const m = e.target.closest('button')?.dataset.m; if (m) mode(m); };
+$('#qbKind').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; for (const x of $('#qbKind').children) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); } $('#qbNote').textContent = ''; };
 $('#quizLen').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; for (const x of $('#quizLen').children) x.classList.toggle('on', x === b); };
 $('#quizStart').onclick = async () => {
   await load();
