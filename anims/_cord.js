@@ -1,9 +1,9 @@
 /* Shared parts for the nervous system animations 397-406: section of the spinal cord, nerve cells and impulses. The back is up. */
 import * as THREE from 'three';
-import { V, tissue, lerp } from '../anim.js?v=e52';
-import { MSlab, matte, vtube, slab } from './_repro.js?v=e52';
-import { closed } from './_hsec.js?v=e52';
-import { R, dots } from './_kit.js?v=e52';
+import { V, tissue, lerp } from '../anim.js?v=e54';
+import { MSlab, matte, vtube, slab } from './_repro.js?v=e54';
+import { closed } from './_hsec.js?v=e54';
+import { R, dots } from './_kit.js?v=e54';
 export const NC = { white: 0xf4e8cc, grey: 0xc89098, sens: 0x5a8ee0, mot: 0xe0605a, symp: 0xb070d8, crest: 0x37b877, canal: 0x3a2850, bone: 0xeadfcf, dura: 0x70a8d8, skin: 0xe8b8a0, musc: 0xc05058 };
 // right half listed from the front to the back, mirrored and closed
 export const sym = (P, n = 170) => closed([...P, ...P.filter(p => p[0] > 0.001).reverse().map(p => [-p[0], p[1]])], n);

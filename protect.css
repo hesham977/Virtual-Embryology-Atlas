@@ -1,6 +1,10 @@
 /* Copyright marks, shown only on original content, never on third-party images. */
 #qbCard::after{content:"© Prof. Hesham N. Mustafa";position:absolute;left:50%;top:50%;font-weight:700;white-space:nowrap;pointer-events:none;transform:translate(-50%,-50%) rotate(-18deg);font-size:clamp(17px,2.6vw,30px);opacity:.07;z-index:1}
 #aStage::after{content:"© Prof. Hesham N. Mustafa";position:absolute;left:50%;top:50%;font-weight:700;white-space:nowrap;pointer-events:none;transform:translate(-50%,-50%) rotate(-22deg);font-size:clamp(20px,4vw,46px);color:#fff;opacity:.10}
+/* the author's mark stands clearly in the corner, away from the structures */
+#aStage::before{content:"© Prof. Hesham N. Mustafa";position:absolute;right:12px;bottom:8px;z-index:2;font-size:11.5px;font-weight:600;letter-spacing:.2px;pointer-events:none;color:#f0cf93;opacity:.8;text-shadow:0 1px 3px rgba(0,0,0,.8)}
 /* Original content: no text selection, no printing. */
 #qbCard,#aStage,#aCap{-webkit-user-select:none;user-select:none}
 @media print{#qbCard,#aStage,#aCap{display:none!important}}
+
+#aText{-webkit-user-select:none;user-select:none} @media print{#aText{display:none!important}}

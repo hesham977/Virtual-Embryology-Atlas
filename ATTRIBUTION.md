@@ -8,7 +8,15 @@ All images come from [Wikimedia Commons](https://commons.wikimedia.org) and were
 
 ## 3D embryos
 
-Six human embryos of the Carnegie Collection (Carnegie stages 12, 14, 16, 18, 20 and 23), segmented by kbrowne from the Virtual Human Embryo project and published on [NIH 3D](https://3d.nih.gov) (entries 3DPX-016950 to 3DPX-016955) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adapted: vertices merged, meshes simplified and smoothed, stages 12–16 stretched 2.4× along the section axis to restore their proportions, and re-encoded.
+29 models of real human embryos, Carnegie stages 11 to 23, from three open collections. Each model shows its own source and licence in the atlas and on every saved picture.
+
+| Files (`data-embryo/3d`) | Stages | Source | Licence | Changes made for this atlas |
+|---|---|---|---|---|
+| `hd11` … `hd23` | 11–23 | [HDBR Atlas](https://hdbratlas.org), Human Developmental Biology Resource (Newcastle and UCL). Kerwin J et al. *J Anat* 2010;217:289–299; Gerrelli D et al. *Development* 2015;142:3073–3076 | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | meshes simplified, lightly smoothed, structures grouped and recoloured, re-encoded; stage 14 surface rebuilt from its own points to close small gaps |
+| `mr13` … `mr23`, `mv13` … `mv23` | 13–20, 22, 23 | Brad Smith, University of Michigan, [Multi-dimensional Human Embryo](https://humanembryo.embryo.brsimage.com/) (NIH award N01-HD-6-3257 P/G F003637); imaging at the Center for In Vivo Microscopy, Duke University; embryos of the Carnegie Collection | CC BY-NC-SA 4.0 | surfaces computed from the MRI and from its segmented organs, smoothed and simplified; slices cropped, contrast adjusted and packed in one picture for each embryo |
+| `cs12`, `cs14`, `cs16`, `cs18`, `cs20`, `cs23` | the same | kbrowne, [NIH 3D](https://3d.nih.gov) 3DPX-016950 to 3DPX-016955, from the Virtual Human Embryo project (Carnegie Collection) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | vertices merged, simplified and smoothed; stages 12–16 stretched 2.4× along the section axis to restore their proportions; re-encoded |
+
+The adapted HDBR and MRI models stay under CC BY-NC-SA 4.0: anyone may reuse them for non-commercial purposes with the same attribution and licence. Ages, lengths and features of the stages: Moore, Persaud and Torchia, *The Developing Human*, 10th ed., table 5-1; revised ages: O'Rahilly and Müller, *Cells Tissues Organs* 2010;192:73–84.
 
 ## Animations and code
 
@@ -830,3 +838,7 @@ In review: the vitelline duct of `cordmaking` runs inside the cord up to the cho
 `fluidcircle`, `twinmembranes`, `twinloss`, `daycalendar`, `bodyprop`, `tonsilpouch`: original 3D models, texts and layouts made for this atlas. Narration: synthetic voice (Kokoro TTS). Facts checked against Moore, *The Developing Human*, Langman's *Medical Embryology* and *Larsen's Human Embryology*; no pictures were taken from these books.
 
 In review: the somites and the caudal neuropore of `daycalendar` set at the right level; the umbilical cord shown from the first step of `fluidcircle`.
+
+## Development plan, part 1 (e54)
+
+New program parts: `stages.js`, `plus.js`, `engine.js`, a new `embryo3d.js`, `tools/check.py`; learning goals (`data-embryo/goals.json`) and the Arabic narration of the seven general animations (`data-embryo/ar.json`), written for this atlas.

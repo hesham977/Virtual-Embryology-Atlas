@@ -1,11 +1,11 @@
 /* ---------- 382. From the indifferent gonad to the testis (section) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e52';
-import { grow, dots, R } from './_kit.js?v=e52';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e52';
-import { finger, closed } from './_hsec.js?v=e52';
-import { pathTube, tipR } from './_gut.js?v=e52';
-import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO } from './_gonad.js?v=e52';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e54';
+import { grow, dots, R } from './_kit.js?v=e54';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e54';
+import { finger, closed } from './_hsec.js?v=e54';
+import { pathTube, tipR } from './_gut.js?v=e54';
+import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO } from './_gonad.js?v=e54';
 
 export default {
   id: 'testiscord', look: 'real', title: 'The testis: cords, rete, tunica albuginea and three kinds of cells', ch: 'Systemic embryology', sys: 'Genital system', dur: 82, poster: 0.38,

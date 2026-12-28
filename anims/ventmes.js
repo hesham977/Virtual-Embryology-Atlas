@@ -1,9 +1,9 @@
 /* ---------- 357. Lesser omentum and falciform ligament (seen from in front, the patient right on the viewer left) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e52';
-import { grow, dots, R } from './_kit.js?v=e52';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e52';
-import { finger, closed } from './_hsec.js?v=e52';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e54';
+import { grow, dots, R } from './_kit.js?v=e54';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e54';
+import { finger, closed } from './_hsec.js?v=e54';
 
 export default {
   id: 'ventmes', look: 'real', title: 'Lesser omentum, epiploic foramen and falciform ligament', ch: 'Systemic embryology', sys: 'Digestive system', dur: 82, poster: 0.45,

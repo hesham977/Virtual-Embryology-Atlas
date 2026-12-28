@@ -1,11 +1,11 @@
 /* ---------- 381. The indifferent gonad (section through one ridge, back at the top) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e52';
-import { grow, dots, R } from './_kit.js?v=e52';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e52';
-import { finger, closed } from './_hsec.js?v=e52';
-import { pathTube, tipR } from './_gut.js?v=e52';
-import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO } from './_gonad.js?v=e52';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e54';
+import { grow, dots, R } from './_kit.js?v=e54';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e54';
+import { finger, closed } from './_hsec.js?v=e54';
+import { pathTube, tipR } from './_gut.js?v=e54';
+import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO } from './_gonad.js?v=e54';
 
 export default {
   id: 'sexcord', look: 'real', title: 'The indifferent gonad: ridge, cords and germ cells', ch: 'Systemic embryology', sys: 'Genital system', dur: 80, poster: 0.55,

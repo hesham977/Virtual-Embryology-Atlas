@@ -1,8 +1,8 @@
 /* Shared parts for the brain and nerve animations 407-426. */
 import * as THREE from 'three';
-import { V, lerp, ss, tissue } from '../anim.js?v=e52';
-import { MSlab, matte, slab, vtube, holdCam } from './_repro.js?v=e52';
-import { closed } from './_hsec.js?v=e52';
+import { V, lerp, ss, tissue } from '../anim.js?v=e54';
+import { MSlab, matte, slab, vtube, holdCam } from './_repro.js?v=e54';
+import { closed } from './_hsec.js?v=e54';
 export const BC = { fore: 0xf0a878, mid: 0x78c088, hind: 0x7898e0, cord: 0xf0e4c0, wall: 0xe8b8b0, cav: 0x2a2440, csf: 0x4888c0, plex: 0xd84858, pia: 0xf0d070, bone: 0xeadfcf, crest: 0x37b877, plac: 0x4890f0, skin: 0xe8b8a0 };
 const area = (P) => P.reduce((a, p, i) => { const q = P[(i + 1) % P.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0);
 export const ccw = (P) => (area(P) < 0 ? [...P].reverse() : P);

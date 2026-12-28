@@ -1,6 +1,6 @@
 /* Question bank: single-best-answer MCQs and clinical cases with explanations, by topic.
    Questions are original, written for this atlas (data-qbank/, English). Self-contained: wires its own panel. */
-import { t } from './i18n.js?v=e52';
+import { t } from './i18n.js?v=e54';
 
 const $ = (s) => document.querySelector(s);
 const DIR = 'data-qbank/', VER = 'q2';
@@ -64,7 +64,7 @@ function csList() {
 export async function csStart(id) {
   await csInit();
   const c = id ? CASES.find(x => x.id === id) : CASES[Math.floor(Math.random() * CASES.length)];
-  S.case = c; S.list = c.questions.slice(); S.i = 0; S.score = 0; S.missed = [];
+  dispatchEvent(new CustomEvent('atlas:where', { detail: `case=${c.id}` })); S.case = c; S.list = c.questions.slice(); S.i = 0; S.score = 0; S.missed = [];
   $('#qbEnd').hidden = true; $('#qbCard').hidden = false; $('#qbCard').scrollTop = 0;
   next();
 }
@@ -106,7 +106,7 @@ function answer(k) {
   if (S.answered) return;
   const q = S.list[S.i];
   S.answered = true; S.picked = k;
-  if (k === q.answer) S.score++; else S.missed.push(q);
+  if (k === q.answer) S.score++; else S.missed.push(q); if (q.id) dispatchEvent(new CustomEvent('atlas:answer', { detail: { id: q.id, ok: k === q.answer } }));
   render();
   $('#qbFb').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
@@ -122,7 +122,7 @@ function end() {
   }
   $('#qbRetry').hidden = !S.missed.length || !!S.case;
   $('#qbKey').hidden = !S.case; $('#qbNextCase').hidden = !S.case;
-  if (S.case) $('#qbKeyT').textContent = S.case.key;
+  if (S.case) { $('#qbKeyT').textContent = S.case.key; dispatchEvent(new CustomEvent('atlas:case', { detail: S.case.id })); }
 }
 export function qbClose() { $('#qbCard').hidden = true; $('#qbEnd').hidden = true; }
 

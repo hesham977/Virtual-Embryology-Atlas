@@ -1,12 +1,12 @@
 /* ---------- 434. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e52';
-import { grow, dots, R } from './_kit.js?v=e52';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e52';
-import { finger, closed } from './_hsec.js?v=e52';
-import { NC, star, spark, wire } from './_cord.js?v=e52';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e52';
-import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e52';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e54';
+import { grow, dots, R } from './_kit.js?v=e54';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e54';
+import { finger, closed } from './_hsec.js?v=e54';
+import { NC, star, spark, wire } from './_cord.js?v=e54';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e54';
+import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e54';
 
 export default {
   id: 'eyegenes', look: 'real', title: 'A talk between tissues: signals that make cup and lens', ch: 'Systemic embryology', sys: 'Eye and ear', dur: 84, poster: 0.72,

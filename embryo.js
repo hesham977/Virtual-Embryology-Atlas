@@ -1,13 +1,16 @@
 /* Embryology atlas: openly licensed images by chapter (Wikimedia Commons; each image keeps its own author and licence),
    plus real 3D embryos (embryo3d.js). Website-only material (data-embryo/): not part of the offline app. */
-import { t } from './i18n.js?v=e52';
-import { show3d, lang3d } from './embryo3d.js?v=e52';
-import { ANIMS, openAnim, stopAnim, animLang } from './anim.js?v=e52';
+import { t } from './i18n.js?v=e54';
+import { STAGES as CS } from './stages.js?v=e54';
+import { start, search as find, chapterHead, homeCard, seen, copyLink, relang, preload } from './plus.js?v=e54';
+const where = (d) => dispatchEvent(new CustomEvent('atlas:where', { detail: d })), MK = { tile: (...a) => tile(...a), anim: (...a) => animTile(...a) };
+import { ANIMS, openAnim, stopAnim, animLang, show3d, lang3d } from './engine.js?v=e54';
 
 const $ = (s) => document.querySelector(s);
-const DIR = 'data-embryo/', VER = 'e22', JV = 'e52';     // pictures keep their version; texts and names have their own
+const DIR = 'data-embryo/', VER = 'e22', JV = 'e54';     // pictures keep their version; texts and names have their own
 const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const SECS = ['general', 'systemic', 'models'];
+const N3D = CS.reduce((a, s) => a + s.src.length, 0);   // real embryos in 3D
 let IDX = null;
 const CH = {};                                 // loaded chapter files
 /* names stay hidden until the pointer touches a structure; the choice of the reader is kept and is shared by the four atlases */
@@ -28,7 +31,7 @@ function buildNav() {
   hb.onclick = () => { S.q = ''; $('#hSearch').value = ''; home(); };
   box.appendChild(hb);
   const b3 = document.createElement('button'); b3.dataset.c = '3d'; b3.className = 'home';
-  b3.innerHTML = `<span>${esc(t('e_3d'))}</span><small>6</small>`; b3.onclick = () => { S.q = ''; $('#hSearch').value = ''; open3d(); };
+  b3.innerHTML = `<span>${esc(t('e_3d'))}</span><small>${N3D}</small>`; b3.onclick = () => { S.q = ''; $('#hSearch').value = ''; open3d(); };
   box.appendChild(b3);
   const ba = document.createElement('button'); ba.dataset.c = 'anims'; ba.className = 'home';
   ba.innerHTML = `<span>${esc(t('e_anims'))}</span><small>${ANIMS.length}</small>`; ba.onclick = () => { S.q = ''; $('#hSearch').value = ''; animList(); };
@@ -46,7 +49,7 @@ function buildNav() {
 }
 const TOP = [['#goHome', 'home'], ['#go3d', '3d'], ['#goAn', 'anims']];
 function wireTop() {
-  const N = [IDX.chapters.reduce((a, c) => a + c.n, 0), 6, ANIMS.length], f = [home, () => open3d(), animList];
+  const N = [IDX.chapters.reduce((a, c) => a + c.n, 0), N3D, ANIMS.length], f = [home, () => open3d(), animList];
   TOP.forEach(([id], j) => { $(id).querySelector('i').textContent = N[j]; $(id).onclick = () => { S.q = ''; $('#hSearch').value = ''; f[j](); }; });
 }
 function markNav() {
@@ -62,6 +65,7 @@ const thumbStyle = (cid, n) => {
 };
 function tile(cid, n, title, sub) {
   const d = document.createElement('button'); d.className = 'hTile';
+  if (IDX.chapters.find(c => c.id === cid).ids[n] && seen('i', IDX.chapters.find(c => c.id === cid).ids[n])) d.classList.add('done');
   d.innerHTML = `<i style="${thumbStyle(cid, n)}"></i><span>${esc(title)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}`;
   d.onclick = () => openImage(cid, n);
   return d;
@@ -84,7 +88,7 @@ function gallery(cid) {
       grid.appendChild(tile(cid, n, c.titles[n]));
     }
   }
-  g.scrollTop = 0;
+  g.scrollTop = 0; where(`chapter=${cid}`); chapterHead(c, ANIMS, MK);
 }
 function home() {
   S.ch = null; S.i = -1; markNav(); stopQuiz(true);
@@ -95,7 +99,7 @@ function home() {
   const h3d = document.createElement('h3'); h3d.textContent = t('e_3d'); g.appendChild(h3d);
   const g3 = document.createElement('div'); g3.className = 'hGrid big';
   const c3 = document.createElement('button'); c3.className = 'hTile e3dTile';
-  c3.innerHTML = `<i style="background-image:url(${DIR}3d/cover.webp?v=${VER});background-size:cover;background-position:center"></i><span>${esc(t('e_3d'))}</span><small>${esc(t('e_3d_sub'))}</small>`;
+  c3.innerHTML = `<i style="background-image:url(${DIR}3d/cover2.webp?v=${JV});background-size:cover;background-position:center"></i><span>${esc(t('e_3d'))}</span><small>${esc(t('e_3d_sub'))}</small>`;
   c3.onclick = () => open3d(); g3.appendChild(c3); g.appendChild(g3);
   for (const sec of SECS) {
     const cs = IDX.chapters.filter(c => c.sec === sec); if (!cs.length) continue;
@@ -103,23 +107,23 @@ function home() {
     const grid = document.createElement('div'); grid.className = 'hGrid big';
     for (const c of cs) {
       const d = document.createElement('button'); d.className = 'hTile';
-      d.innerHTML = `<i style="${thumbStyle(c.id, c.cover || 0)}"></i><span>${esc(c.name)}</span><small>${esc(t('h_count', c.n))}</small>`;
+      const T = IDX.thumb, k = IDX.chapters.indexOf(c); d.innerHTML = `<i style="background-image:url(${DIR}thumb/covers.webp?v=${JV});background-position:-${(k % 4) * T.w}px -${(k >> 2) * T.h}px"></i><span>${esc(c.name)}</span><small>${esc(t('h_count', c.n))}</small>`;
       d.onclick = () => gallery(c.id); grid.appendChild(d);
     }
     g.appendChild(grid);
   }
-  g.scrollTop = 0;
+  g.scrollTop = 0; where(''); homeCard(IDX, ANIMS);
 }
-function open3d(cs) {
+function open3d(cs, opt) {
   S.ch = '3d'; S.i = -1; markNav(); stopQuiz(true);
   $('#hGal').hidden = true; $('#hViewer').hidden = true; $('#hLabsBox').hidden = true; hideAnim(); $('#e3d').hidden = false;
-  show3d(cs).catch((e) => console.error(e));
+  return new Promise(r => requestAnimationFrame(() => setTimeout(r))).then(() => show3d(cs, opt)).catch((e) => console.error(e));
 }
 function hideAnim() { if (!$('#anim').hidden) { stopAnim(); $('#anim').hidden = true; } }
-function animTile(a) {
-  const d = document.createElement('button'); d.className = 'hTile aTile';
+function animTile(a, step) {
+  const d = document.createElement('button'); d.className = `hTile aTile${seen('a', a.id) ? ' done' : ''}`;
   d.innerHTML = `<i style="background-image:url(${DIR}anim/${a.id}.webp?v=${VER});background-size:cover;background-position:center"></i><b class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></b><span>${esc(a.title)}</span><small>${esc(a.sys || a.ch)}</small>`;
-  d.onclick = () => showAnim(a.id); return d;
+  d.onclick = () => showAnim(a.id, step); return d;
 }
 function animCards(g, all) {
   if (all) {
@@ -141,27 +145,18 @@ function animList() {
   S.ch = 'anims'; S.i = -1; markNav();
   $('#hViewer').hidden = true; $('#e3d').hidden = true; hideAnim(); $('#hGal').hidden = false; $('#hLabsBox').hidden = true;
   const g = $('#hGal'); g.innerHTML = `<header><small>${esc(t('embryo'))}</small><h2>${esc(t('e_anims'))}</h2><p>${esc(t('e_anims_sub', ANIMS.length))}</p></header>`;
-  animCards(g, true); g.scrollTop = 0;
+  animCards(g, true); g.scrollTop = 0; where('anim=all');
 }
-function showAnim(id) {
+function showAnim(id, step, play) {
   S.ch = 'anims'; S.i = -1; markNav();
-  $('#hGal').hidden = true; $('#hViewer').hidden = true; $('#e3d').hidden = true; $('#hLabsBox').hidden = true; $('#anim').hidden = false;
-  openAnim(id);
+  $('#hGal').hidden = true; $('#hViewer').hidden = true; $('#e3d').hidden = true; $('#hLabsBox').hidden = true; $('#anim').hidden = false; where(`anim=${id}${step ? `&step=${step + 1}` : ''}`);
+  return new Promise(r => requestAnimationFrame(() => setTimeout(r))).then(() => openAnim(id, { step, play }));   // the page answers the touch first, then the scene is built
 }
 function search(q) {
   S.q = q.trim().toLowerCase();
   if (!S.q) { S.ch === '3d' ? open3d() : S.ch === 'anims' ? animList() : S.ch ? gallery(S.ch) : home(); return; }
-  const words = S.q.split(/\s+/);
   $('#hViewer').hidden = true; $('#e3d').hidden = true; hideAnim(); $('#hGal').hidden = false; $('#hLabsBox').hidden = true; S.i = -1; markNav();
-  const g = $('#hGal'); g.innerHTML = '';
-  const grid = document.createElement('div'); grid.className = 'hGrid'; let n = 0;
-  for (const c of IDX.chapters) c.words.forEach((w, k) => {
-    if (n < 240 && words.every(x => w.includes(x))) { grid.appendChild(tile(c.id, k, c.titles[k], c.name)); n++; }
-  });
-  const am = ANIMS.filter(x => words.every(w => `${x.title} ${x.sys || ''} ${x.ch}`.toLowerCase().includes(w)));
-  g.innerHTML = `<header><h2>${esc(t('h_results', n + am.length))}</h2></header>`;
-  if (am.length) { const h = document.createElement('h3'); h.textContent = t('e_anims'); g.appendChild(h); const ag = document.createElement('div'); ag.className = 'hGrid big aGrid'; am.forEach(x => ag.appendChild(animTile(x))); g.appendChild(ag); }
-  if (n) g.appendChild(grid); else if (!am.length) g.insertAdjacentHTML('beforeend', `<p class="hint">${esc(t('h_none'))}</p>`);
+  find(S.q, IDX, ANIMS, MK);
 }
 
 /* ---------------------------------------------------------------- viewer */
@@ -172,7 +167,7 @@ async function openImage(cid, n, keepQuiz) {
   $('#hGal').hidden = true; $('#e3d').hidden = true; hideAnim(); $('#hViewer').hidden = false; $('#hBusy').hidden = false;
   const c = IDX.chapters.find(x => x.id === cid);
   $('#hTitle').innerHTML = `<small>${esc(c.name)}${it.topic && it.topic !== c.name ? ' › ' + esc(it.topic) : ''}${it.sub ? ' › ' + esc(it.sub) : ''}</small><b>${esc(it.t)}</b>`;
-  $('#hPos').textContent = `${n + 1} / ${C.items.length}`;
+  $('#hPos').textContent = `${n + 1} / ${C.items.length}`; if (!S.quiz) where(`image=${it.id}`); cv.setAttribute('aria-label', `${it.t}. ${it.desc}`);
   $('#hDesc').innerHTML = `<p>${esc(it.desc)}</p><small>${esc(t('e_by'))} ${esc(it.by || '—')} · ${it.licUrl ? `<a href="${esc(it.licUrl)}" target="_blank" rel="noopener">${esc(it.lic)}</a>` : esc(it.lic)}${it.mod ? ' · ' + esc(t('e_adapted')) : ''} · <a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(t('e_source'))}</a></small>`;
   labelsPanel(it);
   try {
@@ -364,7 +359,8 @@ function wire() {
   $('#hZout').onclick = () => { S.zoom = Math.max(1, S.zoom / 1.4); if (S.zoom === 1) { S.px = S.py = 0; } draw(); };
   $('#hAll').onchange = (e) => { S.all = e.target.checked; paintList(); draw(); };
   $('#hClear').onclick = () => { S.on.clear(); S.all = false; $('#hAll').checked = false; paintList(); draw(); };
-  $('#hSearch').oninput = (e) => search(e.target.value);
+  let wait = 0; $('#hSearch').oninput = (e) => { clearTimeout(wait); const v = e.target.value; wait = setTimeout(() => search(v), 140); };
+  $('#hLink').onclick = (e) => copyLink(e.currentTarget); $('#aLink').onclick = (e) => copyLink(e.currentTarget);
   $('#aBack').onclick = () => animList();
   $('#e3dBack').onclick = () => home();
   document.addEventListener('keydown', (e) => {
@@ -416,13 +412,14 @@ async function nextQ() {
 export async function openEmbryo() {
   if (location.protocol === 'app:') return;   // website only
   if (!started) { started = true; wire(); }
-  if (!IDX) { $('#hBusy').hidden = false; IDX = await (await get('index.json')).json(); $('#hBusy').hidden = true; buildNav(); wireTop(); home(); }
+  if (!IDX) { $('#hBusy').hidden = false; [IDX] = await Promise.all([get('index.json').then(r => r.json()), preload()]); $('#hBusy').hidden = true; buildNav(); wireTop();
+    const go = { IDX: () => IDX, home, gallery, openImage, open3d, animList, showAnim }; if (location.hash.length < 2 || location.hash.startsWith('#lecture')) { const h = location.hash; home(); if (h && location.hash !== h) history.replaceState(null, '', h); } if (!await start(go) && location.hash.length > 1) home(); }
   else if (S.i >= 0 && img) { fit(); draw(); }
 }
 export function embryoLang() {
   if (!IDX) return;
   buildNav(); markNav();
-  if (!$('#anim').hidden) { animLang(); return; }
+  if (!$('#anim').hidden) { animLang(); relang(); return; }
   if (S.ch === '3d') { lang3d(); return; }
   if (S.ch === 'anims') { animList(); return; }
   if (S.ch === '3d') open3d(); else if (S.i >= 0) openImage(S.ch, S.i, !!S.quiz); else if (S.q) search(S.q); else if (S.ch) gallery(S.ch); else home();

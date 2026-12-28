@@ -12,8 +12,9 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
-import { t as tr } from './i18n.js?v=e52';
-import { STAGES, loadStage } from './embryo3d.js?v=e52';
+import { t as tr, lang } from './i18n.js?v=e54';
+import { STAGES, loadStage } from './embryo3d.js?v=e54';
+import { script, scriptAt, toggleText, arabic, wantArabic } from './plus.js?v=e54';
 
 const $ = (s) => document.querySelector(s);
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -359,7 +360,8 @@ function RoundedBox(w, h, d, r = 0.12) {
 
 /* ================================================================ the animations
    Each animation lives in anims/<id>.js and is loaded only when opened; anims/index.json lists them for the gallery. */
-export const ANIMS = await fetch('anims/index.json?v=e52').then(r => r.json()).catch(() => []);
+import { ANIMS } from './engine.js?v=e54';
+export { ANIMS };
 const FULL = {};
 
 /* ================================================================ player */
@@ -438,8 +440,11 @@ function init() {
   $('#aPrevStep').onclick = () => stepJump(-1); $('#aNextStep').onclick = () => stepJump(1);
   $('#aVoice').onclick = () => { VO.on = !VO.on; try { localStorage.setItem('embryo.voice', VO.on ? '1' : '0'); } catch { /* storage blocked */ } voButton(); if (!VO.on) voStop(); else if (playing) { lastStep = -1; kick(); } };
   voButton();
+  { const b = $('#aStop'), f = () => { b.classList.toggle('on', stepwise); b.setAttribute('aria-pressed', stepwise); }; f(); b.onclick = () => { stepwise = !stepwise; try { localStorage.setItem('embryo.stepwise', stepwise ? '1' : '0'); } catch { /* storage blocked */ } f(); }; }
+  $('#aTx').onclick = () => { toggleText(); };
   addEventListener('keydown', (e) => {
     if ($('#anim').hidden || e.target.closest('input,textarea')) return;
+    if (e.code === 'Space' && e.target.closest('button,a,summary')) return;
     if (e.code === 'Space') { e.preventDefault(); toggle(); } else if (e.key === 'ArrowRight') stepJump(1); else if (e.key === 'ArrowLeft') stepJump(-1);
   });
 }
@@ -459,7 +464,7 @@ function frame(now) {
     if (vd && VO.a && VO.k === vk && !VO.done) nt = Math.max(T, s0 + (s1 - s0) * Math.min(0.995, VO.a.currentTime / vd));   // follow the narration
     else if (VO.on && vd === 0 && VO.man && VO.man[cur.id]) nt = T + dt * speed * (s1 - s0) / Math.max((s1 - s0) * cur.dur, cur.steps[vk][2].length / 15);   // no clip: allow reading time
     else nt = T + dt * speed / cur.dur;
-    T = nt; if (les && T >= les.b) { T = les.b; if (!VO.a || VO.done) play(false); } else if (T >= 1) { T = 1; play(false); }
+    T = nt; if (stepwise && !les && cur.steps[vk + 1] && T >= s1 - 0.002) { T = s1 - 0.002; if (!VO.a || VO.done) play(false); } else if (les && T >= les.b) { T = les.b; if (!VO.a || VO.done) play(false); } else if (T >= 1) { T = 1; play(false); }
   }
   render();
   if (playing || ctl.update()) kick(); else last = 0;
@@ -474,16 +479,18 @@ function render() {
   labels.update(cam, T, showLabels, r.width, r.height);
   ui();
 }
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let stepwise = calm; try { stepwise = (localStorage.getItem('embryo.stepwise') ?? (calm ? '1' : '0')) === '1'; } catch { /* storage blocked */ }
 let lastStep = -1;
 /* narration: one recorded clip per step; the timeline waits at the end of a step until its clip has finished */
 const VO = { on: true, man: null, a: null, k: -1, done: true };
 try { VO.on = localStorage.getItem('embryo.voice') !== '0'; } catch { /* storage blocked */ }
-fetch('data-embryo/voice/index.json?v=e52').then(r => r.ok ? r.json() : null).then(m => { VO.man = m; }).catch(() => {});
+fetch('data-embryo/voice/index.json?v=e54').then(r => r.ok ? r.json() : null).then(m => { VO.man = m; }).catch(() => {});
 function voStop() { if (VO.a) { VO.a.pause(); VO.a = null; } VO.k = -1; VO.done = true; }
 function voPlay(k) {
   voStop();
   if (!VO.on || !VO.man || !VO.man[cur.id] || !VO.man[cur.id][k]) return;   // 0 = step without a recorded clip
-  const a = new Audio(`data-embryo/voice/${cur.id}-${k}.mp3?v=e52`); a.playbackRate = speed;
+  const a = new Audio(`data-embryo/voice/${cur.id}-${k}.mp3?v=e54`); a.playbackRate = speed;
   VO.a = a; VO.k = k; VO.done = false;
   a.onended = () => { if (VO.a === a) { VO.done = true; kick(); } };
   a.play().catch(() => { VO.done = true; });
@@ -493,18 +500,22 @@ function ui() {
   $('#aSeek').value = Math.round(T * 1000);
   const k = stepIndex(); if (k !== lastStep) {
     lastStep = k; const s = cur.steps[k];
-    $('#aCapH').textContent = s[1]; $('#aCapP').textContent = s[2]; $('#aCapN').textContent = tr('a_step', k + 1, cur.steps.length);
+    cap(s, k); scriptAt(k); $('#aCapN').textContent = tr('a_step', k + 1, cur.steps.length);
     for (const [i, b] of [...$('#aSteps').children].entries()) b.classList.toggle('on', i === k);
     if (playing) voPlay(k); else voStop();
   }
   const s = Math.round(T * cur.dur), d = Math.round(cur.dur);
   $('#aTime').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} / ${Math.floor(d / 60)}:${String(d % 60).padStart(2, '0')}`;
 }
+function cap(s, k) {   // the caption follows the language of the page where an Arabic text exists
+  const A = lang() === 'ar' ? arabic(cur.id, k) : null, box = $('#aCap'); box.dir = A ? 'rtl' : 'ltr'; $('#aCapH').textContent = A ? A[0] : s[1]; $('#aCapP').textContent = A ? A[1] : s[2];
+  if (lang() === 'ar' && !A) wantArabic().then(T => { if (T[cur.id] && lastStep === k) cap(s, k); });
+}
 const stepIndex = () => { let k = 0; cur.steps.forEach((s, i) => { if (T >= s[0] - 1e-6) k = i; }); return k; };
 function stepJump(d) { const k = cl(stepIndex() + d, 0, cur.steps.length - 1); seek(cur.steps[k][0] + 0.0005); }
 function seek(x) { T = cl(x); voStop(); lastStep = -1; kick(); }
 function play(on) { playing = on; if (VO.a) { if (on && !VO.done) VO.a.play().catch(() => {}); else if (!on) VO.a.pause(); } if (on && !VO.a && cur) { lastStep = -1; } $('#lesPlay').classList.toggle('on', on); $('#aPlay').classList.toggle('on', on); $('#aPlay').innerHTML = $('#lesPlay').innerHTML = on ? '<svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg>'; last = 0; if (on) kick(); }
-function toggle() { if (!playing && T >= 1) T = 0; play(!playing); }
+function toggle() { if (!playing && T >= 1) T = 0; if (!playing && stepwise && !les) { const k = stepIndex(), n = cur.steps[k + 1]; if (n && T >= n[0] - 0.0021) seek(n[0] + 0.0005); } play(!playing); }
 
 /* lecture mode: one step of an animation, standing at its clearest moment; the play key runs only this step */
 export function lesOff() { if (les) { les = null; for (const L of labels.L) { L.d.style.maxWidth = ''; L.dot.style.background = ''; L.ln.style.stroke = ''; } } if (inited) play(false); }
@@ -515,7 +526,7 @@ export const lesVoice = () => $('#aVoice').click();
 export async function openAnim(id, opts = {}) {
   init();
   const meta = ANIMS.find(x => x.id === id) || ANIMS[0]; id = meta.id;
-  if (!FULL[id]) FULL[id] = (await import(`./anims/${id}.js?v=e52`)).default;
+  if (!FULL[id]) FULL[id] = (await import(`./anims/${id}.js?v=e54`)).default;
   const a = FULL[id];
   les = null;
   if (opts.les) {                                                          // [id, step, moment in the step 0-1]
@@ -535,8 +546,8 @@ export async function openAnim(id, opts = {}) {
   $('#aTitle').textContent = a.title; $('#aCh').textContent = a.ch;
   const bar = $('#aSteps'); bar.innerHTML = '';
   a.steps.forEach((s, i) => { const b = document.createElement('button'); b.textContent = i + 1; b.title = s[1]; b.onclick = () => seek(s[0] + 0.0005); bar.appendChild(b); });
-  lastStep = -1; T = opts.t ?? 0; size(); render();
-  play(opts.play ?? true);
+  lastStep = -1; T = opts.t ?? (opts.step && a.steps[opts.step] ? a.steps[opts.step][0] + 0.0005 : 0); size(); render(); if (!opts.les) script(a, (i) => seek(a.steps[i][0] + 0.0005));
+  play(opts.play ?? !calm);
   return opts.les ? a.steps[opts.les[1]] : null;
 }
 // 'real': cinematic medical look (warm backlight for subsurface glow, bloom on wet highlights, shallow depth of field)

@@ -1,13 +1,13 @@
 /* ---------- 466. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e52';
-import { grow, dots, R } from './_kit.js?v=e52';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e52';
-import { finger, closed } from './_hsec.js?v=e52';
-import { NC, star, spark, wire } from './_cord.js?v=e52';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e52';
-import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e52';
-import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e52';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e54';
+import { grow, dots, R } from './_kit.js?v=e54';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e54';
+import { finger, closed } from './_hsec.js?v=e54';
+import { NC, star, spark, wire } from './_cord.js?v=e54';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e54';
+import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e54';
+import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e54';
 
 export default {
   id: 'cordocent', look: 'real', title: 'Blood from the cord: cordocentesis and transfusion', ch: 'Clinical embryology', sys: 'Placenta and membranes', dur: 82, poster: 0.72,

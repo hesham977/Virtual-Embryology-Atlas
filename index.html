@@ -7,10 +7,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Virtual Embryology Atlas</title>
 <script src="guard.js?v=1"></script>
-<meta name="description" content="Free virtual embryology atlas: general and systemic (special) embryology with openly licensed images, real 3D human embryos (Carnegie stages 12–23) and step-by-step 3D animations, in 10 languages.">
+<meta name="description" content="Free virtual embryology atlas: general and systemic (special) embryology with openly licensed images, real 3D human embryos (Carnegie stages 11–23) with their organs and MRI sections and step-by-step 3D animations, in 10 languages.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161719'/%3E%3Cpath d='M9 23 23 9' stroke='%23e7c98f' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='21' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='11' cy='24' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='21' cy='8' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='24' cy='11' r='2.6' fill='%23e7c98f'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=e53">
-<link rel="stylesheet" href="site.css?v=e52">
+<link rel="stylesheet" href="style.css?v=e54">
+<link rel="stylesheet" href="site.css?v=e54">
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
 </script>
@@ -19,18 +19,27 @@
 <meta name="copyright" content="© 2026 Prof. Hesham N. Mustafa. Original scientific content: all rights reserved.">
 <meta name="tdm-reservation" content="1">
 <link rel="license" href="LICENSE">
-<link rel="stylesheet" href="protect.css?v=1">
+<link rel="stylesheet" href="protect.css?v=e54">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Virtual Embryology Atlas", "url": "https://hesham977.github.io/Virtual-Embryology-Atlas/", "author": {"@type": "Person", "name": "Prof. Hesham N. Mustafa", "identifier": "https://orcid.org/0000-0003-1188-2187"}, "copyrightHolder": {"@type": "Person", "name": "Prof. Hesham N. Mustafa"}, "copyrightYear": 2026, "license": "https://hesham977.github.io/Virtual-Embryology-Atlas/LICENSE", "isAccessibleForFree": true}</script>
-<link rel="stylesheet" href="phone.css?v=e52">
+<link rel="stylesheet" href="phone.css?v=e54">
+<link rel="preload" as="fetch" crossorigin href="data-embryo/index.json?v=e54">
+<link rel="preload" as="fetch" crossorigin href="anims/index.json?v=e54">
+<link rel="modulepreload" href="i18n.js?v=e54">
+<link rel="modulepreload" href="embryo.js?v=e54">
+<link rel="modulepreload" href="plus.js?v=e54">
+<link rel="modulepreload" href="engine.js?v=e54">
+<link rel="modulepreload" href="stages.js?v=e54">
+<link rel="modulepreload" href="lectures.js?v=e54">
 </head>
 <body class="rad histoSite embryoSite">
+<a class="skip" href="#hGal">Skip to the atlas</a>
 <header id="top">
   <button id="menuBtn" class="icon" data-i18n-title="panel"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
   <a class="brand" href="./" aria-label="Virtual Embryology Atlas">
     <span class="logo"><svg viewBox="0 0 32 32"><path d="M20.5 8.5c-4.8-2.6-11 .4-11.4 6.3-.3 4.5 3 8.4 7.4 8.6 3.4.2 6.2-2.3 6.3-5.5.1-2.5-1.9-4.5-4.4-4.5-1.9 0-3.4 1.5-3.4 3.3" fill="none" stroke-width="3" stroke-linecap="round"/><circle cx="21.2" cy="9.4" r="3.1"/></svg></span>
     <span class="bt"><b data-i18n="brand_embryo">Virtual Embryology Atlas</b><span id="sub">Prof. Hesham N. Mustafa</span></span>
   </a>
-  <nav class="seg tabs" role="tablist">
+  <nav class="seg tabs" aria-label="The four atlases">
     <a class="tab" href="https://hesham977.github.io/Anatomy-Atlas/" data-i18n="anat3d">3D Anatomy</a>
     <a class="tab" href="https://hesham977.github.io/Virtual-Histology-Atlas/" data-i18n="histo">Histology</a>
     <a class="tab on" href="./" data-i18n="embryo">Embryology</a>
@@ -77,30 +86,31 @@
   <footer>
     <p>Checked against standard reference textbooks. The four atlases (Anatomy, Histology, Embryology, Radiology) are updated continuously; our goal is a scientific accuracy of 98&nbsp;%.</p>
     <p>&copy; 2026 Prof. Hesham N. Mustafa. Interface, software and the original 3D animations. Underlying images and 3D embryo models remain the property of their owners under the licences below.</p>
-    <p>Images: Wikimedia Commons, each under its own open licence (public domain, CC0, CC BY or CC BY-SA), with author, licence and source shown on every image; see <a href="ATTRIBUTION.md">ATTRIBUTION</a>. Lecture pictures from the companion atlases: Digital Histology (VCU) and University of Michigan, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; 3D Anatomy Atlas models, CC BY-SA 4.0. 3D embryos: kbrowne, <a href="https://3d.nih.gov" target="_blank" rel="noopener">NIH 3D</a>, Virtual Human Embryo project (Carnegie Collection), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, adapted. Animations: original, all rights reserved; program code: MIT. Narration: original script, synthetic voice (Kokoro-82M, Apache 2.0). Part of a set with the <a href="https://hesham977.github.io/Anatomy-Atlas/">3D Anatomy Atlas</a> and the <a href="https://hesham977.github.io/Virtual-Histology-Atlas/">Virtual Histology Atlas</a>. Question bank and clinical cases: original material written for this atlas. Free, non-commercial educational use; not a diagnostic tool.</p>
+    <p>Images: Wikimedia Commons, each under its own open licence (public domain, CC0, CC BY or CC BY-SA), with author, licence and source shown on every image; see <a href="ATTRIBUTION.md">ATTRIBUTION</a>. Lecture pictures from the companion atlases: Digital Histology (VCU) and University of Michigan, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; 3D Anatomy Atlas models, CC BY-SA 4.0. 3D embryos: <a href="https://hdbratlas.org" target="_blank" rel="noopener">HDBR Atlas</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; Brad Smith, <a href="https://humanembryo.embryo.brsimage.com/" target="_blank" rel="noopener">Multi-dimensional Human Embryo</a>, CC BY-NC-SA 4.0; kbrowne, <a href="https://3d.nih.gov" target="_blank" rel="noopener">NIH 3D</a>, Virtual Human Embryo project (Carnegie Collection), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, adapted. Animations: original, all rights reserved; program code: MIT. Narration: original script, synthetic voice (Kokoro-82M, Apache 2.0). Part of a set with the <a href="https://hesham977.github.io/Anatomy-Atlas/">3D Anatomy Atlas</a> and the <a href="https://hesham977.github.io/Virtual-Histology-Atlas/">Virtual Histology Atlas</a>. Question bank and clinical cases: original material written for this atlas. Free, non-commercial educational use; not a diagnostic tool.</p>
     <p><b>Original scientific content: all rights reserved.</b> Free to use on this website for personal study. Any copying, re-hosting, modification, sale or AI training use needs prior written permission: <a href="mailto:hesham9770@gmail.com">hesham9770@gmail.com</a>. The program code is <a href="LICENSE">GNU AGPL 3.0</a> and third-party material keeps its own licence. See <a href="LICENSE">LICENSE</a>.</p>
   </footer>
 </aside>
 
 <section id="histoView">
-  <div id="hGal"></div>
+  <div id="hGal" tabindex="-1"></div>
   <div id="hViewer" hidden>
-    <div id="hTop"><button id="hBack" class="icon" data-i18n-title="h_back"><svg viewBox="0 0 24 24"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v6H4zM14 15h6v6h-6z"/></svg></button><div id="hTitle"></div><div id="hNmBar"><button id="hNames" data-i18n="rad_names">Names on the picture</button><button id="hTest" data-i18n="rad_quiz">Test yourself</button></div><span id="hPos"></span>
+    <div id="hTop"><button id="hBack" class="icon" data-i18n-title="h_back"><svg viewBox="0 0 24 24"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v6H4zM14 15h6v6h-6z"/></svg></button><div id="hTitle"></div><button id="hLink" class="lk" data-i18n="lk_copy">Copy link</button><div id="hNmBar"><button id="hNames" data-i18n="rad_names">Names on the picture</button><button id="hTest" data-i18n="rad_quiz">Test yourself</button></div><span id="hPos"></span>
       <button id="hPrev" class="icon" data-i18n-title="h_prev"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><button id="hNext" class="icon" data-i18n-title="h_next"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
     <canvas id="hCv" aria-label="Embryology image"></canvas>
     <div id="hZoom"><button id="hZin" class="icon">+</button><button id="hZout" class="icon">&minus;</button></div>
     <div id="hDesc"></div>
   </div>
   <div id="e3d" hidden>
-    <div id="e3dTop"><button id="e3dBack" class="icon" data-i18n-title="h_home"><svg viewBox="0 0 24 24"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v6H4zM14 15h6v6h-6z"/></svg></button><div class="tt"><small data-i18n="e_3d_sub">Real human embryos, Carnegie stages 12–23</small><b data-i18n="e_3d">3D embryos</b></div><div id="e3dStages" class="seg"></div></div>
-    <div id="e3dWrap"><canvas id="e3dCv" aria-label="3D embryo"></canvas>
-      <div id="e3dTools"><button id="e3dSpin" class="icon on" data-i18n-title="e3_spin"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg></button><button id="e3dReset" class="icon" data-i18n-title="e3_reset"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></svg></button><button id="e3dWire" class="icon" data-i18n-title="e3_wire"><svg viewBox="0 0 24 24"><path d="M12 3 21 8v8l-9 5-9-5V8zM12 3v18M3 8l18 8M21 8 3 16"/></svg></button><button id="e3dSnap" class="icon" data-i18n-title="e3_snap"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div>
+    <div id="e3dTop"><button id="e3dBack" class="icon" data-i18n-title="h_home"><svg viewBox="0 0 24 24"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v6H4zM14 15h6v6h-6z"/></svg></button><div class="tt"><small data-i18n="e_3d_sub">Real human embryos, Carnegie stages 11–23</small><b data-i18n="e_3d">3D embryos</b></div><div id="e3dStages" class="seg" role="group" aria-label="Carnegie stages"></div></div>
+    <div id="e3dMain"><div id="e3dWrap"><canvas id="e3dCv" role="img" aria-label="3D model of a human embryo; the text beside it describes the stage"></canvas><svg id="e3dLn" aria-hidden="true"></svg><div id="e3dNm" aria-hidden="true"></div><div id="e3dTwo" hidden></div>
+      <div id="e3dTools"><button id="e3dSpin" class="icon" data-i18n-title="e3_spin"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg></button><button id="e3dReset" class="icon" data-i18n-title="e3_reset"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></svg></button><button id="e3dSnap" class="icon" data-i18n-title="e3_snap"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div>
       <div id="e3dBusy" hidden><div class="spin"></div></div><p class="aHint" data-i18n="a_drag">Drag to rotate · scroll to zoom</p></div>
-    <div id="e3dInfo"></div>
+    <div id="e3dBar"></div><div id="e3dChips" hidden></div></div>
+    <div id="e3dInfo" tabindex="0"></div>
   </div>
   <div id="anim" hidden>
-    <div id="aTop"><button id="aBack" class="icon" data-i18n-title="a_back"><svg viewBox="0 0 24 24"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v6H4zM14 15h6v6h-6z"/></svg></button><div class="tt"><small id="aCh"></small><b id="aTitle"></b></div></div>
-    <div id="aStage"><canvas id="aCv" aria-label="3D animation"></canvas><div id="aLab"></div><p class="aHint" data-i18n="a_drag">Drag to rotate · scroll to zoom</p></div>
+    <div id="aTop"><button id="aBack" class="icon" data-i18n-title="a_back"><svg viewBox="0 0 24 24"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v6H4zM14 15h6v6h-6z"/></svg></button><div class="tt"><small id="aCh"></small><b id="aTitle"></b></div><button id="aLink" class="lk" data-i18n="lk_copy">Copy link</button></div>
+    <div id="aStage"><canvas id="aCv" aria-label="3D animation"></canvas><div id="aLab"></div><div id="aText" tabindex="0" hidden></div><p class="aHint" data-i18n="a_drag">Drag to rotate · scroll to zoom</p></div>
     <div id="aCap"><small id="aCapN"></small><h3 id="aCapH"></h3><p id="aCapP"></p></div>
     <div id="aBar">
       <button id="aPlay" class="icon gold" data-i18n-title="a_play"></button>
@@ -108,9 +118,11 @@
       <button id="aPrevStep" class="icon" data-i18n-title="a_prev"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
       <div id="aSteps"></div>
       <button id="aNextStep" class="icon" data-i18n-title="a_next"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
-      <input id="aSeek" type="range" min="0" max="1000" value="0" step="1">
+      <input id="aSeek" type="range" aria-label="Position in the animation" min="0" max="1000" value="0" step="1">
       <span id="aTime"></span>
       <button id="aVoice" class="icon on" data-i18n-title="a_voice"></button>
+      <button id="aStop" class="aBtn" data-i18n="a_step1">Step by step</button>
+      <button id="aTx" class="aBtn" aria-controls="aText">Text</button>
       <button id="aSpeed" class="aBtn" data-i18n-title="a_speed">1×</button>
       <button id="aLabels" class="aBtn on" data-i18n="a_labels">Labels</button>
       <button id="aCam" class="aBtn on" data-i18n="a_cam">Auto camera</button>
@@ -144,9 +156,9 @@
 </section>
 <div id="lesMenu" hidden></div>
 
-<script type="module" src="site.js?v=e52"></script>
-<script type="module" src="qbank.js?v=e52"></script>
-<script type="module" src="stats.js?v=e52"></script>
-<script type="module" src="phone.js?v=e52"></script>
+<script type="module" src="site.js?v=e54"></script>
+<script type="module" src="qbank.js?v=e54"></script>
+<script type="module" src="stats.js?v=e54"></script>
+<script type="module" src="phone.js?v=e54"></script>
 </body>
 </html>
