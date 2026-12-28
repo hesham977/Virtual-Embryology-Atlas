@@ -1,13 +1,14 @@
 /* Embryology atlas: openly licensed images by chapter (Wikimedia Commons; each image keeps its own author and licence),
    plus real 3D embryos (embryo3d.js). Website-only material (data-embryo/): not part of the offline app. */
-import { t } from './i18n.js?v=e56';
-import { STAGES as CS } from './stages.js?v=e56';
-import { start, search as find, chapterHead, homeCard, seen, copyLink, relang, preload } from './plus.js?v=e56';
+import { t } from './i18n.js?v=e57';
+import { STAGES as CS } from './stages.js?v=e57';
+import { start, search as find, chapterHead, homeCard, seen, copyLink, relang, preload } from './plus.js?v=e57';
 const where = (d) => dispatchEvent(new CustomEvent('atlas:where', { detail: d })), MK = { tile: (...a) => tile(...a), anim: (...a) => animTile(...a) };
-import { ANIMS, openAnim, stopAnim, animLang, show3d, lang3d } from './engine.js?v=e56';
+import { structPage, findStructs } from './structs.js?v=e57';
+import { ANIMS, openAnim, stopAnim, animLang, show3d, lang3d } from './engine.js?v=e57';
 
 const $ = (s) => document.querySelector(s);
-const DIR = 'data-embryo/', VER = 'e22', JV = 'e56';     // pictures keep their version; texts and names have their own
+const DIR = 'data-embryo/', VER = 'e22', JV = 'e57';     // pictures keep their version; texts and names have their own
 const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const SECS = ['general', 'systemic', 'models'];
 const N3D = CS.reduce((a, s) => a + s.src.length, 0);   // real embryos in 3D
@@ -36,6 +37,7 @@ function buildNav() {
   const ba = document.createElement('button'); ba.dataset.c = 'anims'; ba.className = 'home';
   ba.innerHTML = `<span>${esc(t('e_anims'))}</span><small>${ANIMS.length}</small>`; ba.onclick = () => { S.q = ''; $('#hSearch').value = ''; animList(); };
   box.appendChild(ba);
+  const bs = document.createElement('button'); bs.dataset.c = 'structs'; bs.className = 'home'; bs.innerHTML = `<span>${esc(t('e_structs'))}</span><small>65</small>`; bs.onclick = () => { S.q = ''; $('#hSearch').value = ''; structs('all'); }; box.appendChild(bs);
   for (const sec of SECS) {
     const cs = IDX.chapters.filter(c => c.sec === sec); if (!cs.length) continue;
     const h = document.createElement('div'); h.className = 'hSec'; h.textContent = t('es_' + sec); box.appendChild(h);
@@ -147,6 +149,13 @@ function animList() {
   const g = $('#hGal'); g.innerHTML = `<header><small>${esc(t('embryo'))}</small><h2>${esc(t('e_anims'))}</h2><p>${esc(t('e_anims_sub', ANIMS.length))}</p></header>`;
   animCards(g, true); g.scrollTop = 0; where('anim=all');
 }
+function structs(id) {
+  S.ch = 'structs'; S.i = -1; markNav(); stopQuiz(true);
+  $('#hViewer').hidden = true; $('#e3d').hidden = true; hideAnim(); $('#hGal').hidden = false; $('#hLabsBox').hidden = true;
+  const g = $('#hGal'); g.innerHTML = '<header></header>'; g.scrollTop = 0; where(`structure=${id}`); S.st = id;
+  return structPage(id, g, { open3d }, IDX, ANIMS, MK).catch(e => console.error(e));
+}
+addEventListener('atlas:struct', (e) => { S.q = ''; $('#hSearch').value = ''; structs(e.detail); });
 function showAnim(id, step, play) {
   S.ch = 'anims'; S.i = -1; markNav();
   $('#hGal').hidden = true; $('#hViewer').hidden = true; $('#e3d').hidden = true; $('#hLabsBox').hidden = true; $('#anim').hidden = false; where(`anim=${id}${step ? `&step=${step + 1}` : ''}`);
@@ -154,7 +163,7 @@ function showAnim(id, step, play) {
 }
 function search(q) {
   S.q = q.trim().toLowerCase();
-  if (!S.q) { S.ch === '3d' ? open3d() : S.ch === 'anims' ? animList() : S.ch ? gallery(S.ch) : home(); return; }
+  if (!S.q) { S.ch === '3d' ? open3d() : S.ch === 'anims' ? animList() : S.ch === 'structs' ? structs(S.st || 'all') : S.ch ? gallery(S.ch) : home(); return; }
   $('#hViewer').hidden = true; $('#e3d').hidden = true; hideAnim(); $('#hGal').hidden = false; $('#hLabsBox').hidden = true; S.i = -1; markNav();
   find(S.q, IDX, ANIMS, MK);
 }
@@ -413,7 +422,7 @@ export async function openEmbryo() {
   if (location.protocol === 'app:') return;   // website only
   if (!started) { started = true; wire(); }
   if (!IDX) { $('#hBusy').hidden = false; [IDX] = await Promise.all([get('index.json').then(r => r.json()), preload()]); $('#hBusy').hidden = true; buildNav(); wireTop();
-    const go = { IDX: () => IDX, home, gallery, openImage, open3d, animList, showAnim }; if (location.hash.length < 2 || location.hash.startsWith('#lecture')) { const h = location.hash; home(); if (h && location.hash !== h) history.replaceState(null, '', h); } if (!await start(go) && location.hash.length > 1) home(); }
+    const go = { IDX: () => IDX, home, gallery, openImage, open3d, animList, showAnim, structs, findStructs }; if (location.hash.length < 2 || location.hash.startsWith('#lecture')) { const h = location.hash; home(); if (h && location.hash !== h) history.replaceState(null, '', h); } if (!await start(go) && location.hash.length > 1) home(); }
   else if (S.i >= 0 && img) { fit(); draw(); }
 }
 export function embryoLang() {
@@ -422,5 +431,5 @@ export function embryoLang() {
   if (!$('#anim').hidden) { animLang(); relang(); return; }
   if (S.ch === '3d') { lang3d(); return; }
   if (S.ch === 'anims') { animList(); return; }
-  if (S.ch === '3d') open3d(); else if (S.i >= 0) openImage(S.ch, S.i, !!S.quiz); else if (S.q) search(S.q); else if (S.ch) gallery(S.ch); else home();
+  if (S.ch === '3d') open3d(); else if (S.i >= 0) openImage(S.ch, S.i, !!S.quiz); else if (S.q) search(S.q); else if (S.ch === 'structs') structs(S.st || 'all'); else if (S.ch) gallery(S.ch); else home();
 }

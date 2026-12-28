@@ -1,11 +1,11 @@
 /* ---------- 390. What moves the testis (seen from in front) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e56';
-import { grow, dots, R } from './_kit.js?v=e56';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e56';
-import { finger, closed } from './_hsec.js?v=e56';
-import { pathTube, tipR } from './_gut.js?v=e56';
-import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO, pelvis, testis, WAY } from './_gonad.js?v=e56';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e57';
+import { grow, dots, R } from './_kit.js?v=e57';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e57';
+import { finger, closed } from './_hsec.js?v=e57';
+import { pathTube, tipR } from './_gut.js?v=e57';
+import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO, pelvis, testis, WAY } from './_gonad.js?v=e57';
 
 export default {
   id: 'testmove', look: 'real', title: 'What moves the testis: timetable, forces and hormones', ch: 'Systemic embryology', sys: 'Genital system', dur: 80, poster: 0.55,

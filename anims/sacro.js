@@ -1,7 +1,7 @@
 /* ---------- 71. Sacrococcygeal teratoma */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube, SPHs } from '../anim.js?v=e56';
-import { skinMat } from './_kit.js?v=e56';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube, reTube, SPHs } from '../anim.js?v=e57';
+import { skinMat } from './_kit.js?v=e57';
 
 export default {
   id: 'sacro', look: 'real', title: 'Sacrococcygeal teratoma: a remnant of the primitive streak', ch: 'Clinical embryology', sys: 'Early development', dur: 42, poster: 0.62,

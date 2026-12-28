@@ -901,3 +901,9 @@ New program parts: `stages.js`, `plus.js`, `engine.js`, a new `embryo3d.js`, `to
 - Teaching model: disc with amnion, yolk sac and stalk (Embryo models (3D)) — Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva — [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) — [source](https://commons.wikimedia.org/wiki/File:Didactic_model_of_a_human_embryonic_development_03.jpg)
 - Teaching model: folded embryo with yolk sac (Embryo models (3D)) — Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva — [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) — [source](https://commons.wikimedia.org/wiki/File:Didactic_model_of_a_human_embryonic_development_04.jpg)
 - Teaching model: embryo with limb buds in the chorion (Embryo models (3D)) — Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva — [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) — [source](https://commons.wikimedia.org/wiki/File:Didactic_model_of_a_human_embryonic_development_02.jpg)
+
+## Development plan, part 4 (e57)
+
+- **199 organ plates** (files `o*`, `g*`, `r*` in `data-embryo/img`): pictures made for this atlas from the 3D surfaces of 13 embryos of the [HDBR Atlas](https://hdbratlas.org/) and 9 embryos of the *Multi-dimensional Human Embryo* (Brad Smith, University of Michigan), both CC BY-NC-SA 4.0, adapted (coloured, cut free, named). The pictures keep that licence.
+- **90 transverse MRI sections** (files `s*`): ten equal levels in each of nine embryos, Brad Smith, CC BY-NC-SA 4.0, adapted.
+- Reasons for the 1200 wrong options of the 300 older questions, and the structure table (`data-embryo/structures.json`): original.

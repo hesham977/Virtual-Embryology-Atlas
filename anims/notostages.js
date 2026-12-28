@@ -1,13 +1,13 @@
 /* ---------- 485. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e56';
-import { grow, dots, R } from './_kit.js?v=e56';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e56';
-import { finger, closed } from './_hsec.js?v=e56';
-import { NC, star, spark, wire } from './_cord.js?v=e56';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e56';
-import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e56';
-import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e56';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e57';
+import { grow, dots, R } from './_kit.js?v=e57';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e57';
+import { finger, closed } from './_hsec.js?v=e57';
+import { NC, star, spark, wire } from './_cord.js?v=e57';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow } from './_brain.js?v=e57';
+import { EC, band, mvr, eyeSec, stream, headFront, eyesFront } from './_sense.js?v=e57';
+import { PC, prof, womb, chrom, ped, line, person, hand, FG, pill, rodP } from './_clin.js?v=e57';
 
 export default {
   id: 'notostages', look: 'real', title: 'The notochord step by step: process, canal, plate, rod', ch: 'General embryology', sys: 'Early development', dur: 90, poster: 0.55,

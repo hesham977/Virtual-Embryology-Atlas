@@ -1,11 +1,11 @@
 /* ---------- 409. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e56';
-import { grow, dots, R } from './_kit.js?v=e56';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e56';
-import { finger, closed } from './_hsec.js?v=e56';
-import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e56';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow, RX } from './_brain.js?v=e56';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e57';
+import { grow, dots, R } from './_kit.js?v=e57';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e57';
+import { finger, closed } from './_hsec.js?v=e57';
+import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e57';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow, RX } from './_brain.js?v=e57';
 
 export default {
   id: 'ponssec', look: 'real', title: 'The nuclei of the pons, and the loop of the facial nerve', ch: 'Systemic embryology', sys: 'Nervous system', dur: 84, poster: 0.7,

@@ -1,7 +1,7 @@
 /* ---------- 344. The tracheo-oesophageal septum (front of the embryo toward the viewer's left) */
 import * as THREE from 'three';
-import { V, ss, lerp, tissue, win } from '../anim.js?v=e56';
-import { matte, holdCam, MSlab, slab, oval } from './_repro.js?v=e56';
+import { V, ss, lerp, tissue, win } from '../anim.js?v=e57';
+import { matte, holdCam, MSlab, slab, oval } from './_repro.js?v=e57';
 
 export default {
   id: 'tesept', look: 'real', title: 'Separating the trachea from the oesophagus', ch: 'Systemic embryology', sys: 'Respiratory system', dur: 78, poster: 0.44,

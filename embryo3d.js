@@ -4,11 +4,11 @@
    All models lie in one frame: x = left of the embryo, y = cranial, z = ventral. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, lang } from './i18n.js?v=e56';
-import { STAGES as CS, NAMES, SRC, nameOf } from './stages.js?v=e56';
+import { t, lang } from './i18n.js?v=e57';
+import { STAGES as CS, NAMES, SRC, nameOf } from './stages.js?v=e57';
 
 const $ = (s) => document.querySelector(s);
-const DIR = 'data-embryo/3d/', VER = 'e1', NV = 'e56';
+const DIR = 'data-embryo/3d/', VER = 'e1', NV = 'e57';
 const cache = {};
 /* the six NIH 3D surfaces, also used by the growth animation */
 export const STAGES = [
@@ -225,6 +225,7 @@ function paint() {
     <div class="rel"><b>${L('Animations of this period', 'أنيميشن لهذه الفترة')}</b>${s.rel.map(id => `<button data-an="${id}">${esc(rel(id))}</button>`).join('')}</div>
     ${cols.map(([x, m]) => m ? credit(x.cs, m.p.src, k) : '').join('')}
     <p class="cr">${L('Age, length and features: Moore, Persaud and Torchia, The Developing Human, table 5-1; revised ages: O’Rahilly and Müller 2010. The features describe the stage; one specimen may differ, and preserved embryos can be slightly deformed.', 'العمر والطول والعلامات: Moore, Persaud and Torchia, The Developing Human، جدول 5-1؛ والأعمار المراجَعة: O’Rahilly and Müller 2010. العلامات تصف المرحلة، وقد تختلف عينة بعينها، والعينات المحفوظة قد يتغير شكلها قليلًا.')}</p>`;
+  dispatchEvent(new CustomEvent('atlas:organs', { detail: [...new Set(cols.flatMap(([, m]) => m ? Object.keys(m.p.G).filter(n => n !== 'body') : []))] }));
   for (const b of box.querySelectorAll('[data-go]')) b.onclick = () => show3d(Q.cs + +b.dataset.go);
   for (const b of box.querySelectorAll('[data-src]')) b.onclick = () => { Q.src = b.dataset.src; refresh(); };
   for (const b of box.querySelectorAll('[data-bsrc]')) b.onclick = () => { Q.bsrc = b.dataset.bsrc; refresh(); };

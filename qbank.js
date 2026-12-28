@@ -1,9 +1,9 @@
 /* Question bank: single-best-answer MCQs and clinical cases with explanations, by topic.
    Questions are original, written for this atlas (data-qbank/, English). Self-contained: wires its own panel. */
-import { t, lang } from './i18n.js?v=e56';
+import { t, lang } from './i18n.js?v=e57';
 
 const $ = (s) => document.querySelector(s);
-const DIR = 'data-qbank/', VER = 'q3';
+const DIR = 'data-qbank/', VER = 'q4';
 let INDEX = null, CASES = null, api = null;
 const L = (e, a) => (lang() === 'ar' ? a : e);
 const S = { list: [], i: 0, score: 0, missed: [], answered: false, order: [], case: null };
@@ -91,7 +91,7 @@ function render() {
   $('#qbStem').textContent = q.stem;
   const pic = $('#qbPic'); if (pic.dataset.q !== q.id) {
     pic.dataset.q = q.id; pic.hidden = !q.pic;
-    pic.innerHTML = q.pic ? `<div><img src="${esc(q.pic.src)}?v=q3" alt="${esc(q.pic.at ? L('Picture of the question; the structure is marked with X', 'صورة السؤال، والتركيب محدد بعلامة X') : L('Picture of the question', 'صورة السؤال'))}">${q.pic.at ? `<i style="left:${q.pic.at[0]}%;top:${q.pic.at[1]}%"><b>X</b></i>` : ''}</div><small dir="ltr">${q.pic.link ? `<a href="${esc(q.pic.link)}" target="_blank" rel="noopener">${esc(q.pic.cr)}</a>` : esc(q.pic.cr)}</small>` : '';
+    pic.innerHTML = q.pic ? `<div><img src="${esc(q.pic.src)}?v=q4" alt="${esc(q.pic.at ? L('Picture of the question; the structure is marked with X', 'صورة السؤال، والتركيب محدد بعلامة X') : L('Picture of the question', 'صورة السؤال'))}">${q.pic.at ? `<i style="left:${q.pic.at[0]}%;top:${q.pic.at[1]}%"><b>X</b></i>` : ''}</div><small dir="ltr">${q.pic.link ? `<a href="${esc(q.pic.link)}" target="_blank" rel="noopener">${esc(q.pic.cr)}</a>` : esc(q.pic.cr)}</small>` : '';
   }
   const box = $('#qbOpts'); box.innerHTML = '';
   S.order.forEach((k) => {
@@ -141,7 +141,7 @@ function see(c) {
   const box = $('#qbSee'); box.innerHTML = '';
   for (const s of c.see || []) { const [k, v] = s.split(':'), b = document.createElement('button'); b.textContent = k === 'a' ? `${L('Animation', 'أنيميشن')}: ${(TT[v] || v).split(/[:(]/)[0].trim()}` : `${L('Real embryo of this period', 'جنين حقيقي من هذه الفترة')}: CS${v}`; b.onclick = () => { qbClose(); focusQb(null); location.hash = k === 'a' ? `anim=${v}` : `embryo=cs${v}`; }; box.appendChild(b); }
 }
-let TT = {}; import('./engine.js?v=e56').then(m => { TT = Object.fromEntries(m.ANIMS.map(a => [a.id, a.title])); });
+let TT = {}; import('./engine.js?v=e57').then(m => { TT = Object.fromEntries(m.ANIMS.map(a => [a.id, a.title])); });
 export function qbClose() { $('#qbCard').hidden = true; $('#qbEnd').hidden = true; }
 
 /* wire the card's own buttons once */

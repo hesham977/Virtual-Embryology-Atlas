@@ -1,8 +1,8 @@
 /* Virtual Embryology Atlas: direct links, search, learning goals and paths, progress on this device, written narration. */
-import { t, lang } from './i18n.js?v=e56';
-import { STAGES } from './stages.js?v=e56';
+import { t, lang } from './i18n.js?v=e57';
+import { STAGES } from './stages.js?v=e57';
 
-const $ = (s) => document.querySelector(s), V = 'e56';
+const $ = (s) => document.querySelector(s), V = 'e57';
 const ar = () => lang() === 'ar', L = (e, a) => (ar() ? a : e);
 export const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const once = (f) => { let p = null; return () => p || (p = f().catch((e) => { p = null; throw e; })); };
@@ -35,6 +35,7 @@ export async function route() {
     if (q.has('image')) { const id = q.get('image'); for (const c of api.IDX().chapters) { const k = c.ids.indexOf(id); if (k >= 0) { await api.openImage(c.id, k); return true; } } }
     if (q.has('chapter') && api.IDX().chapters.some(c => c.id === q.get('chapter'))) { api.gallery(q.get('chapter')); return true; }
     if (q.has('anim')) { if (q.get('anim') === 'all') api.animList(); else await api.showAnim(q.get('anim'), Math.max(0, (+q.get('step') || 1) - 1), false); return true; }
+    if (q.has('structure')) { await api.structs(q.get('structure')); return true; }
     if (q.has('embryo')) { const n = (x) => +String(x || '').replace(/\D/g, ''); await api.open3d(n(q.get('embryo')), { with: n(q.get('with')) || 0, view: q.get('view') || '' }); return true; }
     if (q.has('case')) { const m = await import(`./qbank.js?v=${V}`); await m.csStart(q.get('case')); return true; }
     if (q.has('questions')) { openSets(q.get('questions').split(',')); return true; }
@@ -65,10 +66,12 @@ export async function search(q, IDX, ANIMS, mk) {
   if (T) for (const a of ANIMS) if (!an.some(x => x[1] === a)) { const k = (T[a.id] || []).findIndex(s => has(`${s[0]} ${s[1]}`.toLowerCase(), W)); if (k >= 0) an.push([1, a, T[a.id][k][0], k]); }
   const cs = C ? C.cases.filter(c => has(`${c.title} ${c.scenario} ${c.key}`.toLowerCase(), W)) : [], qs = Q ? Q.sets.filter(s => has(`${t('qs_' + s.id)} ${s.title || ''}`.toLowerCase(), W)) : [];
   an.sort((a, b) => a[0] - b[0]); img.sort((a, b) => a[0] - b[0]);
-  const n = img.length + an.length + cs.length + st.length + qs.length;
+  const sx = await api.findStructs(s => has(s, W) || (ar() && s.includes(q.trim()))).catch(() => []); if (id !== sid) return;
+  const n = img.length + an.length + cs.length + st.length + qs.length + sx.length;
   g.innerHTML = `<header><h2 aria-live="polite">${esc(t('h_results', n))}</h2></header>`; g.scrollTop = 0;
   const sec = (name, list, cls, f, cap) => { if (!list.length) return; const h = document.createElement('h3'); h.textContent = `${name} · ${list.length}`; g.appendChild(h); const d = document.createElement('div'); d.className = cls; let k = 0; const more = () => { list.slice(k, k + cap).forEach(x => d.insertBefore(f(x), b)); k += cap; b.hidden = k >= list.length; }; const b = document.createElement('button'); b.className = 'more'; b.textContent = L('Show more', 'اعرض المزيد'); b.onclick = more; d.appendChild(b); more(); g.appendChild(d); };
   const chip = (html, f) => { const b = document.createElement('button'); b.className = 'rowBtn'; b.innerHTML = html; b.onclick = f; return b; };
+  sec(t('e_structs'), sx, 'rows', s => chip(`<b>${esc(ar() ? s.ar : s.en)}</b>`, () => dispatchEvent(new CustomEvent('atlas:struct', { detail: s.id }))), 12);
   sec(t('e_3d'), st, 'rows', s => chip(`<b>CS${s.cs}</b> ${esc(s.t[ar() ? 1 : 0])}<small><bdi dir="ltr">${s.day}</bdi> ${L('days', 'يوم')}</small>`, () => api.open3d(s.cs)), 13);
   sec(t('e_anims'), an, 'hGrid big aGrid', ([, a, step, k]) => { const x = mk.anim(a, step ? k : 0); if (step) x.querySelector('small').textContent = step; return x; }, 24);
   sec(L('Images', 'الصور'), img, 'hGrid', ([, c, k]) => mk.tile(c.id, k, c.titles[k], c.name), 48);

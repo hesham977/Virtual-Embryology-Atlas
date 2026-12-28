@@ -1,8 +1,8 @@
 /* ---------- 322. Nasal cavities: septum, conchae and meatuses (coronal section seen from in front) */
 import * as THREE from 'three';
-import { V, M, ellip, tube, ss, setOp, lerp, tissue, win } from '../anim.js?v=e56';
-import { R, dots } from './_kit.js?v=e56';
-import { matte, holdCam, MSlab, smooth, slab } from './_repro.js?v=e56';
+import { V, M, ellip, tube, ss, setOp, lerp, tissue, win } from '../anim.js?v=e57';
+import { R, dots } from './_kit.js?v=e57';
+import { matte, holdCam, MSlab, smooth, slab } from './_repro.js?v=e57';
 
 export default {
   id: 'nasalcav', look: 'real', title: 'The nasal cavities: septum, conchae and meatuses', ch: 'Systemic embryology', sys: 'Head and neck', dur: 78, poster: 0.55,

@@ -378,6 +378,7 @@ const D = {
   a_labels: ["Labels", "Légendes", "Etiquetas", "Rótulos", "Beschriftungen", "التسميات", "标注", "ラベル", "라벨", "लेबल"],
   a_step1: ["Step by step", "Pas à pas", "Paso a paso", "Passo a passo", "Schritt für Schritt", "خطوة بخطوة", "逐步", "段階ごと", "단계별", "चरण दर चरण"],
   a_text: ["Text", "Texte", "Texto", "Texto", "Text", "النص", "文字", "テキスト", "텍스트", "पाठ"],
+  e_structs: ["Structures", "Structures", "Estructuras", "Estruturas", "Strukturen", "التراكيب", "结构", "構造", "구조물", "संरचनाएँ"],
   lk_copy: ["Copy link", "Copier le lien", "Copiar enlace", "Copiar link", "Link kopieren", "انسخ الرابط", "复制链接", "リンクをコピー", "링크 복사", "लिंक कॉपी करें"],
   a_cam: ["Auto camera", "Caméra auto", "Cámara automática", "Câmera automática", "Kamera automatisch", "كاميرا تلقائية", "自动镜头", "自動カメラ", "자동 카메라", "स्वचालित कैमरा"],
   a_play: ["Play / pause (space)", "Lecture / pause (espace)", "Reproducir / pausa (espacio)", "Reproduzir / pausar (espaço)", "Abspielen / Pause (Leertaste)", "تشغيل / إيقاف مؤقت (مسافة)", "播放 / 暂停（空格）", "再生 / 一時停止（スペース）", "재생 / 일시정지(스페이스)", "चलाएँ / रोकें (स्पेस)"],

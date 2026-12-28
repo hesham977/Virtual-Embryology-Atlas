@@ -9,13 +9,14 @@ Free, non-commercial embryology atlas by Prof. Hesham N. Mustafa, covering **gen
   and the growth of real embryos from Carnegie stage 12 to 23.
 - **29 real 3D human embryos** (every Carnegie stage from 11 to 23): surface, organs with their names, real MRI sections
   in three planes, and two embryos side by side at their true relative size.
-- **712 openly licensed images** in 15 chapters, among them 85 labelled sections of real embryos, each with its author, licence and source.
-- **600 questions** (knowledge, pictures and real 3D embryos, clinical, advanced); the 300 newer ones explain every option, right or
-  wrong. **80 clinical cases**, each linked to its animation and to the stage of the embryo.
+- **1001 openly licensed images** in 16 chapters, among them 175 MRI sections and 199 labelled organ plates of real embryos, each with its author, licence and source.
+- **600 questions** (knowledge, pictures and real 3D embryos, clinical, advanced); every option, right or wrong, is explained. **80 clinical cases**, each linked to its animation and to the stage of the embryo.
 - **Lectures**: 43 lectures, 665 topics, each with ready 3D scenes and pictures, short notes and tables.
 - **Learning path** for every chapter: goals (English and Arabic), images, animations, real embryos, questions; progress is
   kept only in the reader's browser. Every image, animation, stage and case has its own link.
-- Written narration for every animation; Arabic text is being added.
+- **65 structures** with one identifier each: images, animations and embryos of a structure on one page, with direct links to the same structure
+  in the anatomy, histology and radiology atlases.
+- Written narration for every animation; Arabic text for the 46 core animations so far.
 - Interface in 10 languages; content in English.
 
 Live site: https://hesham977.github.io/Virtual-Embryology-Atlas/  
@@ -29,7 +30,7 @@ Companion sites: [3D Anatomy Atlas](https://hesham977.github.io/Anatomy-Atlas/) 
 - Animations, narration, questions and clinical cases: all rights reserved, use by written permission. Program code: GNU AGPL 3.0. See [LICENSE](LICENSE). three.js: MIT.
 
 ## Files
-`index.html`, `site.js` (page shell), `embryo.js` (image chapters), `embryo3d.js` + `stages.js` (3D embryos), `plus.js` (links, search, learning path, written narration), `engine.js` (loads the 3D engine when needed), `anim.js`
+`index.html`, `site.js` (page shell), `embryo.js` (image chapters), `embryo3d.js` + `stages.js` (3D embryos), `structs.js` (structures, links to the sister atlases), `plus.js` (links, search, learning path, written narration), `engine.js` (loads the 3D engine when needed), `anim.js`
 (animations), `lectures.js` + `data-les/` (lectures), `i18n.js` (interface text), `style.css` + `site.css`, `data-embryo/`, `vendor/` (three.js).
 
 Check before a release: `python3 tools/check.py` (add `--online` for the outside links).
