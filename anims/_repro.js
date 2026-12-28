@@ -1,7 +1,7 @@
 /* Shared parts for the lecture animations 311-322: mirrored slabs, rods, chromatids, dividing cells and the uterus in coronal section. */
 import * as THREE from 'three';
-import { V, M, Slab, keyCam, tissue, tube, ellip, ribbonGeom, crv } from '../anim.js?v=e57';
-import { varTubeGeo } from './_kit.js?v=e57';
+import { V, M, Slab, keyCam, tissue, tube, ellip, ribbonGeom, crv } from '../anim.js?v=e58';
+import { varTubeGeo } from './_kit.js?v=e58';
 // The left half is a mirror image: the outline is flipped and re-ordered so that its surfaces still face outward.
 export class MSlab extends Slab { constructor(m, s = 1) { super(m); this.s = s; } set(loop, a, b) { super.set(this.s > 0 ? loop : loop.map(p => [-p[0], p[1]]).reverse(), a, b); } }
 // Camera keys that stay still while a step is explained and move only at its start.

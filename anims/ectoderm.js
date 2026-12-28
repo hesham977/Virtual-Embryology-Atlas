@@ -1,7 +1,7 @@
 /* ---------- 208. Ectodermal dysplasia */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e57';
-import { R, face, skinMat } from './_kit.js?v=e57';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp, Flow } from '../anim.js?v=e58';
+import { R, face, skinMat } from './_kit.js?v=e58';
 
 export default {
   id: 'ectoderm', look: 'real', title: 'Ectodermal dysplasia: hair, teeth, nails and sweat glands', ch: 'Clinical embryology', sys: 'Skin and integument', dur: 44, poster: 0.62,

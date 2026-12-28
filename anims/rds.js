@@ -1,7 +1,7 @@
 /* ---------- 218. Surfactant and respiratory distress syndrome */
 import * as THREE from 'three';
-import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e57';
-import { R, dots } from './_kit.js?v=e57';
+import { V, M, ellip, tube, keyCam, ss, win, setOp, lerp } from '../anim.js?v=e58';
+import { R, dots } from './_kit.js?v=e58';
 
 export default {
   id: 'rds', look: 'real', title: 'Surfactant and neonatal respiratory distress syndrome', ch: 'Clinical embryology', sys: 'Respiratory system', dur: 46, poster: 0.3,

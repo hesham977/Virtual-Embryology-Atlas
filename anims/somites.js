@@ -1,6 +1,6 @@
 /* ---------- 163. Somite formation and the segmentation clock */
 import * as THREE from 'three';
-import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e57';
+import { V, M, ellip, keyCam, lerp, ss, win, setOp, tube } from '../anim.js?v=e58';
 
 export default {
   id: 'somites', look: 'real', title: 'Somite formation: the segmentation clock and vertebral segmentation defects', ch: 'General embryology', sys: 'Early development', dur: 46, poster: 0.62,

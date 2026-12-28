@@ -4,11 +4,11 @@
    All models lie in one frame: x = left of the embryo, y = cranial, z = ventral. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, lang } from './i18n.js?v=e57';
-import { STAGES as CS, NAMES, SRC, nameOf } from './stages.js?v=e57';
+import { t, lang } from './i18n.js?v=e58';
+import { STAGES as CS, NAMES, SRC, nameOf } from './stages.js?v=e58';
 
 const $ = (s) => document.querySelector(s);
-const DIR = 'data-embryo/3d/', VER = 'e1', NV = 'e57';
+const DIR = 'data-embryo/3d/', VER = 'e1', NV = 'e58';
 const cache = {};
 /* the six NIH 3D surfaces, also used by the growth animation */
 export const STAGES = [

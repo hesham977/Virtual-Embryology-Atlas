@@ -1,11 +1,11 @@
 /* ---------- 412. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e57';
-import { grow, dots, R } from './_kit.js?v=e57';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e57';
-import { finger, closed } from './_hsec.js?v=e57';
-import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e57';
-import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow, RX } from './_brain.js?v=e57';
+import { V, M, ss, lerp, tissue, win, ellip, tube, setOp } from '../anim.js?v=e58';
+import { grow, dots, R } from './_kit.js?v=e58';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e58';
+import { finger, closed } from './_hsec.js?v=e58';
+import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e58';
+import { BC, ccw, sh, both, mixP, K, dyn, ball, pop, still, box, pv, arrow, RX } from './_brain.js?v=e58';
 
 export default {
   id: 'hippofissure', look: 'real', title: 'The hippocampus and the choroidal fissure', ch: 'Systemic embryology', sys: 'Nervous system', dur: 84, poster: 0.52,
