@@ -1,13 +1,13 @@
 /* Lectures: the topics of the embryology course as ready 3D scenes and pictures, with notes and tables.
    Notes and tables: original text written for this atlas (data-les/). 3D scenes: the steps of the atlas's own animations. Pictures: the images of the atlas, each with its own licence and credit. */
-import { t } from './i18n.js?v=e63';
-import { openAnim, stopAnim, lesPlay, lesOff, lesLabels, lesZoom, lesVoice } from './engine.js?v=e63';
+import { t } from './i18n.js?v=e65';
+import { openAnim, stopAnim, lesPlay, lesOff, lesLabels, lesZoom, lesVoice } from './engine.js?v=e65';
 
 const $ = (s) => document.querySelector(s);
-const VER = 'l31', HV = 'e22', TV = 'e63', HD = 'data-embryo/', LD = 'data-les/';
+const VER = 'l32', HV = 'e22', TV = 'e65', HD = 'data-embryo/', LD = 'data-les/';
 const COL = ['#ffd23f', '#4cc9f0', '#ff6b6b', '#7ae582', '#f78bd0', '#ff9f43', '#a78bfa', '#2ee6c5', '#f4f1de', '#c5e063', '#ff5da2', '#6ea8ff', '#e0a96d', '#b8f2e6', '#ffb3c1', '#d4bfff'];
 const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const rich = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const rich = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*([^\s*][^*]*)\*/g, '<i>$1</i>');
 const JS = {}, json = (u) => JS[u] ||= fetch(u).then(r => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); }).catch(e => { delete JS[u]; throw e; });
 const pic = (src) => new Promise((ok, no) => { const im = new Image(); im.decoding = 'async'; im.onload = () => ok(im); im.onerror = () => no(new Error(src)); im.src = src; });
 let IDX = null, TH = null, cur = null, names = false, card = true, DOT = [], tr = 0, cv, g, V = { z: 1, x: 0, y: 0 }, im = null, LB = [], QA = null, solo = -1, hov = -1, raf = 0;

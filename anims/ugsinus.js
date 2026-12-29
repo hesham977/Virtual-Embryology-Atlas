@@ -1,10 +1,10 @@
 /* ---------- 379. The three parts of the urogenital sinus (sagittal section, front on the viewer left) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e63';
-import { grow, dots, R } from './_kit.js?v=e63';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e63';
-import { finger, closed } from './_hsec.js?v=e63';
-import { pathTube, tipR } from './_gut.js?v=e63';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e65';
+import { grow, dots, R } from './_kit.js?v=e65';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e65';
+import { finger, closed } from './_hsec.js?v=e65';
+import { pathTube, tipR } from './_gut.js?v=e65';
 
 export default {
   id: 'ugsinus', look: 'real', title: 'The urogenital sinus: three parts in the male and in the female', ch: 'Systemic embryology', sys: 'Urinary system', dur: 80, poster: 0.32,

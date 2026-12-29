@@ -1,13 +1,13 @@
 /* ---------- 403. */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e63';
-import { grow, dots, R } from './_kit.js?v=e63';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e63';
-import { finger, closed } from './_hsec.js?v=e63';
-import { pathTube, tipR } from './_gut.js?v=e63';
-import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO } from './_gonad.js?v=e63';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e65';
+import { grow, dots, R } from './_kit.js?v=e65';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e65';
+import { finger, closed } from './_hsec.js?v=e65';
+import { pathTube, tipR } from './_gut.js?v=e65';
+import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO } from './_gonad.js?v=e65';
 
-import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e63';
+import { NC, sym, cordSec, star, spark, wire } from './_cord.js?v=e65';
 
 export default {
   id: 'npfail', look: 'real', title: 'Where the neural tube stays open: the place decides the defect', ch: 'Clinical embryology', sys: 'Nervous system', dur: 84, poster: 0.35,

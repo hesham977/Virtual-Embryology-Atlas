@@ -250,6 +250,76 @@
 ]
 },
 {
+"region": "gameto",
+"title": "Clenched hands and rocker-bottom feet",
+"scenario": "A small-for-dates newborn of a 39-year-old mother has clenched fists with overlapping fingers, a prominent occiput, rocker-bottom feet and a loud heart murmur.",
+"questions": [
+{
+"stem": "The most likely karyotype is:",
+"options": [
+"Trisomy 18",
+"Trisomy 21",
+"45,X",
+"47,XXY"
+],
+"answer": 0,
+"explanation": "Small size, overlapping fingers and rocker-bottom feet are typical.",
+"why": [
+"Small size, overlapping fingers and rocker-bottom feet are typical.",
+"It gives low muscle tone, upslanting eyes and a single palmar crease.",
+"It gives neck webbing and swelling of the hands and feet.",
+"A newborn with it usually looks normal."
+],
+"links": [],
+"id": "C81a"
+},
+{
+"stem": "In most cases the extra chromosome comes from:",
+"options": [
+"A paternal translocation",
+"Two sperm entering one oocyte",
+"Non-disjunction in the mother’s meiosis",
+"Loss of a chromosome after cleavage"
+],
+"answer": 2,
+"explanation": "The risk rises with maternal age.",
+"why": [
+"Translocation causes only a small part.",
+"That gives a whole extra set, a triploid.",
+"The risk rises with maternal age.",
+"Loss would give a monosomy line."
+],
+"links": [],
+"id": "C81b"
+},
+{
+"stem": "The commonest type of heart defect here is:",
+"options": [
+"Transposition of the great arteries",
+"Ventricular septal defect",
+"Ebstein anomaly",
+"Hypertrophic cardiomyopathy"
+],
+"answer": 1,
+"explanation": "It is found in most of these babies.",
+"why": [
+"It is more typical of babies of diabetic mothers.",
+"It is found in most of these babies.",
+"It is rare in this trisomy.",
+"It is seen with maternal diabetes, not with this trisomy."
+],
+"links": [],
+"id": "C81c"
+}
+],
+"key": "Trisomy 18 is the second commonest autosomal trisomy at birth; growth restriction, overlapping fingers, rocker-bottom feet and heart defects point to it.",
+"id": "C81",
+"see": [
+"a:trisomy1813",
+"a:nondisj"
+]
+},
+{
 "region": "early",
 "title": "Sudden pain at 7 weeks",
 "scenario": "A 28-year-old with a history of pelvic inflammatory disease has a missed period, positive pregnancy test and sudden left lower abdominal pain with collapse. Ultrasound shows an empty uterus and blood in the pelvis.",
@@ -1231,6 +1301,146 @@
 ]
 },
 {
+"region": "placenta",
+"title": "Bright red bleeding without pain",
+"scenario": "A 34-year-old woman with two earlier caesarean sections has painless bright red bleeding at 31 weeks. The uterus is soft and the baby lies transversely.",
+"questions": [
+{
+"stem": "The most likely cause is:",
+"options": [
+"Placental abruption",
+"Placenta praevia",
+"Vasa praevia",
+"Rupture of the uterus"
+],
+"answer": 1,
+"explanation": "The bleeding is painless and the lie is often abnormal.",
+"why": [
+"It usually gives pain and a firm, tender uterus.",
+"The bleeding is painless and the lie is often abnormal.",
+"The bleeding begins when the membranes rupture, and the baby is in danger at once.",
+"It gives severe pain and shock."
+],
+"links": [],
+"id": "C82a"
+},
+{
+"stem": "It arises because the blastocyst:",
+"options": [
+"Implanted in the lower part of the uterus",
+"Implanted in the ampulla of the tube",
+"Implanted on two sides at once",
+"Kept its zona pellucida"
+],
+"answer": 0,
+"explanation": "The placenta then covers or approaches the internal os.",
+"why": [
+"The placenta then covers or approaches the internal os.",
+"That is an ectopic pregnancy, which does not reach 31 weeks.",
+"A blastocyst has only one embryonic pole.",
+"It must hatch before it can implant."
+],
+"links": [],
+"id": "C82b"
+},
+{
+"stem": "Her scars also raise the risk of:",
+"options": [
+"Oligohydramnios",
+"A single umbilical artery",
+"Velamentous insertion",
+"Placenta accreta"
+],
+"answer": 3,
+"explanation": "Villi can grow into the muscle where the decidua is deficient.",
+"why": [
+"It is not caused by a scar.",
+"It is a finding of the cord, not of the scar.",
+"The scar does not decide where the cord is attached.",
+"Villi can grow into the muscle where the decidua is deficient."
+],
+"links": [],
+"id": "C82c"
+}
+],
+"key": "Low implantation gives placenta praevia: painless bleeding in the third trimester. A finger examination is avoided until ultrasound shows where the placenta lies.",
+"id": "C82",
+"see": [
+"a:previa",
+"a:accreta"
+]
+},
+{
+"region": "placenta",
+"title": "Blood when the waters break",
+"scenario": "At 38 weeks the membranes rupture and a little dark blood flows at the same moment. Within minutes the baby’s heart rate falls, while the mother is well.",
+"questions": [
+{
+"stem": "The blood comes from:",
+"options": [
+"The decidua of the mother",
+"The cervix of the mother",
+"Fetal vessels that crossed the membranes",
+"The amniotic fluid itself"
+],
+"answer": 2,
+"explanation": "A term baby has only about 300 ml of blood, so a small loss is dangerous.",
+"why": [
+"Loss of maternal blood would not harm the baby so quickly.",
+"The baby would stay well.",
+"A term baby has only about 300 ml of blood, so a small loss is dangerous.",
+"The fluid contains no blood."
+],
+"links": [],
+"id": "C83a"
+},
+{
+"stem": "Which insertion of the cord leads to this?",
+"options": [
+"Velamentous insertion",
+"Central insertion",
+"Eccentric insertion on the disc",
+"Insertion of a long cord"
+],
+"answer": 0,
+"explanation": "The vessels run in the membranes before they reach the placenta, without Wharton jelly.",
+"why": [
+"The vessels run in the membranes before they reach the placenta, without Wharton jelly.",
+"It is the usual, protected position.",
+"The vessels still lie on the placenta.",
+"Length is another matter: it favours knots and prolapse."
+],
+"links": [],
+"id": "C83b"
+},
+{
+"stem": "What normally protects the vessels of the cord?",
+"options": [
+"Smooth chorion",
+"Wharton jelly",
+"Decidua capsularis",
+"Fibrinoid"
+],
+"answer": 1,
+"explanation": "This mucous connective tissue keeps the vessels from being pressed or torn.",
+"why": [
+"It is a thin membrane.",
+"This mucous connective tissue keeps the vessels from being pressed or torn.",
+"It belongs to the mother and has joined the parietalis.",
+"It lies in the placenta."
+],
+"links": [],
+"id": "C83c"
+}
+],
+"key": "In vasa praevia unprotected fetal vessels cross the internal os. It is found by colour Doppler before labour, and the baby is delivered by planned caesarean section.",
+"id": "C83",
+"see": [
+"a:velament",
+"a:cord"
+]
+},
+{
 "region": "cns",
 "title": "A sac on the lower back",
 "scenario": "A newborn has a fluid-filled sac in the lumbosacral region containing neural tissue. The legs are weak and the head is enlarging. Maternal AFP was high.",
@@ -1532,6 +1742,165 @@
 "see": [
 "a:thyroid",
 "a:pituitary"
+]
+},
+{
+"region": "cns",
+"title": "A head that crosses the centile lines",
+"scenario": "The head of a 2-month-old boy grows too fast. The fontanelle is tense and the eyes look downwards. The lateral and third ventricles are large and the fourth is normal.",
+"questions": [
+{
+"stem": "The block is in:",
+"options": [
+"The cerebral aqueduct",
+"One interventricular foramen",
+"The openings of the fourth ventricle",
+"The arachnoid granulations"
+],
+"answer": 0,
+"explanation": "Everything above it is wide and the fourth ventricle below it is not.",
+"why": [
+"Everything above it is wide and the fourth ventricle below it is not.",
+"Only one lateral ventricle would be large.",
+"The fourth ventricle would be large as well.",
+"All the ventricles would be large."
+],
+"links": [],
+"id": "C84a"
+},
+{
+"stem": "This channel is what remains of the cavity of:",
+"options": [
+"The telencephalon",
+"The diencephalon",
+"The mesencephalon",
+"The rhombencephalon"
+],
+"answer": 2,
+"explanation": "It narrows as the walls of the midbrain thicken.",
+"why": [
+"Its cavities are the lateral ventricles.",
+"Its cavity is the third ventricle.",
+"It narrows as the walls of the midbrain thicken.",
+"Its cavity is the fourth ventricle."
+],
+"links": [],
+"id": "C84b"
+},
+{
+"stem": "Most of the fluid is made by:",
+"options": [
+"The pia mater alone",
+"Choroid plexuses, of ependyma and vascular pia",
+"The dura mater",
+"The arachnoid granulations"
+],
+"answer": 1,
+"explanation": "They hang in the ventricles.",
+"why": [
+"It carries vessels but does not secrete the fluid alone.",
+"They hang in the ventricles.",
+"It holds the venous sinuses.",
+"They drain the fluid."
+],
+"links": [],
+"id": "C84c"
+},
+{
+"stem": "The head can grow because:",
+"options": [
+"The brain makes new neurons quickly",
+"The skull base is made of bone",
+"The marrow of the skull expands",
+"The sutures and fontanelles are still open"
+],
+"answer": 3,
+"explanation": "The flat bones move apart.",
+"why": [
+"The tissue is stretched and thinned, not enlarged.",
+"The base hardly changes.",
+"That is seen in severe anaemia.",
+"The flat bones move apart."
+],
+"links": [],
+"id": "C84d"
+}
+],
+"key": "Aqueduct stenosis is the commonest congenital cause of obstructive hydrocephalus; the level of the block is read from which ventricles are large.",
+"id": "C84",
+"see": [
+"a:hydroceph",
+"a:midbrain"
+]
+},
+{
+"region": "cns",
+"title": "A tuft of hair and a new limp",
+"scenario": "A 7-year-old girl has a tuft of hair over the lower back since birth. This year one foot became weak and she wets herself again. MRI shows the conus medullaris at L4.",
+"questions": [
+{
+"stem": "At her age the conus normally lies at about:",
+"options": [
+"S2",
+"L1–L2",
+"L4",
+"T8"
+],
+"answer": 1,
+"explanation": "It reaches the adult level in the first months of life.",
+"why": [
+"The dural sac, not the cord, ends there.",
+"It reaches the adult level in the first months of life.",
+"That is too low after birth.",
+"The cord never ends so high in health."
+],
+"links": [],
+"id": "C85a"
+},
+{
+"stem": "The cord seems to rise during development because:",
+"options": [
+"The cord becomes shorter",
+"The roots pull it upwards",
+"The vertebral column grows faster than the cord",
+"The head pulls the brain upwards"
+],
+"answer": 2,
+"explanation": "At the third month the two still have the same length.",
+"why": [
+"It goes on growing.",
+"The roots grow longer and form the cauda equina.",
+"At the third month the two still have the same length.",
+"The brain does not pull the cord."
+],
+"links": [],
+"id": "C85b"
+},
+{
+"stem": "Her signs come from:",
+"options": [
+"A cord held low and stretched as she grows",
+"A tumour of the brain",
+"Muscle disease",
+"A closed neural tube defect of the head"
+],
+"answer": 0,
+"explanation": "A thick filum or fat fixes its lower end.",
+"why": [
+"A thick filum or fat fixes its lower end.",
+"The signs and the MRI are at the lower cord.",
+"It would not disturb the bladder in this way.",
+"The lesion is in the lower back."
+],
+"links": [],
+"id": "C85c"
+}
+],
+"key": "Skin signs over the lower back (hair, a dimple, fat, a red patch) can mark a hidden spinal dysraphism. A tethered cord shows itself as the child grows.",
+"id": "C85",
+"see": [
+"a:cordlevels",
+"a:sacro"
 ]
 },
 {
@@ -2034,6 +2403,166 @@
 ]
 },
 {
+"region": "face",
+"title": "Small cheekbones on both sides",
+"scenario": "A newborn has small cheekbones and a small lower jaw on both sides, notches in the lower eyelids, malformed ears and poor hearing. His mother has a milder form.",
+"questions": [
+{
+"stem": "The most likely diagnosis is:",
+"options": [
+"Pierre Robin sequence",
+"Goldenhar syndrome",
+"Treacher Collins syndrome",
+"Down syndrome"
+],
+"answer": 2,
+"explanation": "It is symmetrical and passes as an autosomal dominant trait.",
+"why": [
+"It has a small jaw and a cleft palate but normal cheekbones and ears.",
+"It is usually one-sided and seldom inherited.",
+"It is symmetrical and passes as an autosomal dominant trait.",
+"It does not remove the cheekbones."
+],
+"links": [],
+"id": "C86a"
+},
+{
+"stem": "Which pharyngeal arch is most affected?",
+"options": [
+"The first",
+"The third",
+"The fourth",
+"The sixth"
+],
+"answer": 0,
+"explanation": "It forms the maxilla, zygomatic bone, mandible, malleus and incus.",
+"why": [
+"It forms the maxilla, zygomatic bone, mandible, malleus and incus.",
+"It gives the greater horn of the hyoid bone.",
+"It gives cartilages of the larynx.",
+"It gives laryngeal cartilages and muscles."
+],
+"links": [],
+"id": "C86b"
+},
+{
+"stem": "The bones are small because there are too few:",
+"options": [
+"Somite cells",
+"Neural crest cells",
+"Endoderm cells of the pouches",
+"Cells of the notochord"
+],
+"answer": 1,
+"explanation": "TCOF1 mutations reduce the cells that reach the arches.",
+"why": [
+"They form the occipital bone and the vertebrae.",
+"TCOF1 mutations reduce the cells that reach the arches.",
+"They form glands and the lining of the middle ear.",
+"They leave the nucleus pulposus."
+],
+"links": [],
+"id": "C86c"
+},
+{
+"stem": "His hearing loss is mainly:",
+"options": [
+"Conductive, from the outer and middle ear",
+"Sensorineural, from the cochlea",
+"Central, from the cortex",
+"From infection only"
+],
+"answer": 0,
+"explanation": "The canal and the ossicles are malformed, while the cochlea is usually normal.",
+"why": [
+"The canal and the ossicles are malformed, while the cochlea is usually normal.",
+"The otic vesicle has another origin.",
+"The brain is normal.",
+"It is present at birth."
+],
+"links": [],
+"id": "C86d"
+}
+],
+"key": "Treacher Collins syndrome is a first-arch disorder of neural crest cells; intelligence is normal, so early help with breathing and hearing matters.",
+"id": "C86",
+"see": [
+"a:treacher",
+"a:arch12",
+"a:neuralcrest"
+]
+},
+{
+"region": "face",
+"title": "A watery eye since birth",
+"scenario": "A 3-week-old girl has a watery, sticky left eye. The eye is white. Pressing over the lacrimal sac brings fluid from the punctum.",
+"questions": [
+{
+"stem": "The block is most often at:",
+"options": [
+"The lacrimal gland",
+"The upper punctum",
+"The common canaliculus",
+"The lower end of the nasolacrimal duct"
+],
+"answer": 3,
+"explanation": "A thin membrane at the inferior meatus opens last.",
+"why": [
+"The gland makes tears; it does not drain them.",
+"It is seldom closed.",
+"It is a rare site.",
+"A thin membrane at the inferior meatus opens last."
+],
+"links": [],
+"id": "C87a"
+},
+{
+"stem": "The duct forms from ectoderm in the groove between:",
+"options": [
+"The two medial nasal prominences",
+"The maxillary and lateral nasal prominences",
+"The maxillary and mandibular prominences",
+"The two palatal shelves"
+],
+"answer": 1,
+"explanation": "A solid cord sinks in and becomes a canal.",
+"why": [
+"They form the philtrum and the primary palate.",
+"A solid cord sinks in and becomes a canal.",
+"Their line of union is the angle of the mouth.",
+"They form the secondary palate."
+],
+"links": [],
+"id": "C87b"
+},
+{
+"stem": "Usually the best first step is:",
+"options": [
+"Massage and waiting",
+"Removal of the lacrimal gland",
+"Surgery in the first week",
+"Steroid drops for a year"
+],
+"answer": 0,
+"explanation": "More than nine in ten open by the first birthday.",
+"why": [
+"More than nine in ten open by the first birthday.",
+"The eye needs its tears.",
+"It is needed only if the duct stays closed.",
+"They do not open the duct and can harm the eye."
+],
+"links": [],
+"id": "C87c"
+}
+],
+"key": "The nasolacrimal duct opens from above downwards, and its lower end is often still closed at birth. A failure of the two prominences to join gives the oblique facial cleft.",
+"id": "C87",
+"see": [
+"a:nasolacrimal",
+"a:obliquecleft"
+]
+},
+{
 "region": "heart",
 "title": "A blue baby with squatting spells",
 "scenario": "An 18-month-old becomes cyanosed when crying and squats after running. There is an ejection systolic murmur. X-ray shows a boot-shaped heart.",
@@ -2406,6 +2935,146 @@
 ]
 },
 {
+"region": "heart",
+"title": "No way out of the right atrium",
+"scenario": "A term baby is blue on the first day. The ECG shows left axis deviation. On echocardiography no right atrioventricular valve can be seen and the right ventricle is small.",
+"questions": [
+{
+"stem": "The diagnosis is:",
+"options": [
+"Tetralogy of Fallot",
+"Tricuspid atresia",
+"Transposition of the great arteries",
+"Total anomalous pulmonary venous drainage"
+],
+"answer": 1,
+"explanation": "Without the valve the right ventricle receives little blood and stays small.",
+"why": [
+"The valve is present and the axis is to the right.",
+"Without the valve the right ventricle receives little blood and stays small.",
+"Both atrioventricular valves are present.",
+"The right side of the heart is large."
+],
+"links": [],
+"id": "C88a"
+},
+{
+"stem": "To reach the left side the venous blood must cross:",
+"options": [
+"An open oval foramen or an atrial septal defect",
+"The coronary sinus",
+"The ductus venosus",
+"The membranous septum only"
+],
+"answer": 0,
+"explanation": "It is the only way out of the right atrium.",
+"why": [
+"It is the only way out of the right atrium.",
+"It opens into the same atrium.",
+"It joins the umbilical vein and the inferior vena cava.",
+"Blood cannot reach the ventricle first."
+],
+"links": [],
+"id": "C88b"
+},
+{
+"stem": "The defect arises when:",
+"options": [
+"The outflow cushions spiral wrongly",
+"The septum primum fails to form",
+"The sinus venosus moves to the left",
+"The atrioventricular canal does not open to the right ventricle as it should"
+],
+"answer": 3,
+"explanation": "The canal must widen to the right and the cushions must divide it evenly.",
+"why": [
+"That affects the great arteries.",
+"That leaves a common atrium.",
+"It normally moves to the right.",
+"The canal must widen to the right and the cushions must divide it evenly."
+],
+"links": [],
+"id": "C88c"
+}
+],
+"key": "In tricuspid atresia an atrial opening is needed for life, and the flow to the lungs depends on a ventricular septal defect or the ductus.",
+"id": "C88",
+"see": [
+"a:tricatresia",
+"a:avcanal"
+]
+},
+{
+"region": "heart",
+"title": "Loud murmur, thriving slowly",
+"scenario": "A 6-week-old girl was well at birth. Now she sweats and tires at feeds. A harsh pansystolic murmur is heard at the lower left sternal border. She is not blue.",
+"questions": [
+{
+"stem": "The most likely lesion is:",
+"options": [
+"A membranous ventricular septal defect",
+"Pulmonary stenosis",
+"Tetralogy of Fallot",
+"A closed ductus arteriosus"
+],
+"answer": 0,
+"explanation": "It is the commonest type that needs treatment.",
+"why": [
+"It is the commonest type that needs treatment.",
+"Its murmur is ejection systolic and higher up.",
+"It usually gives cyanosis.",
+"That is normal and silent."
+],
+"links": [],
+"id": "C89a"
+},
+{
+"stem": "The membranous septum is completed mainly by:",
+"options": [
+"The septum primum",
+"The trabeculae of the right ventricle",
+"Tissue of the endocardial and outflow cushions",
+"The epicardium"
+],
+"answer": 2,
+"explanation": "They close the interventricular foramen at about the end of week 7.",
+"why": [
+"It divides the atria.",
+"They help to form the muscular part.",
+"They close the interventricular foramen at about the end of week 7.",
+"It covers the heart."
+],
+"links": [],
+"id": "C89b"
+},
+{
+"stem": "Why did signs begin only after some weeks?",
+"options": [
+"The hole opened after birth",
+"The pressure in the lungs fell slowly",
+"The ductus venosus opened again",
+"The blood became thicker"
+],
+"answer": 1,
+"explanation": "The left-to-right shunt then grew.",
+"why": [
+"It was there from the start.",
+"The left-to-right shunt then grew.",
+"It closes and does not cause this shunt.",
+"The blood becomes thinner in these weeks."
+],
+"links": [],
+"id": "C89c"
+}
+],
+"key": "Ventricular septal defect is the commonest congenital heart defect. Small muscular holes often close by themselves; large ones cause heart failure once the lung resistance falls.",
+"id": "C89",
+"see": [
+"a:vsd",
+"a:membseptum"
+]
+},
+{
 "region": "vessels",
 "title": "A premature baby with a continuous murmur",
 "scenario": "A baby born at 28 weeks has a continuous machinery murmur, bounding pulses and increasing oxygen needs.",
@@ -2651,6 +3320,147 @@
 "see": [
 "a:hygroma",
 "a:lymphnodes"
+]
+},
+{
+"region": "vessels",
+"title": "Food sticks behind the sternum",
+"scenario": "A 45-year-old man feels solid food stick high in the chest. A barium swallow shows an oblique notch on the back of the oesophagus. His breathing is normal.",
+"questions": [
+{
+"stem": "Which vessel presses on the oesophagus?",
+"options": [
+"A normal arch of the aorta",
+"An aberrant right subclavian artery",
+"The left common carotid artery",
+"The azygos vein"
+],
+"answer": 1,
+"explanation": "It leaves the arch last and crosses behind the oesophagus.",
+"why": [
+"It marks the left side, not the back.",
+"It leaves the arch last and crosses behind the oesophagus.",
+"It climbs in front.",
+"It arches over the root of the right lung."
+],
+"links": [],
+"id": "C90a"
+},
+{
+"stem": "It forms when the part that disappears is:",
+"options": [
+"The left sixth arch",
+"The third arch of both sides",
+"The right fourth arch with the right dorsal aorta above the seventh intersegmental artery",
+"The left fourth arch"
+],
+"answer": 2,
+"explanation": "The lower right dorsal aorta then stays and carries the artery.",
+"why": [
+"Its distal part becomes the ductus arteriosus.",
+"They become the carotid arteries.",
+"The lower right dorsal aorta then stays and carries the artery.",
+"It forms part of the arch of the aorta."
+],
+"links": [],
+"id": "C90b"
+},
+{
+"stem": "In this man the right recurrent laryngeal nerve:",
+"options": [
+"Is missing",
+"Hooks round the ductus arteriosus",
+"Hooks round the right brachiocephalic trunk",
+"Goes straight to the larynx"
+],
+"answer": 3,
+"explanation": "Without the right fourth arch nothing holds it low, so it can be cut in thyroid surgery.",
+"why": [
+"The larynx is still supplied.",
+"The left nerve does that.",
+"There is no such trunk here.",
+"Without the right fourth arch nothing holds it low, so it can be cut in thyroid surgery."
+],
+"links": [],
+"id": "C90c"
+}
+],
+"key": "An aberrant right subclavian artery is a common arch variant and is mostly silent. Difficulty in swallowing from it is called dysphagia lusoria.",
+"id": "C90",
+"see": [
+"a:vascring",
+"a:arch4",
+"a:rlnerve"
+]
+},
+{
+"region": "vessels",
+"title": "A catheter on the wrong side",
+"scenario": "A central line is put into the left internal jugular vein. On the chest film it runs straight down along the left border of the heart. The patient is well.",
+"questions": [
+{
+"stem": "The line most likely lies in:",
+"options": [
+"The descending aorta",
+"A persistent left superior vena cava",
+"The left pulmonary artery",
+"The thoracic duct"
+],
+"answer": 1,
+"explanation": "It is found in about 1 in 300 people.",
+"why": [
+"The blood would be bright and the pressure high.",
+"It is found in about 1 in 300 people.",
+"The line did not pass through the heart.",
+"It is too thin."
+],
+"links": [],
+"id": "C91a"
+},
+{
+"stem": "It persists because this vein did not close:",
+"options": [
+"The left anterior cardinal vein",
+"The left umbilical vein",
+"The right vitelline vein",
+"The left subcardinal vein"
+],
+"answer": 0,
+"explanation": "Its lower part normally shrinks after the left brachiocephalic vein forms.",
+"why": [
+"Its lower part normally shrinks after the left brachiocephalic vein forms.",
+"It becomes the round ligament of the liver.",
+"It gives part of the portal and hepatic veins.",
+"It gives the left suprarenal vein and part of the left renal vein."
+],
+"links": [],
+"id": "C91b"
+},
+{
+"stem": "Such a vein usually drains into:",
+"options": [
+"The left ventricle",
+"The portal vein",
+"The coronary sinus",
+"The azygos vein only"
+],
+"answer": 2,
+"explanation": "The sinus is the remains of the left horn and becomes wide.",
+"why": [
+"No vein ends there.",
+"It lies in the abdomen.",
+"The sinus is the remains of the left horn and becomes wide.",
+"That vein lies on the right."
+],
+"links": [],
+"id": "C91c"
+}
+],
+"key": "A wide coronary sinus on echocardiography should call to mind a left superior vena cava; it is harmless by itself but matters before heart surgery and pacing.",
+"id": "C91",
+"see": [
+"a:lsvc",
+"a:svcform"
 ]
 },
 {
@@ -2901,6 +3711,76 @@
 "see": [
 "a:sequestration",
 "a:lungbud"
+]
+},
+{
+"region": "resp",
+"title": "Large bright lungs before birth",
+"scenario": "At 21 weeks both lungs of a fetus are very large and bright on ultrasound. The diaphragm is pushed down, the trachea is wide and there is ascites.",
+"questions": [
+{
+"stem": "The cause is a block at:",
+"options": [
+"The larynx",
+"The oesophagus",
+"One lobar bronchus",
+"The nose"
+],
+"answer": 0,
+"explanation": "Fluid made by the lungs cannot leave them.",
+"why": [
+"Fluid made by the lungs cannot leave them.",
+"It would give much amniotic fluid, not large lungs.",
+"Only one lobe would be large.",
+"The mouth stays open for the fluid."
+],
+"links": [],
+"id": "C92a"
+},
+{
+"stem": "In normal development the laryngeal epithelium:",
+"options": [
+"Comes from the ectoderm of the stomodeum",
+"Is never closed",
+"Closes the lumen for a time and is then recanalised",
+"Is replaced by cartilage"
+],
+"answer": 2,
+"explanation": "Recanalisation is complete by about week 10.",
+"why": [
+"It comes from endoderm.",
+"For a time it fills the lumen.",
+"Recanalisation is complete by about week 10.",
+"Cartilage lies in the wall and comes from mesenchyme."
+],
+"links": [],
+"id": "C92b"
+},
+{
+"stem": "The lungs are large and not small because:",
+"options": [
+"They fill with blood",
+"The lung makes fluid and the trapped fluid stretches it",
+"The fetus breathes air",
+"The chest wall is missing"
+],
+"answer": 1,
+"explanation": "Loss of fluid does the opposite and gives small lungs.",
+"why": [
+"The blood flow is low before birth.",
+"Loss of fluid does the opposite and gives small lungs.",
+"There is no air before birth.",
+"The wall is complete."
+],
+"links": [],
+"id": "C92c"
+}
+],
+"key": "Laryngeal atresia causes the congenital high airway obstruction syndrome. The baby needs an airway before the cord is cut; an incomplete recanalisation leaves a web.",
+"id": "C92",
+"see": [
+"a:laryngweb",
+"a:larynx"
 ]
 },
 {
@@ -3404,6 +4284,146 @@
 ]
 },
 {
+"region": "gut",
+"title": "A bowel like an apple peel",
+"scenario": "A newborn vomits bile on the first day and has a swollen abdomen. The film shows three large bubbles and no gas in the lower abdomen. She passed only a little grey mucus.",
+"questions": [
+{
+"stem": "The most likely diagnosis is:",
+"options": [
+"Pyloric stenosis",
+"Duodenal atresia",
+"Hirschsprung disease",
+"Jejunal atresia"
+],
+"answer": 3,
+"explanation": "A few wide loops lie above the block.",
+"why": [
+"It starts after some weeks and the vomit has no bile.",
+"It shows two bubbles.",
+"Many gas-filled loops are seen.",
+"A few wide loops lie above the block."
+],
+"links": [],
+"id": "C93a"
+},
+{
+"stem": "The usual cause is:",
+"options": [
+"Failure of the lumen to recanalise",
+"Loss of blood supply to a loop before birth",
+"Absence of ganglion cells",
+"Non-disjunction"
+],
+"answer": 1,
+"explanation": "The dead part is absorbed.",
+"why": [
+"That explains atresia of the duodenum.",
+"The dead part is absorbed.",
+"They are missing in Hirschsprung disease.",
+"Chromosomes are usually normal, unlike in duodenal atresia."
+],
+"links": [],
+"id": "C93b"
+},
+{
+"stem": "In the apple-peel type the lower bowel is coiled round:",
+"options": [
+"One small artery that enters from below",
+"The umbilical vein",
+"The coeliac trunk",
+"The vitelline duct"
+],
+"answer": 0,
+"explanation": "The main stem of the superior mesenteric artery is lost beyond its first branches.",
+"why": [
+"The main stem of the superior mesenteric artery is lost beyond its first branches.",
+"It goes to the liver.",
+"It supplies the foregut.",
+"It is normally gone by then."
+],
+"links": [],
+"id": "C93c"
+}
+],
+"key": "Atresia below the duodenum is mostly a vascular accident of a normally formed bowel; that is why bile and lanugo can be found in the gut beyond the block.",
+"id": "C93",
+"see": [
+"a:intatresia",
+"a:gutarteries"
+]
+},
+{
+"region": "gut",
+"title": "The platelets fall again",
+"scenario": "A woman had her spleen removed for immune thrombocytopenia and got better. A year later the platelets fall again, and the blood film shows no Howell–Jolly bodies.",
+"questions": [
+{
+"stem": "The missing bodies tell us that:",
+"options": [
+"The marrow has failed",
+"Splenic tissue is still at work",
+"She has iron deficiency",
+"The liver has taken over fully"
+],
+"answer": 1,
+"explanation": "A spleen removes these remnants of nuclei from the red cells.",
+"why": [
+"The film does not show this.",
+"A spleen removes these remnants of nuclei from the red cells.",
+"The bodies have another cause.",
+"The bodies are seen after a complete removal."
+],
+"links": [],
+"id": "C94a"
+},
+{
+"stem": "The commonest place of an accessory spleen is:",
+"options": [
+"The hilum of the spleen",
+"The right iliac fossa",
+"The thyroid gland",
+"The wall of the bladder"
+],
+"answer": 0,
+"explanation": "The tail of the pancreas comes next.",
+"why": [
+"The tail of the pancreas comes next.",
+"It would be very unusual.",
+"It has nothing to do with the dorsal mesogastrium.",
+"It lies far from the spleen."
+],
+"links": [],
+"id": "C94b"
+},
+{
+"stem": "The spleen develops from:",
+"options": [
+"Endoderm of the foregut",
+"Neural crest",
+"The ventral mesogastrium",
+"Mesenchyme between the layers of the dorsal mesogastrium"
+],
+"answer": 3,
+"explanation": "Several small masses join; one that stays apart is an accessory spleen.",
+"why": [
+"The liver and pancreas do.",
+"It gives the suprarenal medulla.",
+"The liver grows there.",
+"Several small masses join; one that stays apart is an accessory spleen."
+],
+"links": [],
+"id": "C94c"
+}
+],
+"key": "About one person in ten has an accessory spleen. The notches on the upper border of the spleen are a trace of the small masses that joined.",
+"id": "C94",
+"see": [
+"a:spleen",
+"a:omentum"
+]
+},
+{
 "region": "uro",
 "title": "Urine from the belly button",
 "scenario": "A newborn's umbilicus keeps leaking clear fluid that tests positive for urea.",
@@ -3847,6 +4867,185 @@
 ]
 },
 {
+"region": "uro",
+"title": "Two large bright kidneys",
+"scenario": "At 26 weeks both kidneys of a fetus are very large and bright and there is hardly any amniotic fluid. The parents are cousins, and their own kidneys are normal.",
+"questions": [
+{
+"stem": "The most likely diagnosis is:",
+"options": [
+"Autosomal dominant polycystic kidney disease",
+"Autosomal recessive polycystic kidney disease",
+"Horseshoe kidney",
+"Wilms tumour"
+],
+"answer": 1,
+"explanation": "Healthy related parents and early signs fit.",
+"why": [
+"One parent is usually affected and signs start in adults.",
+"Healthy related parents and early signs fit.",
+"The size and the fluid are normal.",
+"It is a mass of childhood."
+],
+"links": [],
+"id": "C95a"
+},
+{
+"stem": "The small cysts are widened:",
+"options": [
+"Glomeruli",
+"Loops of Henle",
+"Collecting ducts",
+"Renal veins"
+],
+"answer": 2,
+"explanation": "They come from the ureteric bud and radiate to the surface.",
+"why": [
+"They are hardly involved.",
+"They come from the metanephric blastema.",
+"They come from the ureteric bud and radiate to the surface.",
+"The cysts hold urine, not blood."
+],
+"links": [],
+"id": "C95b"
+},
+{
+"stem": "Another organ that is always changed is:",
+"options": [
+"The liver",
+"The spleen",
+"The thyroid",
+"The heart"
+],
+"answer": 0,
+"explanation": "The bile ducts are malformed and fibrosis follows.",
+"why": [
+"The bile ducts are malformed and fibrosis follows.",
+"It enlarges only later, from portal hypertension.",
+"It is normal.",
+"It is not part of the disease."
+],
+"links": [],
+"id": "C95c"
+},
+{
+"stem": "The main danger just after birth is:",
+"options": [
+"Blood loss",
+"Low blood sugar",
+"Jaundice",
+"Small lungs that cannot breathe"
+],
+"answer": 3,
+"explanation": "Without amniotic fluid the lungs do not grow well.",
+"why": [
+"There is none.",
+"It is not typical.",
+"Liver signs come later.",
+"Without amniotic fluid the lungs do not grow well."
+],
+"links": [],
+"id": "C95d"
+}
+],
+"key": "Recessive polycystic disease shows itself before birth or in infancy with large bright kidneys, little fluid and small lungs; the dominant type shows itself mostly in adults.",
+"id": "C95",
+"see": [
+"a:pkd",
+"a:kidney",
+"a:lunghypo"
+]
+},
+{
+"region": "uro",
+"title": "Always wet, yet she uses the toilet",
+"scenario": "A 5-year-old girl passes urine normally but her underwear is damp all day and all night. Ultrasound shows a left kidney with two collecting systems.",
+"questions": [
+{
+"stem": "The best explanation is:",
+"options": [
+"An unstable bladder",
+"An ectopic ureter that opens below the sphincter",
+"Diabetes insipidus",
+"A patent urachus"
+],
+"answer": 1,
+"explanation": "It leaks without a pause, while the other ureters fill the bladder.",
+"why": [
+"She would have dry periods.",
+"It leaks without a pause, while the other ureters fill the bladder.",
+"She would pass large volumes.",
+"The urine would come from the navel."
+],
+"links": [],
+"id": "C96a"
+},
+{
+"stem": "Two complete ureters arise from:",
+"options": [
+"Two ureteric buds on one mesonephric duct",
+"A bladder that divided",
+"The paramesonephric duct",
+"The urachus"
+],
+"answer": 0,
+"explanation": "Each bud meets its own part of the blastema.",
+"why": [
+"Each bud meets its own part of the blastema.",
+"The bladder is single.",
+"It forms the uterine tube and the uterus.",
+"It joins the bladder to the navel."
+],
+"links": [],
+"id": "C96b"
+},
+{
+"stem": "By the Weigert–Meyer rule the ectopic ureter drains:",
+"options": [
+"The lower pole",
+"Both poles",
+"The upper pole",
+"The other kidney"
+],
+"answer": 2,
+"explanation": "Its orifice lies lower and more medially.",
+"why": [
+"Its ureter opens higher and more laterally and tends to reflux.",
+"There are two separate systems.",
+"Its orifice lies lower and more medially.",
+"Each ureter belongs to its own side."
+],
+"links": [],
+"id": "C96c"
+},
+{
+"stem": "A boy with the same anomaly does not leak in this way because:",
+"options": [
+"Boys have no second ureter",
+"His ureter closes at birth",
+"His bladder is larger",
+"In boys it always opens above the external sphincter"
+],
+"answer": 3,
+"explanation": "It ends in the posterior urethra or in a derivative of the mesonephric duct.",
+"why": [
+"They can have one.",
+"It stays open.",
+"Size plays no part.",
+"It ends in the posterior urethra or in a derivative of the mesonephric duct."
+],
+"links": [],
+"id": "C96d"
+}
+],
+"key": "Constant dribbling between normal voids in a girl means an ectopic ureter until proved otherwise.",
+"id": "C96",
+"see": [
+"a:ureterdup",
+"a:trigone"
+]
+},
+{
 "region": "genital",
 "title": "Ambiguous genitalia in a newborn",
 "scenario": "A newborn has enlarged clitoris and fused labioscrotal folds. Karyotype is 46,XX. Ultrasound shows a uterus and ovaries. Sodium is low and potassium high on day 10.",
@@ -4274,6 +5473,184 @@
 ]
 },
 {
+"region": "genital",
+"title": "Three losses in the second trimester",
+"scenario": "A 29-year-old woman has lost three pregnancies between 16 and 22 weeks. Imaging shows a uterus with two horns, a deep notch in its outer fundus and one cervix.",
+"questions": [
+{
+"stem": "This uterus is called:",
+"options": [
+"Septate",
+"Bicornuate",
+"Didelphys",
+"Unicornuate"
+],
+"answer": 1,
+"explanation": "The upper parts of the ducts stayed apart.",
+"why": [
+"Its outer fundus is smooth and only the cavity is divided.",
+"The upper parts of the ducts stayed apart.",
+"It has two cervices.",
+"Only one horn is formed."
+],
+"links": [],
+"id": "C97a"
+},
+{
+"stem": "The uterus is formed by the:",
+"options": [
+"Mesonephric ducts",
+"Urogenital sinus",
+"Genital ridges",
+"Paramesonephric ducts"
+],
+"answer": 3,
+"explanation": "They meet in the midline and join from below upwards.",
+"why": [
+"They disappear almost completely in the female.",
+"It gives the lower vagina and the bladder.",
+"They give the ovaries.",
+"They meet in the midline and join from below upwards."
+],
+"links": [],
+"id": "C97b"
+},
+{
+"stem": "Which organs should also be examined?",
+"options": [
+"The kidneys",
+"The lungs",
+"The thyroid",
+"The spleen"
+],
+"answer": 0,
+"explanation": "The ducts and the ureteric buds develop side by side.",
+"why": [
+"The ducts and the ureteric buds develop side by side.",
+"They have no link with these ducts.",
+"It develops from the floor of the pharynx.",
+"It develops in the dorsal mesogastrium."
+],
+"links": [],
+"id": "C97c"
+},
+{
+"stem": "Her ovaries are normal because they come from:",
+"options": [
+"The same ducts",
+"The cloaca",
+"The genital ridge and the primordial germ cells",
+"The sinovaginal bulbs"
+],
+"answer": 2,
+"explanation": "They have an origin of their own.",
+"why": [
+"The ducts make no ovary.",
+"It gives the rectum and the urogenital sinus.",
+"They have an origin of their own.",
+"They give part of the vagina."
+],
+"links": [],
+"id": "C97d"
+}
+],
+"key": "The shape of the outer fundus separates a bicornuate from a septate uterus. The difference matters because a septum can be cut through the cervix and a bicornuate uterus usually cannot.",
+"id": "C97",
+"see": [
+"a:femaleducts",
+"a:uterus"
+]
+},
+{
+"region": "genital",
+"title": "A swelling that is larger in the evening",
+"scenario": "The scrotum of a 10-month-old boy is swollen on the right. It is soft, lets light through, is small in the morning and larger in the evening. The testis can be felt.",
+"questions": [
+{
+"stem": "The most likely diagnosis is:",
+"options": [
+"Torsion of the testis",
+"A tumour of the testis",
+"Communicating hydrocele",
+"Undescended testis"
+],
+"answer": 2,
+"explanation": "Peritoneal fluid runs down while he is upright.",
+"why": [
+"It is sudden and painful.",
+"It is firm and does not change within a day.",
+"Peritoneal fluid runs down while he is upright.",
+"The testis is in place."
+],
+"links": [],
+"id": "C98a"
+},
+{
+"stem": "The channel is a part of:",
+"options": [
+"The peritoneum",
+"The ureter",
+"The mesonephric duct",
+"The gubernaculum"
+],
+"answer": 0,
+"explanation": "The processus vaginalis is drawn out in front of the testis.",
+"why": [
+"The processus vaginalis is drawn out in front of the testis.",
+"It runs to the bladder.",
+"It becomes the epididymis and the ductus deferens.",
+"It is a solid band."
+],
+"links": [],
+"id": "C98b"
+},
+{
+"stem": "If the opening is wide enough for bowel, the result is:",
+"options": [
+"A direct inguinal hernia",
+"An indirect inguinal hernia",
+"A femoral hernia",
+"An umbilical hernia"
+],
+"answer": 1,
+"explanation": "The bowel follows the open processus through the deep ring.",
+"why": [
+"It pushes through the wall medial to the inferior epigastric vessels and is seen in adults.",
+"The bowel follows the open processus through the deep ring.",
+"It passes below the inguinal ligament.",
+"It passes through the umbilical ring."
+],
+"links": [],
+"id": "C98c"
+},
+{
+"stem": "The part of the processus that normally stays is:",
+"options": [
+"The canal of Nuck",
+"The deep inguinal ring",
+"The cremaster muscle",
+"The tunica vaginalis"
+],
+"answer": 3,
+"explanation": "It covers the front and sides of the testis.",
+"why": [
+"That is the name in the female.",
+"It is an opening in the transversalis fascia.",
+"It comes from the internal oblique.",
+"It covers the front and sides of the testis."
+],
+"links": [],
+"id": "C98d"
+}
+],
+"key": "One open channel has two results: fluid gives a hydrocele, bowel gives an indirect hernia. A hydrocele often closes by itself in the first 1–2 years; an inguinal hernia in a child is operated on.",
+"id": "C98",
+"see": [
+"a:hydrocele",
+"a:testdesc"
+]
+},
+{
 "region": "limbs",
 "title": "Short limbs and a large head",
 "scenario": "A newborn has short arms and legs, a large head with frontal bossing and a normal-length trunk. Both parents are of average height.",
@@ -4648,6 +6025,76 @@
 ]
 },
 {
+"region": "limbs",
+"title": "One flat side of the chest",
+"scenario": "A 14-year-old boy notices that the right front fold of the armpit is missing. The right nipple is small, the right hand is smaller and its short fingers are partly joined.",
+"questions": [
+{
+"stem": "The diagnosis is:",
+"options": [
+"Poland syndrome",
+"Holt–Oram syndrome",
+"Klinefelter syndrome",
+"Injury of the brachial plexus"
+],
+"answer": 0,
+"explanation": "The sternocostal part of pectoralis major is missing on the side of the small hand.",
+"why": [
+"The sternocostal part of pectoralis major is missing on the side of the small hand.",
+"It has a heart defect and changes of the thumb.",
+"It is symmetrical and the breasts may be larger.",
+"The muscle would be there but thin, and the fingers would be free."
+],
+"links": [],
+"id": "C99a"
+},
+{
+"stem": "The likely cause is:",
+"options": [
+"A new chromosome error",
+"Rubella in the first trimester",
+"Poor flow in the subclavian artery at about week 6",
+"Pressure in the birth canal"
+],
+"answer": 2,
+"explanation": "The chest wall and the hand of the same side share it.",
+"why": [
+"The karyotype is normal.",
+"It harms the eyes, the ears and the heart.",
+"The chest wall and the hand of the same side share it.",
+"The defect is much older than birth."
+],
+"links": [],
+"id": "C99b"
+},
+{
+"stem": "The fingers are joined because this did not take place:",
+"options": [
+"Turning of the limb",
+"Programmed cell death between the digital rays",
+"Closure of the growth plates",
+"Formation of the somites"
+],
+"answer": 1,
+"explanation": "It separates the fingers by about day 53.",
+"why": [
+"It sets the direction of the elbow and the knee.",
+"It separates the fingers by about day 53.",
+"It happens after puberty.",
+"They were complete long before."
+],
+"links": [],
+"id": "C99c"
+}
+],
+"key": "Poland syndrome is one-sided, more often on the right and in males. The lost muscle is mainly a matter of looks, and the hand is treated first.",
+"id": "C99",
+"see": [
+"a:poland",
+"a:apoptosis"
+]
+},
+{
 "region": "terat",
 "title": "A baby with cataracts and deafness",
 "scenario": "A newborn has cataracts, a continuous murmur and fails hearing screening. The mother had a rash with fever at 8 weeks of pregnancy and was not vaccinated.",
@@ -4881,7 +6328,7 @@
 },
 {
 "region": "terat",
-"title": "A drug taken for epilepsy and one for acne",
+"title": "A drug stopped two weeks too late",
 "scenario": "A woman stopped a drug for severe acne two weeks before a positive test. At 20 weeks the fetus has small low ears and a common arterial trunk.",
 "questions": [
 {
@@ -4948,6 +6395,95 @@
 "a:drugsone",
 "a:neuralcrest",
 "e:14"
+]
+},
+{
+"region": "terat",
+"title": "A tablet for blood pressure",
+"scenario": "A woman with high blood pressure did not know that her medicine was unsafe and took it until 28 weeks. There is almost no amniotic fluid, and the fetal skull is poorly ossified.",
+"questions": [
+{
+"stem": "The medicine was most probably:",
+"options": [
+"Methyldopa",
+"Labetalol",
+"An ACE inhibitor",
+"Folic acid"
+],
+"answer": 2,
+"explanation": "It lowers the filtration in the fetal kidney.",
+"why": [
+"It is one of the drugs of choice in pregnancy.",
+"It is widely used in pregnancy.",
+"It lowers the filtration in the fetal kidney.",
+"It protects against neural tube defects."
+],
+"links": [],
+"id": "C100a"
+},
+{
+"stem": "The fluid is low because after about week 16 most of it is:",
+"options": [
+"Fetal urine",
+"Sweat",
+"Plasma of the mother",
+"Bile"
+],
+"answer": 0,
+"explanation": "Without filtration the volume falls.",
+"why": [
+"Without filtration the volume falls.",
+"The fetus does not sweat into it.",
+"It is the main source only at the beginning.",
+"It stays in the gut."
+],
+"links": [],
+"id": "C100b"
+},
+{
+"stem": "The greatest harm of this drug is done in:",
+"options": [
+"The first two weeks",
+"The second and third trimesters",
+"Labour only",
+"The time before conception"
+],
+"answer": 1,
+"explanation": "The kidney works then and depends on angiotensin.",
+"why": [
+"Implantation is usually not affected.",
+"The kidney works then and depends on angiotensin.",
+"The damage is already done.",
+"It does not act then."
+],
+"links": [],
+"id": "C100c"
+},
+{
+"stem": "Angiotensin receptor blockers in pregnancy are:",
+"options": [
+"A safe replacement",
+"Safe after week 20",
+"Needed for the skull",
+"Avoided for the same reason"
+],
+"answer": 3,
+"explanation": "They cause the same fetal damage.",
+"why": [
+"They block the same system.",
+"That is the most dangerous time.",
+"They harm it.",
+"They cause the same fetal damage."
+],
+"links": [],
+"id": "C100d"
+}
+],
+"key": "Not every teratogen acts in weeks 3–8. ACE inhibitors and receptor blockers harm the working fetal kidney later, and are replaced before or as soon as pregnancy is known.",
+"id": "C100",
+"see": [
+"a:drugstwo",
+"a:amniofluid"
 ]
 }
 ]

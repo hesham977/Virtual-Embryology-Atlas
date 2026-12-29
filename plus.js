@@ -1,8 +1,8 @@
 /* Virtual Embryology Atlas: direct links, search, learning goals and paths, progress on this device, written narration. */
-import { t, lang } from './i18n.js?v=e63';
-import { STAGES } from './stages.js?v=e63';
+import { t, lang } from './i18n.js?v=e65';
+import { STAGES } from './stages.js?v=e65';
 
-const $ = (s) => document.querySelector(s), V = 'e63';
+const $ = (s) => document.querySelector(s), V = 'e65';
 const ar = () => lang() === 'ar', L = (e, a) => (ar() ? a : e);
 export const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const once = (f) => { let p = null; return () => p || (p = f().catch((e) => { p = null; throw e; })); };

@@ -1,6 +1,6 @@
 /* ---------- 85. Resegmentation of sclerotomes, hemivertebra and Klippel-Feil */
 import * as THREE from 'three';
-import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e63';
+import { M, V, ellip, keyCam, lerp, setOp, ss, win, tube } from '../anim.js?v=e65';
 
 export default {
   id: 'vertebrae', look: 'real', title: 'Development of the vertebrae: resegmentation, hemivertebra and congenital scoliosis', ch: 'Systemic embryology', sys: 'Musculoskeletal system', dur: 46, poster: 0.62,
@@ -9,7 +9,7 @@ export default {
     [0, 'Sclerotomes around the notochord', 'Each somite releases a sclerotome that migrates around the notochord and neural tube. Every sclerotome has a loosely packed cranial half and a densely packed caudal half, and spinal nerves grow out beside each one.'],
     [0.2, 'Resegmentation', 'The caudal half of each sclerotome fuses with the cranial half of the next, forming the body of a vertebra. Each vertebra therefore lies between two somites, so the segmental muscles bridge the joints between vertebrae and can move the spine, and the intersegmental arteries come to run beside the vertebral bodies.'],
     [0.4, 'The intervertebral disc', 'Cells between the cranial and caudal halves form the annulus fibrosus of the intervertebral disc. The notochord disappears within the vertebral bodies but persists between them as the nucleus pulposus.'],
-    [0.6, 'Hemivertebra', 'If one of the two ossification centres of a vertebral body fails to form, only half the body develops: a wedge-shaped hemivertebra. It tilts the spine and causes congenital scoliosis, which may progress with growth.'],
+    [0.6, 'Hemivertebra', 'If one of the two chondrification centres of a vertebral body fails to form, only half the body develops: a wedge-shaped hemivertebra. It tilts the spine and causes congenital scoliosis, which may progress with growth.'],
     [0.8, 'Fused vertebrae', 'Failure of segmentation joins two or more vertebrae. In the Klippel–Feil sequence cervical vertebrae are fused, giving a short neck with limited movement and a low hairline. Vertebral anomalies are part of the VACTERL association.'],
   ],
   build(S) {

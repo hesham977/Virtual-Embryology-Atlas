@@ -1,11 +1,11 @@
 /* ---------- 385. The two pairs of genital ducts (seen from in front) */
 import * as THREE from 'three';
-import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e63';
-import { grow, dots, R } from './_kit.js?v=e63';
-import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e63';
-import { finger, closed } from './_hsec.js?v=e63';
-import { pathTube, tipR } from './_gut.js?v=e63';
-import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO } from './_gonad.js?v=e63';
+import { V, M, ss, lerp, tissue, win, ellip, tube, reTube, Flow, RBC, makeTree, splitDirs, setOp } from '../anim.js?v=e65';
+import { grow, dots, R } from './_kit.js?v=e65';
+import { vtube, matte, holdCam, MSlab, slab, oval, ring, smooth, sheet, cellBox } from './_repro.js?v=e65';
+import { finger, closed } from './_hsec.js?v=e65';
+import { pathTube, tipR } from './_gut.js?v=e65';
+import { ridge, GON, rim, WD, PD, mir, sinus, funnel, GO } from './_gonad.js?v=e65';
 
 export default {
   id: 'twoducts', look: 'real', title: 'Two pairs of ducts in every embryo', ch: 'Systemic embryology', sys: 'Genital system', dur: 80, poster: 0.72,
