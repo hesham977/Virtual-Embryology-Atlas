@@ -1,4 +1,5 @@
 # SHA-256 of the original content files, 28 December 2026. (c) Prof. Hesham N. Mustafa. Check with: sha256sum -c FINGERPRINTS.sha256
+caa91f44fa545db0b6fdb1536f7b03ef3357915ed48675b4a634818b6831f8c0  account.js
 9f0d2fc99318166861264a9949d36490e4cf2a62a7e7c725edf1eb8a74c02be4  anim.js
 1a6c9c7ef484529a9ef94f0d50596d5ac5f929d259beaae3dd030e9cc1b616d3  anims/_brain.js
 7fa4b2fd187103b0206890f3a692ddf57576ef6c5986653af35b996720eaae8b  anims/_clin.js
@@ -586,3 +587,5 @@ ccfc62269d534660d3f744adc0ce74ded6c9bb6bf20cf90d12fcb2c24dc1cc3d  data-qbank/res
 5a80fd66da310d02ca410a13d6ebc11db454900b7881f30d642545ecbb6a9695  plus.js
 8b4358f78b6f514e9ae014f0705da2d94827faee943fa038ebe806ea0f4d5f65  stages.js
 61be4c26219ffdaca4c1c11938e5d2fd7c2d7283b7c1504b7822a313d284dc63  structs.js
+4cc83c0acc62afe48e42b5c06fe153666722d30b4ee3138b32ea777424d50caa  top.css
+c1553b55c6817ff23951642a90d3c29b3089aacfaacbff215456545f1363c58c  top.js
