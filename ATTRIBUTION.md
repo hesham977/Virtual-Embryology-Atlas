@@ -926,3 +926,10 @@ New program parts: `stages.js`, `plus.js`, `engine.js`, a new `embryo3d.js`, `to
 - The lectures were compared with the indexes of the standard reference textbooks. One lecture (*Genes and signals of development*, 12 topics) and 12 topics in other lectures were added; texts and tables: original.
 - Six original drawings made for this atlas: `data-les/img/signals4`, `genesw`, `nodeind`, `cilium`, `limbart`, `ectopkid` (`.webp`). All rights reserved.
 - Corrected: the step on hemivertebra of the animation of the vertebrae (chondrification centres; new recording with the same voice) and the description of picture `e4106`.
+
+## Photographs from the 3D Anatomy Atlas (January 2027)
+
+Four photographs of the embryo, the fetus and the placenta moved here from the gallery of the [3D Anatomy Atlas](https://hesham977.github.io/Anatomy-Atlas/). The pictures are unchanged; titles, descriptions and the named points were written for this atlas.
+
+- `e5101`, `e5102`, `e5103`: Bassett Collection of Stereoscopic Images of Human Anatomy, [164-5](https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=164-5), [164-6](https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=164-6) and [164-7](https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=164-7), David L. Bassett, MD, Lane Medical Library, Stanford University, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- `e5104`: [Longitudinal section of a uterus - 1.jpg](https://commons.wikimedia.org/wiki/File:Longitudinal_section_of_a_uterus_-_1.jpg), Emőke Dénes, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

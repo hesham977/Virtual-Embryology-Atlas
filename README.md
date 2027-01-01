@@ -9,7 +9,7 @@ Free, non-commercial embryology atlas by Prof. Hesham N. Mustafa, covering **gen
   and the growth of real embryos from Carnegie stage 12 to 23.
 - **50 real 3D models of human embryos** (every Carnegie stage from 9 to 23): surface, organs with their names, real MRI sections; 21 of them show the heart, the vessels and the organs around them from inside, 10 of these the heart alone; stages 9 and 10 with the neural plate, the somites, the first vessels and the first heart; stages 1 to 8 with photographs of real embryos or drawings, each labelled for what it is
   in three planes, and two embryos side by side at their true relative size.
-- **1007 openly licensed images** in 16 chapters, among them 175 MRI sections and 199 labelled organ plates of real embryos, each with its author, licence and source.
+- **1011 openly licensed images** in 16 chapters, among them 175 MRI sections and 199 labelled organ plates of real embryos, each with its author, licence and source.
 - **600 questions** (knowledge, pictures and real 3D embryos, clinical, advanced); every option, right or wrong, is explained. **100 clinical cases**, each linked to its animation and to the stage of the embryo.
 - **Lectures**: 44 lectures, 689 topics, each with ready 3D scenes and pictures, short notes and tables.
 - **Learning path** for every chapter: goals (English and Arabic), images, animations, real embryos, questions; progress is

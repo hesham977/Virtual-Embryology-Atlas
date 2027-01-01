@@ -4,7 +4,7 @@ import { t } from './i18n.js?v=e65';
 import { openAnim, stopAnim, lesPlay, lesOff, lesLabels, lesZoom, lesVoice } from './engine.js?v=e65';
 
 const $ = (s) => document.querySelector(s);
-const VER = 'l32', HV = 'e22', TV = 'e65', HD = 'data-embryo/', LD = 'data-les/';
+const VER = 'l33', HV = 'e22', TV = 'e65', HD = 'data-embryo/', LD = 'data-les/';
 const COL = ['#ffd23f', '#4cc9f0', '#ff6b6b', '#7ae582', '#f78bd0', '#ff9f43', '#a78bfa', '#2ee6c5', '#f4f1de', '#c5e063', '#ff5da2', '#6ea8ff', '#e0a96d', '#b8f2e6', '#ffb3c1', '#d4bfff'];
 const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const rich = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*([^\s*][^*]*)\*/g, '<i>$1</i>');

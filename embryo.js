@@ -8,7 +8,7 @@ import { structPage, findStructs } from './structs.js?v=e65';
 import { ANIMS, openAnim, stopAnim, animLang, show3d, lang3d } from './engine.js?v=e65';
 
 const $ = (s) => document.querySelector(s);
-const DIR = 'data-embryo/', VER = 'e22', JV = 'e65';     // pictures keep their version; texts and names have their own
+const DIR = 'data-embryo/', VER = 'e22', JV = 'e65b';     // pictures keep their version; texts and names have their own
 const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const SECS = ['general', 'systemic', 'models'];
 const N3D = CS.reduce((a, s) => a + s.src.length, 0);   // real embryos in 3D
