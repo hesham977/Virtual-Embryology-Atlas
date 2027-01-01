@@ -1,5 +1,5 @@
 # SHA-256 of the original content files, 28 December 2026. (c) Prof. Hesham N. Mustafa. Check with: sha256sum -c FINGERPRINTS.sha256
-caa91f44fa545db0b6fdb1536f7b03ef3357915ed48675b4a634818b6831f8c0  account.js
+29e946c12e4f14c7dee511a77b855e66254dfe320689dbb68e44b46613b5c071  account.js
 9f0d2fc99318166861264a9949d36490e4cf2a62a7e7c725edf1eb8a74c02be4  anim.js
 1a6c9c7ef484529a9ef94f0d50596d5ac5f929d259beaae3dd030e9cc1b616d3  anims/_brain.js
 7fa4b2fd187103b0206890f3a692ddf57576ef6c5986653af35b996720eaae8b  anims/_clin.js
