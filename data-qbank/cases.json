@@ -23,13 +23,13 @@
 "stem": "The commonest mechanism is:",
 "options": [
 "Robertsonian translocation",
-"Maternal non-disjunction in meiosis I",
+"Maternal non-disjunction",
 "Paternal mosaicism",
 "Mitotic error after fertilisation",
 "Uniparental disomy"
 ],
 "answer": 1,
-"explanation": "Oocytes arrested for decades are prone to non-disjunction.",
+"explanation": "Oocytes arrested for decades are prone to non-disjunction. The error is usually in meiosis I.",
 "links": [],
 "id": "C01b"
 },
@@ -40,7 +40,7 @@
 "Atrioventricular septal defect",
 "Transposition",
 "Ebstein anomaly",
-"Truncus arteriosus"
+"Persistent truncus arteriosus"
 ],
 "answer": 1,
 "explanation": "Endocardial cushion defects are common in Down syndrome.",
@@ -64,13 +64,13 @@
 "stem": "The diagnosis is:",
 "options": [
 "Ectopic pregnancy",
-"Complete hydatidiform mole",
+"Hydatidiform mole",
 "Twin pregnancy",
 "Placenta praevia",
 "Missed abortion"
 ],
 "answer": 1,
-"explanation": "Swollen villi and no fetal tissue.",
+"explanation": "Swollen villi and no fetal tissue. The mole is complete.",
 "links": [],
 "id": "C02a"
 },
@@ -81,7 +81,7 @@
 "69,XXY",
 "47,XX,+21",
 "45,X",
-"46,XY maternal"
+"46,XY entirely maternal"
 ],
 "answer": 0,
 "explanation": "An empty egg fertilised by one sperm that duplicates.",
@@ -92,13 +92,13 @@
 "stem": "After evacuation, hCG is monitored because of the risk of:",
 "options": [
 "Diabetes",
-"Choriocarcinoma or persistent trophoblastic disease",
-"Pre-eclampsia only",
+"Choriocarcinoma",
+"Pre-eclampsia",
 "Infertility",
 "Ovarian cancer"
 ],
 "answer": 1,
-"explanation": "Trophoblast can persist or become malignant.",
+"explanation": "Trophoblast can persist or become malignant. Persistent trophoblastic disease is the other risk.",
 "links": [],
 "id": "C02c"
 }
@@ -139,7 +139,7 @@
 "The pituitary has a tumour",
 "Seminiferous tubules no longer make inhibin",
 "The hypothalamus is silent",
-"Leydig cells make too much testosterone"
+"Leydig cells make too much testosterone for his age"
 ],
 "answer": 1,
 "explanation": "The pituitary loses its brake.",
@@ -227,7 +227,7 @@
 "options": [
 "Pancreas",
 "Lungs",
-"Heart and aorta",
+"Heart",
 "Spleen"
 ],
 "answer": 2,
@@ -278,7 +278,7 @@
 "options": [
 "A paternal translocation",
 "Two sperm entering one oocyte",
-"Non-disjunction in the mother’s meiosis",
+"Non-disjunction in the mother",
 "Loss of a chromosome after cleavage"
 ],
 "answer": 2,
@@ -327,8 +327,8 @@
 {
 "stem": "The most likely site of implantation is:",
 "options": [
-"Uterine fundus",
-"Ampulla of the uterine tube",
+"Fundus of the uterus",
+"Ampulla of the tube",
 "Cervix",
 "Ovary",
 "Abdominal cavity"
@@ -342,13 +342,13 @@
 "stem": "Previous infection predisposes by:",
 "options": [
 "Increasing hCG",
-"Damaging tubal cilia and causing adhesions that delay transport",
-"Thinning the endometrium",
+"Damage to the tubal cilia",
+"Thinning of the endometrium",
 "Blocking ovulation",
 "Causing twins"
 ],
 "answer": 1,
-"explanation": "The embryo implants before reaching the uterus.",
+"explanation": "The embryo implants before reaching the uterus. Adhesions also delay the transport.",
 "links": [],
 "id": "C03b"
 },
@@ -382,13 +382,13 @@
 "stem": "When did the embryo split?",
 "options": [
 "Before day 3",
-"Between days 4 and 8, after the inner cell mass formed",
+"Between days 4 and 8",
 "After day 13",
 "At fertilisation",
-"Twins are dizygotic"
+"At ovulation, with two oocytes"
 ],
 "answer": 1,
-"explanation": "One chorion but two amnions.",
+"explanation": "One chorion but two amnions. The inner cell mass had already formed.",
 "links": [],
 "id": "C04a"
 },
@@ -399,7 +399,7 @@
 "Twin-twin transfusion syndrome",
 "Placental abruption",
 "Ectopic pregnancy",
-"Molar pregnancy"
+"Partial molar pregnancy"
 ],
 "answer": 1,
 "explanation": "Vascular anastomoses shunt blood from donor to recipient.",
@@ -509,7 +509,7 @@
 "Primitive streak",
 "Neural tube",
 "Allantois",
-"Yolk sac only"
+"Wall of the yolk sac"
 ],
 "answer": 1,
 "explanation": "Primitive streak cells are pluripotent.",
@@ -521,7 +521,7 @@
 "options": [
 "One germ layer",
 "All three germ layers",
-"Only mesoderm",
+"Mesoderm and endoderm only",
 "Only ectoderm",
 "No germ layer"
 ],
@@ -560,13 +560,13 @@
 "stem": "This condition is called:",
 "options": [
 "Spina bifida",
-"Caudal regression (dysgenesis)",
+"Caudal regression",
 "Potter sequence",
 "VACTERL",
 "Achondroplasia"
 ],
 "answer": 1,
-"explanation": "Severe forms include sirenomelia.",
+"explanation": "Severe forms include sirenomelia. It is also called caudal dysgenesis.",
 "links": [],
 "id": "C06a"
 },
@@ -574,13 +574,13 @@
 "stem": "It results from deficient:",
 "options": [
 "Neural crest",
-"Caudal mesoderm formation during gastrulation",
+"Caudal mesoderm",
 "Endoderm",
-"Notochord only",
-"Trophoblast"
+"Notochordal plate",
+"Syncytiotrophoblast"
 ],
 "answer": 1,
-"explanation": "Mesoderm in the caudal region is insufficient.",
+"explanation": "Mesoderm in the caudal region is insufficient. It fails to form normally during gastrulation.",
 "links": [],
 "id": "C06b"
 },
@@ -590,7 +590,7 @@
 "Ebstein anomaly",
 "Transposition of the great arteries",
 "Coarctation",
-"Ostium secundum ASD only",
+"Ostium secundum atrial septal defect",
 "Dextrocardia"
 ],
 "answer": 1,
@@ -653,7 +653,7 @@
 "stem": "The lungs of this baby are small because:",
 "options": [
 "The diaphragm is open",
-"The mother had diabetes",
+"The mother had diabetes in pregnancy",
 "There was hardly any amniotic fluid",
 "The ribs are absent"
 ],
@@ -686,13 +686,13 @@
 "stem": "The defect is in the:",
 "options": [
 "Central tendon",
-"Left pleuroperitoneal membrane (Bochdalek hernia)",
+"Left pleuroperitoneal membrane",
 "Oesophageal hiatus",
 "Retrosternal (Morgagni) area",
 "Phrenic nerve"
 ],
 "answer": 1,
-"explanation": "Posterolateral hernia, usually left.",
+"explanation": "Posterolateral hernia, usually left. This is the Bochdalek hernia.",
 "links": [],
 "id": "C07a"
 },
@@ -700,13 +700,13 @@
 "stem": "The main cause of death is:",
 "options": [
 "Bowel obstruction",
-"Pulmonary hypoplasia and pulmonary hypertension",
+"Pulmonary hypoplasia",
 "Infection",
 "Heart failure from a VSD",
 "Bleeding"
 ],
 "answer": 1,
-"explanation": "Herniated viscera limit lung growth.",
+"explanation": "Herniated viscera limit lung growth. Pulmonary hypertension follows it.",
 "links": [],
 "id": "C07b"
 },
@@ -714,7 +714,7 @@
 "stem": "Diaphragm muscle derives from cervical somites, which is why it is supplied by:",
 "options": [
 "The vagus",
-"The phrenic nerve C3 to C5",
+"The phrenic nerve",
 "Intercostal nerves only",
 "The accessory nerve",
 "T12"
@@ -755,27 +755,27 @@
 "stem": "Omphalocele differs in that it:",
 "options": [
 "Has no sac",
-"Is covered by amnion and peritoneum and often has associated anomalies",
+"Is covered by amnion and peritoneum",
 "Lies to the left",
-"Never contains liver",
+"Never contains any part of the liver",
 "Is always small"
 ],
 "answer": 1,
-"explanation": "Omphalocele is linked to trisomies and Beckwith-Wiedemann syndrome.",
+"explanation": "Omphalocele is linked to trisomies and Beckwith-Wiedemann syndrome. It often has associated anomalies.",
 "links": [],
 "id": "C08b"
 },
 {
 "stem": "Gastroschisis results from:",
 "options": [
-"Failure of midgut return",
-"A defect in the ventral body wall formation during folding",
+"Failure of the midgut to return",
+"A defect in the ventral body wall",
 "A patent vitelline duct",
 "Diaphragm failure",
 "Neural tube defect"
 ],
 "answer": 1,
-"explanation": "Lateral body wall folds fail to close properly.",
+"explanation": "Lateral body wall folds fail to close properly. It arises during folding.",
 "links": [],
 "id": "C08c"
 }
@@ -795,7 +795,7 @@
 {
 "stem": "Which test shows the upper defect first?",
 "options": [
-"Barium swallow with much contrast",
+"Barium swallow with a large amount of contrast",
 "Ultrasound of the neck",
 "Passing a stomach tube and taking a film",
 "Biopsy of the rectum"
@@ -817,7 +817,7 @@
 "Always have one gene",
 "Occur together more often than by chance",
 "Follow one from another",
-"Are caused by outside pressure"
+"Are caused by pressure from outside"
 ],
 "answer": 1,
 "explanation": "No single cause is known.",
@@ -870,7 +870,7 @@
 "Bilateral renal agenesis",
 "Anencephaly",
 "Duodenal atresia",
-"Maternal diabetes"
+"Poorly controlled diabetes"
 ],
 "answer": 1,
 "explanation": "Fetal urine forms most amniotic fluid after 16 weeks.",
@@ -881,13 +881,13 @@
 "stem": "The baby will have:",
 "options": [
 "Polyhydramnios",
-"Potter facies, limb deformities and pulmonary hypoplasia",
+"Hypoplasia of the lungs",
 "Macrosomia",
 "Hydrocephalus",
-"Normal lungs"
+"Normal lungs at birth"
 ],
 "answer": 1,
-"explanation": "Compression and lack of fluid restrict growth.",
+"explanation": "Compression and lack of fluid restrict growth. The Potter facies and limb deformities go with it.",
 "links": [],
 "id": "C09b"
 },
@@ -936,13 +936,13 @@
 "stem": "Sensitisation occurred when:",
 "options": [
 "The first pregnancy started",
-"Fetal red cells entered the mother's blood at delivery",
-"The mother had a transfusion of Rh-negative blood",
+"Fetal red cells entered her blood",
+"The mother received Rh-negative blood",
 "During IVF",
 "It is genetic"
 ],
 "answer": 1,
-"explanation": "Feto-maternal haemorrhage at birth sensitises the mother.",
+"explanation": "Feto-maternal haemorrhage at birth sensitises the mother. This happened at delivery.",
 "links": [],
 "id": "C10b"
 },
@@ -950,13 +950,13 @@
 "stem": "Prevention is:",
 "options": [
 "Antibiotics",
-"Anti-D immunoglobulin after delivery and at sensitising events",
-"Steroids",
+"Anti-D immunoglobulin",
+"Corticosteroids in labour",
 "Iron",
 "Folic acid"
 ],
 "answer": 1,
-"explanation": "Anti-D destroys fetal cells before the mother responds.",
+"explanation": "Anti-D destroys fetal cells before the mother responds. It is given after delivery and at sensitising events.",
 "links": [],
 "id": "C10c"
 }
@@ -990,13 +990,13 @@
 "stem": "The main risk factor is:",
 "options": [
 "Primigravida",
-"Previous caesarean scar, especially with placenta praevia",
+"Previous caesarean scar",
 "Twins",
-"Diabetes",
+"Diabetes in pregnancy",
 "Smoking"
 ],
 "answer": 1,
-"explanation": "Scars lack normal decidua.",
+"explanation": "Scars lack normal decidua. The risk is highest when placenta praevia is also present.",
 "links": [],
 "id": "C11b"
 },
@@ -1137,7 +1137,7 @@
 "stem": "The treatment that acts on the cause is:",
 "options": [
 "Laser closure of the connecting vessels",
-"Rest in bed",
+"Strict rest in bed until the delivery",
 "Antibiotics",
 "Folic acid"
 ],
@@ -1189,7 +1189,7 @@
 "options": [
 "Decidual cells",
 "Amnioblasts",
-"Granulosa cells",
+"Granulosa-lutein cells",
 "Syncytiotrophoblast"
 ],
 "answer": 3,
@@ -1241,7 +1241,7 @@
 "Rubella",
 "Influenza",
 "Parvovirus B19",
-"Hepatitis B"
+"Hepatitis B virus"
 ],
 "answer": 2,
 "explanation": "It is common in schools.",
@@ -1278,7 +1278,7 @@
 "options": [
 "Peak flow in the middle cerebral artery",
 "Crown-rump length",
-"Nuchal translucency",
+"Nuchal translucency at 12 weeks",
 "Maternal haemoglobin"
 ],
 "answer": 0,
@@ -1328,7 +1328,7 @@
 "stem": "It arises because the blastocyst:",
 "options": [
 "Implanted in the lower part of the uterus",
-"Implanted in the ampulla of the tube",
+"Implanted in the ampulla of the uterine tube",
 "Implanted on two sides at once",
 "Kept its zona pellucida"
 ],
@@ -1378,7 +1378,7 @@
 {
 "stem": "The blood comes from:",
 "options": [
-"The decidua of the mother",
+"The spiral arteries of the mother",
 "The cervix of the mother",
 "Fetal vessels that crossed the membranes",
 "The amniotic fluid itself"
@@ -1463,13 +1463,13 @@
 "stem": "The enlarging head is due to:",
 "options": [
 "Bleeding",
-"Hydrocephalus with Arnold-Chiari II malformation",
-"Bone overgrowth",
+"Hydrocephalus",
+"Bony overgrowth",
 "Tumour",
 "Infection"
 ],
 "answer": 1,
-"explanation": "Herniation through the foramen magnum blocks CSF.",
+"explanation": "Herniation through the foramen magnum blocks CSF. It goes with the Arnold-Chiari II malformation.",
 "links": [],
 "id": "C12b"
 },
@@ -1477,13 +1477,13 @@
 "stem": "Risk could have been reduced by:",
 "options": [
 "Iron",
-"Folic acid before conception",
+"Folic acid",
 "Vitamin C",
-"Calcium",
+"Calcium salts",
 "Bed rest"
 ],
 "answer": 1,
-"explanation": "Folate reduces neural tube defects.",
+"explanation": "Folate reduces neural tube defects. It must be started before conception.",
 "links": [],
 "id": "C12c"
 }
@@ -1532,13 +1532,13 @@
 "stem": "Diagnosis is confirmed by:",
 "options": [
 "Blood test",
-"Rectal suction biopsy showing absent ganglion cells",
-"X-ray only",
+"Rectal suction biopsy",
+"X-ray of the abdomen",
 "Stool culture",
 "Ultrasound"
 ],
 "answer": 1,
-"explanation": "Hypertrophied nerve trunks are also seen.",
+"explanation": "Hypertrophied nerve trunks are also seen. It shows absent ganglion cells.",
 "links": [],
 "id": "C13c"
 }
@@ -1587,7 +1587,7 @@
 "options": [
 "Too much urine",
 "The fetus cannot swallow normally",
-"Placental disease",
+"The placenta makes more water",
 "Twins",
 "Infection"
 ],
@@ -1650,7 +1650,7 @@
 {
 "stem": "The signal that normally splits the forebrain comes from the:",
 "options": [
-"Otic vesicle",
+"Otic vesicle wall",
 "Heart",
 "Prechordal plate",
 "Limb bud"
@@ -1701,7 +1701,7 @@
 {
 "stem": "The commonest cause worldwide where iodine is sufficient is:",
 "options": [
-"Antibodies of the mother",
+"Antibodies of the mother against the thyroid",
 "Abnormal formation or descent of the thyroid",
 "A tumour of the pituitary",
 "Lack of iodine"
@@ -1721,7 +1721,7 @@
 "stem": "If treatment begins after 3 months, the main loss is:",
 "options": [
 "Intellectual development",
-"Hearing only",
+"Hearing of high tones",
 "Fertility",
 "Height only"
 ],
@@ -1791,15 +1791,15 @@
 "stem": "Most of the fluid is made by:",
 "options": [
 "The pia mater alone",
-"Choroid plexuses, of ependyma and vascular pia",
+"Choroid plexuses",
 "The dura mater",
 "The arachnoid granulations"
 ],
 "answer": 1,
-"explanation": "They hang in the ventricles.",
+"explanation": "They hang in the ventricles. They consist of ependyma and vascular pia.",
 "why": [
 "It carries vessels but does not secrete the fluid alone.",
-"They hang in the ventricles.",
+"They hang in the ventricles. They consist of ependyma and vascular pia.",
 "It holds the venous sinuses.",
 "They drain the fluid."
 ],
@@ -1809,7 +1809,7 @@
 {
 "stem": "The head can grow because:",
 "options": [
-"The brain makes new neurons quickly",
+"The brain makes new neurons very quickly",
 "The skull base is made of bone",
 "The marrow of the skull expands",
 "The sutures and fontanelles are still open"
@@ -1842,15 +1842,15 @@
 "stem": "At her age the conus normally lies at about:",
 "options": [
 "S2",
-"L1–L2",
+"L2",
 "L4",
 "T8"
 ],
 "answer": 1,
-"explanation": "It reaches the adult level in the first months of life.",
+"explanation": "It reaches the adult level in the first months of life. The usual level is L1 to L2.",
 "why": [
 "The dural sac, not the cord, ends there.",
-"It reaches the adult level in the first months of life.",
+"It reaches the adult level in the first months of life. The usual level is L1 to L2.",
 "That is too low after birth.",
 "The cord never ends so high in health."
 ],
@@ -1863,7 +1863,7 @@
 "The cord becomes shorter",
 "The roots pull it upwards",
 "The vertebral column grows faster than the cord",
-"The head pulls the brain upwards"
+"The growing head pulls the brain upwards"
 ],
 "answer": 2,
 "explanation": "At the third month the two still have the same length.",
@@ -1879,10 +1879,10 @@
 {
 "stem": "Her signs come from:",
 "options": [
-"A cord held low and stretched as she grows",
+"A low and stretched cord",
 "A tumour of the brain",
 "Muscle disease",
-"A closed neural tube defect of the head"
+"An open defect of the skull"
 ],
 "answer": 0,
 "explanation": "A thick filum or fat fixes its lower end.",
@@ -1912,13 +1912,13 @@
 "stem": "The diagnosis is:",
 "options": [
 "Thyroglossal cyst",
-"Branchial (lateral cervical) cyst",
+"Branchial cyst",
 "Lymphoma",
 "Lipoma",
 "Goitre"
 ],
 "answer": 1,
-"explanation": "It is a remnant of the cervical sinus and lies lateral, at the front border of the sternocleidomastoid.",
+"explanation": "It is a remnant of the cervical sinus and lies lateral, at the front border of the sternocleidomastoid. It is also called a lateral cervical cyst.",
 "links": [],
 "id": "C15a"
 },
@@ -1926,20 +1926,20 @@
 "stem": "It derives from the:",
 "options": [
 "First pouch",
-"Second pharyngeal cleft and cervical sinus",
+"Second pharyngeal cleft",
 "Thyroid diverticulum",
-"Third pouch",
+"Third pharyngeal pouch",
 "Neural crest"
 ],
 "answer": 1,
-"explanation": "Normally the cervical sinus is obliterated.",
+"explanation": "Normally the cervical sinus is obliterated. The cyst is the persistent cervical sinus.",
 "links": [],
 "id": "C15b"
 },
 {
 "stem": "A fistula from it may open internally into the:",
 "options": [
-"Mouth floor",
+"Floor of the mouth",
 "Tonsillar fossa",
 "Larynx",
 "Ear canal",
@@ -1966,27 +1966,27 @@
 "stem": "The diagnosis is:",
 "options": [
 "Branchial cyst",
-"Thyroglossal duct cyst",
+"Thyroglossal cyst",
 "Dermoid",
 "Lymph node",
 "Thymic cyst"
 ],
 "answer": 1,
-"explanation": "It is attached to the tongue base.",
+"explanation": "It is attached to the tongue base. It is a cyst of the thyroglossal duct.",
 "links": [],
 "id": "C16a"
 },
 {
 "stem": "The thyroid originates at the:",
 "options": [
-"Third pouch",
-"Foramen caecum of the tongue",
+"Third pouch wall",
+"Foramen caecum",
 "Larynx",
 "Neural crest",
 "Rathke pouch"
 ],
 "answer": 1,
-"explanation": "It descends anterior to the hyoid.",
+"explanation": "It descends anterior to the hyoid. This pit lies on the tongue.",
 "links": [],
 "id": "C16b"
 },
@@ -1994,9 +1994,9 @@
 "stem": "Before surgery, imaging confirms:",
 "options": [
 "Lung function",
-"A normal thyroid gland in the neck",
+"A normal thyroid gland",
 "Heart anatomy",
-"Kidney function",
+"Normal kidney function",
 "Bone age"
 ],
 "answer": 1,
@@ -2020,10 +2020,10 @@
 "stem": "The cleft lip results from failure of fusion of the:",
 "options": [
 "Two medial nasal prominences",
-"Maxillary prominence and medial nasal prominence",
+"Maxillary and medial nasal prominences",
 "Mandibular prominences",
 "Palatine shelves",
-"Lateral nasal prominences"
+"Lateral nasal and mandibular prominences"
 ],
 "answer": 1,
 "explanation": "Usually lateral to the philtrum.",
@@ -2034,13 +2034,13 @@
 "stem": "The secondary palate forms from:",
 "options": [
 "Medial nasal prominence",
-"Palatine shelves of the maxillary prominences",
+"Palatine shelves",
 "Tongue",
 "Mandible",
 "Nasal septum only"
 ],
 "answer": 1,
-"explanation": "They fuse in weeks 7 to 10.",
+"explanation": "They fuse in weeks 7 to 10. The shelves grow from the maxillary prominences.",
 "links": [],
 "id": "C17b"
 },
@@ -2092,7 +2092,7 @@
 "Endoderm",
 "Cardiac neural crest",
 "Somites",
-"Mesonephros",
+"Mesonephric cells",
 "Notochord"
 ],
 "answer": 1,
@@ -2270,7 +2270,7 @@
 "stem": "The best next step is:",
 "options": [
 "Thyroid scan and hormone tests",
-"Immediate removal",
+"Immediate removal of the mass",
 "Antibiotics",
 "Biopsy with a wide needle"
 ],
@@ -2377,15 +2377,15 @@
 {
 "stem": "Which part behind the iris must be checked?",
 "options": [
-"Retina, choroid and optic nerve",
+"Retina and choroid",
 "Eyelashes",
 "Lacrimal gland",
-"Eye muscles"
+"External eye muscles"
 ],
 "answer": 0,
-"explanation": "The cleft may reach the disc and reduce vision.",
+"explanation": "The cleft may reach the disc and reduce vision. The optic nerve is checked too.",
 "why": [
-"The cleft may reach the disc and reduce vision.",
+"The cleft may reach the disc and reduce vision. The optic nerve is checked too.",
 "They are not part of the cup.",
 "It is a separate bud.",
 "They are usually normal."
@@ -2411,7 +2411,7 @@
 "stem": "The most likely diagnosis is:",
 "options": [
 "Pierre Robin sequence",
-"Goldenhar syndrome",
+"Goldenhar syndrome on both sides",
 "Treacher Collins syndrome",
 "Down syndrome"
 ],
@@ -2467,15 +2467,15 @@
 {
 "stem": "His hearing loss is mainly:",
 "options": [
-"Conductive, from the outer and middle ear",
-"Sensorineural, from the cochlea",
-"Central, from the cortex",
-"From infection only"
+"Conductive",
+"Sensorineural",
+"Central, in the cortex",
+"Due to infection"
 ],
 "answer": 0,
-"explanation": "The canal and the ossicles are malformed, while the cochlea is usually normal.",
+"explanation": "The canal and the ossicles are malformed, while the cochlea is usually normal. The fault lies in the outer and middle ear.",
 "why": [
-"The canal and the ossicles are malformed, while the cochlea is usually normal.",
+"The canal and the ossicles are malformed, while the cochlea is usually normal. The fault lies in the outer and middle ear.",
 "The otic vesicle has another origin.",
 "The brain is normal.",
 "It is present at birth."
@@ -2502,8 +2502,8 @@
 "options": [
 "The lacrimal gland",
 "The upper punctum",
-"The common canaliculus",
-"The lower end of the nasolacrimal duct"
+"The opening of the common canaliculus",
+"The end of the nasolacrimal duct"
 ],
 "answer": 3,
 "explanation": "A thin membrane at the inferior meatus opens last.",
@@ -2572,9 +2572,9 @@
 "options": [
 "Transposition",
 "Tetralogy of Fallot",
-"ASD",
+"Atrial septal defect",
 "PDA",
-"Coarctation"
+"Coarctation of the aorta"
 ],
 "answer": 1,
 "explanation": "The commonest cyanotic heart disease after infancy.",
@@ -2585,13 +2585,13 @@
 "stem": "The four features result from displacement of the:",
 "options": [
 "Septum primum",
-"Infundibular (outflow) septum anteriorly",
+"Infundibular septum",
 "Mitral valve",
 "Sinus venosus",
-"AV cushions"
+"Atrioventricular cushions"
 ],
 "answer": 1,
-"explanation": "One error gives pulmonary stenosis, VSD, overriding aorta and RV hypertrophy.",
+"explanation": "One error gives pulmonary stenosis, VSD, overriding aorta and RV hypertrophy. It is displaced anteriorly.",
 "links": [],
 "id": "C19b"
 },
@@ -2599,13 +2599,13 @@
 "stem": "Squatting helps because it:",
 "options": [
 "Lowers systemic resistance",
-"Raises systemic vascular resistance, reducing right-to-left shunting",
+"Raises systemic resistance",
 "Increases heart rate",
-"Dilates pulmonary veins",
+"Dilates the pulmonary veins",
 "Opens the ductus"
 ],
 "answer": 1,
-"explanation": "More blood goes to the lungs.",
+"explanation": "More blood goes to the lungs. This reduces the right-to-left shunt.",
 "links": [],
 "id": "C19c"
 }
@@ -2626,7 +2626,7 @@
 "options": [
 "Tetralogy of Fallot",
 "Transposition of the great arteries",
-"Truncus arteriosus",
+"Persistent truncus arteriosus",
 "Tricuspid atresia",
 "Ebstein anomaly"
 ],
@@ -2638,14 +2638,14 @@
 {
 "stem": "It results from:",
 "options": [
-"Septum primum defect",
-"Failure of the aorticopulmonary septum to spiral",
-"Ductus closure",
+"A defect of the septum primum",
+"A septum that does not spiral",
+"Early closure of the ductus",
 "Coarctation",
 "VSD alone"
 ],
 "answer": 1,
-"explanation": "Neural crest septation error.",
+"explanation": "Neural crest septation error. This is the aorticopulmonary septum.",
 "links": [],
 "id": "C20b"
 },
@@ -2653,13 +2653,13 @@
 "stem": "Immediate life-saving treatment is:",
 "options": [
 "Indomethacin",
-"Prostaglandin E1 to keep the ductus open, then balloon septostomy",
-"Oxygen only",
-"Diuretics",
+"Prostaglandin E1",
+"Oxygen alone",
+"Diuretic infusion",
 "Antibiotics"
 ],
 "answer": 1,
-"explanation": "Mixing through shunts is needed until the arterial switch operation.",
+"explanation": "Mixing through shunts is needed until the arterial switch operation. It keeps the ductus open; balloon septostomy follows.",
 "links": [],
 "id": "C20c"
 }
@@ -2680,7 +2680,7 @@
 "options": [
 "VSD",
 "Atrial septal defect",
-"PDA",
+"Patent ductus arteriosus",
 "Coarctation",
 "Aortic stenosis"
 ],
@@ -2707,13 +2707,13 @@
 "stem": "The murmur is caused by:",
 "options": [
 "Blood crossing the defect",
-"Increased flow across the pulmonary valve",
-"Mitral regurgitation",
+"Flow across the pulmonary valve",
+"Regurgitation at the mitral valve",
 "Aortic flow",
 "The ductus"
 ],
 "answer": 1,
-"explanation": "The ASD itself has low pressure difference.",
+"explanation": "The ASD itself has low pressure difference. This flow is increased.",
 "links": [],
 "id": "C21c"
 }
@@ -2802,7 +2802,7 @@
 {
 "stem": "Which embryonic tissue failed?",
 "options": [
-"Truncal ridges",
+"Truncal and bulbar ridges",
 "Sinus venosus",
 "Endocardial cushions",
 "Epicardium"
@@ -2824,7 +2824,7 @@
 "The defect has grown",
 "Lung resistance has fallen",
 "The ductus has opened",
-"Haemoglobin has doubled"
+"Fetal haemoglobin has doubled"
 ],
 "answer": 1,
 "explanation": "More blood flows from left to right.",
@@ -2843,7 +2843,7 @@
 "Permanent damage to lung vessels",
 "Coarctation",
 "Aortic aneurysm",
-"Heart block"
+"Block of the conduction system"
 ],
 "answer": 0,
 "explanation": "Eisenmenger reaction.",
@@ -2891,7 +2891,7 @@
 {
 "stem": "The early drainage of the lung bud goes to the:",
 "options": [
-"Umbilical arteries",
+"Umbilical and vitelline arteries",
 "Coronary arteries",
 "Left ventricle",
 "Cardinal and vitelline veins"
@@ -2961,15 +2961,15 @@
 {
 "stem": "To reach the left side the venous blood must cross:",
 "options": [
-"An open oval foramen or an atrial septal defect",
+"An atrial septal opening",
 "The coronary sinus",
 "The ductus venosus",
-"The membranous septum only"
+"The membranous septum"
 ],
 "answer": 0,
-"explanation": "It is the only way out of the right atrium.",
+"explanation": "It is the only way out of the right atrium. It is an open oval foramen or an atrial septal defect.",
 "why": [
-"It is the only way out of the right atrium.",
+"It is the only way out of the right atrium. It is an open oval foramen or an atrial septal defect.",
 "It opens into the same atrium.",
 "It joins the umbilical vein and the inferior vena cava.",
 "Blood cannot reach the ventricle first."
@@ -2981,17 +2981,17 @@
 "stem": "The defect arises when:",
 "options": [
 "The outflow cushions spiral wrongly",
-"The septum primum fails to form",
+"The septum primum does not form in week 5",
 "The sinus venosus moves to the left",
-"The atrioventricular canal does not open to the right ventricle as it should"
+"The canal does not open to the right ventricle"
 ],
 "answer": 3,
-"explanation": "The canal must widen to the right and the cushions must divide it evenly.",
+"explanation": "The canal must widen to the right and the cushions must divide it evenly. This is the atrioventricular canal.",
 "why": [
 "That affects the great arteries.",
 "That leaves a common atrium.",
 "It normally moves to the right.",
-"The canal must widen to the right and the cushions must divide it evenly."
+"The canal must widen to the right and the cushions must divide it evenly. This is the atrioventricular canal."
 ],
 "links": [],
 "id": "C88c"
@@ -3014,7 +3014,7 @@
 "options": [
 "A membranous ventricular septal defect",
 "Pulmonary stenosis",
-"Tetralogy of Fallot",
+"Tetralogy of Fallot with a right aortic arch",
 "A closed ductus arteriosus"
 ],
 "answer": 0,
@@ -3033,15 +3033,15 @@
 "options": [
 "The septum primum",
 "The trabeculae of the right ventricle",
-"Tissue of the endocardial and outflow cushions",
+"The endocardial cushions",
 "The epicardium"
 ],
 "answer": 2,
-"explanation": "They close the interventricular foramen at about the end of week 7.",
+"explanation": "They close the interventricular foramen at about the end of week 7. The outflow cushions add tissue.",
 "why": [
 "It divides the atria.",
 "They help to form the muscular part.",
-"They close the interventricular foramen at about the end of week 7.",
+"They close the interventricular foramen at about the end of week 7. The outflow cushions add tissue.",
 "It covers the heart."
 ],
 "links": [],
@@ -3052,7 +3052,7 @@
 "options": [
 "The hole opened after birth",
 "The pressure in the lungs fell slowly",
-"The ductus venosus opened again",
+"The ductus venosus opened once again",
 "The blood became thicker"
 ],
 "answer": 1,
@@ -3085,7 +3085,7 @@
 "VSD",
 "Patent ductus arteriosus",
 "ASD",
-"Coarctation",
+"Coarctation of the aorta",
 "Tetralogy"
 ],
 "answer": 1,
@@ -3097,13 +3097,13 @@
 "stem": "Drug treatment to close it is:",
 "options": [
 "Prostaglandin E1",
-"Indomethacin or ibuprofen",
+"Indomethacin",
 "Digoxin",
 "Adenosine",
 "Steroids"
 ],
 "answer": 1,
-"explanation": "They inhibit prostaglandin synthesis.",
+"explanation": "They inhibit prostaglandin synthesis. Ibuprofen is an alternative.",
 "links": [],
 "id": "C22b"
 },
@@ -3111,9 +3111,9 @@
 "stem": "The ductus derives from the:",
 "options": [
 "Third arch",
-"Left sixth aortic arch",
+"Left sixth arch",
 "Fourth arch",
-"Dorsal aorta",
+"Left dorsal aorta",
 "Umbilical artery"
 ],
 "answer": 1,
@@ -3136,7 +3136,7 @@
 {
 "stem": "The diagnosis is:",
 "options": [
-"Renal artery stenosis",
+"Stenosis of a renal artery",
 "Coarctation of the aorta",
 "PDA",
 "Aortic stenosis",
@@ -3151,13 +3151,13 @@
 "stem": "Rib notching is due to:",
 "options": [
 "Bone tumour",
-"Enlarged intercostal arteries carrying collateral flow",
+"Enlarged intercostal arteries",
 "Fractures",
 "Rickets",
-"Infection"
+"Infection of the rib margins"
 ],
 "answer": 1,
-"explanation": "Collaterals bypass the coarctation.",
+"explanation": "Collaterals bypass the coarctation. They carry the collateral flow.",
 "links": [],
 "id": "C23b"
 },
@@ -3210,15 +3210,15 @@
 "stem": "Normally the part that disappears is the:",
 "options": [
 "Left fourth arch",
-"Right dorsal aorta below the subclavian artery",
+"Right dorsal aorta",
 "Right third arch",
 "Left sixth arch before birth"
 ],
 "answer": 1,
-"explanation": "Then the arch is on the left only.",
+"explanation": "Then the arch is on the left only. It disappears below the subclavian artery.",
 "why": [
 "It becomes the arch of the aorta.",
-"Then the arch is on the left only.",
+"Then the arch is on the left only. It disappears below the subclavian artery.",
 "It becomes the carotid artery.",
 "It is the ductus."
 ],
@@ -3229,7 +3229,7 @@
 "stem": "Treatment is:",
 "options": [
 "Division of the smaller arch",
-"Stent in the oesophagus",
+"Stent in the upper oesophagus",
 "Steroids",
 "Waiting for growth"
 ],
@@ -3332,7 +3332,7 @@
 "options": [
 "A normal arch of the aorta",
 "An aberrant right subclavian artery",
-"The left common carotid artery",
+"The left common carotid artery in the neck",
 "The azygos vein"
 ],
 "answer": 1,
@@ -3351,15 +3351,15 @@
 "options": [
 "The left sixth arch",
 "The third arch of both sides",
-"The right fourth arch with the right dorsal aorta above the seventh intersegmental artery",
+"The right fourth arch",
 "The left fourth arch"
 ],
 "answer": 2,
-"explanation": "The lower right dorsal aorta then stays and carries the artery.",
+"explanation": "The lower right dorsal aorta then stays and carries the artery. The right dorsal aorta above the seventh intersegmental artery goes with it.",
 "why": [
 "Its distal part becomes the ductus arteriosus.",
 "They become the carotid arteries.",
-"The lower right dorsal aorta then stays and carries the artery.",
+"The lower right dorsal aorta then stays and carries the artery. The right dorsal aorta above the seventh intersegmental artery goes with it.",
 "It forms part of the arch of the aorta."
 ],
 "links": [],
@@ -3401,16 +3401,16 @@
 {
 "stem": "The line most likely lies in:",
 "options": [
-"The descending aorta",
-"A persistent left superior vena cava",
+"The descending thoracic aorta",
+"A left superior vena cava",
 "The left pulmonary artery",
 "The thoracic duct"
 ],
 "answer": 1,
-"explanation": "It is found in about 1 in 300 people.",
+"explanation": "It is found in about 1 in 300 people. It is a persistent vein.",
 "why": [
 "The blood would be bright and the pressure high.",
-"It is found in about 1 in 300 people.",
+"It is found in about 1 in 300 people. It is a persistent vein.",
 "The line did not pass through the heart.",
 "It is too thin."
 ],
@@ -3422,7 +3422,7 @@
 "options": [
 "The left anterior cardinal vein",
 "The left umbilical vein",
-"The right vitelline vein",
+"The right vitelline vein of the liver",
 "The left subcardinal vein"
 ],
 "answer": 0,
@@ -3472,22 +3472,22 @@
 "stem": "The diagnosis is:",
 "options": [
 "Duodenal atresia",
-"Oesophageal atresia with distal tracheoesophageal fistula",
+"Oesophageal atresia with a fistula",
 "Pyloric stenosis",
-"H-type fistula",
-"Diaphragmatic hernia"
+"Tracheal fistula without any atresia",
+"Left-sided diaphragmatic hernia"
 ],
 "answer": 1,
-"explanation": "The commonest type.",
+"explanation": "The commonest type. The tracheoesophageal fistula is distal.",
 "links": [],
 "id": "C24a"
 },
 {
 "stem": "Air in the abdomen indicates:",
 "options": [
-"Perforation",
-"A fistula between the trachea and the distal oesophagus",
-"Swallowed air through the mouth",
+"Perforation of the small bowel wall",
+"A distal tracheoesophageal fistula",
+"Air swallowed through the mouth",
 "Pneumothorax",
 "Normal finding"
 ],
@@ -3501,7 +3501,7 @@
 "options": [
 "Diaphragm",
 "Tracheoesophageal septum",
-"Pharyngeal pouches",
+"Third pharyngeal pouches",
 "Lung buds",
 "Larynx"
 ],
@@ -3528,12 +3528,12 @@
 "options": [
 "Embryonic period",
 "Pseudoglandular period",
-"Late canalicular to early saccular period",
+"Canalicular period",
 "Alveolar period",
 "Mature stage"
 ],
 "answer": 2,
-"explanation": "Gas exchange is just possible.",
+"explanation": "Gas exchange is just possible. They are late in it and near the early saccular period.",
 "links": [],
 "id": "C25a"
 },
@@ -3541,13 +3541,13 @@
 "stem": "The main problem is lack of:",
 "options": [
 "Cilia",
-"Surfactant from type II pneumocytes",
+"Surfactant",
 "Cartilage",
-"Bronchi",
+"Bronchioles",
 "Diaphragm"
 ],
 "answer": 1,
-"explanation": "Alveoli collapse.",
+"explanation": "Alveoli collapse. Type II pneumocytes make it.",
 "links": [],
 "id": "C25b"
 },
@@ -3582,7 +3582,7 @@
 "stem": "Which finding excludes a diaphragmatic hernia?",
 "options": [
 "Normal amniotic fluid",
-"Two umbilical arteries",
+"Two arteries in the umbilical cord",
 "Stomach in its normal place",
 "A normal brain"
 ],
@@ -3602,7 +3602,7 @@
 "options": [
 "Pulmonary sequestration",
 "Congenital pulmonary airway malformation",
-"Bronchial atresia with no artery",
+"Bronchial atresia with no artery of its own",
 "Teratoma"
 ],
 "answer": 1,
@@ -3621,7 +3621,7 @@
 "options": [
 "Heart failure from pressure",
 "Normal growth",
-"Renal agenesis",
+"Agenesis of both kidneys",
 "A twin pregnancy"
 ],
 "answer": 0,
@@ -3673,15 +3673,15 @@
 "Unfused pleural fold",
 "Extra pharyngeal pouch",
 "Ectopic pancreas",
-"Extra lung bud below the normal one"
+"Extra lung bud"
 ],
 "answer": 3,
-"explanation": "It takes its supply from the aorta.",
+"explanation": "It takes its supply from the aorta. It lies below the normal one.",
 "why": [
 "It gives a hernia.",
 "It gives neck structures.",
 "It lies in the gut wall.",
-"It takes its supply from the aorta."
+"It takes its supply from the aorta. It lies below the normal one."
 ],
 "links": [],
 "id": "C64b"
@@ -3692,7 +3692,7 @@
 "The Carnegie stage",
 "The mother's blood group",
 "The course of the systemic artery",
-"The position of the thymus"
+"The position of the two thymic lobes"
 ],
 "answer": 2,
 "explanation": "It can bleed heavily.",
@@ -3740,17 +3740,17 @@
 {
 "stem": "In normal development the laryngeal epithelium:",
 "options": [
-"Comes from the ectoderm of the stomodeum",
+"Comes from the stomodeal ectoderm",
 "Is never closed",
-"Closes the lumen for a time and is then recanalised",
+"Closes the lumen for a time",
 "Is replaced by cartilage"
 ],
 "answer": 2,
-"explanation": "Recanalisation is complete by about week 10.",
+"explanation": "Recanalisation is complete by about week 10. The lumen is then recanalised.",
 "why": [
 "It comes from endoderm.",
 "For a time it fills the lumen.",
-"Recanalisation is complete by about week 10.",
+"Recanalisation is complete by about week 10. The lumen is then recanalised.",
 "Cartilage lies in the wall and comes from mesenchyme."
 ],
 "links": [],
@@ -3759,16 +3759,16 @@
 {
 "stem": "The lungs are large and not small because:",
 "options": [
-"They fill with blood",
-"The lung makes fluid and the trapped fluid stretches it",
+"They fill with blood from the placenta",
+"The trapped lung fluid stretches them",
 "The fetus breathes air",
 "The chest wall is missing"
 ],
 "answer": 1,
-"explanation": "Loss of fluid does the opposite and gives small lungs.",
+"explanation": "Loss of fluid does the opposite and gives small lungs. The lung itself makes the fluid.",
 "why": [
 "The blood flow is low before birth.",
-"Loss of fluid does the opposite and gives small lungs.",
+"Loss of fluid does the opposite and gives small lungs. The lung itself makes the fluid.",
 "There is no air before birth.",
 "The wall is complete."
 ],
@@ -3792,7 +3792,7 @@
 "stem": "The diagnosis is:",
 "options": [
 "Duodenal atresia",
-"Hypertrophic pyloric stenosis",
+"Pyloric stenosis",
 "Malrotation",
 "Hirschsprung",
 "Gastroenteritis"
@@ -3806,13 +3806,13 @@
 "stem": "The blood test shows:",
 "options": [
 "Metabolic acidosis",
-"Hypochloraemic hypokalaemic metabolic alkalosis",
-"Hyperkalaemia",
+"Metabolic alkalosis",
+"High potassium level",
 "Hypernatraemia only",
 "Normal results"
 ],
 "answer": 1,
-"explanation": "Loss of gastric acid.",
+"explanation": "Loss of gastric acid. Chloride and potassium are low.",
 "links": [],
 "id": "C26b"
 },
@@ -3820,13 +3820,13 @@
 "stem": "Treatment is:",
 "options": [
 "Antibiotics",
-"Pyloromyotomy after correcting fluids",
+"Pyloromyotomy",
 "Steroids",
 "Gastrostomy",
-"Bowel resection"
+"Resection of the bowel"
 ],
 "answer": 1,
-"explanation": "The muscle is split longitudinally.",
+"explanation": "The muscle is split longitudinally. Fluids and salts are corrected first.",
 "links": [],
 "id": "C26c"
 }
@@ -3848,7 +3848,7 @@
 "Pyloric stenosis",
 "Malrotation with midgut volvulus",
 "Hirschsprung",
-"Meckel",
+"Meckel diverticulum with bleeding",
 "Gastroschisis"
 ],
 "answer": 1,
@@ -3861,7 +3861,7 @@
 "options": [
 "Coeliac trunk",
 "Superior mesenteric artery",
-"IMA",
+"Inferior mesenteric artery",
 "Portal vein",
 "Vitelline duct"
 ],
@@ -3873,14 +3873,14 @@
 {
 "stem": "This is an emergency because:",
 "options": [
-"Of dehydration only",
-"Volvulus can cut off the blood supply to the whole midgut",
+"The baby can lose much fluid in a day",
+"The midgut can lose its blood supply",
 "Of infection",
-"Of aspiration",
+"Vomited milk can enter both of the lungs",
 "Of jaundice"
 ],
 "answer": 1,
-"explanation": "Necrosis of the midgut can be fatal.",
+"explanation": "Necrosis of the midgut can be fatal. Volvulus twists the artery.",
 "links": [],
 "id": "C27c"
 }
@@ -3918,7 +3918,7 @@
 "Ectopic gastric mucosa",
 "Lymph nodes",
 "Bone",
-"Pancreatic tissue"
+"Ectopic pancreatic tissue"
 ],
 "answer": 1,
 "explanation": "Technetium is taken up by gastric mucosa.",
@@ -3970,7 +3970,7 @@
 "stem": "It results from failure of:",
 "options": [
 "Rotation",
-"Recanalisation of the duodenal lumen",
+"Recanalisation",
 "Neural crest",
 "Body wall closure",
 "Septation"
@@ -4030,7 +4030,7 @@
 "options": [
 "Down syndrome",
 "Beckwith-Wiedemann syndrome",
-"Prader-Willi syndrome",
+"Prader-Willi syndrome of infancy",
 "Potter sequence"
 ],
 "answer": 1,
@@ -4048,7 +4048,7 @@
 "stem": "The cause lies in genes that:",
 "options": [
 "Act only from one parent's copy",
-"Lie on the X chromosome",
+"Lie on the long arm of the X chromosome",
 "Repeat a triplet",
 "Belong to mitochondria"
 ],
@@ -4082,7 +4082,7 @@
 "options": [
 "Raised conjugated bilirubin",
 "Good weight gain",
-"Age of 6 weeks",
+"Onset at the age of 6 weeks",
 "Yellow skin"
 ],
 "answer": 0,
@@ -4099,7 +4099,7 @@
 {
 "stem": "The structure that closes is the:",
 "options": [
-"Portal vein",
+"Portal vein at the hilum",
 "Pancreatic duct",
 "Cystic artery",
 "Extrahepatic bile duct"
@@ -4120,7 +4120,7 @@
 "options": [
 "Gallbladder to the stomach",
 "Portal vein to the vena cava",
-"Hilum of the liver to a loop of jejunum",
+"Liver hilum to the jejunum",
 "Colon to the skin"
 ],
 "answer": 2,
@@ -4152,15 +4152,15 @@
 "options": [
 "Ureter",
 "Seminal vesicle",
-"Prostatic or bulbar urethra",
+"Urethra",
 "Umbilicus"
 ],
 "answer": 2,
-"explanation": "The usual fistula in boys.",
+"explanation": "The usual fistula in boys. The opening is prostatic or bulbar.",
 "why": [
 "It is not a derivative of the cloaca.",
 "It is not the usual site.",
-"The usual fistula in boys.",
+"The usual fistula in boys. The opening is prostatic or bulbar.",
 "This is the site of a vitelline fistula."
 ],
 "links": [],
@@ -4224,7 +4224,7 @@
 "Ventral bud passes round both sides",
 "Dorsal bud disappears",
 "Spleen fuses with the pancreas",
-"Midgut fails to return"
+"Midgut does not return in time"
 ],
 "answer": 0,
 "explanation": "Its two parts enclose the duodenum.",
@@ -4242,7 +4242,7 @@
 "options": [
 "The ring is bone",
 "It contains the aorta",
-"It will vanish later",
+"It will vanish in the first year",
 "A pancreatic duct runs in it"
 ],
 "answer": 3,
@@ -4261,8 +4261,8 @@
 "options": [
 "Stomach to colon",
 "Jejunum to skin",
-"Duodenum to duodenum above and below",
-"Bile duct to stomach"
+"Duodenum to duodenum",
+"Bile duct to the stomach"
 ],
 "answer": 2,
 "explanation": "The ring is bypassed.",
@@ -4311,7 +4311,7 @@
 "stem": "The usual cause is:",
 "options": [
 "Failure of the lumen to recanalise",
-"Loss of blood supply to a loop before birth",
+"Loss of blood supply to a loop",
 "Absence of ganglion cells",
 "Non-disjunction"
 ],
@@ -4329,15 +4329,15 @@
 {
 "stem": "In the apple-peel type the lower bowel is coiled round:",
 "options": [
-"One small artery that enters from below",
+"One small artery",
 "The umbilical vein",
 "The coeliac trunk",
 "The vitelline duct"
 ],
 "answer": 0,
-"explanation": "The main stem of the superior mesenteric artery is lost beyond its first branches.",
+"explanation": "The main stem of the superior mesenteric artery is lost beyond its first branches. It enters from below.",
 "why": [
-"The main stem of the superior mesenteric artery is lost beyond its first branches.",
+"The main stem of the superior mesenteric artery is lost beyond its first branches. It enters from below.",
 "It goes to the liver.",
 "It supplies the foregut.",
 "It is normally gone by then."
@@ -4401,16 +4401,16 @@
 "options": [
 "Endoderm of the foregut",
 "Neural crest",
-"The ventral mesogastrium",
-"Mesenchyme between the layers of the dorsal mesogastrium"
+"Ventral mesogastrium",
+"Dorsal mesogastrium"
 ],
 "answer": 3,
-"explanation": "Several small masses join; one that stays apart is an accessory spleen.",
+"explanation": "Several small masses join; one that stays apart is an accessory spleen. Its mesenchyme lies between the two layers.",
 "why": [
 "The liver and pancreas do.",
 "It gives the suprarenal medulla.",
 "The liver grows there.",
-"Several small masses join; one that stays apart is an accessory spleen."
+"Several small masses join; one that stays apart is an accessory spleen. Its mesenchyme lies between the two layers."
 ],
 "links": [],
 "id": "C94c"
@@ -4462,7 +4462,7 @@
 "Urine",
 "Faecal material",
 "Blood",
-"Pus only",
+"Purulent fluid",
 "Milk"
 ],
 "answer": 1,
@@ -4502,7 +4502,7 @@
 "SMA",
 "Inferior mesenteric artery",
 "Coeliac",
-"Renal vein",
+"Left common iliac artery",
 "Aorta"
 ],
 "answer": 1,
@@ -4514,13 +4514,13 @@
 "stem": "Complications include:",
 "options": [
 "Heart defects",
-"Obstruction, infection and stones",
-"Liver failure",
+"Obstruction and stones",
+"Failure of the liver",
 "Infertility",
 "Deafness"
 ],
 "answer": 1,
-"explanation": "Ureters pass over the isthmus.",
+"explanation": "Ureters pass over the isthmus. Infection is also more common.",
 "links": [],
 "id": "C31c"
 }
@@ -4542,7 +4542,7 @@
 "options": [
 "Vesicoureteric reflux",
 "Posterior urethral valves",
-"UPJ obstruction",
+"Ureteropelvic obstruction",
 "Renal agenesis",
 "Wilms tumour"
 ],
@@ -4555,9 +4555,9 @@
 "stem": "Oligohydramnios occurred because:",
 "options": [
 "Of placental failure",
-"Fetal urine could not leave the bladder",
+"Urine could not leave the bladder",
 "Of infection",
-"Of maternal dehydration",
+"The mother did not drink enough water",
 "Of twins"
 ],
 "answer": 1,
@@ -4568,7 +4568,7 @@
 {
 "stem": "Long-term risk includes:",
 "options": [
-"Liver failure",
+"Chronic failure of the liver",
 "Chronic kidney damage",
 "Heart failure",
 "Bone fractures",
@@ -4596,15 +4596,15 @@
 "options": [
 "Bladder neck",
 "External urethral opening",
-"Junction of renal pelvis and ureter",
+"Pelvi-ureteric junction",
 "Renal artery"
 ],
 "answer": 2,
-"explanation": "The ureter below is not wide.",
+"explanation": "The ureter below is not wide. This is where the renal pelvis meets the ureter.",
 "why": [
 "Both sides and the bladder would be affected.",
 "Both sides would be affected.",
-"The ureter below is not wide.",
+"The ureter below is not wide. This is where the renal pelvis meets the ureter.",
 "It does not carry urine."
 ],
 "links": [],
@@ -4613,7 +4613,7 @@
 {
 "stem": "This junction is formed where the ureteric bud:",
 "options": [
-"Meets the paramesonephric duct",
+"Meets the paramesonephric duct early",
 "Changes from solid to hollow last",
 "Enters the liver",
 "Leaves the allantois"
@@ -4664,15 +4664,15 @@
 {
 "stem": "The first suspicion is:",
 "options": [
-"Reflux of urine from bladder to kidney",
+"Vesicoureteric reflux",
 "Renal agenesis",
 "Wilms tumour",
-"Horseshoe kidney only"
+"Horseshoe kidney"
 ],
 "answer": 0,
-"explanation": "Infected urine reaches the kidney.",
+"explanation": "Infected urine reaches the kidney. Urine flows back from the bladder to the kidney.",
 "why": [
-"Infected urine reaches the kidney.",
+"Infected urine reaches the kidney. Urine flows back from the bladder to the kidney.",
 "The kidney is present.",
 "It is a mass.",
 "It does not explain the scar."
@@ -4683,18 +4683,18 @@
 {
 "stem": "The normal valve depends on the:",
 "options": [
-"Muscle of the kidney pelvis",
+"Muscle of the renal pelvis",
 "Prostate",
 "External sphincter",
-"Oblique course of the ureter in the bladder wall"
+"Oblique course of the ureter"
 ],
 "answer": 3,
-"explanation": "It is pressed shut when the bladder fills.",
+"explanation": "It is pressed shut when the bladder fills. The oblique part lies in the bladder wall.",
 "why": [
 "It moves urine down.",
 "She has none.",
 "It closes the urethra.",
-"It is pressed shut when the bladder fills."
+"It is pressed shut when the bladder fills. The oblique part lies in the bladder wall."
 ],
 "links": [],
 "id": "C70b"
@@ -4753,7 +4753,7 @@
 {
 "stem": "It arises when:",
 "options": [
-"The kidney does not ascend",
+"The kidney does not ascend from the pelvis",
 "Bud and mesenchyme do not signal properly",
 "The urachus stays open",
 "The renal artery is double"
@@ -4805,7 +4805,7 @@
 "stem": "The defects are:",
 "options": [
 "Bladder exstrophy with epispadias",
-"Hypospadias with a urachus",
+"Hypospadias with a patent urachus",
 "Gastroschisis",
 "Prune belly syndrome"
 ],
@@ -4843,7 +4843,7 @@
 "stem": "A long-term risk of the exposed mucosa is:",
 "options": [
 "Wilms tumour",
-"Testicular torsion",
+"Torsion of the testis",
 "Cancer of the bladder",
 "Leukaemia"
 ],
@@ -4934,7 +4934,7 @@
 "Blood loss",
 "Low blood sugar",
 "Jaundice",
-"Small lungs that cannot breathe"
+"Small lungs"
 ],
 "answer": 3,
 "explanation": "Without amniotic fluid the lungs do not grow well.",
@@ -4965,15 +4965,15 @@
 "stem": "The best explanation is:",
 "options": [
 "An unstable bladder",
-"An ectopic ureter that opens below the sphincter",
+"An ectopic ureter",
 "Diabetes insipidus",
 "A patent urachus"
 ],
 "answer": 1,
-"explanation": "It leaks without a pause, while the other ureters fill the bladder.",
+"explanation": "It leaks without a pause, while the other ureters fill the bladder. It opens below the sphincter.",
 "why": [
 "She would have dry periods.",
-"It leaks without a pause, while the other ureters fill the bladder.",
+"It leaks without a pause, while the other ureters fill the bladder. It opens below the sphincter.",
 "She would pass large volumes.",
 "The urine would come from the navel."
 ],
@@ -4983,15 +4983,15 @@
 {
 "stem": "Two complete ureters arise from:",
 "options": [
-"Two ureteric buds on one mesonephric duct",
+"Two buds on one duct",
 "A bladder that divided",
 "The paramesonephric duct",
 "The urachus"
 ],
 "answer": 0,
-"explanation": "Each bud meets its own part of the blastema.",
+"explanation": "Each bud meets its own part of the blastema. This is the mesonephric duct.",
 "why": [
-"Each bud meets its own part of the blastema.",
+"Each bud meets its own part of the blastema. This is the mesonephric duct.",
 "The bladder is single.",
 "It forms the uterine tube and the uterus.",
 "It joins the bladder to the navel."
@@ -5021,18 +5021,18 @@
 {
 "stem": "A boy with the same anomaly does not leak in this way because:",
 "options": [
-"Boys have no second ureter",
+"Boys do not form a second ureteric bud",
 "His ureter closes at birth",
 "His bladder is larger",
-"In boys it always opens above the external sphincter"
+"His ureter opens above the sphincter"
 ],
 "answer": 3,
-"explanation": "It ends in the posterior urethra or in a derivative of the mesonephric duct.",
+"explanation": "It ends in the posterior urethra or in a derivative of the mesonephric duct. This is the external sphincter.",
 "why": [
 "They can have one.",
 "It stays open.",
 "Size plays no part.",
-"It ends in the posterior urethra or in a derivative of the mesonephric duct."
+"It ends in the posterior urethra or in a derivative of the mesonephric duct. This is the external sphincter."
 ],
 "links": [],
 "id": "C96d"
@@ -5054,27 +5054,27 @@
 "stem": "The diagnosis is:",
 "options": [
 "Androgen insensitivity",
-"Congenital adrenal hyperplasia (21-hydroxylase deficiency)",
+"Congenital adrenal hyperplasia",
 "Turner syndrome",
 "5-alpha-reductase deficiency",
 "Klinefelter"
 ],
 "answer": 1,
-"explanation": "Excess adrenal androgens virilise.",
+"explanation": "Excess adrenal androgens virilise. The enzyme 21-hydroxylase is deficient.",
 "links": [],
 "id": "C33a"
 },
 {
 "stem": "Internal ducts are normal female because:",
 "options": [
-"AMH is absent and Wolffian ducts need local testosterone",
+"AMH is absent",
 "Of oestrogen",
 "Of SRY",
-"Of cortisol",
+"Cortisol is low",
 "Of progesterone"
 ],
 "answer": 0,
-"explanation": "No testis means no AMH, so Müllerian ducts persist.",
+"explanation": "No testis means no AMH, so Müllerian ducts persist. Wolffian ducts also need local testosterone.",
 "links": [],
 "id": "C33b"
 },
@@ -5110,7 +5110,7 @@
 "options": [
 "Turner syndrome",
 "Complete androgen insensitivity",
-"CAH",
+"Congenital adrenal hyperplasia",
 "MRKH syndrome",
 "Klinefelter"
 ],
@@ -5122,14 +5122,14 @@
 {
 "stem": "Why is there no uterus?",
 "options": [
-"Oestrogen deficiency",
-"Testes secreted AMH, so Müllerian ducts regressed",
+"Oestrogen was deficient",
+"The testes secreted AMH",
 "Testosterone acted",
-"SRY absent",
+"The SRY gene was missing",
 "Infection"
 ],
 "answer": 1,
-"explanation": "AMH acts normally.",
+"explanation": "AMH acts normally. The Müllerian ducts therefore regressed.",
 "links": [],
 "id": "C34b"
 },
@@ -5137,10 +5137,10 @@
 "stem": "Breasts develop because:",
 "options": [
 "Of progesterone",
-"Testosterone is converted to oestrogen",
-"Of prolactin",
-"Of growth hormone",
-"Of ovaries"
+"Testosterone becomes oestrogen",
+"Prolactin is increased",
+"Growth hormone is high",
+"The ovaries make oestrogen"
 ],
 "answer": 1,
 "explanation": "Aromatisation of testosterone.",
@@ -5190,8 +5190,8 @@
 {
 "stem": "Circumcision is avoided before repair because:",
 "options": [
-"Of infection risk",
-"Foreskin is used in surgical reconstruction",
+"The wound is easily infected by urine",
+"The foreskin is used for the repair",
 "It is painful",
 "Of bleeding",
 "Of religion"
@@ -5234,7 +5234,7 @@
 "Infertility and testicular cancer",
 "Hernia only",
 "Hydrocele",
-"Prostate cancer"
+"Prostate enlargement and cancer"
 ],
 "answer": 1,
 "explanation": "Higher temperature harms spermatogenesis.",
@@ -5246,7 +5246,7 @@
 "options": [
 "Hormones only",
 "Orchidopexy before 18 months",
-"Waiting until puberty",
+"Waiting until the start of puberty",
 "Removal",
 "Nothing"
 ],
@@ -5273,15 +5273,15 @@
 "options": [
 "Androgen insensitivity",
 "Turner syndrome",
-"Agenesis of the paramesonephric ducts",
+"Müllerian agenesis",
 "Imperforate hymen"
 ],
 "answer": 2,
-"explanation": "Mayer-Rokitansky-Küster-Hauser syndrome.",
+"explanation": "Mayer-Rokitansky-Küster-Hauser syndrome. The paramesonephric ducts did not form.",
 "why": [
 "The karyotype is XY and pubic hair is scant.",
 "Breasts would not develop.",
-"Mayer-Rokitansky-Küster-Hauser syndrome.",
+"Mayer-Rokitansky-Küster-Hauser syndrome. The paramesonephric ducts did not form.",
 "There would be monthly pain and a bulge."
 ],
 "links": [],
@@ -5291,15 +5291,15 @@
 "stem": "Her ovaries are normal because they come from the:",
 "options": [
 "Paramesonephric ducts",
-"Genital ridge and germ cells",
+"Genital ridge",
 "Urogenital sinus",
 "Mesonephric ducts"
 ],
 "answer": 1,
-"explanation": "Their origin is separate from the ducts.",
+"explanation": "Their origin is separate from the ducts. The germ cells migrate into it.",
 "why": [
 "They give tubes, uterus and upper vagina.",
-"Their origin is separate from the ducts.",
+"Their origin is separate from the ducts. The germ cells migrate into it.",
 "It gives the lower vagina.",
 "They regress."
 ],
@@ -5341,15 +5341,15 @@
 {
 "stem": "The bulge contains:",
 "options": [
-"Old menstrual blood",
+"Menstrual blood",
 "Urine",
 "Bowel",
 "Amniotic fluid"
 ],
 "answer": 0,
-"explanation": "Haematocolpos behind a closed hymen.",
+"explanation": "Haematocolpos behind a closed hymen. The blood is old.",
 "why": [
-"Haematocolpos behind a closed hymen.",
+"Haematocolpos behind a closed hymen. The blood is old.",
 "The bladder is pressed from behind.",
 "It is not there.",
 "She is not pregnant."
@@ -5363,15 +5363,15 @@
 "Uterus meets the tube",
 "Ureter meets the bladder",
 "Rectum meets the anal canal",
-"Vaginal plate meets the urogenital sinus"
+"Vaginal plate meets the sinus"
 ],
 "answer": 3,
-"explanation": "Its centre normally breaks down.",
+"explanation": "Its centre normally breaks down. This is the urogenital sinus.",
 "why": [
 "It lies higher.",
 "It lies in front.",
 "It lies behind.",
-"Its centre normally breaks down."
+"Its centre normally breaks down. This is the urogenital sinus."
 ],
 "links": [],
 "id": "C74b"
@@ -5381,7 +5381,7 @@
 "options": [
 "Removal of the uterus",
 "Hormones to stop puberty",
-"A small cut through the membrane",
+"A cut through the membrane",
 "Antibiotics only"
 ],
 "answer": 2,
@@ -5411,16 +5411,16 @@
 "stem": "Which hormone or receptor is missing?",
 "options": [
 "Testosterone",
-"5-alpha-reductase",
-"Anti-Müllerian hormone or its receptor",
+"5-alpha-reductase enzyme",
+"Anti-Müllerian hormone",
 "Aldosterone"
 ],
 "answer": 2,
-"explanation": "The paramesonephric ducts stayed.",
+"explanation": "The paramesonephric ducts stayed. Its receptor can be at fault instead.",
 "why": [
 "The penis is normal.",
 "The external genitalia would be female-like.",
-"The paramesonephric ducts stayed.",
+"The paramesonephric ducts stayed. Its receptor can be at fault instead.",
 "It regulates salt."
 ],
 "links": [],
@@ -5448,9 +5448,9 @@
 {
 "stem": "The testes should be:",
 "options": [
-"Brought into the scrotum and watched",
+"Brought into the scrotum",
 "Removed at once",
-"Left in the abdomen",
+"Left inside the abdomen",
 "Replaced by implants"
 ],
 "answer": 0,
@@ -5500,7 +5500,7 @@
 "stem": "The uterus is formed by the:",
 "options": [
 "Mesonephric ducts",
-"Urogenital sinus",
+"Urogenital sinus wall",
 "Genital ridges",
 "Paramesonephric ducts"
 ],
@@ -5539,15 +5539,15 @@
 "options": [
 "The same ducts",
 "The cloaca",
-"The genital ridge and the primordial germ cells",
+"The genital ridge",
 "The sinovaginal bulbs"
 ],
 "answer": 2,
-"explanation": "They have an origin of their own.",
+"explanation": "They have an origin of their own. The primordial germ cells migrate into it.",
 "why": [
 "The ducts make no ovary.",
 "It gives the rectum and the urogenital sinus.",
-"They have an origin of their own.",
+"They have an origin of their own. The primordial germ cells migrate into it.",
 "They give part of the vagina."
 ],
 "links": [],
@@ -5713,13 +5713,13 @@
 "stem": "The condition is:",
 "options": [
 "Clubfoot",
-"Developmental dysplasia of the hip",
+"Dysplasia of the hip",
 "Perthes disease",
-"Fracture",
+"Fracture of the femur",
 "Infection"
 ],
 "answer": 1,
-"explanation": "The hip is unstable.",
+"explanation": "The hip is unstable. It is a developmental condition.",
 "links": [],
 "id": "C38a"
 },
@@ -5727,13 +5727,13 @@
 "stem": "Which test was positive?",
 "options": [
 "Trendelenburg",
-"Ortolani (relocation of a dislocated hip)",
+"Ortolani",
 "Lachman",
 "McMurray",
 "Thomas"
 ],
 "answer": 1,
-"explanation": "Barlow tests for dislocatability.",
+"explanation": "Barlow tests for dislocatability. It relocates a dislocated hip.",
 "links": [],
 "id": "C38b"
 },
@@ -5795,9 +5795,9 @@
 "stem": "Why does timing matter?",
 "options": [
 "The drug was stronger",
-"Weeks 4 to 6 are the critical period of limb development",
-"Placenta absent",
-"Limbs form after birth",
+"Weeks 4 to 6 are critical for the limbs",
+"The placenta does not form before week 8",
+"The limbs form only after week 12",
 "Kidneys were affected"
 ],
 "answer": 1,
@@ -5860,7 +5860,7 @@
 "stem": "How can one tell it from flattening by position?",
 "options": [
 "The child cannot hear",
-"The fontanelles are absent in both",
+"The fontanelles are absent in both cases",
 "A ridge is felt over the closed suture",
 "It improves with a pillow"
 ],
@@ -5983,15 +5983,15 @@
 "Operation at 5 years",
 "Shoes only",
 "No treatment",
-"Weekly casts from the first weeks"
+"Weekly casts"
 ],
 "answer": 3,
-"explanation": "Ponseti method.",
+"explanation": "Ponseti method. They are started in the first weeks.",
 "why": [
 "It is too late.",
 "They do not correct it.",
 "He would walk on the edge of the foot.",
-"Ponseti method."
+"Ponseti method. They are started in the first weeks."
 ],
 "links": [],
 "id": "C78b"
@@ -6053,15 +6053,15 @@
 "options": [
 "A new chromosome error",
 "Rubella in the first trimester",
-"Poor flow in the subclavian artery at about week 6",
+"Poor flow in the subclavian artery",
 "Pressure in the birth canal"
 ],
 "answer": 2,
-"explanation": "The chest wall and the hand of the same side share it.",
+"explanation": "The chest wall and the hand of the same side share it. This happens at about week 6.",
 "why": [
 "The karyotype is normal.",
 "It harms the eyes, the ears and the heart.",
-"The chest wall and the hand of the same side share it.",
+"The chest wall and the hand of the same side share it. This happens at about week 6.",
 "The defect is much older than birth."
 ],
 "links": [],
@@ -6071,8 +6071,8 @@
 "stem": "The fingers are joined because this did not take place:",
 "options": [
 "Turning of the limb",
-"Programmed cell death between the digital rays",
-"Closure of the growth plates",
+"Cell death between the digital rays",
+"Closure of the growth plates of the hand",
 "Formation of the somites"
 ],
 "answer": 1,
@@ -6119,7 +6119,7 @@
 "VSD",
 "Patent ductus arteriosus",
 "ASD",
-"Coarctation",
+"Coarctation of the aorta",
 "Tetralogy"
 ],
 "answer": 1,
@@ -6130,14 +6130,14 @@
 {
 "stem": "Prevention is:",
 "options": [
-"Antibiotics in pregnancy",
-"MMR vaccination before pregnancy",
+"Antibiotics",
+"MMR vaccination",
 "Avoid cats",
-"Cook meat well",
+"Well-cooked meat",
 "Folic acid"
 ],
 "answer": 1,
-"explanation": "Live vaccine is given before conception.",
+"explanation": "Live vaccine is given before conception. It is given before pregnancy.",
 "links": [],
 "id": "C40c"
 }
@@ -6159,7 +6159,7 @@
 "Down syndrome",
 "Fetal alcohol syndrome",
 "Fragile X",
-"Turner",
+"Turner syndrome (45,X)",
 "DiGeorge"
 ],
 "answer": 1,
@@ -6171,13 +6171,13 @@
 "stem": "Alcohol harms the embryo partly by affecting:",
 "options": [
 "Kidneys only",
-"Neural crest cell migration and brain development",
-"Placental hormones only",
+"Migration of neural crest cells",
+"Secretion of placental hormones",
 "Limb buds only",
-"Lung surfactant"
+"Production of lung surfactant"
 ],
 "answer": 1,
-"explanation": "Midline facial structures and brain are affected.",
+"explanation": "Midline facial structures and brain are affected. Brain development is affected too.",
 "links": [],
 "id": "C41b"
 },
@@ -6211,27 +6211,27 @@
 "stem": "Valproate most increases the risk of:",
 "options": [
 "Cataracts",
-"Neural tube defects and developmental delay",
+"Neural tube defects",
 "Deafness",
 "Renal agenesis",
 "Cleft lip only"
 ],
 "answer": 1,
-"explanation": "It is among the most teratogenic anticonvulsants.",
+"explanation": "It is among the most teratogenic anticonvulsants. Developmental delay is also more common.",
 "links": [],
 "id": "C42a"
 },
 {
 "stem": "Recommended before conception:",
 "options": [
-"Stop all drugs suddenly",
-"Review medication with a specialist and take high-dose folic acid",
-"Increase valproate",
+"Stop all drugs before conception",
+"Review the drugs and give folic acid",
+"Increase the dose of valproate",
 "Avoid pregnancy forever",
 "Take vitamin A"
 ],
 "answer": 1,
-"explanation": "Switching to safer drugs may be possible.",
+"explanation": "Switching to safer drugs may be possible. A specialist should do this, and the folic acid dose is high.",
 "links": [],
 "id": "C42b"
 },
@@ -6239,13 +6239,13 @@
 "stem": "The neural tube closes by:",
 "options": [
 "Week 2",
-"End of week 4",
+"Week 4",
 "Week 12",
 "Week 20",
 "Birth"
 ],
 "answer": 1,
-"explanation": "Exposure in the first month matters most.",
+"explanation": "Exposure in the first month matters most. It is closed by the end of this week.",
 "links": [],
 "id": "C42c"
 }
@@ -6302,15 +6302,15 @@
 {
 "stem": "Advice to couples who return from such an area is to:",
 "options": [
-"Wait before conception and use condoms",
+"Wait before conception",
 "Take folic acid instead",
 "Take antibiotics",
-"Be vaccinated against rubella only"
+"Be vaccinated against rubella"
 ],
 "answer": 0,
-"explanation": "The virus persists in semen for months.",
+"explanation": "The virus persists in semen for months. Condoms are used in the meantime.",
 "why": [
-"The virus persists in semen for months.",
+"The virus persists in semen for months. Condoms are used in the meantime.",
 "It does not protect against the virus.",
 "They do not act on viruses.",
 "It is another virus."
@@ -6355,16 +6355,16 @@
 "options": [
 "The same artery",
 "Endoderm of the hindgut",
-"The apical ectodermal ridge",
-"Cranial and cardiac neural crest"
+"Apical ridge",
+"Neural crest"
 ],
 "answer": 3,
-"explanation": "It fills the arches and divides the outflow.",
+"explanation": "It fills the arches and divides the outflow. Both cranial and cardiac neural crest are needed.",
 "why": [
 "They have different supplies.",
 "It lies far away.",
 "It belongs to the limb.",
-"It fills the arches and divides the outflow."
+"It fills the arches and divides the outflow. Both cranial and cardiac neural crest are needed."
 ],
 "links": [],
 "id": "C80b"
@@ -6373,16 +6373,16 @@
 "stem": "Safe use of this drug in women requires:",
 "options": [
 "A lower dose in pregnancy",
-"Use only in the first trimester",
-"Reliable contraception and pregnancy tests",
+"Use in early pregnancy only",
+"Reliable contraception",
 "Vitamin A tablets as well"
 ],
 "answer": 2,
-"explanation": "From one month before until one month after.",
+"explanation": "From one month before until one month after. Pregnancy tests are also required.",
 "why": [
 "No dose is safe.",
 "It is the worst time.",
-"From one month before until one month after.",
+"From one month before until one month after. Pregnancy tests are also required.",
 "They add to the harm."
 ],
 "links": [],
@@ -6406,7 +6406,7 @@
 "stem": "The medicine was most probably:",
 "options": [
 "Methyldopa",
-"Labetalol",
+"Labetalol tablets",
 "An ACE inhibitor",
 "Folic acid"
 ],
@@ -6444,15 +6444,15 @@
 "stem": "The greatest harm of this drug is done in:",
 "options": [
 "The first two weeks",
-"The second and third trimesters",
+"The second trimester",
 "Labour only",
 "The time before conception"
 ],
 "answer": 1,
-"explanation": "The kidney works then and depends on angiotensin.",
+"explanation": "The kidney works then and depends on angiotensin. The third trimester is also dangerous.",
 "why": [
 "Implantation is usually not affected.",
-"The kidney works then and depends on angiotensin.",
+"The kidney works then and depends on angiotensin. The third trimester is also dangerous.",
 "The damage is already done.",
 "It does not act then."
 ],
@@ -6465,15 +6465,15 @@
 "A safe replacement",
 "Safe after week 20",
 "Needed for the skull",
-"Avoided for the same reason"
+"Avoided as well"
 ],
 "answer": 3,
-"explanation": "They cause the same fetal damage.",
+"explanation": "They cause the same fetal damage. The reason is the same.",
 "why": [
 "They block the same system.",
 "That is the most dangerous time.",
 "They harm it.",
-"They cause the same fetal damage."
+"They cause the same fetal damage. The reason is the same."
 ],
 "links": [],
 "id": "C100d"
