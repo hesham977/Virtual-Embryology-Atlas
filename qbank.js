@@ -4,7 +4,7 @@ import { t, lang } from './i18n.js?v=e65';
 import { graded, due, reviewButton } from './shared/review.js';
 
 const $ = (s) => document.querySelector(s);
-const DIR = 'data-qbank/', VER = 'q4';
+const DIR = 'data-qbank/', VER = 'q5';
 let INDEX = null, CASES = null, api = null;
 const L = (e, a) => (lang() === 'ar' ? a : e);
 const S = { list: [], i: 0, score: 0, missed: [], answered: false, order: [], case: null };
@@ -99,7 +99,7 @@ function render() {
   $('#qbStem').textContent = q.stem;
   const pic = $('#qbPic'); if (pic.dataset.q !== q.id) {
     pic.dataset.q = q.id; pic.hidden = !q.pic;
-    pic.innerHTML = q.pic ? `<div><img src="${esc(q.pic.src)}?v=q4" alt="${esc(q.pic.at ? L('Picture of the question; the structure is marked with X', 'صورة السؤال، والتركيب محدد بعلامة X') : L('Picture of the question', 'صورة السؤال'))}">${q.pic.at ? `<i style="left:${q.pic.at[0]}%;top:${q.pic.at[1]}%"><b>X</b></i>` : ''}</div><small dir="ltr">${q.pic.link ? `<a href="${esc(q.pic.link)}" target="_blank" rel="noopener">${esc(q.pic.cr)}</a>` : esc(q.pic.cr)}</small>` : '';
+    pic.innerHTML = q.pic ? `<div><img src="${esc(q.pic.src)}?v=q5" alt="${esc(q.pic.at ? L('Picture of the question; the structure is marked with X', 'صورة السؤال، والتركيب محدد بعلامة X') : L('Picture of the question', 'صورة السؤال'))}">${q.pic.at ? `<i style="left:${q.pic.at[0]}%;top:${q.pic.at[1]}%"><b>X</b></i>` : ''}</div><small dir="ltr">${q.pic.link ? `<a href="${esc(q.pic.link)}" target="_blank" rel="noopener">${esc(q.pic.cr)}</a>` : esc(q.pic.cr)}</small>` : '';
   }
   const box = $('#qbOpts'); box.innerHTML = '';
   S.order.forEach((k) => {
