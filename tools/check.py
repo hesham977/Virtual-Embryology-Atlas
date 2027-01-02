@@ -67,7 +67,7 @@ for c in C:
 # 5 page and modules
 h = open('index.html', encoding='utf-8').read()
 for u in re.findall(r'(?:src|href)="([^"#]+)"', h):
-    if not re.match(r'(https?:|data:|mailto:)', u) and u not in ('./',): need(u.split('?')[0], 'index.html')
+    if not re.match(r'(https?:|data:|mailto:)', u) and u not in ('./',): need(u.split('?')[0] + ('index.html' if u.split('?')[0].endswith('/') else ''), 'index.html')
 for f in glob.glob('*.js') + glob.glob('anims/*.js'):
     for u in re.findall(r"""from '(\.[^']+)'""", open(f, encoding='utf-8').read()): need(os.path.normpath(os.path.join(os.path.dirname(f), u.split('?')[0])), f)
 vers = {v for f in glob.glob('*.js') + glob.glob('anims/*.js') + ['index.html'] for v in re.findall(r"\?v=(e\d+)", open(f, encoding='utf-8').read())}
